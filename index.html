@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Koleksi HTML — Portal GitHub Pages</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            cream: '#f8fafc',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Transisi halus saat berpindah Light/Dark mode */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    /* Custom scrollbar yang rapi */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-800 dark:selection:bg-indigo-900/60 dark:selection:text-indigo-200">
+
+  <!-- Toast Notifikasi Salin / Info -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-lg border border-slate-700/50 dark:border-slate-300 text-sm font-medium transition-all">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toast-message">Berhasil disalin!</span>
+  </div>
+
+  <!-- HEADER UTAMA & TAB SWITCHER -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand / Judul -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-sky-500/15 to-indigo-500/15 dark:from-emerald-500/25 dark:via-sky-500/25 dark:to-indigo-500/25 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-layer-group text-lg text-indigo-600 dark:text-indigo-400"></i>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Hub Koleksi HTML
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Satu link GitHub Pages untuk semua halaman HTML terintegrasi
+              </p>
+            </div>
+          </div>
+
+          <!-- Tombol Dark Mode khusus Mobile -->
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Ubah tema gelap/terang"
+            class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors shrink-0"
+          >
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+        </div>
+
+        <!-- Kanan: Pill URL & Dark Mode Desktop -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300 max-w-full">
+            <i class="fa-solid fa-link text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+            <span id="sample-url-text" class="truncate">username.github.io/koleksi-html</span>
+            <button
+              type="button"
+              onclick="copyText('https://username.github.io/koleksi-html', 'URL contoh berhasil disalin!')"
+              class="ml-1 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors flex items-center gap-1.5 shrink-0"
+              title="Salin URL contoh"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span class="font-sans font-medium hidden sm:inline">Salin</span>
+            </button>
+          </div>
+
+          <!-- Tombol Dark Mode Desktop -->
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Ubah tema gelap/terang"
+            class="hidden md:flex w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 items-center justify-center transition-colors"
+            title="Toggle Dark / Light Mode"
+          >
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB SWITCHER -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 w-full sm:w-auto">
+          <button
+            id="tab-btn-portal"
+            type="button"
+            onclick="switchMainTab('portal')"
+            class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm"
+          >
+            <i class="fa-solid fa-globe text-emerald-600 dark:text-emerald-400"></i>
+            <span>Tampilan Portal (Link Web)</span>
+          </button>
+          <button
+            id="tab-btn-repo"
+            type="button"
+            onclick="switchMainTab('repo')"
+            class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+          >
+            <i class="fa-brands fa-github"></i>
+            <span>Tampilan Repo GitHub</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="openAddModal()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span>Tambah Kartu HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: TAMPILAN PORTAL (LINK WEB)          -->
+    <!-- ========================================== -->
+    <section id="view-portal" class="animate-fade-in space-y-6">
+
+      <!-- Bar Statistik Ringkas -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm/50">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-900/60 flex items-center justify-center shrink-0">
+            <i class="fa-regular fa-file-code text-base"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Halaman HTML</p>
+            <p id="stat-total-files" class="text-xl font-bold text-slate-900 dark:text-white leading-tight mt-0.5">6</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm/50">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-folder-tree text-base"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Jumlah Kategori</p>
+            <p id="stat-total-categories" class="text-xl font-bold text-slate-900 dark:text-white leading-tight mt-0.5">4</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm/50">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/60 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check text-base"></i>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Status Deployment</p>
+            <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Siap di GitHub Pages
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar & Filter Pills Kategori -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3.5">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            id="search-input"
+            type="text"
+            oninput="renderCards()"
+            placeholder="Cari judul halaman, deskripsi, atau nama file (mis. modul/sistem-saraf.html)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-all"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            title="Hapus pencarian"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="category-filters" class="flex flex-wrap gap-2">
+          <!-- Di-render otomatis oleh JS -->
+        </div>
+      </div>
+
+      <!-- Grid Kartu Modul -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Di-render otomatis dari array MODULES -->
+      </div>
+
+      <!-- Empty State jika pencarian tidak ditemukan -->
+      <div id="empty-state" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i class="fa-regular fa-folder-open text-xl"></i>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200">Halaman tidak ditemukan</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+        <button
+          type="button"
+          onclick="resetFilters()"
+          class="mt-4 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          Reset Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: TAMPILAN REPO GITHUB (MOCKUP)       -->
+    <!-- ========================================== -->
+    <section id="view-repo" class="hidden animate-fade-in space-y-5">
+      <!-- Wrapper Antarmuka GitHub -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <!-- Header Repo -->
+        <div class="bg-slate-50/90 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-sm sm:text-base flex-wrap">
+              <i class="fa-solid fa-book-bookmark text-slate-400"></i>
+              <span class="text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">username</span>
+              <span class="text-slate-400">/</span>
+              <span class="font-bold text-slate-900 dark:text-white">koleksi-html</span>
+              <span class="ml-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">Public</span>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+                <i class="fa-regular fa-star text-amber-500"></i> Star <strong class="ml-0.5">12</strong>
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+                <i class="fa-solid fa-code-branch text-slate-400"></i> Branch: <strong class="font-mono">main</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- Sub-tab Repo: Code / Settings -->
+          <div class="mt-4 flex items-center gap-1 text-xs sm:text-sm -mb-px">
+            <button
+              id="repo-subtab-code"
+              type="button"
+              onclick="switchRepoSubTab('code')"
+              class="px-3.5 py-2.5 font-semibold border-b-2 border-amber-500 text-slate-900 dark:text-white flex items-center gap-2 transition-colors"
+            >
+              <i class="fa-solid fa-code text-slate-500"></i>
+              <span>Code</span>
+            </button>
+            <button
+              id="repo-subtab-settings"
+              type="button"
+              onclick="switchRepoSubTab('settings')"
+              class="px-3.5 py-2.5 font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-2 transition-colors"
+            >
+              <i class="fa-solid fa-gear"></i>
+              <span>Settings</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 font-semibold">Pages</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Isi Sub-tab: CODE -->
+        <div id="repo-content-code" class="p-4 sm:p-6 space-y-5">
+          <!-- Toolbar Branch & Tombol Hijau <> Code -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-code-branch text-slate-400"></i>
+                <span class="font-mono">main</span>
+                <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-1"></i>
+              </div>
+              <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+                Klik folder <code class="font-mono text-sky-600 dark:text-sky-400">modul/</code> atau nama file untuk melihat fungsinya.
+              </span>
+            </div>
+
+            <div class="relative">
+              <button
+                type="button"
+                onclick="toggleCodeDropdown()"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors"
+              >
+                <i class="fa-solid fa-code"></i>
+                <span>Code</span>
+                <i class="fa-solid fa-caret-down text-[10px]"></i>
+              </button>
+              <!-- Dropdown Clone/Upload -->
+              <div id="code-dropdown" class="hidden absolute right-0 mt-2 w-72 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl p-3.5 z-20 text-xs">
+                <p class="font-semibold text-slate-800 dark:text-slate-100 mb-2 flex items-center gap-1.5">
+                  <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> Cara Masukkan HTML Anda
+                </p>
+                <ol class="space-y-1.5 text-slate-600 dark:text-slate-400 list-decimal list-inside leading-relaxed">
+                  <li>Klik tombol <strong class="text-slate-800 dark:text-slate-200">Add file → Upload files</strong> di repo GitHub.</li>
+                  <li>Upload file portal ini sebagai <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">index.html</code>.</li>
+                  <li>Upload file HTML lain (mis. di folder <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">modul/</code>).</li>
+                  <li>Aktifkan <strong class="text-slate-800 dark:text-slate-200">Settings → Pages</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid: Daftar File & Panel Penjelasan Fungsi File -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Tabel File Explorer -->
+            <div class="lg:col-span-7 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+              <div class="bg-slate-50 dark:bg-slate-800/60 px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-[10px] font-bold">U</span>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">username</span>
+                  <span class="truncate hidden sm:inline">Update portal index.html & modul belajar</span>
+                </div>
+                <span class="font-mono text-[11px] shrink-0">2 jam lalu</span>
+              </div>
+
+              <div class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
+                <!-- Folder modul/ -->
+                <button
+                  type="button"
+                  onclick="toggleModulFolder()"
+                  class="w-full px-4 py-2.5 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <i id="folder-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 w-3 transition-transform"></i>
+                    <i id="folder-icon" class="fa-solid fa-folder-open text-sky-500"></i>
+                    <span class="font-mono font-medium text-slate-800 dark:text-slate-200">modul/</span>
+                  </div>
+                  <span class="text-xs text-slate-400 hidden sm:inline">Folder halaman HTML</span>
+                </button>
+
+                <!-- Isi Folder modul/ -->
+                <div id="modul-folder-items" class="bg-slate-50/50 dark:bg-slate-950/30 divide-y divide-slate-100/80 dark:divide-slate-800/50">
+                  <button type="button" onclick="selectRepoFile('modul/sistem-saraf.html')" class="repo-file-row w-full pl-11 pr-4 py-2 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left">
+                    <span class="flex items-center gap-2.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <i class="fa-regular fa-file-code text-emerald-500"></i> sistem-saraf.html
+                    </span>
+                    <span class="text-[11px] text-slate-400">Modul Materi</span>
+                  </button>
+                  <button type="button" onclick="selectRepoFile('modul/simulasi-farmakologi.html')" class="repo-file-row w-full pl-11 pr-4 py-2 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left">
+                    <span class="flex items-center gap-2.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <i class="fa-regular fa-file-code text-indigo-500"></i> simulasi-farmakologi.html
+                    </span>
+                    <span class="text-[11px] text-slate-400">Simulasi</span>
+                  </button>
+                  <button type="button" onclick="selectRepoFile('modul/kuis-evaluasi.html')" class="repo-file-row w-full pl-11 pr-4 py-2 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left">
+                    <span class="flex items-center gap-2.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <i class="fa-regular fa-file-code text-amber-500"></i> kuis-evaluasi.html
+                    </span>
+                    <span class="text-[11px] text-slate-400">Latihan & Kuis</span>
+                  </button>
+                  <button type="button" onclick="selectRepoFile('modul/kasus-klinis.html')" class="repo-file-row w-full pl-11 pr-4 py-2 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left">
+                    <span class="flex items-center gap-2.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                      <i class="fa-regular fa-file-code text-rose-500"></i> kasus-klinis.html
+                    </span>
+                    <span class="text-[11px] text-slate-400">Catatan</span>
+                  </button>
+                </div>
+
+                <!-- File Root: index.html -->
+                <button
+                  type="button"
+                  onclick="selectRepoFile('index.html')"
+                  class="repo-file-row w-full px-4 py-2.5 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left bg-indigo-50/50 dark:bg-indigo-950/20"
+                >
+                  <span class="flex items-center gap-2.5 font-mono font-semibold text-indigo-700 dark:text-indigo-400">
+                    <i class="fa-solid fa-house-laptop"></i> index.html
+                  </span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 font-medium">Portal Utama</span>
+                </button>
+
+                <!-- File Root: README.md -->
+                <button
+                  type="button"
+                  onclick="selectRepoFile('README.md')"
+                  class="repo-file-row w-full px-4 py-2.5 flex items-center justify-between hover:bg-sky-50/70 dark:hover:bg-sky-950/30 transition-colors text-left"
+                >
+                  <span class="flex items-center gap-2.5 font-mono text-slate-700 dark:text-slate-300">
+                    <i class="fa-regular fa-file-lines text-slate-400"></i> README.md
+                  </span>
+                  <span class="text-[11px] text-slate-400">Dokumentasi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Keterangan Fungsi File -->
+            <div class="lg:col-span-5 bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Fungsi File Terpilih</span>
+                </div>
+                <div id="file-inspector-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">
+                  <i class="fa-solid fa-house-laptop"></i> index.html
+                </div>
+                <h3 id="file-inspector-title" class="text-base font-bold text-slate-900 dark:text-white mb-2">
+                  Halaman Utama (Hub Portal)
+                </h3>
+                <p id="file-inspector-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  File yang sedang Anda lihat sekarang. GitHub Pages otomatis membuka <code class="font-mono">index.html</code> sebagai halaman depan. Di dalamnya ada array <code class="font-mono">MODULES</code> yang menghubungkan ke semua file HTML lain di dalam repo ini.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 font-medium">Contoh URL saat sudah live di GitHub Pages:</p>
+                <div class="px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-emerald-700 dark:text-emerald-400 break-all" id="file-inspector-url">
+                  https://username.github.io/koleksi-html/
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Isi Sub-tab: SETTINGS > PAGES -->
+        <div id="repo-content-settings" class="hidden p-4 sm:p-6">
+          <div class="max-w-3xl space-y-5">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-rocket text-emerald-600 dark:text-emerald-400"></i>
+                GitHub Pages (Simulasi Pengaturan)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Untuk mengubah repositori menjadi 1 link website aktif, masuk ke <strong>Settings → Pages</strong> lalu pilih pengaturan berikut:
+              </p>
+            </div>
+
+            <!-- Kartu Hijau "Your site is live at..." -->
+            <div class="p-4 sm:p-5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Your site is live at
+                </p>
+                <a href="#view-portal" onclick="switchMainTab('portal'); return false;" class="font-mono text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 underline underline-offset-2 hover:text-emerald-900 dark:hover:text-emerald-200 break-all">
+                  https://username.github.io/koleksi-html/
+                </a>
+                <p class="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">Last deployed by <span class="font-mono">username</span> • Status: Active</p>
+              </div>
+              <button
+                type="button"
+                onclick="switchMainTab('portal')"
+                class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shrink-0 inline-flex items-center justify-center gap-2"
+              >
+                <span>Buka Portal</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+
+            <!-- Pengaturan Branch -->
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-4">
+              <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200">Build and deployment</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <span class="text-slate-400 block mb-1">Source</span>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">Deploy from a branch</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <span class="text-slate-400 block mb-1">Branch & Folder</span>
+                  <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">main</span>
+                  <span class="mx-1.5 text-slate-400">/</span>
+                  <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">(root)</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Setelah klik <strong>Save</strong>, tunggu sekitar 1–2 menit lalu refresh halaman GitHub. Link hijau akan muncul di bagian atas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER MINIMALIS -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+      <p>
+        <i class="fa-solid fa-circle-info text-indigo-500 mr-1.5"></i>
+        Cukup simpan file ini sebagai <code class="font-mono font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">index.html</code> di root repositori GitHub Anda.
+      </p>
+      <p>Siap digunakan untuk GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: PREVIEW SAAT KLIK "BUKA HALAMAN"  -->
+  <!-- ========================================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/60 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+        <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">Mode Preview Template</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Saat sudah di-upload ke GitHub Pages, tombol <strong id="preview-modal-title" class="text-slate-800 dark:text-slate-200">Halaman Ini</strong> akan otomatis membuka file berikut:
+      </p>
+      <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-indigo-600 dark:text-indigo-400 break-all" id="preview-modal-path">
+        modul/contoh.html
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+        Atribut <code class="font-mono">href</code> asli sudah terpasang di kode sumber kartu, jadi langsung berfungsi begitu file HTML Anda ada di repositori.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closePreviewModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: + TAMBAH KARTU HTML (GENERATOR)   -->
+  <!-- ========================================== -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl my-8 animate-fade-in">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Tambah Kartu HTML Baru</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Uji di preview live sekaligus buat snippet kode siap paste.</p>
+        </div>
+        <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="add-module-form" onsubmit="handleAddModule(event)" class="space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Halaman</label>
+          <input id="inp-title" type="text" required oninput="updateSnippetPreview()" placeholder="Mis. Modul Kardiologi Dasar" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama File / Path</label>
+            <input id="inp-path" type="text" required oninput="updateSnippetPreview()" placeholder="modul/kardiologi.html" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori</label>
+            <select id="inp-category" onchange="updateSnippetPreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="Modul Materi">Modul Materi</option>
+              <option value="Latihan & Kuis">Latihan & Kuis</option>
+              <option value="Simulasi Interaktif">Simulasi Interaktif</option>
+              <option value="Catatan & Lainnya">Catatan & Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Deskripsi Singkat</label>
+          <textarea id="inp-desc" rows="2" required oninput="updateSnippetPreview()" placeholder="Ringkasan singkat isi halaman HTML ini..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Warna Aksen Ikon</label>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="accent-color" value="emerald" checked onchange="updateSnippetPreview()" class="peer sr-only" />
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-700 peer-checked:ring-2 peer-checked:ring-emerald-500 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 inline-block">Emerald</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="accent-color" value="sky" onchange="updateSnippetPreview()" class="peer sr-only" />
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border border-sky-200 bg-sky-50 text-sky-700 peer-checked:ring-2 peer-checked:ring-sky-500 dark:bg-sky-950/60 dark:border-sky-800 dark:text-sky-300 inline-block">Sky</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="accent-color" value="indigo" onchange="updateSnippetPreview()" class="peer sr-only" />
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border border-indigo-200 bg-indigo-50 text-indigo-700 peer-checked:ring-2 peer-checked:ring-indigo-500 dark:bg-indigo-950/60 dark:border-indigo-800 dark:text-indigo-300 inline-block">Indigo</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="accent-color" value="amber" onchange="updateSnippetPreview()" class="peer sr-only" />
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border border-amber-200 bg-amber-50 text-amber-700 peer-checked:ring-2 peer-checked:ring-amber-500 dark:bg-amber-950/60 dark:border-amber-800 dark:text-amber-300 inline-block">Amber</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="accent-color" value="rose" onchange="updateSnippetPreview()" class="peer sr-only" />
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border border-rose-200 bg-rose-50 text-rose-700 peer-checked:ring-2 peer-checked:ring-rose-500 dark:bg-rose-950/60 dark:border-rose-800 dark:text-rose-300 inline-block">Rose</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors">
+          Tambahkan ke Preview
+        </button>
+      </form>
+
+      <!-- Snippet Kode Siap Salin -->
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Snippet Kode untuk <code class="font-mono">const MODULES = [...]</code></span>
+          <button
+            type="button"
+            onclick="copySnippet()"
+            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 transition-colors"
+          >
+            <i class="fa-regular fa-copy"></i> Salin Kode
+          </button>
+        </div>
+        <pre id="snippet-output" class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed border border-slate-800"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT UTAMA                           -->
+  <!-- ========================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * DAFTAR HALAMAN HTML ANDA (MUDAH DIEDIT)
+     * ---------------------------------------------------------------------
+     * Cukup tambah, ubah, atau hapus objek di dalam array `MODULES` ini.
+     * Pastikan nilai `path` sesuai dengan lokasi file HTML di GitHub Anda.
+     * Contoh: jika file ada di folder `modul`, tulis `modul/nama-file.html`.
+     * =====================================================================
+     */
+    const MODULES = [
+      {
+        title: "Modul Sistem Saraf",
+        path: "modul/sistem-saraf.html",
+        category: "Modul Materi",
+        description: "Ringkasan anatomi, fisiologi neuron, dan jalur transmisi impuls saraf pusat maupun tepi.",
+        updated: "12 Des 2026",
+        color: "emerald",
+        icon: "fa-brain"
+      },
+      {
+        title: "Simulasi Farmakologi Dasar",
+        path: "modul/simulasi-farmakologi.html",
+        category: "Simulasi Interaktif",
+        description: "Visualisasi interaktif mekanisme kerja obat, kurva dosis-respons, dan waktu paruh.",
+        updated: "14 Des 2026",
+        color: "indigo",
+        icon: "fa-flask-vial"
+      },
+      {
+        title: "Bank Soal & Kuis Evaluasi",
+        path: "modul/kuis-evaluasi.html",
+        category: "Latihan & Kuis",
+        description: "Latihan soal pilihan ganda dilengkapi pembahasan otomatis dan rekap skor akhir.",
+        updated: "15 Des 2026",
+        color: "amber",
+        icon: "fa-clipboard-check"
+      },
+      {
+        title: "Ringkasan Kasus Klinis",
+        path: "modul/kasus-klinis.html",
+        category: "Catatan & Lainnya",
+        description: "Kumpulan studi kasus terstruktur lengkap dengan alur anamnesis dan diagnosis banding.",
+        updated: "15 Des 2026",
+        color: "rose",
+        icon: "fa-stethoscope"
+      },
+      {
+        title: "Flashcard Interaktif",
+        path: "modul/flashcard-interaktif.html",
+        category: "Latihan & Kuis",
+        description: "Kartu hafalan istilah medis dan konsep penting dengan fitur balik kartu otomatis.",
+        updated: "16 Des 2026",
+        color: "sky",
+        icon: "fa-layer-group"
+      },
+      {
+        title: "Daftar Checklist & Timer Belajar",
+        path: "modul/checklist-timer.html",
+        category: "Catatan & Lainnya",
+        description: "Pelacak progres belajar harian dengan timer fokus Pomodoro bawaan di browser.",
+        updated: "17 Des 2026",
+        color: "emerald",
+        icon: "fa-stopwatch"
+      }
+    ];
+
+    // Daftar Kategori untuk Filter Pills
+    const CATEGORIES = [
+      "Semua",
+      "Modul Materi",
+      "Latihan & Kuis",
+      "Simulasi Interaktif",
+      "Catatan & Lainnya"
+    ];
+
+    // Peta kelas warna Tailwind pastel per aksen
+    const COLOR_MAP = {
+      emerald: {
+        iconBg: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/60",
+        badge: "bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70",
+        btnHover: "hover:bg-emerald-600 hover:border-emerald-600 hover:text-white dark:hover:bg-emerald-600"
+      },
+      sky: {
+        iconBg: "bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-100 dark:border-sky-900/60",
+        badge: "bg-sky-50 text-sky-700 border-sky-200/70 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70",
+        btnHover: "hover:bg-sky-600 hover:border-sky-600 hover:text-white dark:hover:bg-sky-600"
+      },
+      indigo: {
+        iconBg: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/60",
+        badge: "bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70",
+        btnHover: "hover:bg-indigo-600 hover:border-indigo-600 hover:text-white dark:hover:bg-indigo-600"
+      },
+      amber: {
+        iconBg: "bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/60",
+        badge: "bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70",
+        btnHover: "hover:bg-amber-600 hover:border-amber-600 hover:text-white dark:hover:bg-amber-600"
+      },
+      rose: {
+        iconBg: "bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-900/60",
+        badge: "bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70",
+        btnHover: "hover:bg-rose-600 hover:border-rose-600 hover:text-white dark:hover:bg-rose-600"
+      }
+    };
+
+    // Info file untuk Inspector Mockup Repo GitHub
+    const REPO_FILE_INFO = {
+      "index.html": {
+        icon: "fa-house-laptop",
+        title: "Halaman Utama (Hub Portal)",
+        desc: "File yang sedang Anda lihat sekarang. GitHub Pages otomatis membuka index.html sebagai halaman depan. Di dalamnya ada array MODULES yang menghubungkan ke semua file HTML lain di dalam repo ini.",
+        url: "https://username.github.io/koleksi-html/"
+      },
+      "README.md": {
+        icon: "fa-file-lines",
+        title: "Catatan Dokumentasi Repo",
+        desc: "Opsional, tapi sangat berguna untuk menulis ringkasan singkat tentang isi repositori Anda saat orang lain mengunjungi halaman GitHub.",
+        url: "https://github.com/username/koleksi-html#readme"
+      },
+      "modul/sistem-saraf.html": {
+        icon: "fa-brain",
+        title: "Modul Sistem Saraf",
+        desc: "Contoh file HTML materi belajar yang disimpan di dalam folder modul/. Terhubung dari kartu 'Modul Sistem Saraf' di halaman portal.",
+        url: "https://username.github.io/koleksi-html/modul/sistem-saraf.html"
+      },
+      "modul/simulasi-farmakologi.html": {
+        icon: "fa-flask-vial",
+        title: "Simulasi Farmakologi Dasar",
+        desc: "Contoh file HTML simulasi interaktif. Anda bisa memasukkan file HTML apa pun yang sudah Anda buat sebelumnya ke folder ini.",
+        url: "https://username.github.io/koleksi-html/modul/simulasi-farmakologi.html"
+      },
+      "modul/kuis-evaluasi.html": {
+        icon: "fa-clipboard-check",
+        title: "Bank Soal & Kuis Evaluasi",
+        desc: "Contoh file HTML kuis atau evaluasi mandiri. Semua aset CSS/JS di dalam file ini akan berjalan normal di GitHub Pages.",
+        url: "https://username.github.io/koleksi-html/modul/kuis-evaluasi.html"
+      },
+      "modul/kasus-klinis.html": {
+        icon: "fa-stethoscope",
+        title: "Ringkasan Kasus Klinis",
+        desc: "Contoh halaman catatan studi kasus yang terintegrasi rapi ke dalam satu link portal utama.",
+        url: "https://username.github.io/koleksi-html/modul/kasus-klinis.html"
+      }
+    };
+
+    let activeCategory = "Semua";
+    let isModulFolderOpen = true;
+    let toastTimer = null;
+
+    // -----------------------------------------
+    // DARK MODE
+    // -----------------------------------------
+    function initTheme() {
+      const saved = localStorage.getItem("hub-html-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle("dark");
+      localStorage.setItem("hub-html-theme", html.classList.contains("dark") ? "dark" : "light");
+    }
+
+    // -----------------------------------------
+    // TOAST & COPY CLIPBOARD (aman untuk iFrame)
+    // -----------------------------------------
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-message");
+      msg.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2400);
+    }
+
+    function copyText(text, successMsg = "Berhasil disalin!") {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Gagal menyalin teks");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -----------------------------------------
+    // TAB SWITCHER UTAMA
+    // -----------------------------------------
+    function switchMainTab(tab) {
+      const portalView = document.getElementById("view-portal");
+      const repoView = document.getElementById("view-repo");
+      const btnPortal = document.getElementById("tab-btn-portal");
+      const btnRepo = document.getElementById("tab-btn-repo");
+
+      const activeClasses = ["bg-white", "dark:bg-slate-900", "text-slate-900", "dark:text-white", "shadow-sm"];
+      const inactiveClasses = ["text-slate-500", "dark:text-slate-400", "hover:text-slate-800", "dark:hover:text-slate-200"];
+
+      if (tab === "portal") {
+        portalView.classList.remove("hidden");
+        repoView.classList.add("hidden");
+        btnPortal.classList.add(...activeClasses);
+        btnPortal.classList.remove(...inactiveClasses);
+        btnRepo.classList.remove(...activeClasses);
+        btnRepo.classList.add(...inactiveClasses);
+      } else {
+        repoView.classList.remove("hidden");
+        portalView.classList.add("hidden");
+        btnRepo.classList.add(...activeClasses);
+        btnRepo.classList.remove(...inactiveClasses);
+        btnPortal.classList.remove(...activeClasses);
+        btnPortal.classList.add(...inactiveClasses);
+      }
+    }
+
+    // -----------------------------------------
+    // RENDER FILTER PILLS & KARTU PORTAL
+    // -----------------------------------------
+    function renderCategoryFilters() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        const count = cat === "Semua"
+          ? MODULES.length
+          : MODULES.filter(m => m.category === cat).length;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+              isActive
+                ? "bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:border-indigo-600"
+                : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-800"
+            }"
+          >
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-slate-200/80 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderCards();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      renderCards();
+    }
+
+    function resetFilters() {
+      activeCategory = "Semua";
+      document.getElementById("search-input").value = "";
+      renderCategoryFilters();
+      renderCards();
+    }
+
+    function updateStats() {
+      document.getElementById("stat-total-files").textContent = MODULES.length;
+      const uniqueCats = new Set(MODULES.map(m => m.category));
+      document.getElementById("stat-total-categories").textContent = uniqueCats.size;
+    }
+
+    function renderCards() {
+      const searchVal = document.getElementById("search-input").value.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      clearBtn.classList.toggle("hidden", !searchVal);
+
+      const filtered = MODULES.filter(item => {
+        const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+        const matchSearch =
+          !searchVal ||
+          item.title.toLowerCase().includes(searchVal) ||
+          item.description.toLowerCase().includes(searchVal) ||
+          item.path.toLowerCase().includes(searchVal) ||
+          item.category.toLowerCase().includes(searchVal);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => {
+        const c = COLOR_MAP[item.color] || COLOR_MAP.indigo;
+        const safeTitle = item.title.replace(/'/g, "\\'");
+        const safePath = item.path.replace(/'/g, "\\'");
+        const iconClass = item.icon || "fa-file-code";
+
+        return `
+          <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm/50 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="w-10 h-10 rounded-xl border ${c.iconBg} flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${iconClass} text-base"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${c.badge}">
+                  ${item.category}
+                </span>
+              </div>
+
+              <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                ${item.description}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-mono px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 truncate max-w-[68%]" title="${item.path}">
+                  ${item.path}
+                </span>
+                <span class="text-slate-400 shrink-0 flex items-center gap-1">
+                  <i class="fa-regular fa-clock"></i> ${item.updated}
+                </span>
+              </div>
+
+              <a
+                href="${item.path}"
+                onclick="openPreviewModal(event, '${safeTitle}', '${safePath}')"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-slate-700 dark:text-slate-200 ${c.btnHover} transition-all"
+              >
+                <span>Buka Halaman</span>
+                <i class="fa-solid fa-arrow-right text-[11px] transition-transform group-hover:translate-x-0.5"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // -----------------------------------------
+    // MOCKUP REPO GITHUB INTERAKTIF
+    // -----------------------------------------
+    function switchRepoSubTab(subtab) {
+      const codeContent = document.getElementById("repo-content-code");
+      const settingsContent = document.getElementById("repo-content-settings");
+      const btnCode = document.getElementById("repo-subtab-code");
+      const btnSettings = document.getElementById("repo-subtab-settings");
+
+      if (subtab === "code") {
+        codeContent.classList.remove("hidden");
+        settingsContent.classList.add("hidden");
+        btnCode.classList.add("border-amber-500", "text-slate-900", "dark:text-white", "font-semibold");
+        btnCode.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+        btnSettings.classList.remove("border-amber-500", "text-slate-900", "dark:text-white", "font-semibold");
+        btnSettings.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400");
+      } else {
+        settingsContent.classList.remove("hidden");
+        codeContent.classList.add("hidden");
+        btnSettings.classList.add("border-amber-500", "text-slate-900", "dark:text-white", "font-semibold");
+        btnSettings.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+        btnCode.classList.remove("border-amber-500", "text-slate-900", "dark:text-white", "font-semibold");
+        btnCode.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400");
+      }
+    }
+
+    function toggleModulFolder() {
+      isModulFolderOpen = !isModulFolderOpen;
+      const items = document.getElementById("modul-folder-items");
+      const chevron = document.getElementById("folder-chevron");
+      const icon = document.getElementById("folder-icon");
+
+      items.classList.toggle("hidden", !isModulFolderOpen);
+      chevron.style.transform = isModulFolderOpen ? "rotate(0deg)" : "rotate(-90deg)";
+      icon.classList.toggle("fa-folder-open", isModulFolderOpen);
+      icon.classList.toggle("fa-folder", !isModulFolderOpen);
+    }
+
+    function toggleCodeDropdown() {
+      document.getElementById("code-dropdown").classList.toggle("hidden");
+    }
+
+    function selectRepoFile(filePath) {
+      const info = REPO_FILE_INFO[filePath];
+      if (!info) return;
+
+      document.getElementById("file-inspector-badge").innerHTML = `<i class="fa-solid ${info.icon}"></i> ${filePath}`;
+      document.getElementById("file-inspector-title").textContent = info.title;
+      document.getElementById("file-inspector-desc").textContent = info.desc;
+      document.getElementById("file-inspector-url").textContent = info.url;
+    }
+
+    // -----------------------------------------
+    // MODAL PREVIEW & MODAL TAMBAH KARTU
+    // -----------------------------------------
+    function openPreviewModal(event, title, path) {
+      event.preventDefault();
+      document.getElementById("preview-modal-title").textContent = title;
+      document.getElementById("preview-modal-path").textContent = path;
+      document.getElementById("preview-modal").classList.remove("hidden");
+    }
+
+    function closePreviewModal() {
+      document.getElementById("preview-modal").classList.add("hidden");
+    }
+
+    function openAddModal() {
+      updateSnippetPreview();
+      document.getElementById("add-modal").classList.remove("hidden");
+    }
+
+    function closeAddModal() {
+      document.getElementById("add-modal").classList.add("hidden");
+    }
+
+    function getCategoryDefaultIcon(category) {
+      switch (category) {
+        case "Modul Materi": return "fa-book-open";
+        case "Latihan & Kuis": return "fa-clipboard-check";
+        case "Simulasi Interaktif": return "fa-sliders";
+        default: return "fa-file-code";
+      }
+    }
+
+    function buildSnippetObject() {
+      const title = document.getElementById("inp-title").value.trim() || "Judul Halaman Baru";
+      const path = document.getElementById("inp-path").value.trim() || "modul/halaman-baru.html";
+      const category = document.getElementById("inp-category").value;
+      const description = document.getElementById("inp-desc").value.trim() || "Deskripsi singkat halaman HTML Anda.";
+      const colorEl = document.querySelector('input[name="accent-color"]:checked');
+      const color = colorEl ? colorEl.value : "emerald";
+
+      return {
+        title,
+        path,
+        category,
+        description,
+        updated: "Hari ini",
+        color,
+        icon: getCategoryDefaultIcon(category)
+      };
+    }
+
+    function updateSnippetPreview() {
+      const obj = buildSnippetObject();
+      document.getElementById("snippet-output").textContent = JSON.stringify(obj, null, 2) + ",";
+    }
+
+    function copySnippet() {
+      const code = document.getElementById("snippet-output").textContent;
+      copyText(code, "Snippet kode siap di-paste ke array MODULES!");
+    }
+
+    function handleAddModule(event) {
+      event.preventDefault();
+      const newModule = buildSnippetObject();
+      MODULES.unshift(newModule);
+      activeCategory = "Semua";
+      updateStats();
+      renderCategoryFilters();
+      renderCards();
+      closeAddModal();
+      document.getElementById("add-module-form").reset();
+      switchMainTab("portal");
+      showToast(`"${newModule.title}" ditambahkan ke preview!`);
+    }
+
+    // Tutup dropdown/modal saat klik di luar
+    window.addEventListener("click", (e) => {
+      if (e.target.id === "preview-modal") closePreviewModal();
+      if (e.target.id === "add-modal") closeAddModal();
+    });
+
+    // Inisialisasi awal
+    initTheme();
+    updateStats();
+    renderCategoryFilters();
+    renderCards();
+    updateSnippetPreview();
+  </script>
+</body>
+</html>
