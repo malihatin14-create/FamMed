@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Mengembangkan Klinik Pelayanan Dokter Keluarga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-subtle: #E2E8F0;
+      --hero-bg: #16242F;
+
+      /* Palet Warna Baru (7 Warna Mineral & Botanical) */
+      /* 01: Aegean Cobalt Blue */
+      --s1-solid-1: #234E70;
+      --s1-solid-2: #193954;
+      --s1-soft: #EBF2F7;
+      --s1-border: #B5CCE0;
+
+      /* 02: Olive Botanical Moss */
+      --s2-solid-1: #4A6B3B;
+      --s2-solid-2: #37512B;
+      --s2-soft: #EFF5EC;
+      --s2-border: #C2D9B8;
+
+      /* 03: Warm Amber Ochre */
+      --s3-solid-1: #9E621C;
+      --s3-solid-2: #7C4B13;
+      --s3-soft: #FCF4E8;
+      --s3-border: #EAD0A8;
+
+      /* 04: Mulberry Aubergine */
+      --s4-solid-1: #6E355B;
+      --s4-solid-2: #532644;
+      --s4-soft: #F7EDF4;
+      --s4-border: #DEC0D4;
+
+      /* 05: Cerulean Peacock Teal */
+      --s5-solid-1: #1B6578;
+      --s5-solid-2: #134B59;
+      --s5-soft: #E9F4F7;
+      --s5-border: #B1D6E0;
+
+      /* 06: Burnt Sienna Copper */
+      --s6-solid-1: #96422C;
+      --s6-solid-2: #753220;
+      --s6-soft: #FBECE8;
+      --s6-border: #E6BEB4;
+
+      /* 07: Twilight Indigo Slate */
+      --s7-solid-1: #3D4566;
+      --s7-solid-2: #2C324B;
+      --s7-soft: #EEF0F7;
+      --s7-border: #C3C8DE;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      font-size: var(--base-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-small {
+      --base-size: 14.5px;
+    }
+
+    body.size-normal {
+      --base-size: 16px;
+    }
+
+    body.size-large {
+      --base-size: 18px;
+    }
+
+    /* HERO HEADER */
+    .hero {
+      background: linear-gradient(135deg, #16242F 0%, #1F3342 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+      color: #FFFFFF;
+    }
+
+    .hero-meta {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .hero-summary {
+      font-size: 0.95rem;
+      color: #E2E8F0;
+      max-width: 78ch;
+      margin-bottom: 1.35rem;
+      line-height: 1.65;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      max-width: 540px;
+      font-family: var(--font-sans);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: #F1F5F9;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #60A5FA, #34D399, #FBBF24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .spectrum-bar span:nth-child(1) { background: var(--s1-solid-1); }
+    .spectrum-bar span:nth-child(2) { background: var(--s2-solid-1); }
+    .spectrum-bar span:nth-child(3) { background: var(--s3-solid-1); }
+    .spectrum-bar span:nth-child(4) { background: var(--s4-solid-1); }
+    .spectrum-bar span:nth-child(5) { background: var(--s5-solid-1); }
+    .spectrum-bar span:nth-child(6) { background: var(--s6-solid-1); }
+    .spectrum-bar span:nth-child(7) { background: var(--s7-solid-1); }
+
+    /* STICKY TOOLBAR */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .toolbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #FFFFFF;
+      border: 1.5px solid var(--pill-color);
+      color: var(--pill-color);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--pill-soft);
+    }
+
+    .nav-pill.active {
+      background: var(--pill-color);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-pill[data-sec="1"] { --pill-color: var(--s1-solid-1); --pill-soft: var(--s1-soft); }
+    .nav-pill[data-sec="2"] { --pill-color: var(--s2-solid-1); --pill-soft: var(--s2-soft); }
+    .nav-pill[data-sec="3"] { --pill-color: var(--s3-solid-1); --pill-soft: var(--s3-soft); }
+    .nav-pill[data-sec="4"] { --pill-color: var(--s4-solid-1); --pill-soft: var(--s4-soft); }
+    .nav-pill[data-sec="5"] { --pill-color: var(--s5-solid-1); --pill-soft: var(--s5-soft); }
+    .nav-pill[data-sec="6"] { --pill-color: var(--s6-solid-1); --pill-soft: var(--s6-soft); }
+    .nav-pill[data-sec="7"] { --pill-color: var(--s7-solid-1); --pill-soft: var(--s7-soft); }
+
+    .check-mark {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .match-badge {
+      display: none;
+      background: #F59E0B;
+      color: #1E293B;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .match-badge.visible {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.42rem 2rem 0.42rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--s1-solid-1);
+      box-shadow: 0 0 0 3px rgba(35, 78, 112, 0.12);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .control-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      padding: 0.38rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .ctrl-btn.active {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+
+    .ctrl-btn.recall-active {
+      background: #B45309;
+      color: #FFFFFF;
+      border-color: #B45309;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1080px;
+      margin: 1.75rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    /* SECTION CARDS */
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--sec-border);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .section-card.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card[data-sec="1"] { --sec-s1: var(--s1-solid-1); --sec-s2: var(--s1-solid-2); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .section-card[data-sec="2"] { --sec-s1: var(--s2-solid-1); --sec-s2: var(--s2-solid-2); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .section-card[data-sec="3"] { --sec-s1: var(--s3-solid-1); --sec-s2: var(--s3-solid-2); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .section-card[data-sec="4"] { --sec-s1: var(--s4-solid-1); --sec-s2: var(--s4-solid-2); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .section-card[data-sec="5"] { --sec-s1: var(--s5-solid-1); --sec-s2: var(--s5-solid-2); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .section-card[data-sec="6"] { --sec-s1: var(--s6-solid-1); --sec-s2: var(--s6-solid-2); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .section-card[data-sec="7"] { --sec-s1: var(--s7-solid-1); --sec-s2: var(--s7-solid-2); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-s1) 0%, var(--sec-s2) 100%);
+      color: #FFFFFF;
+      padding: 1.45rem 1.75rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 0.3rem;
+    }
+
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .readable-col {
+      max-width: 74ch;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sec-s1);
+      margin: 1.6rem 0 0.65rem;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin: 0.5rem 0 1.15rem 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* CALLOUT BOX */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-s1);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-s1);
+      margin-bottom: 0.35rem;
+    }
+
+    .lecturer-note {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      padding: 0.12rem 0.5rem;
+      border-radius: 5px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* ACTIVE RECALL TERM */
+    .recall-term {
+      font-weight: 600;
+      color: var(--sec-s2);
+      background: var(--sec-soft);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      border-bottom: 1.5px dashed var(--sec-s1);
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term {
+      background: var(--sec-s1);
+      color: transparent;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    body.recall-mode .recall-term::after {
+      content: "Klik buka";
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background: var(--sec-soft);
+      color: var(--sec-s2);
+      user-select: auto;
+    }
+
+    body.recall-mode .recall-term.revealed::after {
+      content: none;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--sec-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 0.75rem 0.95rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.7rem 0.95rem;
+      border-bottom: 1px solid var(--sec-border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--sec-soft);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* INTERACTIVE TABS / EXPLORERS */
+    .explorer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.85rem;
+      font-family: var(--font-sans);
+    }
+
+    .exp-tab {
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-s1);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .exp-tab:hover {
+      background: var(--sec-soft);
+    }
+
+    .exp-tab.active {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      border-color: var(--sec-s1);
+    }
+
+    .exp-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-panel.active {
+      display: block;
+    }
+
+    /* MIND MAP TREE */
+    .mindmap-box {
+      background: #FAFBFD;
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .mm-root {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 0.85rem;
+    }
+
+    .mm-branch {
+      margin-left: 1rem;
+      border-left: 2px solid var(--sec-border);
+      padding-left: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .mm-node-title {
+      font-weight: 700;
+      color: var(--sec-s1);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0;
+    }
+
+    .mm-children {
+      margin-left: 1.1rem;
+      margin-top: 0.3rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .mm-children.collapsed {
+      display: none;
+    }
+
+    pre.mermaid-code {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* STEPWISE CASE STUDY */
+    .case-card {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.3rem;
+      margin-bottom: 1.4rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .case-badge {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .step-btn {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .step-btn:hover {
+      background: var(--sec-s2);
+    }
+
+    .case-step {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.9rem 1.05rem;
+      background: var(--sec-soft);
+      border-radius: 8px;
+      border-left: 3.5px solid var(--sec-s1);
+    }
+
+    .case-step.revealed {
+      display: block;
+    }
+
+    /* 3D FLASHCARDS */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 250px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .fc-front {
+      background: var(--sec-soft);
+      border: 2px solid var(--sec-s1);
+      color: var(--text-main);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec-s1) 0%, var(--sec-s2) 100%);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      opacity: 0.8;
+      margin-bottom: 0.65rem;
+    }
+
+    .fc-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      max-width: 54ch;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+    }
+
+    /* MCQ QUIZ */
+    .quiz-topbar {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+    }
+
+    .mcq-item {
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.2rem;
+      background: #FFFFFF;
+    }
+
+    .mcq-q {
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .mcq-level {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--sec-soft);
+      color: var(--sec-s1);
+      border: 1px solid var(--sec-border);
+      padding: 0.1rem 0.5rem;
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover {
+      background: var(--sec-soft);
+      border-color: var(--sec-border);
+    }
+
+    .mcq-opt.selected {
+      background: var(--sec-soft);
+      border-color: var(--sec-s1);
+      font-weight: 600;
+    }
+
+    .mcq-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .mcq-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--sec-s1);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .mcq-rationale.visible {
+      display: block;
+    }
+
+    /* FOOTER NAV IN CARD */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.75rem;
+      background: var(--sec-soft);
+      border-top: 1px solid var(--sec-border);
+      font-family: var(--font-sans);
+    }
+
+    .nav-arrow-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--sec-s1);
+      background: #FFFFFF;
+      color: var(--sec-s1);
+      transition: all 0.18s ease;
+    }
+
+    .nav-arrow-btn.primary {
+      background: var(--sec-s1);
+      color: #FFFFFF;
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    mark.search-hl {
+      background: #FDE047;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.4rem 0;
+      cursor: pointer;
+    }
+
+    .checklist-item input {
+      margin-top: 0.35rem;
+      accent-color: var(--sec-s1);
+    }
+  </style>
+</head>
+<body class="size-normal">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Kedokteran Keluarga &amp; Layanan Primer • Sintesis Kuliah Terintegrasi</div>
+      <h1>Mengembangkan Klinik Pelayanan Dokter Keluarga</h1>
+      <div class="hero-meta">
+        <span><strong>Narasumber:</strong> dr. Iskandar, SpKKLP, M.Kes (Surveior Nasional Akreditasi FKTP &amp; Direktur Klinik Pratama Mutiara Sehat)</span>
+        <span><strong>Cakupan:</strong> 50 Slide Kuliah + Standar Akreditasi FKTP (PKP 7 &amp; PKP 10)</span>
+      </div>
+      <p class="hero-summary">
+        Modul belajar interaktif ini mensintesis kerangka pendirian dan tata kelola klinik pratama berbasis <strong>Permenkes No. 11 Tahun 2025</strong>, implementasi prinsip <strong>Kedokteran Keluarga</strong> (<em>Continuity of Care</em>, Holistik Bio-Psiko-Sosio-Spiritual, Interprofesional, Komprehensif), hingga manajemen klinis <strong>Unit UGD</strong> dan <strong>Rawat Inap</strong> sesuai standar akreditasi klinik.
+      </p>
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Progres Belajar Modul</span>
+          <span id="progress-text">1 / 7 Bagian Dikunjungi (14%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="spectrum-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- STICKY TOOLBAR -->
+  <nav class="toolbar-wrap" aria-label="Navigasi Bagian Modul">
+    <div class="toolbar-inner">
+      <div class="nav-pills" id="nav-pills">
+        <button class="nav-pill active" data-sec="1" onclick="goToSection(1)">
+          <span>01 Overview &amp; Mind Map</span>
+          <span class="check-mark" id="chk-1">✓</span>
+          <span class="match-badge" id="badge-1">0</span>
+        </button>
+        <button class="nav-pill" data-sec="2" onclick="goToSection(2)">
+          <span>02 Regulasi &amp; Tata Kelola</span>
+          <span class="check-mark" id="chk-2"></span>
+          <span class="match-badge" id="badge-2">0</span>
+        </button>
+        <button class="nav-pill" data-sec="3" onclick="goToSection(3)">
+          <span>03 Prinsip Dokter Keluarga</span>
+          <span class="check-mark" id="chk-3"></span>
+          <span class="match-badge" id="badge-3">0</span>
+        </button>
+        <button class="nav-pill" data-sec="4" onclick="goToSection(4)">
+          <span>04 UGD &amp; Rawat Inap</span>
+          <span class="check-mark" id="chk-4"></span>
+          <span class="match-badge" id="badge-4">0</span>
+        </button>
+        <button class="nav-pill" data-sec="5" onclick="goToSection(5)">
+          <span>05 Studi Kasus &amp; Review</span>
+          <span class="check-mark" id="chk-5"></span>
+          <span class="match-badge" id="badge-5">0</span>
+        </button>
+        <button class="nav-pill" data-sec="6" onclick="goToSection(6)">
+          <span>06 Flashcard 3D</span>
+          <span class="check-mark" id="chk-6"></span>
+          <span class="match-badge" id="badge-6">0</span>
+        </button>
+        <button class="nav-pill" data-sec="7" onclick="goToSection(7)">
+          <span>07 Kuis 20 MCQ</span>
+          <span class="check-mark" id="chk-7"></span>
+          <span class="match-badge" id="badge-7">0</span>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah, regulasi, PKP 7, PKP 10, B3..." oninput="handleSearch(this.value)" />
+          <button class="clear-search" id="clear-search" onclick="clearSearch()" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="control-buttons">
+          <button class="ctrl-btn active" id="btn-mode-single" onclick="setViewMode('single')">Mode: Per Bagian</button>
+          <button class="ctrl-btn" id="btn-mode-all" onclick="setViewMode('all')">Mode: Semua Bagian</button>
+          <button class="ctrl-btn" id="btn-recall" onclick="toggleRecall()">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="btn-font" onclick="toggleFont()">Font: Sans</button>
+          <button class="ctrl-btn" onclick="setFontSize('small')">A-</button>
+          <button class="ctrl-btn active" id="btn-sz-normal" onclick="setFontSize('normal')">A</button>
+          <button class="ctrl-btn" onclick="setFontSize('large')">A+</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main-content">
+
+    <!-- ==================== BAGIAN 01 ==================== -->
+    <section class="section-card visible" data-sec="1" id="sec-1">
+      <div class="section-header">
+        <div class="section-tag">Bagian 01 • Sintesis Terintegrasi</div>
+        <h2>🗺️ Overview Awal &amp; Mind Map Materi</h2>
+        <div class="section-subtitle">Gambaran besar ruang lingkup kuliah dan peta konsep hierarkis dari pendirian klinik hingga akreditasi layanan</div>
+      </div>
+      <div class="section-body">
+        <div class="readable-col">
+          <div class="callout">
+            <div class="callout-title">Catatan Sumber Materi</div>
+            Sintesis ini disusun secara utuh berdasarkan 50 slide presentasi perkuliahan <em>"Mengembangkan Klinik Pelayanan Dokter Keluarga"</em> oleh dr. Iskandar, SpKKLP, M.Kes (studi model Klinik Pratama Mutiara Sehat, Sukoharjo). Penekanan lisan spesifik dari rekaman audio kuliah dapat diintegrasikan lebih lanjut apabila transkrip menyusul.
+          </div>
+
+          <h3>1. Overview Awal Seluruh Materi</h3>
+          <p>
+            Materi kuliah ini membahas secara komprehensif bagaimana membangun, mengelola, dan mengembangkan <strong>Klinik Pratama</strong> yang berorientasi pada pendekatan <span class="recall-term">Pelayanan Dokter Keluarga (SpKKLP)</span> sekaligus memenuhi standar regulasi nasional dan akreditasi Fasilitas Kesehatan Tingkat Pertama (FKTP). Alur materi bergerak secara logis dari aspek hulu (legalitas, perizinan usaha berbasis <strong>Permenkes No. 11 Tahun 2025</strong>, perencanaan bangunan, ketenagaan, dan sarana prasarana) menuju operasional klinis sehari-hari yang berpusat pada pasien.
+          </p>
+          <p>
+            Pada bagian pertengahan hingga akhir, pembahasan mengerucut pada penerapan empat pilar kedokteran keluarga dalam alur pelayanan rawat jalan, dokumentasi rekam medis terintegrasi (<span class="recall-term">CPPT</span> &amp; <em>Informed Consent</em>), pengelolaan limbah B3, serta standar akreditasi klinis khusus pada <strong>Unit Gawat Darurat (PKP 7)</strong> dan <strong>Unit Rawat Inap (LKBP Bab II &amp; PKP 10)</strong>.
+          </p>
+
+          <h3>2. Tiga Fokus Utama Penekanan Materi</h3>
+          <ul>
+            <li><strong>Kepatuhan Regulasi &amp; Tata Kelola Klinik Pratama:</strong> Pemilik klinik wajib menyiapkan <span class="recall-term">12 aspek pembinaan, pengawasan, dan akreditasi</span> sesuai Permenkes No. 11 Tahun 2025, mulai dari sertifikat standar, kelayakan bangunan (IMB/SLF), ruang limbah B3, hingga Rekam Medis Elektronik (RME) dan integrasi PCare BPJS.</li>
+            <li><strong>Transformasi Layanan Berbasis Prinsip Kedokteran Keluarga:</strong> Pelayanan klinik tidak sekadar mengobati gejala akut, melainkan menerapkan <span class="recall-term">Continuity of Care (COC)</span>, pendekatan holistik <span class="recall-term">Bio-Psiko-Sosio-Spiritual</span>, kolaborasi interprofesional, dan spektrum lengkap promotif–preventif–kuratif–rehabilitatif dengan dokter berperan sebagai penasehat serta pembimbing pasien.</li>
+            <li><strong>Keselamatan Pasien pada Unit Risiko Tinggi (UGD &amp; Rawat Inap):</strong> Penerapan regulasi pasien risiko tinggi (<span class="recall-term">Standar 3.7 / PKP 7</span>), protokol rujukan emergensi terpantau, serta batas maksimal lama rawat inap klinik selama <span class="recall-term">5 (lima) hari</span> beserta kriteria pemulangan terstandar (<span class="recall-term">PKP 10</span>).</li>
+          </ul>
+
+          <h3>3. Mind Map Materi (Peta Konsep Hierarkis)</h3>
+          <p>Klik cabang utama di bawah untuk membuka/menutup sub-konsep, atau tampilkan format kode Mermaid untuk disalin ke Notion/Obsidian.</p>
+          <button class="ctrl-btn" onclick="toggleMermaid()" style="margin-bottom:0.6rem;">Tampilkan / Sembunyikan Kode Mermaid</button>
+          <pre class="mermaid-code" id="mermaid-box">mindmap
+  root((Klinik Pelayanan Dokter Keluarga))
+    1. Pendirian &amp; Tata Kelola
+      Permenkes No. 11 Tahun 2025 (12 Aspek)
+      8 Langkah Bangun Klinik (STR/SIP -> IMB/SLF -> PT/CV -> Akreditasi &amp; MOU BPJS)
+      SDM (11 Jenis Tenaga) &amp; Sarpras (IPAL, Ambulans, IT PCare, Ruang B3)
+      Denah Zonasi &amp; Set Instrumen Steril
+    2. Prinsip &amp; Alur Kedokteran Keluarga
+      Continuity of Care (COC)
+      Holistik (Bio-Psiko-Sosio-Spiritual)
+      Interprofesional (Koordinasi &amp; Kolaborasi PPA)
+      Komprehensif (Promotif, Preventif, Kuratif, Rehabilitatif)
+      Alur Layanan: Skrining -> Kajian Awal -> CPPT (SOAP) -> Informed Consent
+    3. Pengelolaan Unit UGD (PKP 7)
+      Pasien &amp; Pelayanan Risiko Tinggi (5 Kelompok Pasien, 3 Layanan)
+      Protokol Penolakan Tindakan Medis (3 Informasi Wajib)
+      Anestesi Lokal &amp; Sedasi (SPO, Monitoring Fisiologis, Rekam Medis)
+      Rujukan Emergensi (Buku Call RS, Resume Medis, Pendampingan &amp; Monitoring)
+    4. Pengelolaan Unit Rawat Inap (PKP 10)
+      7 Tahap LKBP Bab II (Pendaftaran -> Pengkajian -> Rencana -> Laksana -> Nilai -> Pulang -> Rujuk)
+      Batas Rawat Inap Maksimal 5 Hari (Lebih dari 5 hari wajib rujuk terencana ke RS)
+      Kriteria Pemulangan Regulasi 1.2.2 (Umum, Ibu &amp; Bayi Persalinan, UGD)</pre>
+
+          <div class="mindmap-box">
+            <div class="mm-root">🏥 MENGEMBANGKAN KLINIK PELAYANAN DOKTER KELUARGA</div>
+
+            <div class="mm-branch">
+              <div class="mm-node-title" onclick="toggleBranch('mm-1')">▾ Cabang A: Fondasi Legalitas, SDM, &amp; Sarana Prasarana Klinik</div>
+              <div class="mm-children" id="mm-1">
+                <ul>
+                  <li><strong>Regulasi Utama:</strong> Permenkes No. 11 Tahun 2025 (12 Aspek Kesiapan Akreditasi &amp; Pengawasan).</li>
+                  <li><strong>8 Tahap Pendirian:</strong> Legalitas Profesi (Ijazah-STR-SIP) → Lahan &amp; Bangunan (Sertifikat-IMB-SLF) → Ruangan Bertahap → Alkes &amp; Obat → SDM Bertahap → Badan Usaha (PT/CV, Izin Operasional, Izin B3) → Akreditasi &amp; MOU BPJS → Sistem IT.</li>
+                  <li><strong>Ketenagaan (11 Profesi):</strong> Dokter (2–3), Drg (1), Perawat (3), Bidan (3), RM (1), Apoteker &amp; AA (2), Fisioterapi (1), Analis Lab (1), D3 Farmasi (2), Admin (1), Pekarya (3).</li>
+                  <li><strong>Infrastruktur &amp; PPI:</strong> Denah pemisahan alur infeksius, Ruang Limbah B3 (<em>chest freezer</em> &amp; <em>safety box</em>), IPAL, Genset, APAR, Ambulans, Sistem IT (PCare BPJS &amp; Mobile JKN Faskes).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mm-branch">
+              <div class="mm-node-title" onclick="toggleBranch('mm-2')">▾ Cabang B: Implementasi Prinsip Kedokteran Keluarga &amp; Alur Klinis</div>
+              <div class="mm-children" id="mm-2">
+                <ul>
+                  <li><strong>4 Pilar Kedokteran Keluarga:</strong> <em>Continuity of Care</em> (COC), Holistik (Bio-Psiko-Sosio-Spiritual), Interprofesional (Koordinasi dr-dr &amp; Kolaborasi PPA), Komprehensif (Promotif, Preventif, Kuratif, Rehabilitatif).</li>
+                  <li><strong>Penguatan Edukasi Pasien:</strong> Modal biomedis dasar (sel, fisiologi, metabolisme, patofisiologi) melalui metode <em>Onsite</em> dan <em>Mentoring Online</em>.</li>
+                  <li><strong>Alur Pasien &amp; Dokumentasi:</strong> Skrining (4 item) → Kajian Awal (5 item) → Triase Jalur Infeksius/IGD vs Poli → CPPT Terintegrasi (SOAP + Kode PPA) → Blangko <em>Informed Consent</em> (10 elemen informasi).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mm-branch">
+              <div class="mm-node-title" onclick="toggleBranch('mm-3')">▾ Cabang C: Standar Akreditasi Unit UGD (PKP 7) &amp; Rawat Inap (PKP 10)</div>
+              <div class="mm-children" id="mm-3">
+                <ul>
+                  <li><strong>Unit UGD (Standar 3.7 / PKP 7):</strong> Regulasi 5 kelompok pasien risiko tinggi &amp; 3 pelayanan risiko tinggi; protokol penolakan tindakan medis; anestesi lokal &amp; sedasi terpantau; rujukan emergensi (Buku Call RS, Resume Medis 3 poin, pendampingan nakes kompeten).</li>
+                  <li><strong>Unit Rawat Inap (LKBP Bab II &amp; PKP 10):</strong> Siklus 7 langkah pelayanan rawat inap; <strong>batas maksimal rawat inap 5 hari</strong>; kriteria pemulangan terukur untuk pasien umum, persalinan (ibu &amp; bayi), dan UGD.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" disabled>← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(2)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 02 ==================== -->
+    <section class="section-card" data-sec="2" id="sec-2">
+      <div class="section-header">
+        <div class="section-tag">Bagian 02 • Manajemen &amp; Regulasi FKTP</div>
+        <h2>🏥 Pendirian, Tata Kelola, SDM &amp; Sarana Klinik</h2>
+        <div class="section-subtitle">Kerangka Permenkes No. 11 Tahun 2025, 8 tahapan pendirian klinik, ketenagaan, zonasi ruang, dan instrumen medis</div>
+      </div>
+      <div class="section-body">
+        <div class="readable-col">
+          <h3>1. 12 Aspek Wajib Pemilik Klinik Pratama (Permenkes No. 11 Tahun 2025)</h3>
+          <p>
+            <span class="lecturer-note">Penekanan Akreditasi</span> Untuk menghadapi pembinaan, pengawasan dinas kesehatan, maupun survei akreditasi FKTP, pemilik klinik wajib memastikan kesiapan <strong>12 pilar tata kelola</strong> berikut (klik kotak centang untuk simulasi audit mandiri):
+          </p>
+          <div class="callout">
+            <div class="callout-title">Checklist Audit 12 Aspek Klinik Pratama</div>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>1. Perizinan berusaha dan sertifikat standar klinik</strong> (legalitas OSS &amp; izin operasional aktif).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>2. Persyaratan bangunan dan prasarana</strong> (IMB, SLF, aksesibilitas RAM difabel, ventilasi, pencahayaan).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>3. Ketenagaan dan kompetensi SDM</strong> (STR/SIP aktif seluruh tenaga medis &amp; kesehatan).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>4. Penyelenggaraan pelayanan medis</strong> (Panduan Praktik Klinis/PPK &amp; SPO pelayanan).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>5. Pelayanan kefarmasian</strong> (Apoteker Penanggung Jawab, ruang racik, penyimpanan obat &amp; etiket).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>6. Pelayanan laboratorium</strong> (pemeriksaan penunjang dasar &amp; pengendalian mutu).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>7. Keselamatan pasien</strong> (identifikasi pasien, komunikasi efektif, pencegahan risiko jatuh).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>8. Pencegahan dan pengendalian infeksi (PPI)</strong> (pemisahan alur infeksius, sterilisasi alat bertanggal ED).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>9. Pengelolaan limbah medis</strong> (IPAL untuk limbah cair &amp; Ruang TPS Limbah B3 berizin).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>10. Rekam medis elektronik (RME)</strong> (sistem IT terintegrasi &amp; kerahasiaan data pasien).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>11. Mutu pelayanan dan keselamatan pasien</strong> (indikator mutu nasional &amp; klinik).</span></label>
+            <label class="checklist-item"><input type="checkbox"> <span><strong>12. Tata kelola dan manajemen klinik</strong> (struktur organisasi, uraian tugas, perencanaan anggaran).</span></label>
+          </div>
+
+          <h3>2. Eksplorasi 8 Langkah Membangun Klinik (Klik Per Tahap)</h3>
+          <p>Pembangunan klinik pratama dilakukan secara bertahap agar efisien secara modal namun tetap taat regulasi:</p>
+          <div class="explorer-tabs">
+            <button class="exp-tab active" onclick="openTab(event, 'step-grp', 'st-1')">Tahap 1–2: Profesi &amp; Bangunan</button>
+            <button class="exp-tab" onclick="openTab(event, 'step-grp', 'st-2')">Tahap 3–5: Ruang, Alkes &amp; SDM</button>
+            <button class="exp-tab" onclick="openTab(event, 'step-grp', 'st-3')">Tahap 6–8: Badan Usaha, Akreditasi &amp; IT</button>
+          </div>
+          <div class="exp-panel active" data-group="step-grp" id="st-1">
+            <ul>
+              <li><strong>Langkah 1 — Legalitas Dokter:</strong> Dimulai dari kepemilikan <span class="recall-term">Ijazah Dokter → STR → SIP</span> sebagai fondasi praktik klinis yang sah.</li>
+              <li><strong>Langkah 2 — Kesiapan Lahan &amp; Bangunan:</strong> Pengadaan tanah/bangunan → <span class="recall-term">Sertifikat Tanah → IMB (PBG) → SLF</span> (Sertifikat Laik Fungsi) untuk menjamin keselamatan struktur bangunan layanan publik.</li>
+            </ul>
+          </div>
+          <div class="exp-panel" data-group="step-grp" id="st-2">
+            <ul>
+              <li><strong>Langkah 3 — Pengadaan Ruangan Bertahap:</strong> Penataan zonasi ruang (Pendaftaran, R. Tunggu, BP Umum, BP Gigi, KIA/VK, UGD, Farmasi/Racik, Laborat, Rontgen, RM, Mushola, WC terpisah, dan akses <strong>RAM</strong>).</li>
+              <li><strong>Langkah 4 — Pengadaan Alkes dan Obat:</strong> Pemilahan instrumen steril per tindakan (<em>Heacting Set, Up Heacting Set, Medikasi Set, Cerumen Set, IUD Set, OP Set, Khitan Set</em>), set emergensi (BVM/Ambu bag, Oropharyngeal Airway, tabung oksigen), diagnostik THT-mata, hingga pengadaan obat esensial.</li>
+              <li><strong>Langkah 5 — Penambahan SDM Bertahap:</strong> Rekrutmen tenaga medis, keperawatan, kebidanan, farmasi, analis, rekam medis, dan penunjang sesuai pertumbuhan volume pasien.</li>
+            </ul>
+          </div>
+          <div class="exp-panel" data-group="step-grp" id="st-3">
+            <ul>
+              <li><strong>Langkah 6 — Legalitas Badan Usaha &amp; Operasional:</strong> Pendirian <span class="recall-term">PT / CV → Izin Operasional Klinik → Izin TPS Limbah B3</span>.</li>
+              <li><strong>Langkah 7 — Penjaminan Mutu &amp; Pembiayaan:</strong> Proses <span class="recall-term">Akreditasi Klinik dan MOU BPJS Kesehatan</span> untuk memperluas cakupan kepesertaan JKN.</li>
+              <li><strong>Langkah 8 — Membangun Sistem IT:</strong> Implementasi sistem informasi klinik online, RME, serta integrasi <strong>PCare BPJS</strong> dan <strong>Mobile JKN Faskes</strong>.</li>
+              <li><strong>Peran Inti Dokter Keluarga:</strong> Sepanjang seluruh tahap, dokter memposisikan diri sebagai <em>penasehat dan pembimbing</em> bagi pasien maupun keluarga.</li>
+            </ul>
+          </div>
+
+          <h3>3. Struktur Ketenagaan &amp; Sarana Prasarana (Model Klinik Pratama Mutiara Sehat)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Rincian Jenis Tenaga / Sarana</th>
+                  <th>Jumlah / Spesifikasi Kunci</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tenaga Medis &amp; Klinis</strong></td>
+                  <td>Dokter Umum (2–3), Dokter Gigi (1), Perawat (3), Bidan (3), Fisioterapis (1)</td>
+                  <td>Total 10–11 tenaga klinis langsung</td>
+                </tr>
+                <tr>
+                  <td><strong>Tenaga Penunjang &amp; Admin</strong></td>
+                  <td>Apoteker &amp; AA (2), D3 Kefarmasian (2), Analis Laborat (1), Rekam Medis (1), Admin (1), Pekarya (3)</td>
+                  <td>Total 10 tenaga penunjang &amp; operasional (Total 11 jenis profesi)</td>
+                </tr>
+                <tr>
+                  <td><strong>Sarana Fisik &amp; Utilitas</strong></td>
+                  <td>Gedung Klinik (1), Kendaraan Ambulans (1), IPAL (1), APAR, Genset, Area Parkir (2)</td>
+                  <td>Ambulans dilengkapi layanan Umum, Bersalin, &amp; Khitan Center</td>
+                </tr>
+                <tr>
+                  <td><strong>Sistem IT &amp; Administrasi</strong></td>
+                  <td>Komputer/Laptop (5), Sistem IT Klinik Online (1), Printer/Scanner</td>
+                  <td>Terhubung ke aplikasi <strong>PCare BPJS</strong> &amp; <strong>Mobile JKN Faskes</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Pengelolaan Limbah B3 &amp; PPI</strong></td>
+                  <td>Ruang Penyimpanan Limbah B3 khusus (akses terbatas karyawan), <em>Chest Freezer</em> B3, <em>Safety Box</em>, Tong Infeksius, Paket Instrumen Steril</td>
+                  <td>Setiap paket instrumen (OP Set / Khitan Set) wajib mencantumkan label <strong>tanggal sterilisasi &amp; tanggal kedaluwarsa (ED)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(1)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(3)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 03 ==================== -->
+    <section class="section-card" data-sec="3" id="sec-3">
+      <div class="section-header">
+        <div class="section-tag">Bagian 03 • Filosofi &amp; Proses Pelayanan Klinis</div>
+        <h2>🩺 Setting Prinsip Kedokteran Keluarga &amp; Alur Layanan</h2>
+        <div class="section-subtitle">4 pilar kedokteran keluarga, spektrum layanan komprehensif, edukasi pasien, serta alur skrining hingga rekam medis</div>
+      </div>
+      <div class="section-body">
+        <div class="readable-col">
+          <h3>1. Eksplorasi 4 Pilar Prinsip Kedokteran Keluarga (Klik Per Tab)</h3>
+          <div class="explorer-tabs">
+            <button class="exp-tab active" onclick="openTab(event, 'pilar-grp', 'pl-1')">1. Continuity of Care</button>
+            <button class="exp-tab" onclick="openTab(event, 'pilar-grp', 'pl-2')">2. Holistik (Bio-Psiko-Sosio-Spiritual)</button>
+            <button class="exp-tab" onclick="openTab(event, 'pilar-grp', 'pl-3')">3. Interprofesional</button>
+            <button class="exp-tab" onclick="openTab(event, 'pilar-grp', 'pl-4')">4. Edukasi Pasien</button>
+          </div>
+
+          <div class="exp-panel active" data-group="pilar-grp" id="pl-1">
+            <p><strong>Continuity of Care (COC / Berkesinambungan):</strong> Konsep sistem pelayanan kesehatan yang menjamin pasien menerima perawatan yang <span class="recall-term">terkoordinasi, tidak terputus-putus, dan konsisten</span> dari waktu ke waktu, bahkan ketika pasien berpindah antar-layanan, antar-fasilitas kesehatan (rujukan vertikal/horizontal), maupun antar-profesional kesehatan.</p>
+          </div>
+
+          <div class="exp-panel" data-group="pilar-grp" id="pl-2">
+            <ul>
+              <li><strong>Biologis:</strong> Mengembalikan kondisi fisiologis tubuh ke fungsi normal melalui intervensi medis berbasis bukti.</li>
+              <li><strong>Psikologis:</strong> Mencegah kaskade stres psikis yang memicu pelepasan hormon <span class="recall-term">kortisol → glukoneogenesis → inflamasi sistemik</span> yang memperburuk penyakit kronis.</li>
+              <li><strong>Sosial:</strong> Mempertimbangkan kemampuan finansial pasien untuk membeli makanan sehat serta peran <span class="recall-term">dukungan keluarga</span> (misalnya sebagai pengawas/pengingat minum obat).</li>
+              <li><strong>Spiritual:</strong> Membangun semangat dan harapan hidup pasien untuk menjalani pengobatan jangka panjang dengan menempuh pendekatan <span class="recall-term">ilmiah – alamiah – Ilahiah</span>.</li>
+            </ul>
+          </div>
+
+          <div class="exp-panel" data-group="pilar-grp" id="pl-3">
+            <p>Pelayanan tim terpadu yang terbagi menjadi dua bentuk hubungan kerja:</p>
+            <ul>
+              <li><strong>Koordinasi:</strong> Sinergi antar-dokter (<span class="recall-term">dr–dr</span>), baik sesama dokter layanan primer maupun dokter spesialis di FKTRL.</li>
+              <li><strong>Kolaborasi:</strong> Kerja sama lintas profesi antara dokter dengan tenaga kesehatan lain (<span class="recall-term">dr–nakes lain</span>: perawat, bidan, apoteker, ahli gizi, fisioterapis) yang terdokumentasi dalam lembar <strong>CPPT</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="exp-panel" data-group="pilar-grp" id="pl-4">
+            <ul>
+              <li><strong>Modal Dasar Edukasi Dokter:</strong> Pemahaman mendalam mengenai (1) Sel &amp; biomolekuler sel, (2) Fisiologi sel, (3) Metabolisme tubuh, dan (4) Patofisiologi penyakit agar mampu menjelaskan alasan terapi secara rasional kepada pasien.</li>
+              <li><strong>Metode Edukasi:</strong> Dilakukan secara <strong>Onsite</strong> (holistik, komprehensif, kontinu, paripurna saat kunjungan klinik) dan <strong>Mentoring Online</strong> (pendampingan berkelanjutan jarak jauh).</li>
+            </ul>
+          </div>
+
+          <h3>2. Perbandingan Komprehensif: Promotif, Preventif, Kuratif, &amp; Rehabilitatif</h3>
+          <p><span class="lecturer-note">Sering Tertukar</span> Perhatikan perbedaan sasaran dan fokus intervensi keempat upaya pelayanan kesehatan komprehensif berikut:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimensi</th>
+                  <th>Sasaran Utama</th>
+                  <th>Tujuan &amp; Fokus Intervensi</th>
+                  <th>Contoh Kegiatan di Klinik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Promotif</strong><br><em>(Peningkatan)</em></td>
+                  <td><span class="recall-term">Orang yang sehat</span> (sebelum penyakit muncul)</td>
+                  <td>Mengoptimalkan derajat kesehatan, meningkatkan kesadaran &amp; kemampuan hidup sehat untuk kualitas hidup lebih baik.</td>
+                  <td>Penyuluhan gizi seimbang &amp; ASI eksklusif, kampanye anti-rokok/narkoba, promosi olahraga teratur, sanitasi air bersih, konseling tumbuh kembang.</td>
+                </tr>
+                <tr>
+                  <td><strong>Preventif</strong><br><em>(Pencegahan)</em></td>
+                  <td><span class="recall-term">Orang sehat dengan faktor risiko</span> (mis. riwayat keluarga DM, sedentari) atau kelompok rentan</td>
+                  <td>Menurunkan angka kesakitan (<span class="recall-term">insidensi penyakit</span>) dengan mengendalikan faktor risiko sebelum penyakit muncul.</td>
+                  <td>Imunisasi, <em>medical check-up</em> berkala, tablet tambah darah (TTD) remaja putri, kelambu malaria, <em>fogging</em> DBD, skrining (Pap smear, cek tensi).</td>
+                </tr>
+                <tr>
+                  <td><strong>Kuratif</strong><br><em>(Penyembuhan)</em></td>
+                  <td>Pasien yang <span class="recall-term">telah mengalami penyakit</span></td>
+                  <td>Intervensi langsung pada penyakit untuk menyembuhkan, menghentikan progresi, mencegah komplikasi berat, meredakan gejala, &amp; menyelamatkan nyawa.</td>
+                  <td>Terapi farmakologis sesuai PPK, bedah minor (insisi, ekstraksi, sirkumsisi), penanganan gawat darurat UGD.</td>
+                </tr>
+                <tr>
+                  <td><strong>Rehabilitatif</strong><br><em>(Pemulihan)</em></td>
+                  <td>Pasien pasca-sakit fisik/mental, cedera, atau ketergantungan obat</td>
+                  <td>Fokus pada <span class="recall-term">pemulihan kemampuan &amp; fungsi</span> (bukan sekadar menyembuhkan penyakit) guna meningkatkan <em>quality of life</em> &amp; kemandirian.</td>
+                  <td>Fisioterapi pasca-stroke atau pasca-trauma, rehabilitasi medik dan psikososial agar pasien kembali produktif secara mandiri.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Alur Pelayanan &amp; Dokumentasi Rekam Medis Klinik Pratama</h3>
+          <ol>
+            <li><strong>Kedatangan &amp; Skrining Awal (4 Komponen):</strong> Setiap pasien yang datang menjalani skrining sebelum pendaftaran untuk menilai: (1) <span class="recall-term">Status kedaruratan</span>, (2) <span class="recall-term">Risiko jatuh</span>, (3) <span class="recall-term">Pencegahan infeksi</span>, dan (4) <span class="recall-term">Kebutuhan pasien</span>.</li>
+            <li><strong>Pemisahan Jalur Triase:</strong> Pasien dengan gejala infeksius menular (demam, batuk, pilek disertai riwayat perjalanan/kontak) diarahkan langsung ke jalur khusus/IGD guna mencegah penularan silang di ruang tunggu umum.</li>
+            <li><strong>Kajian Awal Pasien (5 Komponen):</strong> Di poli rawat jalan, dilakukan kajian awal mencakup: (1) Status fisik, (2) Riwayat penyakit, (3) Status psikososial-spiritual, (4) Skrining gizi, dan (5) Riwayat penggunaan obat (termasuk riwayat alergi obat).</li>
+            <li><strong>Pemeriksaan &amp; CPPT Terintegrasi:</strong> Seluruh Pemberi Asuhan (PPA) mencatat perkembangan pasien secara terpadu dengan format <strong>SOAP</strong> (<em>Subyektif, Obyektif, Assessment, Planning–Instruksi &amp; KIE</em>) disertai kode profesi: <span class="recall-term">D = Dokter, P = Perawat, B = Bidan, G = Ahli Gizi, A = Apoteker, F = Fisioterapi</span>.</li>
+            <li><strong>Persetujuan / Penolakan Tindakan Medis (<em>Informed Consent</em>):</strong> Sebelum tindakan invasif/berisiko, dokter wajib memberikan penjelasan tertulis atas <span class="recall-term">10 jenis informasi wajib</span>: (1) Diagnosis, (2) Dasar diagnosis, (3) Tindakan kedokteran, (4) Indikasi tindakan, (5) Tata cara, (6) Tujuan, (7) Risiko, (8) Komplikasi, (9) Prognosis, dan (10) Alternatif beserta risikonya.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(2)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(4)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 04 ==================== -->
+    <section class="section-card" data-sec="4" id="sec-4">
+      <div class="section-header">
+        <div class="section-tag">Bagian 04 • Standar Akreditasi Pelayanan Klinis</div>
+        <h2>🚑 Pengelolaan Unit UGD (PKP 7) &amp; Unit Rawat Inap (PKP 10)</h2>
+        <div class="section-subtitle">Regulasi pasien risiko tinggi, protokol anestesi &amp; rujukan emergensi, hingga batas rawat inap 5 hari dan kriteria pemulangan</div>
+      </div>
+      <div class="section-body">
+        <div class="readable-col">
+          <h3>A. Prinsip Pengelolaan Unit UGD dalam Setting Dokter Keluarga</h3>
+
+          <div class="callout">
+            <div class="callout-title">Standar Akreditasi 3.7 — Pelayanan Pasien Risiko Tinggi &amp; Penyediaan Pelayanan Risiko Tinggi (PKP 7)</div>
+            Klinik wajib menetapkan regulasi pelayanan pasien risiko tinggi dan penyediaan pelayanan risiko tinggi berdasarkan Panduan Praktik Klinis (PPK) dan peraturan perundang-undangan. <strong>Elemen Penilaian (EP):</strong> (1) Ada penetapan regulasi/daftar pelayanan pasien risiko tinggi pada klinik; (2) Ada bukti pelaksanaan pelayanan sesuai SPO yang berlaku.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori Standar 3.7 (PKP 7)</th>
+                  <th>Cakupan Kelompok / Jenis Pelayanan yang Wajib Diatur SPO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>5 Kelompok Pasien Risiko Tinggi</strong></td>
+                  <td>
+                    1. <span class="recall-term">Pasien emergensi</span> (gawat darurat)<br>
+                    2. <span class="recall-term">Pasien dengan penyakit menular</span><br>
+                    3. <span class="recall-term">Pasien dialisis</span><br>
+                    4. <span class="recall-term">Pasien dengan risiko bunuh diri</span><br>
+                    5. <span class="recall-term">Populasi pasien rentan</span> (lansia, anak-anak, dan pasien berisiko tindak kekerasan atau ditelantarkan)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>3 Penyediaan Pelayanan Risiko Tinggi</strong></td>
+                  <td>
+                    1. Pelayanan pasien dengan penyakit menular<br>
+                    2. Pelayanan pasien yang menerima dialisis<br>
+                    3. Pelayanan pasien yang menerima kemoterapi
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Tiga Protokol Keselamatan Kritis di Unit UGD</h4>
+          <ul>
+            <li><strong>1. Protokol Penolakan Tindakan Medis:</strong> Apabila pasien/keluarga menolak tindakan medis yang dianjurkan, dokter wajib memberikan dan mendokumentasikan <strong>3 informasi utama</strong>: (a) <span class="recall-term">Konsekuensi dari penolakan</span>, (b) <span class="recall-term">Tanggung jawab sendiri</span> atas segala akibat penolakan tersebut, dan (c) <span class="recall-term">Alternatif tindakan lain</span> yang tersedia, diikuti tanda tangan pasien/wali dan saksi pada blangko penolakan.</li>
+            <li><strong>2. Standar Anestesi Lokal dan Sedasi:</strong> (a) Pelaksanaan dipandu kebijakan dan SPO jelas; (b) Selama tindakan anestesi lokal maupun sedasi, petugas wajib melakukan <span class="recall-term">monitoring status fisiologis pasien</span> secara berkala; (c) Jenis obat, dosis, dan <span class="recall-term">teknik anestesi/sedasi dicatat lengkap dalam rekam medis</span>.</li>
+            <li><strong>3. Standar Rujukan Emergensi:</strong> Wajib memenuhi 4 syarat: (a) Tersedia <span class="recall-term">Buku Call RS</span> untuk komunikasi pra-rujukan; (b) Dilengkapi Surat Rujukan + <span class="recall-term">Resume Medis</span> (memuat 3 komponen inti: <em>kondisi pasien saat ini, tindakan/terapi yang telah dilakukan, dan tindakan yang ingin/dimohonkan dilakukan</em>); (c) <span class="recall-term">Didampingi tenaga kesehatan yang kompeten</span>; dan (d) <span class="recall-term">Dimonitor selama perjalanan</span> di dalam ambulans.</li>
+          </ul>
+
+          <h3>B. Prinsip Pengelolaan Unit Rawat Inap (LKBP Bab II &amp; PKP 10)</h3>
+          <p>Layanan Klinis yang Berorientasi Pasien (LKBP) pada unit rawat inap klinik mengikuti siklus <strong>7 tahapan terstruktur</strong>:</p>
+          <ol>
+            <li><strong>Pendaftaran</strong> pasien rawat inap.</li>
+            <li><strong>Pengkajian &amp; Keputusan Layanan Klinis:</strong> Dilakukan secara paripurna dengan memperhatikan kebutuhan dan harapan pasien; memadukan kajian medis, keperawatan, dan kajian lain; dicatat dalam rekam medis; memberikan <span class="recall-term">prioritas pada kedaruratan</span>; menggunakan sarana/peralatan memadai; serta keputusan diambil oleh <span class="recall-term">tenaga yang kompeten</span>.</li>
+            <li><strong>Perencanaan</strong> asuhan klinis terpadu.</li>
+            <li><strong>Pelaksanaan</strong> asuhan dan pemantauan perkembangan pada CPPT.</li>
+            <li><strong>Penilaian / Evaluasi</strong> respons terapi secara berkala.</li>
+            <li><strong>Pemulangan dan Tindak Lanjut Perawatan (Standar PKP 10).</strong></li>
+            <li><strong>Rencana Rujukan:</strong> Dilaksanakan berdasarkan SOP rujukan, pemberian informasi rujukan kepada pasien/keluarga, kerja sama resmi dengan fasilitas kesehatan rujukan, penyertaan resume medis, serta pendampingan staf yang kompeten.</li>
+          </ol>
+
+          <div class="callout">
+            <div class="callout-title">Aturan Batas Lama Rawat Inap Klinik (Standar PKP 10)</div>
+            Klinik pratama rawat inap hanya diperbolehkan memberikan pelayanan rawat inap <span class="recall-term">paling lama 5 (lima) hari</span>. Apabila setelah 5 hari kondisi pasien belum memungkinkan pulang dan masih memerlukan perawatan inap, pasien <strong>harus secara terencana dirujuk ke rumah sakit</strong> sesuai peraturan perundang-undangan. Pemulangan pasien ditetapkan berdasarkan kriteria pulang resmi dari penanggung jawab klinik dan dicatat dalam <strong>resume pasien pulang</strong>.
+          </div>
+
+          <h4>Kriteria Pemulangan Pasien Terstandar (Contoh Regulasi 1.2.2)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kelompok Pasien</th>
+                  <th>Syarat &amp; Kriteria Pemulangan + Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pasien Rawat Inap Umum</strong></td>
+                  <td>
+                    1. <span class="recall-term">Bebas demam selama 24 jam tanpa pemberian antipiretik</span>.<br>
+                    2. Mengalami kemajuan keadaan klinis yang nyata.<br>
+                    3. Tanda vital (<em>vital sign</em>) dalam batas normal atau dapat dikontrol melalui rawat jalan.<br>
+                    4. Pulang atas persetujuan dokter penanggung jawab.<br>
+                    5. Telah menyelesaikan administrasi.<br>
+                    6. Dijadwalkan <span class="recall-term">kontrol ulang 2 hari kemudian</span>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Pasien Persalinan (Ibu)</strong></td>
+                  <td>
+                    1. Tidak mengalami perdarahan, tidak demam, tidak ada bengkak pada kaki, maupun gejala penyerta lain.<br>
+                    2. Kemajuan keadaan klinis baik, tanda vital normal/terkontrol rawat jalan, persetujuan dokter, selesai administrasi, dan <span class="recall-term">kontrol 2 hari kemudian</span>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Pasien Persalinan (Bayi)</strong></td>
+                  <td>
+                    1. <span class="recall-term">Bayi mau menetek / menyusu ASI</span> dengan baik.<br>
+                    2. Tidak ada sesak napas.<br>
+                    3. Tidak ada demam.<br>
+                    4. Sudah mendapatkan <span class="recall-term">suntikan Vitamin K dan imunisasi HB-0</span>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Pasien Unit Gawat Darurat (UGD)</strong></td>
+                  <td>
+                    1. Tidak ada sesak napas lagi (jika datang dengan keluhan sesak).<br>
+                    2. Pada kasus tindakan luka, <span class="recall-term">tidak ada perdarahan aktif lagi</span> pada luka tersebut.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(3)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(5)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 05 ==================== -->
+    <section class="section-card" data-sec="5" id="sec-5">
+      <div class="section-header">
+        <div class="section-tag">Bagian 05 • Aplikasi Klinis &amp; High-Yield Review</div>
+        <h2>📋 Contoh Kasus Bertahap &amp; Ringkasan Akhir Ujian</h2>
+        <div class="section-subtitle">Latihan pemecahan kasus klinis-manajerial bertahap, angka kunci akreditasi, dan jebakan umum ujian</div>
+      </div>
+      <div class="section-body">
+        <div class="readable-col">
+          <h3>1. Studi Kasus Aplikatif (Klik untuk Membuka Tahap Penyelesaian)</h3>
+
+          <!-- KASUS 1 -->
+          <div class="case-card">
+            <div class="case-header">
+              <span class="case-badge">Contoh Kasus 1 • Unit UGD &amp; Rujukan Emergensi (PKP 7)</span>
+              <span style="font-size:0.84rem; color:#475569;">Fokus: Triase, Penolakan Tindakan vs Rujukan Emergensi</span>
+            </div>
+            <p><strong>Skenario Kasus:</strong> Tn. B, usia 64 tahun dengan riwayat diabetes melitus dan hipertensi, datang ke Klinik Pratama Mutiara Sehat diantar keluarganya dengan keluhan nyeri dada kiri menjalar ke lengan kiri sejak 1 jam lalu disertai keringat dingin, sesak napas, dan demam ringan. Saat dilakukan skrining di pintu masuk, TD 175/100 mmHg, Nadi 112x/menit, RR 28x/menit, SpO2 91%. Setelah stabilisasi awal oksigen dan pemasangan infus di UGD, dokter memutuskan pasien harus segera dirujuk ke RS rujukan jantung, namun anak pasien sempat ragu dan ingin membawa pulang pasien terlebih dahulu karena alasan biaya.</p>
+            <button class="step-btn" onclick="revealCaseStep('c1-s1')">Langkah 1: Identifikasi Data Kunci</button>
+            <button class="step-btn" onclick="revealCaseStep('c1-s2')">Langkah 2: Analisis &amp; Penyelesaian</button>
+            <button class="step-btn" onclick="revealCaseStep('c1-s3')">Langkah 3: Kesimpulan Praktis</button>
+
+            <div class="case-step" id="c1-s1">
+              <strong>1. Identifikasi Data Kunci:</strong>
+              <ul>
+                <li>Pasien tergolong <strong>Pasien Risiko Tinggi (Standar 3.7 / PKP 7)</strong> karena memenuhi dua kriteria sekaligus: <em>pasien emergensi</em> (curiga sindrom koroner akut) dan <em>populasi rentan</em> (lansia 64 tahun).</li>
+                <li>Terdapat keluhan demam/sesak sehingga wajib melalui triase jalur UGD/isolasi agar tidak bercampur di ruang tunggu umum.</li>
+                <li>Muncul potensi <strong>penolakan tindakan/rujukan medis</strong> dari pihak keluarga karena hambatan sosial-ekonomi.</li>
+              </ul>
+            </div>
+
+            <div class="case-step" id="c1-s2">
+              <strong>2. Langkah Analisis &amp; Penyelesaian Bertahap:</strong>
+              <ul>
+                <li><strong>Tahap Edukasi Penolakan Tindakan Medis:</strong> Sesuai standar akreditasi, dokter memberikan penjelasan empatik kepada keluarga mengenai 3 hal wajib: (1) <em>konsekuensi fatal</em> jika rujukan ditunda (henti jantung/infark luas), (2) <em>tanggung jawab sendiri</em> bila tetap menolak, dan (3) <em>alternatif pembiayaan</em> (pemanfaatan kepesertaan JKN/BPJS gawat darurat). Jika keluarga tetap menolak, wajib menandatangani blangko penolakan beserta saksi.</li>
+                <li><strong>Tahap Rujukan Emergensi (Setelah Keluarga Setuju):</strong> Dokter/perawat menghubungi RS tujuan dan mencatat di <strong>Buku Call RS</strong>, menyiapkan surat rujukan plus <strong>Resume Medis</strong> (berisi kondisi saat ini, oksigenasi &amp; terapi awal yang telah diberikan, serta permohonan tata laksana lanjutan), kemudian merujuk dengan ambulans klinik yang <strong>didampingi tenaga kesehatan kompeten</strong> dan <strong>dimonitor tanda vitalnya sepanjang perjalanan</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="case-step" id="c1-s3">
+              <strong>3. Kesimpulan Praktis:</strong> Penanganan pasien gawat darurat di klinik dokter keluarga memadukan keselamatan klinis (PKP 7 &amp; 4 syarat rujukan emergensi) dengan pendekatan holistik sosio-psikologis keluarga untuk mencegah penolakan tindakan yang membahayakan nyawa.
+            </div>
+          </div>
+
+          <!-- KASUS 2 -->
+          <div class="case-card">
+            <div class="case-header">
+              <span class="case-badge">Contoh Kasus 2 • Rawat Inap &amp; Pendekatan Holistik (PKP 10)</span>
+              <span style="font-size:0.84rem; color:#475569;">Fokus: Bio-Psiko-Sosio-Spiritual, Batas 5 Hari &amp; Kriteria Pulang</span>
+            </div>
+            <p><strong>Skenario Kasus:</strong> Ny. S, 48 tahun, dirawat inap di klinik pratama karena demam tifoid dengan dehidrasi ringan-sedang dan kecemasan berat memikirkan pekerjaan rumah tangganya. Pada hari ke-4 perawatan inap, pasien sudah tidak demam selama 26 jam tanpa pemberian antipiretik, asupan makan dan minum baik, tanda vital stabil dalam batas normal, namun pasien merasa cemas penyakitnya akan kambuh setelah pulang.</p>
+            <button class="step-btn" onclick="revealCaseStep('c2-s1')">Langkah 1: Identifikasi Data Kunci</button>
+            <button class="step-btn" onclick="revealCaseStep('c2-s2')">Langkah 2: Analisis &amp; Penyelesaian</button>
+            <button class="step-btn" onclick="revealCaseStep('c2-s3')">Langkah 3: Kesimpulan Praktis</button>
+
+            <div class="case-step" id="c2-s1">
+              <strong>1. Identifikasi Data Kunci:</strong>
+              <ul>
+                <li>Lama rawat inap saat ini: <strong>4 hari</strong> (masih berada di bawah batas maksimal rawat inap klinik yaitu <strong>5 hari</strong> sesuai PKP 10).</li>
+                <li>Status klinis: Bebas demam &gt;24 jam tanpa antipiretik (26 jam), kemajuan klinis baik, vital sign normal.</li>
+                <li>Aspek non-biologis: Terdapat beban psikososial (kecemasan kekambuhan &amp; peran keluarga) yang berisiko memicu stres → kortisol → inflamasi.</li>
+              </ul>
+            </div>
+
+            <div class="case-step" id="c2-s2">
+              <strong>2. Langkah Analisis &amp; Penyelesaian Bertahap:</strong>
+              <ul>
+                <li><strong>Evaluasi Kriteria Pemulangan (PKP 10 &amp; Regulasi 1.2.2):</strong> Seluruh 6 syarat pemulangan pasien umum telah terpenuhi (bebas demam ≥24 jam tanpa antipiretik, kemajuan klinis, vital sign normal, persetujuan dokter, administrasi selesai, dan jadwal kontrol 2 hari kemudian), sehingga pasien dapat dipulangkan pada hari ke-4 tanpa perlu rujukan ke RS.</li>
+                <li><strong>Intervensi Holistik (Bio-Psiko-Sosio-Spiritual):</strong> Dokter melengkapi <em>resume pasien pulang</em>, memberikan edukasi <em>onsite</em> terkait higiene sanitasi makanan (preventif sekunder), melibatkan suami/keluarga sebagai pengingat jadwal minum obat serta pengatur pola makan (sosial), dan memberikan penguatan spiritual-psikologis agar pasien tenang menjalani pemulihan.</li>
+                <li><strong>Continuity of Care:</strong> Pasien dijadwalkan <strong>kontrol ulang 2 hari kemudian</strong> di poli klinik dan dipantau melalui <em>mentoring online</em>.</li>
+              </ul>
+            </div>
+
+            <div class="case-step" id="c2-s3">
+              <strong>3. Kesimpulan Praktis:</strong> Pemulangan pasien rawat inap klinik harus berpatokan pada kriteria klinis objektif PKP 10 (bebas demam 24 jam tanpa antipiretik, maksimal rawat 5 hari) dan ditutup dengan perencanaan tindak lanjut holistik yang berkesinambungan.
+            </div>
+          </div>
+
+          <h3>2. Ringkasan Akhir PPT (High-Yield Review)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter / Regulasi Kunci</th>
+                  <th>Nilai / Ketentuan Wajib Hafal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Regulasi Klinik Pratama Terbaru</strong></td>
+                  <td><strong>Permenkes No. 11 Tahun 2025</strong> (12 aspek pembinaan, pengawasan, &amp; akreditasi)</td>
+                </tr>
+                <tr>
+                  <td><strong>Batas Maksimal Rawat Inap Klinik (PKP 10)</strong></td>
+                  <td>Maksimal <strong>5 (lima) hari</strong>; &gt;5 hari wajib dirujuk terencana ke Rumah Sakit</td>
+                </tr>
+                <tr>
+                  <td><strong>Syarat Bebas Demam Pemulangan Umum</strong></td>
+                  <td>Tidak demam selama <strong>24 jam tanpa pemberian antipiretik</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Jadwal Kontrol Pasca Rawat Inap</strong></td>
+                  <td>Kontrol ulang <strong>2 hari kemudian</strong> (untuk pasien umum maupun ibu pasca-persalinan)</td>
+                </tr>
+                <tr>
+                  <td><strong>Syarat Pulang Bayi Baru Lahir</strong></td>
+                  <td>Mau menetek/ASI, tidak sesak napas, tidak demam, sudah suntik <strong>Vit K dan HB-0</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Blangko <em>Informed Consent</em></strong></td>
+                  <td>Wajib memuat <strong>10 jenis informasi</strong> (Diagnosis s/d Alternatif &amp; Risiko) + TTD saksi</td>
+                </tr>
+                <tr>
+                  <td><strong>Kode PPA pada Lembar CPPT</strong></td>
+                  <td><strong>D</strong> = Dokter, <strong>P</strong> = Perawat, <strong>B</strong> = Bidan, <strong>G</strong> = Ahli Gizi, <strong>A</strong> = Apoteker, <strong>F</strong> = Fisioterapi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">Daftar Jebakan Umum (Common Pitfalls) Saat Ujian</div>
+            <ul>
+              <li><strong>Tertukar Promotif vs Preventif:</strong> <em>Promotif</em> menyasar orang sehat untuk meningkatkan derajat kesehatan (mis. edukasi gizi seimbang, olahraga); <em>Preventif</em> menyasar orang sehat dengan <strong>faktor risiko</strong> atau kelompok rentan untuk mencegah insidensi penyakit (mis. TTD remaja putri, imunisasi, skrining Pap smear).</li>
+              <li><strong>Salah Menghitung Batas Rawat Inap Klinik:</strong> Batas maksimal rawat inap di klinik adalah <strong>5 hari</strong> (bukan 3 hari atau 7 hari).</li>
+              <li><strong>Lupa Syarat "Tanpa Antipiretik" pada Kriteria Pulang:</strong> Bebas demam 24 jam hanya sah sebagai kriteria pulang jika dicapai <strong>tanpa pemberian obat penurun panas (antipiretik)</strong>.</li>
+              <li><strong>Mengabaikan Buku Call RS &amp; Pendampingan saat Rujukan Emergensi:</strong> Merujuk pasien gawat darurat tidak cukup hanya membuat surat rujukan; wajib ada komunikasi pra-rujukan (<em>Buku Call RS</em>), <em>Resume Medis</em> (3 komponen), pendamping nakes kompeten, dan monitoring selama perjalanan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(4)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(6)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 06 ==================== -->
+    <section class="section-card" data-sec="6" id="sec-6">
+      <div class="section-header">
+        <div class="section-tag">Bagian 06 • Active Recall Interaktif</div>
+        <h2>🗂️ Flashcard 3D (12 Kartu Konsep Inti)</h2>
+        <div class="section-subtitle">Klik kartu untuk membalik pertanyaan dan jawaban. Gunakan tombol di bawah kartu untuk berpindah atau mengacak kartu</div>
+      </div>
+      <div class="section-body">
+        <div class="fc-controls">
+          <span id="fc-counter" style="font-weight:700; color:var(--sec-s1);">Kartu 1 dari 12</span>
+          <span id="fc-mastered" style="font-size:0.86rem; color:#475569;">Sudah Dipahami: 0 / 12 Kartu</span>
+          <button class="ctrl-btn" onclick="shuffleFlashcards()">🔀 Acak Urutan Kartu</button>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" onclick="flipCard()">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fc-cat">Kategori</div>
+              <div class="fc-text" id="fc-front-text">Memuat kartu...</div>
+              <div style="font-size:0.76rem; margin-top:1rem; opacity:0.7; font-family:var(--font-sans);">Klik kartu untuk melihat jawaban</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-label">Jawaban &amp; Kata Kunci</div>
+              <div class="fc-text" id="fc-back-text">Memuat jawaban...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="ctrl-btn" onclick="prevCard()">← Sebelumnya</button>
+          <button class="ctrl-btn" onclick="flipCard()">🔄 Balik Kartu</button>
+          <button class="ctrl-btn" style="background:#16A34A; color:#FFF; border-color:#16A34A;" onclick="markCardMastered()">✓ Tandai Paham</button>
+          <button class="ctrl-btn" onclick="nextCard()">Selanjutnya →</button>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(5)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(7)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 07 ==================== -->
+    <section class="section-card" data-sec="7" id="sec-7">
+      <div class="section-header">
+        <div class="section-tag">Bagian 07 • Evaluasi Pemahaman Mandiri</div>
+        <h2>✅ Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <div class="section-subtitle">30% Konsep Dasar • 40% Aplikasi Konsep • 30% Analisis Kasus Klinis-Manajerial dengan Koreksi Otomatis</div>
+      </div>
+      <div class="section-body">
+        <div class="quiz-topbar">
+          <div>
+            <div style="font-weight:700; color:var(--sec-s1);" id="quiz-progress">Terjawab: 0 / 20 Soal</div>
+            <div style="font-size:0.84rem; color:#475569;" id="quiz-score-display">Pilih opsi jawaban A–E pada setiap soal, lalu tekan tombol periksa skor.</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="step-btn" style="margin-top:0;" onclick="gradeQuiz()">Periksa Semua Jawaban &amp; Skor</button>
+            <button class="ctrl-btn" onclick="resetQuiz()">Reset Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-arrow-btn" onclick="goToSection(6)">← Bagian Sebelumnya</button>
+        <button class="nav-arrow-btn primary" onclick="goToSection(1)">↺ Kembali ke Bagian 01</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== STATE & NAVIGATION ====================
+    let currentSection = 1;
+    let viewMode = 'single'; // 'single' or 'all'
+    let recallMode = false;
+    let serifMode = false;
+    const visitedSections = new Set([1]);
+
+    function updateProgress() {
+      const count = visitedSections.size;
+      const pct = Math.round((count / 7) * 100);
+      document.getElementById('progress-text').textContent = `${count} / 7 Bagian Dikunjungi (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      for (let i = 1; i <= 7; i++) {
+        const chk = document.getElementById(`chk-${i}`);
+        if (chk) chk.textContent = visitedSections.has(i) ? '✓' : '';
+      }
+    }
+
+    function goToSection(secNum) {
+      currentSection = secNum;
+      visitedSections.add(secNum);
+      updateProgress();
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === secNum);
+      });
+
+      if (viewMode === 'single') {
+        document.querySelectorAll('.section-card').forEach(card => {
+          card.classList.toggle('visible', Number(card.dataset.sec) === secNum);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.querySelectorAll('.section-card').forEach(card => card.classList.add('visible'));
+        const target = document.getElementById(`sec-${secNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('btn-mode-single').classList.toggle('active', mode === 'single');
+      document.getElementById('btn-mode-all').classList.toggle('active', mode === 'all');
+
+      if (mode === 'all') {
+        for (let i = 1; i <= 7; i++) visitedSections.add(i);
+        updateProgress();
+        document.querySelectorAll('.section-card').forEach(card => card.classList.add('visible'));
+      } else {
+        goToSection(currentSection);
+      }
+    }
+
+    function toggleRecall() {
+      recallMode = !recallMode;
+      document.body.classList.toggle('recall-mode', recallMode);
+      const btn = document.getElementById('btn-recall');
+      btn.textContent = recallMode ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      btn.classList.toggle('recall-active', recallMode);
+      if (!recallMode) {
+        document.querySelectorAll('.recall-term').forEach(el => el.classList.remove('revealed'));
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      if (recallMode && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    function toggleFont() {
+      serifMode = !serifMode;
+      document.body.classList.toggle('font-serif', serifMode);
+      document.getElementById('btn-font').textContent = serifMode ? 'Font: Serif' : 'Font: Sans';
+    }
+
+    function setFontSize(sz) {
+      document.body.classList.remove('size-small', 'size-normal', 'size-large');
+      document.body.classList.add(`size-${sz}`);
+    }
+
+    function openTab(evt, groupName, panelId) {
+      const parent = evt.target.closest('.section-body');
+      evt.target.parentElement.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+      evt.target.classList.add('active');
+      parent.querySelectorAll(`.exp-panel[data-group="${groupName}"]`).forEach(p => {
+        p.classList.toggle('active', p.id === panelId);
+      });
+    }
+
+    function toggleBranch(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('collapsed');
+    }
+
+    function toggleMermaid() {
+      const box = document.getElementById('mermaid-box');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function revealCaseStep(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('revealed');
+    }
+
+    // ==================== LIVE SEARCH ====================
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search');
+      clearBtn.style.display = q ? 'block' : 'none';
+
+      // Remove old highlights
+      document.querySelectorAll('mark.search-hl').forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+
+      for (let i = 1; i <= 7; i++) {
+        const badge = document.getElementById(`badge-${i}`);
+        if (!q || q.length < 2) {
+          badge.classList.remove('visible');
+          badge.textContent = '0';
+          continue;
+        }
+        const secEl = document.getElementById(`sec-${i}`);
+        const count = highlightInElement(secEl, q);
+        badge.textContent = count;
+        badge.classList.toggle('visible', count > 0);
+      }
+    }
+
+    function highlightInElement(root, query) {
+      let matches = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.parentElement.tagName)) {
+          if (node.nodeValue.toLowerCase().includes(query)) {
+            textNodes.push(node);
+          }
+        }
+      }
+      textNodes.forEach(tNode => {
+        const text = tNode.nodeValue;
+        const lower = text.toLowerCase();
+        let idx = lower.indexOf(query);
+        if (idx === -1) return;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        while (idx !== -1) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = text.slice(idx, idx + query.length);
+          frag.appendChild(mark);
+          matches++;
+          lastIdx = idx + query.length;
+          idx = lower.indexOf(query, lastIdx);
+        }
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        tNode.parentNode.replaceChild(frag, tNode);
+      });
+      return matches;
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('search-input');
+      inp.value = '';
+      handleSearch('');
+    }
+
+    // ==================== FLASHCARDS DATA & LOGIC ====================
+    const flashcardsData = [
+      {
+        cat: "Regulasi & Tata Kelola",
+        front: "Sebutkan urutan 8 langkah membangun klinik pratama dari legalitas profesi hingga sistem digital!",
+        back: "1) Ijazah→STR→SIP; 2) Tanah→Sertifikat→IMB→SLF; 3) Ruangan bertahap; 4) Alkes & Obat; 5) SDM bertahap; 6) PT/CV→Izin Operasional→Izin B3; 7) Akreditasi & MOU BPJS; 8) Sistem IT."
+      },
+      {
+        cat: "Regulasi Permenkes 11/2025",
+        front: "Apa saja 4 aspek lingkungan, infeksi, dan digital dari 12 aspek wajib klinik pratama menurut Permenkes No. 11 Tahun 2025?",
+        back: "Keselamatan pasien, Pencegahan & Pengendalian Infeksi (PPI), Pengelolaan limbah medis (IPAL & TPS B3), serta Rekam Medis Elektronik (RME)."
+      },
+      {
+        cat: "Prinsip Kedokteran Keluarga",
+        front: "Apa definisi inti Continuity of Care (COC) dalam sistem pelayanan dokter keluarga?",
+        back: "Perawatan yang terkoordinasi, tidak terputus-putus, dan konsisten dari waktu ke waktu, termasuk saat pasien berpindah antar-layanan, antar-fasilitas, atau antar-tenaga kesehatan."
+      },
+      {
+        cat: "Pendekatan Holistik",
+        front: "Bagaimana mekanisme aspek Psikologis & Spiritual memengaruhi penyembuhan biologis pasien kronis?",
+        back: "Psikologis: mencegah stres → kortisol → glukoneogenesis → inflamasi. Spiritual: menumbuhkan harapan hidup pengobatan jangka panjang melalui cara ilmiah–alamiah–Ilahiah."
+      },
+      {
+        cat: "Spektrum Pelayanan Komprehensif",
+        front: "Apa perbedaan utama sasaran dan tujuan antara upaya Promotif dan Preventif?",
+        back: "Promotif menyasar ORANG SEHAT untuk mengoptimalkan derajat & kualitas hidup; Preventif menyasar ORANG SEHAT BERISIKO / KELOMPOK RENTAN untuk menurunkan insidensi penyakit."
+      },
+      {
+        cat: "Spektrum Pelayanan Komprehensif",
+        front: "Apa fokus utama upaya Rehabilitatif dibandingkan Kuratif?",
+        back: "Kuratif berfokus menyembuhkan penyakit yang telah terjadi; Rehabilitatif berfokus pada PEMULIHAN KEMAMPUAN & FUNGSI agar pasien mandiri dan meningkat quality of life-nya."
+      },
+      {
+        cat: "Alur & Dokumentasi Klinis",
+        front: "Sebutkan 4 komponen wajib pada Form Skrining awal pasien sebelum pendaftaran!",
+        back: "1) Status kedaruratan, 2) Risiko jatuh, 3) Pencegahan infeksi (triase demam/batuk/pilek), dan 4) Kebutuhan pasien."
+      },
+      {
+        cat: "Rekam Medis Terintegrasi",
+        front: "Apa arti kode PPA (D, P, B, G, A, F) pada lembar CPPT klinik?",
+        back: "D = Dokter, P = Perawat, B = Bidan, G = Ahli Gizi, A = Apoteker, F = Fisioterapi."
+      },
+      {
+        cat: "Informed Consent",
+        front: "Sebutkan 10 jenis informasi wajib dalam blangko pemberian informasi tindakan medis!",
+        back: "1) Diagnosis, 2) Dasar diagnosis, 3) Tindakan kedokteran, 4) Indikasi, 5) Tata cara, 6) Tujuan, 7) Risiko, 8) Komplikasi, 9) Prognosis, 10) Alternatif & risiko."
+      },
+      {
+        cat: "Akreditasi UGD (PKP 7)",
+        front: "Sebutkan 5 kelompok pasien risiko tinggi dalam Standar Akreditasi 3.7 (PKP 7)!",
+        back: "1) Pasien emergensi, 2) Penyakit menular, 3) Dialisis, 4) Risiko bunuh diri, 5) Populasi rentan (lansia, anak, risiko kekerasan/ditelantarkan)."
+      },
+      {
+        cat: "Rujukan Emergensi",
+        front: "Apa saja 4 syarat wajib pelaksanaan rujukan emergensi dan 3 isi utama Resume Medis rujukan?",
+        back: "4 Syarat: Buku Call RS, Surat rujukan + Resume Medis, didampingi nakes kompeten, dimonitor di perjalanan. 3 Isi Resume: Kondisi saat ini, telah dilakukan apa, ingin dilakukan apa."
+      },
+      {
+        cat: "Akreditasi Rawat Inap (PKP 10)",
+        front: "Berapa batas maksimal lama rawat inap di klinik dan apa syarat bebas demam saat pemulangan pasien umum?",
+        back: "Maksimal 5 (lima) hari (>5 hari wajib rujuk terencana ke RS). Syarat pulang pasien umum: tidak demam selama 24 jam TANPA pemberian antipiretik + kontrol 2 hari kemudian."
+      }
+    ];
+
+    let fcIndex = 0;
+    const masteredSet = new Set();
+
+    function renderFlashcard() {
+      const card = flashcardsData[fcIndex];
+      document.getElementById('fc-card').classList.remove('flipped');
+      document.getElementById('fc-cat').textContent = card.cat;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-counter').textContent = `Kartu ${fcIndex + 1} dari ${flashcardsData.length}`;
+      document.getElementById('fc-mastered').textContent = `Sudah Dipahami: ${masteredSet.size} / ${flashcardsData.length} Kartu`;
+    }
+
+    function flipCard() {
+      document.getElementById('fc-card').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      fcIndex = (fcIndex + 1) % flashcardsData.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      fcIndex = (fcIndex - 1 + flashcardsData.length) % flashcardsData.length;
+      renderFlashcard();
+    }
+
+    function markCardMastered() {
+      masteredSet.add(fcIndex);
+      nextCard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = flashcardsData.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcardsData[i], flashcardsData[j]] = [flashcardsData[j], flashcardsData[i]];
+      }
+      masteredSet.clear();
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    // ==================== 20 MCQ QUIZ DATA & LOGIC ====================
+    const quizData = [
+      // 6 SOAL KONSEP DASAR (30%)
+      {
+        level: "Konsep Dasar",
+        q: "1. Berdasarkan Permenkes No. 11 Tahun 2025, aspek lingkungan dan pengendalian infeksi yang wajib disiapkan pemilik klinik pratama dalam pembinaan dan akreditasi meliputi...",
+        opts: [
+          "Pengadaan ruang operasi besar dan bank darah internal",
+          "Pencegahan dan Pengendalian Infeksi (PPI), pengelolaan limbah medis, serta rekam medis elektronik",
+          "Sertifikasi ISO industri manufaktur dan izin mendirikan rumah sakit tipe C",
+          "Kewajiban memiliki dokter spesialis bedah saraf purnawaktu",
+          "Penghapusan sistem rujukan berjenjang ke rumah sakit"
+        ],
+        ans: 1,
+        rationale: "Permenkes No. 11 Tahun 2025 menetapkan 12 aspek penting bagi pemilik klinik pratama, termasuk keselamatan pasien, PPI, pengelolaan limbah medis (IPAL & B3), serta rekam medis elektronik."
+      },
+      {
+        level: "Konsep Dasar",
+        q: "2. Dalam urutan 8 langkah membangun klinik pratama, dokumen kelayakan bangunan yang harus diurus setelah sertifikat tanah dan IMB (Persetujuan Bangunan Gedung) sebelum pengoperasian gedung adalah...",
+        opts: [
+          "MOU BPJS Kesehatan",
+          "Sertifikat Laik Fungsi (SLF)",
+          "Surat Tanda Registrasi (STR)",
+          "Buku Call Rumah Sakit",
+          "Surat Izin Praktik Apoteker (SIPA)"
+        ],
+        ans: 1,
+        rationale: "Langkah ke-2 pendirian klinik mengikuti alur: Cari Tanah dan Bangunan → Sertifikat Tanah → IMB → SLF (Sertifikat Laik Fungsi)."
+      },
+      {
+        level: "Konsep Dasar",
+        q: "3. Konsep pelayanan kesehatan yang menjamin seorang pasien menerima perawatan yang terkoordinasi, tidak terputus-putus, dan konsisten dari waktu ke waktu meskipun berpindah fasilitas atau tenaga kesehatan disebut...",
+        opts: [
+          "Interprofessional Collaboration",
+          "Curative Intervention",
+          "Continuity of Care (COC)",
+          "High-Risk Triage Protocol",
+          "Gatekeeper Restriction"
+        ],
+        ans: 2,
+        rationale: "Continuity of Care (COC / berkesinambungan) menjamin kesinambungan perawatan pasien lintas waktu, layanan, fasilitas kesehatan, maupun profesional kesehatan."
+      },
+      {
+        level: "Konsep Dasar",
+        q: "4. Pada lembar Catatan Perkembangan Pasien Terintegrasi (CPPT), kode PPA 'G' dan 'F' secara berturut-turut merujuk pada profesi...",
+        opts: [
+          "Ginekolog dan Farmasis",
+          "Ahli Gizi dan Fisioterapi",
+          "General Practitioner dan Farmakolog",
+          "Gigi (Dokter Gigi) dan Fisioterapi",
+          "Ahli Gizi dan Farmasi Klinik"
+        ],
+        ans: 1,
+        rationale: "Berdasarkan format CPPT Klinik Pratama Mutiara Sehat: D = Dokter, P = Perawat, B = Bidan, G = Ahli Gizi, A = Apoteker, F = Fisioterapi."
+      },
+      {
+        level: "Konsep Dasar",
+        q: "5. Menurut Standar Akreditasi PKP 10 (Pemulangan dan Tindak Lanjut Perawatan), batas maksimal lama pelayanan rawat inap yang diperbolehkan di sebuah klinik pratama adalah...",
+        opts: [
+          "2 (dua) hari",
+          "3 (tiga) hari",
+          "5 (lima) hari",
+          "7 (tujuh) hari",
+          "14 (empat belas) hari"
+        ],
+        ans: 2,
+        rationale: "PKP 10 menegaskan klinik dapat memberikan pelayanan rawat inap paling lama 5 (lima) hari; apabila memerlukan perawatan >5 hari maka pasien wajib dirujuk secara terencana ke rumah sakit."
+      },
+      {
+        level: "Konsep Dasar",
+        q: "6. Jumlah minimal informasi spesifik yang wajib dijelaskan dokter dan dicentang pada bagian Pemberian Informasi dalam blangko Persetujuan/Penolakan Tindakan Medis adalah...",
+        opts: [
+          "4 jenis informasi",
+          "6 jenis informasi",
+          "8 jenis informasi",
+          "10 jenis informasi",
+          "12 jenis informasi"
+        ],
+        ans: 3,
+        rationale: "Blangko Pemberian Informasi memuat 10 jenis informasi wajib: (1) Diagnosis, (2) Dasar diagnosis, (3) Tindakan kedokteran, (4) Indikasi tindakan, (5) Tata cara, (6) Tujuan, (7) Risiko, (8) Komplikasi, (9) Prognosis, dan (10) Alternatif dan risiko."
+      },
+
+      // 8 SOAL APLIKASI KONSEP (40%)
+      {
+        level: "Aplikasi Konsep",
+        q: "7. Sebuah klinik pratama mengadakan program pemberian Tablet Tambah Darah (TTD) rutin bagi siswi SMA di wilayah binaannya untuk mencegah anemia defisiensi besi. Dalam spektrum pelayanan komprehensif, kegiatan ini termasuk upaya...",
+        opts: [
+          "Promotif, karena sasarannya adalah remaja yang belum sakit",
+          "Preventif, karena menyasar kelompok rentan/berisiko untuk menurunkan insidensi penyakit",
+          "Kuratif, karena memperbaiki kadar hemoglobin yang sudah rendah",
+          "Rehabilitatif, karena mengembalikan produktivitas belajar siswi",
+          "Paliatif, karena mengurangi gejala kelelahan kronis"
+        ],
+        ans: 1,
+        rationale: "Pemberian TTD pada remaja putri, imunisasi, kelambu malaria, dan skrining merupakan contoh kegiatan Preventif yang menyasar kelompok rentan/berisiko untuk menurunkan angka kesakitan (insidensi)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "8. Seorang pasien diabetes melitus tipe 2 mengalami peningkatan kadar gula darah yang sulit terkendali akibat konflik keluarga dan kecemasan berlebih. Dalam pendekatan holistik Bio-Psiko-Sosio-Spiritual, mekanisme patofisiologis aspek psikologis yang perlu dicegah dokter adalah...",
+        opts: [
+          "Stres → penurunan aldosteron → hiponatremia → edema serebri",
+          "Stres → peningkatan kortisol → glukoneogenesis → inflamasi",
+          "Stres → aktivasi parasimpatis → bradikardia → hipoglikemia",
+          "Stres → peningkatan eritropoietin → polisitemia → trombosis",
+          "Stres → penurunan tiroksin → miksedema → bradipnea"
+        ],
+        ans: 1,
+        rationale: "Dalam pendekatan holistik aspek psikologis, dokter perlu mencegah rangkaian Stres – kortisol – glukoneogenesis – inflamasi yang memperburuk kontrol metabolik pasien."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "9. Pada saat pasien baru tiba di pintu masuk klinik, petugas skrining melakukan penilaian awal sebelum pasien menuju loket pendaftaran. Komponen yang dinilai dalam Form Skrining tersebut adalah...",
+        opts: [
+          "Status fisik lengkap, riwayat alergi obat, skrining gizi, dan riwayat penyakit dahulu",
+          "Status kedaruratan, risiko jatuh, pencegahan infeksi, dan kebutuhan pasien",
+          "Diagnosis kerja, dasar diagnosis, prognosis, dan alternatif tindakan",
+          "Tekanan darah, pemeriksaan laboratorium darah rutin, dan rekam jantung",
+          "Status pembiayaan JKN, penghasilan keluarga, dan tingkat pendidikan"
+        ],
+        ans: 1,
+        rationale: "Form Skrining awal menilai 4 hal: status kedaruratan, risiko jatuh, pencegahan infeksi, dan kebutuhan pasien. (Sedangkan status fisik, riwayat penyakit, psikososial-spiritual, gizi, dan riwayat obat masuk dalam Form Kajian Awal)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "10. Seorang pasien datang ke klinik dengan keluhan demam tinggi, batuk, pilek, dan riwayat perjalanan dari daerah wabah. Berdasarkan alur pelayanan Klinik Pratama Mutiara Sehat, langkah segera setelah skrining adalah...",
+        opts: [
+          "Meminta pasien mengambil nomor antrean poli umum dan duduk di ruang tunggu utama",
+          "Mengarahkan pasien langsung ke jalur khusus/IGD untuk isolasi dan triase infeksius",
+          "Meminta pasien langsung ke ruang farmasi untuk membeli antipiretik bebas",
+          "Menunda pemeriksaan hingga seluruh pasien poli umum selesai dilayani",
+          "Mengarahkan pasien ke ruang fisioterapi untuk latihan pernapasan"
+        ],
+        ans: 1,
+        rationale: "Dalam alur pelayanan klinik, pasien dengan demam, batuk, pilek, dan riwayat perjalanan langsung dipisahkan dari antrean poli umum menuju IGD/jalur infeksius."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "11. Dalam pengelolaan limbah B3 di klinik pratama, fasilitas penyimpanan khusus limbah medis infeksius/patologis wajib dilengkapi dengan...",
+        opts: [
+          "Rak kayu terbuka di dekat ruang tunggu pendaftaran",
+          "Ruang tertutup bertanda khusus 'Selain Karyawan Dilarang Masuk', simbol B3 beracun/infeksius, chest freezer, dan safety box",
+          "Pembuangan langsung ke saluran drainase umum tanpa IPAL",
+          "Tempat sampah plastik biasa tanpa label bahaya di area mushola",
+          "Lemari penyimpanan obat-obatan narkotika di ruang farmasi"
+        ],
+        ans: 1,
+        rationale: "Ruang B3 klinik memiliki akses terbatas karyawan, simbol bahaya B3 (beracun/infeksius), dokumentasi SOP limbah, chest freezer khusus penyimpanan limbah infeksius, serta safety box untuk benda tajam."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "12. Paket instrumen steril 'OP Set' dan 'Khitan Set' yang telah melalui proses sterilisasi dan dibungkus kain duk hijau wajib diberi label pada bagian luarnya yang mencantumkan informasi...",
+        opts: [
+          "Nama pasien yang akan dioperasi dan tarif tindakan",
+          "Tanggal sterilisasi alat dan tanggal kedaluwarsa (expired date)",
+          "Nomor surat izin praktik apoteker dan nomor kartu JKN",
+          "Daftar diagnosis banding dan prognosis pasien",
+          "Nama distributor alat kesehatan dan nomor seri pabrik"
+        ],
+        ans: 1,
+        rationale: "Sesuai standar PPI pada slide Pelayanan Operasi Kecil & Khitan, setiap set instrumen steril terbungkus duk hijau wajib memiliki label tanggal steril dan tanggal kedaluwarsa (ED)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "13. Sebelum melakukan tindakan bedah minor eksisi lipoma dengan anestesi lokal infiltrasi lidokain di ruang tindakan klinik, standar akreditasi mengharuskan petugas untuk...",
+        opts: [
+          "Menyuntikkan anestesi tanpa pencatatan teknik apabila dosis di bawah 5 mL",
+          "Melakukan monitoring status fisiologis pasien selama pemberian anestesi dan mencatat teknik anestesi dalam rekam medis",
+          "Menyerahkan sepenuhnya pemantauan pasien kepada keluarga di ruang tunggu",
+          "Melakukan tindakan tanpa kebijakan tertulis selama dokter memiliki SIP",
+          "Menunda pengisian rekam medis hingga pasien kontrol 1 minggu kemudian"
+        ],
+        ans: 1,
+        rationale: "Standar Anestesi Sedasi menetapkan 3 syarat: dipandu kebijakan & SPO jelas, petugas memonitor status fisiologis pasien selama tindakan, dan teknik anestesi lokal/sedasi ditulis dalam rekam medis."
+      },
+      {
+        level: "Aplikasi Konsep",
+        q: "14. Dalam prinsip interprofesional pelayanan dokter keluarga, hubungan kerja antara dokter layanan primer dengan dokter spesialis di rumah sakit dikategorikan sebagai..., sedangkan kerja sama dokter dengan perawat, bidan, dan apoteker di klinik dikategorikan sebagai...",
+        opts: [
+          "Subordinasi; Delegasi mutlak",
+          "Koordinasi (dr–dr); Kolaborasi (dr–nakes lain)",
+          "Kolaborasi (dr–dr); Koordinasi (dr–nakes lain)",
+          "Konsultasi pasif; Supervisi administratif",
+          "Rujukan horizontal; Rujukan vertikal"
+        ],
+        ans: 1,
+        rationale: "Prinsip Interprofesional membagi sinergi menjadi Koordinasi (antar-dokter / dr–dr) dan Kolaborasi (antara dokter dengan tenaga kesehatan lain / dr–nakes lain)."
+      },
+
+      // 6 SOAL ANALISIS KASUS (30%)
+      {
+        level: "Analisis Kasus",
+        q: "15. Seorang pasien laki-laki 35 tahun datang ke UGD klinik dengan luka robek akibat kecelakaan kerja yang membutuhkan penjahitan segera. Setelah dijelaskan 10 poin informasi medis, pasien menolak dijahit karena takut jarum dan memaksa pulang. Tindakan dokumentasi dan edukasi yang WAJIB dilakukan dokter sesuai standar akreditasi adalah...",
+        opts: [
+          "Membiarkan pasien pulang begitu saja karena otonomi pasien bersifat mutlak",
+          "Menjelaskan konsekuensi penolakan, tanggung jawab sendiri atas akibatnya, serta alternatif lain, lalu mendokumentasikannya pada blangko penolakan yang ditandatangani pasien dan saksi",
+          "Memaksa pasien tetap dijahit demi mencegah infeksi tetanus",
+          "Hanya mencatat penolakan secara lisan di buku registrasi UGD tanpa tanda tangan saksi",
+          "Membuatkan surat keterangan sehat agar pasien dapat kembali bekerja"
+        ],
+        ans: 1,
+        rationale: "Protokol Penolakan Tindakan Medis mewajibkan pemberian 3 informasi (konsekuensi penolakan, tanggung jawab sendiri, dan alternatif lain) serta penandatanganan blangko penolakan oleh yang menyatakan dan saksi."
+      },
+      {
+        level: "Analisis Kasus",
+        q: "16. Seorang pasien anak usia 4 tahun mengalami status epileptikus di UGD klinik pratama. Setelah pemberian diazepam rektal dan oksigenasi awal, kejang terhenti namun kesadaran masih menurun sehingga diputuskan rujukan emergensi ke RSUD. Manakah rangkaian prosedur rujukan emergensi yang PALING lengkap sesuai standar akreditasi?",
+        opts: [
+          "Membuat surat rujukan singkat lalu menyuruh orang tua membawa anak naik kendaraan pribadi agar lebih cepat",
+          "Mencatat komunikasi pra-rujukan di Buku Call RS, melampirkan surat rujukan + Resume Medis (kondisi saat ini, terapi yang telah diberikan, tindakan yang dimohonkan), mendampingi dengan nakes kompeten, dan memonitor sepanjang perjalanan",
+          "Menghubungi RS tujuan setelah ambulans tiba di gerbang IGD rumah sakit",
+          "Mengirimkan pasien dengan ambulans klinik yang hanya dikemudikan sopir tanpa tenaga kesehatan",
+          "Menunggu hasil pemeriksaan laboratorium lengkap selama 3 jam sebelum menghubungi RS rujukan"
+        ],
+        ans: 1,
+        rationale: "Rujukan emergensi wajib memenuhi 4 syarat: Buku Call RS, Surat rujukan + Resume Medis (3 komponen inti), didampingi nakes kompeten, dan dimonitor selama perjalanan."
+      },
+      {
+        level: "Analisis Kasus",
+        q: "17. Ny. R, 28 tahun, baru saja menjalani persalinan normal di unit rawat inap klinik pratama. Pada hari ke-2 perawatan, dokter mengevaluasi kelayakan pemulangan ibu dan bayinya berdasarkan Regulasi 1.2.2. Kondisi manakah di bawah ini yang MENUNDA pemulangan bayi meskipun kondisi ibu sudah stabil?",
+        opts: [
+          "Bayi sudah mau menetek ASI dengan kuat dan tidak ada demam",
+          "Bayi sudah mendapatkan suntikan Vitamin K dan imunisasi HB-0",
+          "Bayi tampak sesak napas ringan (RR 68x/menit) dan malas menetek meskipun suhu tubuh normal",
+          "Ibu tidak mengalami perdarahan maupun bengkak pada kaki",
+          "Administrasi perawatan telah diselesaikan oleh suami pasien"
+        ],
+        ans: 2,
+        rationale: "Kriteria pemulangan bayi persalinan mensyaratkan 4 hal: (1) mau menetek/ASI, (2) tidak ada sesak napas, (3) tidak ada demam, dan (4) sudah mendapat suntikan Vit K dan HB-0. Adanya sesak napas dan malas menetek menggagalkan syarat pemulangan."
+      },
+      {
+        level: "Analisis Kasus",
+        q: "18. Tn. H, 52 tahun, dirawat inap di klinik pratama karena demam berdarah dengue (DBD) derajat I. Pada evaluasi hari ke-4 pagi, pasien tampak segar, nafsu makan membaik, trombosit mulai naik, tanda vital stabil, tetapi pasien sempat mengalami demam 38,1°C pada 10 jam yang lalu sehingga diberikan parasetamol. Berdasarkan kriteria pemulangan pasien umum (Regulasi 1.2.2), keputusan yang tepat adalah...",
+        opts: [
+          "Pasien boleh langsung dipulangkan hari itu juga karena trombosit sudah naik",
+          "Pasien belum memenuhi kriteria pulang karena belum bebas demam selama 24 jam tanpa pemberian antipiretik",
+          "Pasien wajib langsung dirujuk ke RS karena sudah dirawat selama 4 hari",
+          "Pasien dipulangkan dengan syarat kontrol 7 hari kemudian",
+          "Pasien dipulangkan tanpa resume pasien pulang agar proses lebih cepat"
+        ],
+        ans: 1,
+        rationale: "Syarat pertama pemulangan pasien rawat inap umum adalah 'Pasien tidak mengalami demam selama 24 jam tanpa pemberian antipiretik'. Karena baru 10 jam lalu demam dan mendapat parasetamol, pasien tetap diobservasi (masih dalam batas maksimal 5 hari rawat inap)."
+      },
+      {
+        level: "Analisis Kasus",
+        q: "19. Seorang pasien laki-laki 40 tahun dengan riwayat depresi berat datang ke UGD klinik dengan luka sayat di pergelangan tangan akibat percobaan bunuh diri. Dalam perspektif Standar Akreditasi 3.7 (PKP 7), kasus ini masuk dalam kategori regulasi...",
+        opts: [
+          "Penyediaan pelayanan kemoterapi dan dialisis",
+          "Pelayanan pasien risiko tinggi (pasien emergensi dan pasien dengan risiko bunuh diri)",
+          "Pelayanan promotif kesehatan jiwa masyarakat",
+          "Pelayanan rehabilitatif okupasi jangka panjang",
+          "Pelayanan rawat jalan non-risiko tinggi"
+        ],
+        ans: 1,
+        rationale: "Standar 3.7 (PKP 7) secara eksplisit menetapkan 'pasien emergensi' dan 'pasien dengan risiko bunuh diri' sebagai bagian dari 5 kelompok pasien risiko tinggi yang wajib diatur regulasi dan SPO pelayanannya di klinik."
+      },
+      {
+        level: "Analisis Kasus",
+        q: "20. Seorang pasien pasca-stroke iskemik telah melewati fase akut di rumah sakit dan kini berobat rutin ke klinik dokter keluarga untuk latihan gerak anggota tubuh yang lemah bersama fisioterapis serta penyesuaian lingkungan rumah bersama keluarga. Peran utama klinik dokter keluarga dalam fase ini mencerminkan perpaduan...",
+        opts: [
+          "Upaya kuratif akut dan triase gawat darurat PKP 7",
+          "Upaya rehabilitatif (pemulihan fungsi & kemandirian), kolaborasi interprofesional (dr–fisioterapis), dan Continuity of Care",
+          "Upaya preventif primer dan karantina penyakit menular",
+          "Pengelolaan limbah B3 dan sterilisasi instrumen bedah minor",
+          "Penolakan tindakan medis dan rujukan emergensi"
+        ],
+        ans: 1,
+        rationale: "Latihan pemulihan fungsi pasca-stroke untuk mengembalikan kemandirian dan quality of life merupakan inti upaya Rehabilitatif, dijalankan melalui kolaborasi interprofesional (dokter–fisioterapis) dan Continuity of Care pasca-rawat RS."
+      }
+    ];
+
+    const userAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'mcq-item';
+        card.id = `mcq-${qIdx}`;
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        let optsHtml = '';
+        item.opts.forEach((optText, oIdx) => {
+          optsHtml += `
+            <div class="mcq-opt" id="opt-${qIdx}-${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">
+              <strong>${letters[oIdx]}.</strong>
+              <span>${optText}</span>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="mcq-level">${item.level}</div>
+          <div class="mcq-q">${item.q}</div>
+          <div class="mcq-options">${optsHtml}</div>
+          <div class="mcq-rationale" id="rat-${qIdx}">
+            <strong>Kunci Jawaban: ${letters[item.ans]}</strong> — ${item.rationale}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`opt-${qIdx}-${i}`);
+        el.classList.remove('selected', 'correct', 'wrong');
+        if (i === oIdx) el.classList.add('selected');
+      }
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      document.getElementById('quiz-progress').textContent = `Terjawab: ${answeredCount} / ${quizData.length} Soal`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        for (let i = 0; i < 5; i++) {
+          const el = document.getElementById(`opt-${qIdx}-${i}`);
+          el.classList.remove('selected', 'correct', 'wrong');
+          if (i === item.ans) el.classList.add('correct');
+          if (chosen !== null && i === chosen && chosen !== item.ans) {
+            el.classList.add('wrong');
+          }
+        }
+        if (chosen === item.ans) score++;
+        document.getElementById(`rat-${qIdx}`).classList.add('visible');
+      });
+      const pct = Math.round((score / quizData.length) * 100);
+      document.getElementById('quiz-score-display').innerHTML = `<strong>Skor Akhir Anda: ${score} / ${quizData.length} (${pct}%)</strong> — Pembahasan lengkap telah ditampilkan di bawah setiap soal.`;
+      document.getElementById('sec-7').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetQuiz() {
+      userAnswers.fill(null);
+      document.getElementById('quiz-progress').textContent = `Terjawab: 0 / ${quizData.length} Soal`;
+      document.getElementById('quiz-score-display').textContent = 'Pilih opsi jawaban A–E pada setiap soal, lalu tekan tombol periksa skor.';
+      renderQuiz();
+    }
+
+    // INIT
+    updateProgress();
+    renderFlashcard();
+    renderQuiz();
+  </script>
+</body>
+</html>

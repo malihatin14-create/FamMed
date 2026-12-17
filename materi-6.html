@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Telaah Kritis dan EBM dalam Praktek Kedokteran Keluarga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F6F5F1;
+      --bg-card: #FFFFFF;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-subtle: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, Cambria, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+
+      /* Palet 6 Warna Solid + Soft + Border */
+      --s1-solid-1: #2C6E58; --s1-solid-2: #225645; --s1-soft: #ECF6F2; --s1-border: #B7DEC9;
+      --s2-solid-1: #2B5B84; --s2-solid-2: #214768; --s2-soft: #EDF3F9; --s2-border: #B9D1E8;
+      --s3-solid-1: #9A5628; --s3-solid-2: #7A431E; --s3-soft: #FBF2EB; --s3-border: #E8C7AE;
+      --s4-solid-1: #5B4682; --s4-solid-2: #473666; --s4-soft: #F2EFF9; --s4-border: #CEC2E6;
+      --s5-solid-1: #1F6A73; --s5-solid-2: #175259; --s5-soft: #EAF5F6; --s5-border: #B2DCE0;
+      --s6-solid-1: #8C3B4E; --s6-solid-2: #6E2D3C; --s6-soft: #F9EEF1; --s6-border: #E5BDC7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--active-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO HEADER */
+    .hero {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F8FAFC;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 0.6rem;
+      color: #FFFFFF;
+    }
+
+    .hero-meta {
+      color: #CBD5E1;
+      font-size: 0.92rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-desc {
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      max-width: 74ch;
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      max-width: 560px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #4ADE80, #38BDF8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-spectrum {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #2C6E58 0%, #2B5B84 20%, #9A5628 40%, #5B4682 60%, #1F6A73 80%, #8C3B4E 100%);
+    }
+
+    /* STICKY TOOLBAR */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 0.75rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: all 0.2s ease;
+      border: 1.5px solid #CBD5E1;
+      color: var(--text-primary);
+    }
+
+    .nav-btn[data-theme="1"] { border-color: var(--s1-solid-1); color: var(--s1-solid-1); }
+    .nav-btn[data-theme="1"].active { background: linear-gradient(135deg, var(--s1-solid-1), var(--s1-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="2"] { border-color: var(--s2-solid-1); color: var(--s2-solid-1); }
+    .nav-btn[data-theme="2"].active { background: linear-gradient(135deg, var(--s2-solid-1), var(--s2-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="3"] { border-color: var(--s3-solid-1); color: var(--s3-solid-1); }
+    .nav-btn[data-theme="3"].active { background: linear-gradient(135deg, var(--s3-solid-1), var(--s3-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="4"] { border-color: var(--s4-solid-1); color: var(--s4-solid-1); }
+    .nav-btn[data-theme="4"].active { background: linear-gradient(135deg, var(--s4-solid-1), var(--s4-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="5"] { border-color: var(--s5-solid-1); color: var(--s5-solid-1); }
+    .nav-btn[data-theme="5"].active { background: linear-gradient(135deg, var(--s5-solid-1), var(--s5-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="6"] { border-color: var(--s6-solid-1); color: var(--s6-solid-1); }
+    .nav-btn[data-theme="6"].active { background: linear-gradient(135deg, var(--s6-solid-1), var(--s6-solid-2)); color: #FFFFFF; }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .check-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .nav-btn.visited .check-badge {
+      display: inline;
+    }
+
+    .match-badge {
+      background: #FEF08A;
+      color: #854D0E;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .match-badge.visible {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.68rem;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .ctrl-btn.active-ctrl {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+
+    .ctrl-btn.recall-active {
+      background: #9A5628;
+      color: #FFFFFF;
+      border-color: #9A5628;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 0.38rem 2rem 0.38rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      width: 220px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #2B5B84;
+      box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    /* MAIN CONTAINER */
+    .main-container {
+      max-width: 1020px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    /* SECTION CARD */
+    .module-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .module-section.active-section,
+    body.show-all-mode .module-section {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SOLID SECTION HEADERS */
+    .section-header {
+      padding: 1.5rem 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .theme-1 .section-header { background: linear-gradient(135deg, var(--s1-solid-1), var(--s1-solid-2)); }
+    .theme-2 .section-header { background: linear-gradient(135deg, var(--s2-solid-1), var(--s2-solid-2)); }
+    .theme-3 .section-header { background: linear-gradient(135deg, var(--s3-solid-1), var(--s3-solid-2)); }
+    .theme-4 .section-header { background: linear-gradient(135deg, var(--s4-solid-1), var(--s4-solid-2)); }
+    .theme-5 .section-header { background: linear-gradient(135deg, var(--s5-solid-1), var(--s5-solid-2)); }
+    .theme-6 .section-header { background: linear-gradient(135deg, var(--s6-solid-1), var(--s6-solid-2)); }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.7rem;
+      color: var(--text-primary);
+    }
+
+    .theme-1 h3.sub-heading { color: var(--s1-solid-1); }
+    .theme-2 h3.sub-heading { color: var(--s2-solid-1); }
+    .theme-3 h3.sub-heading { color: var(--s3-solid-1); }
+    .theme-4 h3.sub-heading { color: var(--s4-solid-1); }
+    .theme-5 h3.sub-heading { color: var(--s5-solid-1); }
+    .theme-6 h3.sub-heading { color: var(--s6-solid-1); }
+
+    ul.clean-list, ol.clean-list {
+      max-width: 74ch;
+      padding-left: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0;
+      max-width: 74ch;
+      border-left: 4px solid;
+    }
+
+    .theme-1 .callout { background: var(--s1-soft); border-color: var(--s1-solid-1); }
+    .theme-2 .callout { background: var(--s2-soft); border-color: var(--s2-solid-1); }
+    .theme-3 .callout { background: var(--s3-soft); border-color: var(--s3-solid-1); }
+    .theme-4 .callout { background: var(--s4-soft); border-color: var(--s4-solid-1); }
+    .theme-5 .callout { background: var(--s5-soft); border-color: var(--s5-solid-1); }
+    .theme-6 .callout { background: var(--s6-soft); border-color: var(--s6-solid-1); }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ACTIVE RECALL TERMS */
+    .recall-term {
+      font-weight: 700;
+      border-bottom: 1.5px dashed rgba(30, 41, 59, 0.35);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term:not(.revealed) {
+      background-color: #CBD5E1;
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border-bottom: none;
+      box-shadow: inset 0 0 0 1px #94A3B8;
+    }
+
+    body.recall-mode .recall-term:not(.revealed):hover {
+      background-color: #94A3B8;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 1.5px solid #D97706;
+      cursor: pointer;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.2rem 0 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.78rem 0.95rem;
+    }
+
+    .theme-1 th { background: var(--s1-solid-1); }
+    .theme-2 th { background: var(--s2-solid-1); }
+    .theme-3 th { background: var(--s3-solid-1); }
+    .theme-4 th { background: var(--s4-solid-1); }
+    .theme-5 th { background: var(--s5-solid-1); }
+    .theme-6 th { background: var(--s6-solid-1); }
+
+    td {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* MIND MAP INTERACTIVE TREE */
+    .mindmap-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .theme-1 .action-btn { background: var(--s1-solid-1); }
+    .theme-2 .action-btn { background: var(--s2-solid-1); }
+    .theme-3 .action-btn { background: var(--s3-solid-1); }
+    .theme-4 .action-btn { background: var(--s4-solid-1); }
+    .theme-5 .action-btn { background: var(--s5-solid-1); }
+    .theme-6 .action-btn { background: var(--s6-solid-1); }
+
+    .outline-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .outline-btn:hover { background: #F1F5F9; }
+
+    .mm-root {
+      background: var(--s2-soft);
+      border: 1.5px solid var(--s2-border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .mm-root-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--s2-solid-2);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--s2-border);
+    }
+
+    .mm-branch {
+      background: #FFFFFF;
+      border: 1px solid var(--s2-border);
+      border-radius: 9px;
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+
+    .mm-branch-header {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: none;
+      padding: 0.72rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--s2-solid-1);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mm-branch-header:hover {
+      background: #F8FAFC;
+    }
+
+    .mm-branch-content {
+      padding: 0.25rem 1.1rem 0.85rem 2rem;
+      border-top: 1px dashed var(--s2-border);
+      font-size: 0.9rem;
+    }
+
+    .mm-branch.collapsed .mm-branch-content {
+      display: none;
+    }
+
+    .mm-branch-content ul {
+      list-style: disc;
+      margin-top: 0.4rem;
+    }
+
+    .mm-branch-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* PILLAR TABS (SECTION 3) */
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pillar-tab {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--s3-border);
+      background: var(--s3-soft);
+      color: var(--s3-solid-2);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-tab.active {
+      background: var(--s3-solid-1);
+      color: #FFFFFF;
+      border-color: var(--s3-solid-1);
+    }
+
+    .pillar-pane {
+      display: none;
+    }
+
+    .pillar-pane.active,
+    .pillars-all .pillar-pane {
+      display: block;
+    }
+
+    /* CASE STUDY STEPPER (SECTION 4) */
+    .case-card {
+      border: 1.5px solid var(--s4-border);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .case-head {
+      background: var(--s4-soft);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--s4-border);
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: var(--s4-solid-1);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .case-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: var(--s4-solid-2);
+    }
+
+    .case-body {
+      padding: 1.2rem 1.25rem;
+    }
+
+    .step-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+
+    .step-trigger {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: none;
+      padding: 0.72rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--s4-solid-1);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-trigger:hover {
+      background: var(--s4-soft);
+    }
+
+    .step-panel {
+      display: none;
+      padding: 0.9rem 1.1rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .step-item.open .step-panel {
+      display: block;
+    }
+
+    /* HIGH-YIELD GRID (SECTION 5) */
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .hy-stat {
+      background: var(--s5-soft);
+      border: 1px solid var(--s5-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .hy-num {
+      font-family: var(--font-sans);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--s5-solid-1);
+      margin-bottom: 0.25rem;
+    }
+
+    .hy-label {
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.48;
+    }
+
+    .pitfall-item {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.7rem;
+      max-width: 74ch;
+    }
+
+    /* 3D FLASHCARD (SECTION 6) */
+    .fc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .fc-front {
+      background: var(--s6-soft);
+      border: 2px solid var(--s6-border);
+      color: var(--text-primary);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--s6-solid-1), var(--s6-solid-2));
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-side-tag {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+      opacity: 0.82;
+    }
+
+    .fc-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      max-width: 54ch;
+    }
+
+    .fc-hint {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    /* QUIZ SECTION (SECTION 7) */
+    .quiz-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--s1-soft);
+      border: 1px solid var(--s1-border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.1rem;
+      background: #FFFFFF;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .q-num {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--s1-solid-1);
+    }
+
+    .q-level {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      max-width: 74ch;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.92rem;
+    }
+
+    .q-opt:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .q-opt.selected {
+      background: var(--s1-soft);
+      border-color: var(--s1-solid-1);
+    }
+
+    .q-opt.correct-opt {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .q-opt.wrong-opt {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #7F1D1D;
+    }
+
+    .q-explanation {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--s1-solid-1);
+      font-size: 0.88rem;
+    }
+
+    .q-explanation.visible {
+      display: block;
+    }
+
+    .quiz-result-box {
+      display: none;
+      background: var(--s1-soft);
+      border: 2px solid var(--s1-solid-1);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-top: 1.25rem;
+    }
+
+    .quiz-result-box.visible {
+      display: block;
+    }
+
+    /* SECTION FOOTER NAVIGATION */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.75rem;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    body.show-all-mode .section-footer {
+      display: none;
+    }
+
+    .nav-step-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+
+    .nav-step-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-step-btn.next-primary {
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .theme-1 .nav-step-btn.next-primary { background: var(--s1-solid-1); }
+    .theme-2 .nav-step-btn.next-primary { background: var(--s2-solid-1); }
+    .theme-3 .nav-step-btn.next-primary { background: var(--s3-solid-1); }
+    .theme-4 .nav-step-btn.next-primary { background: var(--s4-solid-1); }
+    .theme-5 .nav-step-btn.next-primary { background: var(--s5-solid-1); }
+    .theme-6 .nav-step-btn.next-primary { background: var(--s6-solid-1); }
+
+    mark.search-hl {
+      background-color: #FEF08A;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .section-header, .section-body, .section-footer { padding: 1.15rem; }
+      .search-input { width: 170px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hero-badge">KEDOKTERAN KELUARGA • FK UMS</span>
+        <span class="hero-badge">SINTESIS 7 BAGIAN TERINTEGRASI</span>
+        <span class="hero-badge">MODUL BELAJAR INTERAKTIF</span>
+      </div>
+      <h1>Telaah Kritis dan Evidence-Based Medicine (EBM) dalam Praktek Kedokteran Keluarga</h1>
+      <p class="hero-meta">Sumber Materi: <strong>Burhannudin Ichsan (FK UMS)</strong> — 36 Slide Kuliah</p>
+      <p class="hero-desc">Modul belajar interaktif satu file yang menyintesis seluruh materi slide perkuliahan ke dalam 7 bagian sistematis: mulai dari landasan epidemiologi klinik dan Triad EBM, 5 langkah EBM (5A), hirarki Level of Evidence dan Grade Rekomendasi, prinsip serta 10 pertanyaan Critical Appraisal (VIA &amp; IMRAD), pemilihan worksheet (CEBM, CASP, JBI), studi kasus terapan, hingga Flashcard 3D dan 20 soal latihan MCQ.</p>
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Progres Eksplorasi Modul</span>
+          <span id="progress-text">1 / 7 Bagian (14%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hero-spectrum"></div>
+
+  <!-- STICKY TOOLBAR -->
+  <nav class="toolbar" aria-label="Navigasi dan Pengaturan Belajar">
+    <div class="toolbar-inner">
+      <div class="nav-pills" id="nav-pills">
+        <button class="nav-btn active visited" data-target="sec-1" data-theme="1">01 Overview <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-1">0</span></button>
+        <button class="nav-btn" data-target="sec-2" data-theme="2">02 Mind Map <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-2">0</span></button>
+        <button class="nav-btn" data-target="sec-3" data-theme="3">03 Penjelasan <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-3">0</span></button>
+        <button class="nav-btn" data-target="sec-4" data-theme="4">04 Contoh Kasus <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-4">0</span></button>
+        <button class="nav-btn" data-target="sec-5" data-theme="5">05 High-Yield <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-5">0</span></button>
+        <button class="nav-btn" data-target="sec-6" data-theme="6">06 Flashcard <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-6">0</span></button>
+        <button class="nav-btn" data-target="sec-7" data-theme="1">07 Kuis 20 MCQ <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-7">0</span></button>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <button class="ctrl-btn active-ctrl" id="btn-mode-single" title="Tampilkan satu bagian per layar">Mode: Per Bagian</button>
+          <button class="ctrl-btn" id="btn-mode-all" title="Tampilkan seluruh 7 bagian sekaligus">Mode: Semua Bagian</button>
+          <button class="ctrl-btn" id="btn-recall" title="Samarkan istilah kunci untuk uji ingatan aktif">Uji Ingatan: Off</button>
+        </div>
+
+        <div class="control-group">
+          <button class="ctrl-btn" id="btn-font-sm" title="Ukuran Huruf Kecil">A-</button>
+          <button class="ctrl-btn active-ctrl" id="btn-font-md" title="Ukuran Huruf Normal">A</button>
+          <button class="ctrl-btn" id="btn-font-lg" title="Ukuran Huruf Besar">A+</button>
+          <button class="ctrl-btn" id="btn-font-family" title="Ubah jenis huruf Sans atau Serif">Font: Sans</button>
+          <div class="search-wrap">
+            <input type="text" class="search-input" id="search-input" placeholder="Cari kata kunci..." aria-label="Cari kata kunci" />
+            <button class="search-clear" id="search-clear" title="Hapus pencarian">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container" id="main-content">
+
+    <!-- ==================== BAGIAN 01: OVERVIEW AWAL ==================== -->
+    <section class="module-section theme-1 active-section" id="sec-1">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 01 dari 07 • Rangkuman Kuliah Terintegrasi</div>
+        <h2 class="section-title">🧭 Overview Awal Seluruh Materi PPT</h2>
+        <p class="section-subtitle">Ruang lingkup EBM, alur 5 langkah (5A), hierarki bukti ilmiah, dan peran telaah kritis di layanan primer</p>
+      </div>
+      <div class="section-body">
+        <div class="prose-block">
+          <p>Materi kuliah ini membahas fondasi konseptual dan keterampilan praktis penerapan <span class="recall-term">Evidence-Based Medicine (EBM)</span> serta <span class="recall-term">telaah kritis (critical appraisal)</span> dalam praktik kedokteran keluarga di fasilitas pelayanan primer. Pembahasan diawali dengan menelusuri akar historis EBM sebagai wujud modern dari <span class="recall-term">epidemiologi klinik</span>—yakni perpaduan antara konsep kuantitatif studi populasi dengan pengambilan keputusan klinis pada pasien individu—serta menjabarkan <span class="recall-term">Triad EBM</span> dan siklus lima langkah sistematis yang disingkat <span class="recall-term">5A (Asking, Acquiring, Appraising, Applying, Assessing)</span>.</p>
+
+          <p>Selanjutnya, materi menguraikan bagaimana bukti ilmiah dinilai bobotnya melalui evolusi klasifikasi <span class="recall-term">Level of Evidence (LOE)</span> (Canadian Task Force, Sackett, dan CEBM Oxford) serta diterjemahkan menjadi derajat kekuatan rekomendasi klinis (<span class="recall-term">Grade A–D</span>). Bagian inti perkuliahan memfokuskan perhatian pada langkah ketiga EBM, yaitu <span class="recall-term">critical appraisal</span> menggunakan kerangka bagian jurnal (<span class="recall-term">IMRAD</span>), <span class="recall-term">10 pertanyaan kritis</span>, prinsip <span class="recall-term">VIA (Validity, Importance, Applicability)</span>, hingga pemilihan instrumen telaah yang tepat (<span class="recall-term">CEBM, CASP, JBI</span>) sesuai desain penelitian studi kasus kedokteran keluarga.</p>
+
+          <div class="callout">
+            <div class="callout-title">Catatan Integrasi Sumber Pembelajaran</div>
+            <p style="margin-bottom:0;">Seluruh 7 bagian modul ini disusun lengkap berdasarkan 36 slide presentasi PDF dosen sebagai kerangka utama. Apabila rekaman audio atau transkrip penjelasan lisan kuliah tersedia di kemudian hari, penekanan verbal dosen dapat langsung diintegrasikan dengan penanda <code>[Catatan Dosen]</code>.</p>
+          </div>
+
+          <h3 class="sub-heading">Tiga Fokus Utama &amp; Tujuan Pembelajaran</h3>
+          <ol class="clean-list">
+            <li><strong>Integrasi Triad EBM &amp; Siklus 5A di Layanan Primer:</strong> Memahami bahwa praktik kedokteran keluarga yang efektif, efisien, dan bermoral menuntut perpaduan antara <em>best research evidence</em>, <em>clinical expertise</em> (ilmu &amp; seni dokter), dan <em>patient values</em> melalui 5 langkah EBM.</li>
+            <li><strong>Pemetaan Level of Evidence (LOE) &amp; Grade Rekomendasi:</strong> Mampu membedakan tingkat kekuatan bukti antara studi terapi (seperti <em>Systematic Review of RCT</em> pada Level 1A) dengan studi prognostik, serta memahami implikasi klinis dari Grade A hingga Grade D.</li>
+            <li><strong>Keterampilan Telaah Kritis Berbasis Desain Penelitian:</strong> Menguasai 10 pertanyaan kritis evaluasi jurnal (IMRAD) dan terampil memilih lembar kerja (*worksheet*) yang sesuai desain artikel—seperti <strong>JBI Checklist</strong> untuk studi kualitatif dan <strong>CASP Checklist</strong> untuk <em>Randomized Controlled Trial (RCT)</em>.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" disabled>← Bagian Sebelumnya</button>
+        <button class="nav-step-btn next-primary" data-go="sec-2">Lanjut ke Bagian 02: Mind Map →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 02: MIND MAP MATERI ==================== -->
+    <section class="module-section theme-2" id="sec-2">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 02 dari 07 • Peta Konsep Hierarkis</div>
+        <h2 class="section-title">🗺️ Mind Map Materi PPT</h2>
+        <p class="section-subtitle">Pohon konsep bertingkat dari fondasi epidemiologi klinik &amp; EBM menuju praktik telaah kritis jurnal</p>
+      </div>
+      <div class="section-body">
+        <div class="mindmap-toolbar">
+          <button class="action-btn" id="mm-expand-all">Buka Semua Cabang</button>
+          <button class="outline-btn" id="mm-collapse-all">Tutup Semua Cabang</button>
+          <button class="outline-btn" id="mm-copy-mermaid">Salin Sintaks Mermaid Mindmap</button>
+        </div>
+
+        <div class="mm-root" id="mindmap-tree">
+          <div class="mm-root-title">TELAAH KRITIS DAN EBM DALAM PRAKTEK KEDOKTERAN KELUARGA</div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>1. Fondasi Konseptual: Epidemiologi Klinik &amp; Triad EBM</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Epidemiologi Klinik:</strong> Penerapan prinsip epidemiologi populasi untuk pelayanan klinis individu (<em>marriage between quantitative population concepts &amp; individual clinical decision making</em> — John R. Paul).</li>
+                <li><strong>Definisi EBM (Sackett et al., 2000):</strong> Integrasi bukti riset terbaik (<em>best research evidence</em>), keterampilan klinis (<em>clinical expertise</em>), dan nilai-nilai pasien (<em>patient values</em>) → <strong>Triad EBM</strong>.</li>
+                <li><strong>Tujuan &amp; Posisi Klinis (Soeroso, 2014):</strong> Artikel riset terapan disaring lewat Telaah Kritis EBM (Sahih–Manfaat–Aplikabel) → Pedoman Praktek Klinis / <em>Clinical Pathway</em> + Dokter (Ilmu &amp; Seni) → Pasien sehat secara efektif, efisien, dan bermoral.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>2. Lima Langkah EBM ("5A")</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Langkah 1 — Asking:</strong> Merumuskan pertanyaan klinis terstruktur format <strong>PICO</strong> (<em>Patient, Intervention, Comparison, Outcome</em>).</li>
+                <li><strong>Langkah 2 — Acquiring:</strong> Menelusuri bukti ilmiah terbaik yang menjawab PICO (misal melalui <em>PubMed Clinical Queries</em>).</li>
+                <li><strong>Langkah 3 — Appraising:</strong> Menilai secara kritis apakah bukti sahih (<em>valid</em>), penting (<em>importance</em>), dan dapat diterapkan (<em>applicability</em>) [<strong>VIA</strong>].</li>
+                <li><strong>Langkah 4 — Applying:</strong> Menerapkan bukti tervalidasi dengan memadukan keterampilan klinis dokter serta biologi, nilai, dan harapan unik pasien.</li>
+                <li><strong>Langkah 5 — Assessing:</strong> Mengevaluasi serta memperbaiki efektivitas dan efisiensi pelaksanaan keempat langkah sebelumnya.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>3. Hirarki Level of Evidence (LOE) &amp; Grade Rekomendasi</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Evolusi 3 Klasifikasi LOE Terapi:</strong> Canadian Task Force (1979: Level 1, 11.1, 11.2, III), Sackett (1989: Level 1–V), dan CEBM Oxford (1A, 1B, 1C, 2A, 2B, 2C, 3A, 3B, 4, 5).</li>
+                <li><strong>Alasan Perbedaan LOE:</strong> Perkembangan metode penelitian serta perkembangan pemahaman metodologi dan prinsip epidemiologi.</li>
+                <li><strong>LOE Non-Terapi (Prognostic Studies — ASPS):</strong> Level 1 (<em>High quality prospective cohort</em> / SR-nya) hingga Level V (<em>Expert opinion / case report / bench research</em>).</li>
+                <li><strong>Grade Practice Recommendations (ASPS):</strong> Grade A (<em>Strong recommendation</em>), Grade B (<em>Recommendation</em>), Grade C (<em>Option</em> — temuan inkonsisten), Grade D (<em>Option</em> — bukti Level V).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>4. Prinsip &amp; 10 Pertanyaan Critical Appraisal</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Definisi &amp; Posisi:</strong> Proses sistematik mengidentifikasi kekuatan dan kelemahan artikel penelitian (Langkah ke-3 EBM).</li>
+                <li><strong>Prinsip Telaah Struktur Jurnal (IMRAD):</strong> Mencermati <em>Introduction</em>, <em>Method</em>, <em>Result</em>, dan <em>Discussion/Conclusion</em> agar hanya jurnal berkualitas yang menjadi dasar keputusan klinis/komunitas.</li>
+                <li><strong>10 Pertanyaan Kritis (Ichsan, 2020):</strong> Relevansi pertanyaan, kebaruan, tipe pertanyaan, kesesuaian desain, pengendalian bias, kesesuaian protokol, pengujian hipotesis, ketepatan uji statistik, dukungan data terhadap kesimpulan, dan konflik kepentingan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>5. Instrumen / Worksheet Telaah Kritis</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Prinsip Pemilihan:</strong> Worksheet wajib disesuaikan dengan <strong>desain penelitian</strong> artikel yang ditelaah.</li>
+                <li><strong>CEBM Oxford:</strong> Systematic Reviews, Diagnostics, Prognosis, RCT, Qualitative Studies, IPD Review.</li>
+                <li><strong>CASP UK:</strong> 8 <em>checklists</em> (Systematic Reviews, RCT, Cohort, Case-Control, Economic Evaluations, Diagnostic Studies, Qualitative Studies, Clinical Prediction Rule).</li>
+                <li><strong>JBI (Joanna Briggs Institute):</strong> Cohort, Diagnostic Test Accuracy, Economic Evaluations, Prevalence, Qualitative Research, Quasi-Experimental, RCT, dll.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>6. Aplikasi Nyata di Kedokteran Keluarga</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Contoh 1 — Jurnal Kualitatif (Ashman et al., 2016):</strong> <em>Exploring Self-Efficacy in Australian GPs Managing Patient Obesity</em> → Desain kualitatif → Ditelaah menggunakan <strong>JBI Critical Appraisal Checklist for Qualitative Research</strong>.</li>
+                <li><strong>Contoh 2 — Jurnal RCT (Crawford, 2009):</strong> <em>Effectiveness of Cinnamon for Lowering HbA1C in Patients with Type 2 Diabetes</em> → Desain RCT → Ditelaah menggunakan <strong>CASP Randomised Controlled Trials Checklist</strong> (Section A validitas hingga <em>Appraisal Summary</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-1">← Bagian 01: Overview</button>
+        <button class="nav-step-btn next-primary" data-go="sec-3">Lanjut ke Bagian 03: Penjelasan →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 03: PENJELASAN KOMPREHENSIF ==================== -->
+    <section class="module-section theme-3" id="sec-3">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 03 dari 07 • Uraian Sistematis &amp; Tabel Perbandingan</div>
+        <h2 class="section-title">📚 Penjelasan PPT Komprehensif</h2>
+        <p class="section-subtitle">Uraian terstruktur per sub-topik kuliah beserta matriks klasifikasi agar tidak tertukar saat ujian</p>
+      </div>
+      <div class="section-body">
+        <div class="pillar-tabs" id="pillar-tabs">
+          <button class="pillar-tab active" data-pillar="p-1">3.1 Konsep Dasar &amp; 5A EBM</button>
+          <button class="pillar-tab" data-pillar="p-2">3.2 Level of Evidence (3 Sistem)</button>
+          <button class="pillar-tab" data-pillar="p-3">3.3 Grade Rekomendasi &amp; LOE Prognostik</button>
+          <button class="pillar-tab" data-pillar="p-4">3.4 Prinsip &amp; 10 Pertanyaan Telaah Kritis</button>
+          <button class="pillar-tab" data-pillar="p-5">3.5 Worksheet &amp; Praktik Kedokteran Keluarga</button>
+          <button class="outline-btn" id="btn-show-all-pillars" style="margin-left:auto;">Tampilkan Semua Sub-Topik</button>
+        </div>
+
+        <div id="pillars-container">
+          <!-- PILAR 3.1 -->
+          <div class="pillar-pane active" id="p-1">
+            <h3 class="sub-heading">A. Hubungan Epidemiologi, Epidemiologi Klinik, dan EBM</h3>
+            <div class="prose-block">
+              <p><span class="recall-term">Evidence-Based Medicine (EBM)</span> sesungguhnya merupakan istilah modern bagi penerapan <span class="recall-term">epidemiologi klinik</span> dalam pelayanan pasien (Fletcher &amp; Fletcher, 2005). Sementara itu, epidemiologi klinik sendiri merupakan penerapan prinsip-prinsip epidemiologi populasi ke dalam pengambilan keputusan medis untuk pasien secara individual.</p>
+              <p>John R. Paul mendefinisikan epidemiologi klinik sebagai <em>"a marriage between quantitative concepts used by epidemiologists to study disease in populations and decision making in the individual case which is the daily fare of clinical medicine"</em>—yakni perkawinan antara konsep kuantitatif studi penyakit pada populasi dengan pengambilan keputusan klinis kasus per kasus dalam praktik kedokteran sehari-hari.</p>
+            </div>
+
+            <h3 class="sub-heading">B. Definisi, Triad EBM, dan Tujuan EBM</h3>
+            <div class="prose-block">
+              <p>Sackett et al. (2000) mendefinisikan EBM sebagai <span class="recall-term">"the integration of best research evidence with clinical expertise and patient values"</span>. Ketiga pilar tersebut membentuk <span class="recall-term">Triad EBM</span> yang bertujuan membantu klinisi memberikan pelayanan medis terbaik guna mencapai kondisi klinis pasien yang optimal:</p>
+              <ul class="clean-list">
+                <li><strong>Bukti Klinis Terbaik yang Tersedia (Best Research Evidence):</strong> Temuan riset klinis yang sahih dan mutakhir mengenai akurasi uji diagnostik, kekuatan penanda prognostik, serta efikasi dan keamanan terapi/pencegahan.</li>
+                <li><strong>Keterampilan Klinis (Clinical Expertise):</strong> Kemampuan klinis dan pertimbangan yang diperoleh dokter melalui pendidikan, pengetahuan, logika, pengalaman praktik, serta intuisi medis.</li>
+                <li><strong>Nilai-Nilai dan Ekspektasi Pasien (Patient Values):</strong> Preferensi unik, kekhawatiran, latar budaya, dan harapan yang dibawa setiap pasien ke dalam konsultasi klinis.</li>
+              </ul>
+            </div>
+
+            <h3 class="sub-heading">C. Lima Langkah Evidence-Based Medicine ("5A")</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:18%;">Tahap</th>
+                    <th style="width:20%;">Istilah "5A"</th>
+                    <th style="width:62%;">Aktivitas &amp; Instrumen Kunci</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Langkah 1</strong></td>
+                    <td><span class="recall-term">Asking</span></td>
+                    <td>Merumuskan pertanyaan klinis yang terfokus tentang masalah pasien dengan 4 komponen <strong>PICO</strong>: <em>Patient</em> (pasien/populasi), <em>Intervention</em> (intervensi/paparan), <em>Comparison</em> (pembanding), dan <em>Outcome</em> (luaran klinis).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Langkah 2</strong></td>
+                    <td><span class="recall-term">Acquiring</span></td>
+                    <td>Menelusuri bukti-bukti ilmiah terbaik yang paling efisien untuk menjawab pertanyaan PICO, misalnya menggunakan database <strong>PubMed Clinical Queries</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Langkah 3</strong></td>
+                    <td><span class="recall-term">Appraising</span></td>
+                    <td>Melakukan penilaian kritis (<em>critical appraisal</em>) untuk memastikan apakah bukti tersebut sahih (<strong>valid</strong>), bermakna secara klinis (<strong>importance</strong>), dan dapat diterapkan di tempat praktik (<strong>applicability</strong>) [<strong>VIA</strong>].</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Langkah 4</strong></td>
+                    <td><span class="recall-term">Applying</span></td>
+                    <td>Menerapkan bukti hasil telaah kritis kepada pasien dengan mengintegrasikan keterampilan klinis dokter serta situasi biologi unik, nilai-nilai, dan harapan pasien.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Langkah 5</strong></td>
+                    <td><span class="recall-term">Assessing</span></td>
+                    <td>Melakukan evaluasi dan audit diri untuk memperbaiki efektivitas serta efisiensi dokter dalam menjalankan keempat langkah sebelumnya.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.2 -->
+          <div class="pillar-pane" id="p-2">
+            <h3 class="sub-heading">Perbandingan Tiga Sistem Klasifikasi Level of Evidence (LOE) Terapi</h3>
+            <div class="prose-block">
+              <p>Dalam perkembangannya, hierarki kekuatan bukti ilmiah mengalami penyempurnaan dari waktu ke waktu akibat <strong>perkembangan metode penelitian</strong> serta <strong>perkembangan pemahaman metodologi dan prinsip epidemiologi</strong>. Berikut perbandingan tiga sistem LOE utama yang disajikan dalam kuliah:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:28%;">Canadian Task Force (1979)</th>
+                    <th style="width:32%;">Sackett (1989 — Chest)</th>
+                    <th style="width:40%;">CEBM Oxford (Therapeutic Studies)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Level 1:</strong> Minimal 1 RCT dengan randomisasi yang tepat (<em>proper randomization</em>).</td>
+                    <td><strong>Level 1:</strong> RCT berskala besar dengan hasil yang tegas/jelas (<em>clear cut results</em>).</td>
+                    <td><strong>1A:</strong> <em>Systematic review</em> (dengan homogenitas) dari berbagai RCT.<br/><strong>1B:</strong> RCT individual (dengan interval kepercayaan/CI sempit).<br/><strong>1C:</strong> Studi <em>All or none</em>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level II-1 (11.1):</strong> Studi kohort atau kasus-kontrol yang dirancang dengan baik.</td>
+                    <td><strong>Level II:</strong> RCT berskala kecil dengan hasil yang belum tegas (<em>unclear results</em>).</td>
+                    <td><strong>2A:</strong> <em>Systematic review</em> (dengan homogenitas) dari studi kohort.<br/><strong>2B:</strong> Studi kohort individual (termasuk RCT kualitas rendah, misal <em>follow-up</em> &lt;80%).<br/><strong>2C:</strong> <em>"Outcomes" research</em>; studi ekologis.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level II-2 (11.2):</strong> Perbandingan deret waktu (<em>time series</em>) atau hasil dramatis dari studi tanpa kontrol.</td>
+                    <td><strong>Level III:</strong> Studi kohort dan kasus-kontrol (<em>case-control studies</em>).</td>
+                    <td><strong>3A:</strong> <em>Systematic review</em> (dengan homogenitas) dari studi kasus-kontrol.<br/><strong>3B:</strong> Studi kasus-kontrol individual.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level III:</strong> Pendapat pakar (<em>expert opinions</em>).</td>
+                    <td><strong>Level IV:</strong> Studi kohort historis atau kasus-kontrol.<br/><strong>Level V:</strong> <em>Case series</em>, studi tanpa kelompok kontrol.</td>
+                    <td><strong>Level 4:</strong> <em>Case series</em> (serta studi kohort dan kasus-kontrol berkualitas buruk).<br/><strong>Level 5:</strong> Pendapat pakar tanpa telaah kritis eksplisit atau berbasis riset fisiologi/laboratorium (<em>bench research / first principles</em>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.3 -->
+          <div class="pillar-pane" id="p-3">
+            <h3 class="sub-heading">A. Contoh Pemakaian LOE: Grade Practice Recommendations (ASPS)</h3>
+            <div class="prose-block">
+              <p>Level of Evidence dari masing-masing studi selanjutnya disintesis menjadi derajat rekomendasi praktik klinis (<span class="recall-term">Grade Practice Recommendations</span>) yang memandu seberapa kuat seorang klinisi harus mengikuti suatu anjuran medis:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:12%;">Grade</th>
+                    <th style="width:22%;">Deskriptor</th>
+                    <th style="width:30%;">Bukti yang Memenuhi Syarat</th>
+                    <th style="width:36%;">Implikasi bagi Praktik Klinis</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Grade A</strong></td>
+                    <td><span class="recall-term">Strong recommendation</span></td>
+                    <td>Bukti Level I atau temuan konsisten dari berbagai studi Level II, III, atau IV.</td>
+                    <td>Klinisi <strong>harus mengikuti</strong> rekomendasi kuat ini kecuali terdapat alasan alternatif yang jelas dan sangat meyakinkan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Grade B</strong></td>
+                    <td><span class="recall-term">Recommendation</span></td>
+                    <td>Bukti Level II, III, atau IV dengan temuan yang secara umum konsisten.</td>
+                    <td>Umumnya klinisi mengikuti rekomendasi, namun tetap waspada terhadap informasi baru dan <strong>peka terhadap preferensi pasien</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Grade C</strong></td>
+                    <td><span class="recall-term">Option</span> (Inkonsisten)</td>
+                    <td>Bukti Level II, III, atau IV, tetapi temuannya <strong>tidak konsisten</strong>.</td>
+                    <td>Klinisi bersikap fleksibel dalam pengambilan keputusan; <strong>preferensi pasien memiliki peran pengaruh yang substansial</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Grade D</strong></td>
+                    <td><span class="recall-term">Option</span> (Bukti Lemah)</td>
+                    <td>Bukti Level V (sedikit atau tanpa bukti empiris sistematis).</td>
+                    <td>Klinisi mempertimbangkan semua opsi, waspada bukti terbaru terkait keseimbangan manfaat vs bahaya; preferensi pasien berperan substansial.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-heading">B. Contoh Level of Evidence di Luar Terapi: Studi Prognostik</h3>
+            <div class="prose-block">
+              <p>Desain terbaik penelitian bergantung pada jenis pertanyaan klinisnya. Jika pada studi terapi RCT menduduki puncak bukti, maka pada <strong>studi prognostik (Prognostic Studies)</strong> desain kohort prospektif berkualitas tinggi menduduki peringkat tertinggi karena faktor pajanan/prognostik tidak selalu dapat diacak secara etis:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:18%;">Level</th>
+                    <th style="width:82%;">Jenis Bukti pada Studi Prognostik (ASPS)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Level 1</strong></td>
+                    <td>Studi <span class="recall-term">kohort prospektif berkualitas tinggi</span> dengan kekuatan statistik (<em>power</em>) memadai, atau <em>systematic review</em> dari studi-studi tersebut.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level II</strong></td>
+                    <td>Studi kohort prospektif kualitas lebih rendah, studi kohort retrospektif, kelompok kontrol tanpa perlakuan dari suatu RCT, atau <em>systematic review</em> dari studi-studi tersebut.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level III</strong></td>
+                    <td>Studi kasus-kontrol (<em>case-control study</em>) atau <em>systematic review</em> dari studi kasus-kontrol.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level IV</strong></td>
+                    <td>Serial kasus (<em>case series</em>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level V</strong></td>
+                    <td>Pendapat pakar; laporan kasus (<em>case report</em>) atau contoh klinis; atau bukti berbasis fisiologi, riset laboratorium (<em>bench research</em>), atau <em>"first principles"</em>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.4 -->
+          <div class="pillar-pane" id="p-4">
+            <h3 class="sub-heading">A. Posisi dan Prinsip Critical Appraisal</h3>
+            <div class="prose-block">
+              <p>Mengacu pada kerangka Soeroso (2014), berbagai artikel riset terapan dari jurnal kedokteran (uji saring, faktor risiko, uji diagnostik, faktor prognostik, maupun uji klinis terapi) <strong>tidak boleh langsung diterapkan begitu saja</strong> pada pasien atau kebijakan kesehatan komunitas. Artikel tersebut wajib disaring melalui <span class="recall-term">Telaah Kritis EBM</span> untuk menguji aspek <span class="recall-term">Sahih – Manfaat – Aplikabel (VIA)</span> sebelum dirumuskan menjadi <em>Pedoman Praktek Klinis</em> maupun <em>Clinical Pathway</em>.</p>
+              <p>Secara prinsip (Ichsan, 2020), telaah kritis dilakukan dengan mencermati empat struktur utama artikel jurnal (<span class="recall-term">IMRAD</span>): <strong>Pendahuluan (Introduction)</strong>, <strong>Metode (Method)</strong>, <strong>Hasil (Result)</strong>, serta <strong>Pembahasan dan Kesimpulan (Discussion &amp; Conclusion)</strong>.</p>
+            </div>
+
+            <h3 class="sub-heading">B. Sepuluh Pertanyaan Penting dalam Menelaah Secara Kritis (Ichsan, 2020)</h3>
+            <ol class="clean-list">
+              <li><strong>Relevansi:</strong> Apakah pertanyaan penelitian relevan dengan masalah klinis atau kesehatan masyarakat?</li>
+              <li><strong>Kebaruan (Novelty):</strong> Apakah penelitian memberikan tambahan pengetahuan atau temuan sesuatu yang baru?</li>
+              <li><strong>Tipe Pertanyaan:</strong> Apa tipe pertanyaan penelitian yang sedang ditanyakan (terapi, diagnosis, prognosis, etiologi, atau eksplorasi kualitatif)?</li>
+              <li><strong>Kesesuaian Desain:</strong> Apakah desain penelitian yang dipilih sesuai dengan pertanyaan penelitian tersebut?</li>
+              <li><strong>Pengendalian Bias:</strong> Apakah metode penelitian sudah mencermati dan mengendalikan sumber-sumber <span class="recall-term">bias</span> yang sangat potensial?</li>
+              <li><strong>Kepatuhan Protokol:</strong> Apakah pelaksanaan penelitian sudah sesuai dengan protokol asli yang direncanakan?</li>
+              <li><strong>Pengujian Hipotesis:</strong> Apakah penelitian benar-benar menguji hipotesis yang dinyatakan di awal?</li>
+              <li><strong>Ketepatan Statistik:</strong> Apakah pemilihan dan perhitungan uji statistik dilakukan dengan benar?</li>
+              <li><strong>Dukungan Data:</strong> Apakah data hasil penelitian benar-benar mendukung atau mengonfirmasi kesimpulan penulis?</li>
+              <li><strong>Konflik Kepentingan:</strong> Apakah terdapat <span class="recall-term">konflik kepentingan</span> (<em>conflict of interest</em>) yang berpotensi memengaruhi objektivitas penelitian?</li>
+            </ol>
+          </div>
+
+          <!-- PILAR 3.5 -->
+          <div class="pillar-pane" id="p-5">
+            <h3 class="sub-heading">A. Instrumen / Worksheet Telaah Kritis Berdasarkan Desain Studi</h3>
+            <div class="prose-block">
+              <p>Karena setiap desain penelitian memiliki potensi bias yang berbeda, pemilihan lembar kerja (<span class="recall-term">worksheet</span>) telaah kritis harus disesuaikan dengan desain artikel yang dibaca:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:28%;">Lembaga Penyedia</th>
+                    <th style="width:72%;">Jenis Worksheet Telaah Kritis yang Tersedia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>CEBM Oxford</strong><br/><code>cebm.ox.ac.uk</code></td>
+                    <td>Systematic Reviews, Diagnostics, Prognosis, Randomised Controlled Trials (RCT), Qualitative Studies, dan Individual Patient Data (IPD) Review.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CASP UK</strong><br/><code>casp-uk.net</code></td>
+                    <td>8 <em>checklists</em>: Systematic Reviews, Randomised Controlled Trials (RCT), Cohort Studies, Case-Control Studies, Economic Evaluations, Diagnostic Studies, Qualitative Studies, dan Clinical Prediction Rule.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>JBI (Joanna Briggs Institute)</strong><br/><code>jbi.global</code></td>
+                    <td>Cohort Studies, Diagnostic Test Accuracy Studies, Economic Evaluations, Prevalence Studies, <span class="recall-term">Qualitative Research</span>, Quasi-Experimental Studies, Randomized Controlled Trials, dll.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-heading">B. Contoh Aplikasi Telaah Kritis pada Jurnal Kedokteran Keluarga</h3>
+            <ul class="clean-list">
+              <li><strong>Contoh Jurnal 1 (Desain Kualitatif → JBI Checklist):</strong> Artikel <em>"Exploring Self-Efficacy in Australian General Practitioners Managing Patient Obesity: A Qualitative Survey Study"</em> (Ashman et al., <em>Int J Family Medicine</em>, 2016) menggunakan wawancara semiterstruktur pada 12 dokter umum (GP). Karena berdesain <strong>kualitatif</strong>, maka dipilih <strong>JBI Critical Appraisal Checklist for Qualitative Research</strong> (Lockwood et al., 2015) yang menilai kesesuaian (<em>congruity</em>) antara perspektif filosofis, metodologi, pertanyaan penelitian, pengumpulan data, dan analisis data.</li>
+              <li><strong>Contoh Jurnal 2 (Desain RCT → CASP RCT Checklist):</strong> Artikel <em>"Effectiveness of Cinnamon for Lowering Hemoglobin A1C in Patients with Type 2 Diabetes: A Randomized, Controlled Trial"</em> (Crawford, <em>J Am Board Fam Med</em>, 2009) mengacak 109 pasien DM tipe 2 menjadi kelompok kapsul kayu manis 1 g/hari + <em>usual care</em> vs <em>usual care</em> saja selama 90 hari. Karena berdesain <strong>RCT</strong>, maka digunakan <strong>CASP Randomised Controlled Trials Checklist</strong> yang memeriksa validitas desain (Section A: pertanyaan terfokus PICO, randomisasi, penyembunyian alokasi) hingga ringkasan keputusan penerapan klinis (<em>Appraisal Summary</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-2">← Bagian 02: Mind Map</button>
+        <button class="nav-step-btn next-primary" data-go="sec-4">Lanjut ke Bagian 04: Contoh Kasus →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 04: CONTOH KASUS & PENYELESAIAN ==================== -->
+    <section class="module-section theme-4" id="sec-4">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 04 dari 07 • Penalaran Klinis Berbasis Bukti</div>
+        <h2 class="section-title">🩺 Contoh Kasus dan Penyelesaiannya</h2>
+        <p class="section-subtitle">Penerapan langkah EBM (5A), penentuan LOE/Grade, dan pemilihan worksheet telaah kritis di praktik dokter keluarga</p>
+      </div>
+      <div class="section-body">
+        <div style="margin-bottom:1rem;">
+          <button class="action-btn" id="btn-toggle-all-steps">Buka / Tutup Semua Langkah Pembahasan</button>
+        </div>
+
+        <!-- KASUS 1 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-tag">KASUS 01 • TELAAH KRITIS JURNAL TERAPI (RCT) DI LAYANAN PRIMER</span>
+            <div class="case-title">Evaluasi Bukti Suplementasi Kayu Manis sebagai Terapi Adjuvan Diabetes Melitus Tipe 2</div>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Tn. B, usia 54 tahun, penyandang DM tipe 2 dengan kadar HbA1c 7,9% meski sudah mendapat terapi standar dari dokter keluarga di klinik pratama, menanyakan apakah mengonsumsi kapsul kayu manis setiap hari terbukti membantu menurunkan gula darahnya. Dokter keluarga menelusuri literatur dan menemukan artikel uji acak terkontrol oleh Paul Crawford (2009) pada 109 pasien DM tipe 2 (HbA1c &gt;7,0%) yang membandingkan penambahan kapsul kayu manis 1 g/hari selama 90 hari + <em>usual care</em> versus <em>usual care</em> saja, dengan hasil penurunan HbA1c 0,83% (95% CI 0,46–1,20) dibandingkan 0,37% (95% CI 0,15–0,59).</p>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 1: Identifikasi Data Kunci &amp; Perumusan PICO (Asking &amp; Acquiring)</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ul class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Formulasi PICO:</strong> <em>Patient</em> = Pasien DM tipe 2 dengan HbA1c &gt;7,0%; <em>Intervention</em> = Kapsul kayu manis 1 g/hari selama 90 hari + <em>usual care</em>; <em>Comparison</em> = <em>Usual care</em> saja; <em>Outcome</em> = Perubahan kadar HbA1c.</li>
+                  <li><strong>Identifikasi Desain &amp; Level of Evidence:</strong> Artikel merupakan studi <strong>Randomized Controlled Trial (RCT) individual</strong> (CEBM Level <strong>1B</strong>).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 2: Pemilihan Worksheet &amp; Analisis Telaah Kritis (Appraising)</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ol class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Pemilihan Instrumen:</strong> Karena desain artikel adalah RCT, dokter keluarga menggunakan <span class="recall-term">CASP Randomised Controlled Trials Checklist</span> (atau lembar telaah RCT dari CEBM/JBI).</li>
+                  <li><strong>Evaluasi Validitas (Validity):</strong> Memeriksa kejelasan pertanyaan PICO (Section A No. 1), metode randomisasi 109 pasien di 3 klinik layanan primer (No. 2), kerahasiaan alokasi (<em>allocation concealment</em>), <em>blinding</em>, serta analisis <em>intention-to-treat</em> yang digunakan penulis.</li>
+                  <li><strong>Evaluasi Kepentingan &amp; Penerapan (Importance &amp; Applicability):</strong> Selisih penurunan HbA1c sebesar 0,83% vs 0,37% bermakna secara statistik (95% CI tidak melewati nol), dan populasi studi berasal dari klinik layanan primer sehingga relevan dengan pasien Tn. B, namun tetap dicermati apakah hasil penelitian lain di dunia konsisten atau masih bertentangan.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 3: Integrasi Triad EBM &amp; Kesimpulan Praktis (Applying &amp; Assessing)</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <p style="margin-bottom:0;"><strong>Kesimpulan Praktis:</strong> Mengingat hasil berbagai uji klinis kayu manis sebelumnya masih bervariasi (masuk kategori <strong>Grade C — Option</strong> apabila bukti tingkat II–IV/RCT kecil menunjukkan hasil yang belum sepenuhnya konsisten), dokter keluarga mendiskusikan temuan ini secara terbuka bersama Tn. B (memadukan bukti riset, keahlian klinis, dan <em>patient values</em>). Kapsul kayu manis 1 g/hari dapat dipertimbangkan hanya sebagai <strong>adjuvan (tambahan)</strong> tanpa menghentikan obat antidiabetik standar, disertai pemantauan HbA1c ulang dalam 3 bulan (langkah <em>Assessing</em>).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-tag">KASUS 02 • TELAAH KRITIS STUDI KUALITATIF &amp; PENGEMBANGAN LAYANAN KLINIK</span>
+            <div class="case-title">Merancang Program Konseling Obesitas di Klinik Layanan Primer Berbasis Bukti Kualitatif</div>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Sebuah tim dokter keluarga di Puskesmas/Klinik Pratama mendapati banyak pasien obesitas gagal mempertahankan penurunan berat badan, sementara para dokter merasa kurang percaya diri dalam memberikan konseling gaya hidup. Saat menelusuri literatur kedokteran keluarga, tim menemukan studi kualitatif oleh Freya Ashman et al. (2016) berjudul <em>"Exploring Self-Efficacy in Australian General Practitioners Managing Patient Obesity: A Qualitative Survey Study"</em> yang mewawancarai 12 dokter umum secara semiterstruktur dan menghasilkan 5 tema utama hambatan serta pendorong efikasi diri dokter.</p>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 1: Identifikasi Data Kunci &amp; Tipe Pertanyaan Penelitian</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ul class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Tipe Pertanyaan Penelitian:</strong> Eksplorasi persepsi, pengalaman, hambatan perilaku, dan efikasi diri dokter umum dalam konseling obesitas — bukan pertanyaan efikasi obat kuantitatif.</li>
+                  <li><strong>Kesesuaian Desain:</strong> Desain <strong>studi survei kualitatif</strong> dengan wawancara semiterstruktur dan analisis interpretatif berbasis <em>social cognitive theory</em> sudah sesuai dengan pertanyaan penelitian.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 2: Pemilihan Worksheet JBI &amp; Kriteria Telaah Kritis</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ol class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Pemilihan Instrumen:</strong> Tim menggunakan <span class="recall-term">JBI Critical Appraisal Checklist for Qualitative Research</span> (Lockwood et al., 2015) yang dirancang khusus mengevaluasi ketelitian studi kualitatif.</li>
+                  <li><strong>Penilaian Kongruensi (Congruity):</strong> Memeriksa 4 butir awal JBI: (1) kesesuaian perspektif filosofis dengan metodologi penelitian, (2) kesesuaian metodologi dengan tujuan penelitian, (3) kesesuaian metodologi dengan teknik wawancara semiterstruktur, serta (4) kesesuaian metodologi dengan representasi 5 tema hasil analisis data.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 3: Aplikasi dalam Pelayanan Pasien &amp; Kesimpulan Praktis</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <p style="margin-bottom:0;"><strong>Kesimpulan Praktis:</strong> Berdasarkan hasil telaah jurnal kualitatif yang sahih dan relevan tersebut, tim dokter keluarga menyusun alur konseling obesitas yang lebih terstruktur di klinik dan menggeser fokus evaluasi pasien dari sekadar angka timbangan/IMT menuju pencapaian perubahan gaya hidup sehat bertahap (*Health at Every Size* / perubahan perilaku positif) guna meningkatkan efikasi diri dokter sekaligus motivasi pasien.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-3">← Bagian 03: Penjelasan</button>
+        <button class="nav-step-btn next-primary" data-go="sec-5">Lanjut ke Bagian 05: High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 05: RINGKASAN HIGH-YIELD ==================== -->
+    <section class="module-section theme-5" id="sec-5">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 05 dari 07 • Rapid Review Pra-Ujian</div>
+        <h2 class="section-title">⚡ Ringkasan Akhir PPT (High-Yield Review)</h2>
+        <p class="section-subtitle">Konsep kunci, rumus hafalan cepat, dan daftar jebakan umum (common pitfalls) saat ujian</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">A. Pilar Kunci &amp; Jembatan Keledai (Wajib Hafal Ujian)</h3>
+        <div class="hy-grid">
+          <div class="hy-stat">
+            <div class="hy-num">Triad EBM (3 Pilar)</div>
+            <div class="hy-label"><strong>Best Research Evidence</strong> + <strong>Clinical Expertise</strong> + <strong>Patient Values</strong> (Sackett et al., 2000).</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Siklus 5A EBM</div>
+            <div class="hy-label"><strong>Asking</strong> (PICO) → <strong>Acquiring</strong> → <strong>Appraising</strong> (VIA) → <strong>Applying</strong> → <strong>Assessing</strong>.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">PICO (Langkah 1)</div>
+            <div class="hy-label"><strong>P</strong>atient, <strong>I</strong>ntervention, <strong>C</strong>omparison, <strong>O</strong>utcome untuk merumuskan pertanyaan klinis.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Kriteria VIA (Langkah 3)</div>
+            <div class="hy-label">Menilai apakah bukti ilmiah <strong>V</strong>alid (sahih), <strong>I</strong>mportance (penting), dan <strong>A</strong>pplicability (dapat diterapkan).</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Struktur IMRAD</div>
+            <div class="hy-label">4 bagian jurnal yang wajib dicermati: <strong>I</strong>ntroduction, <strong>M</strong>ethod, <strong>R</strong>esult, <strong>D</strong>iscussion/Conclusion.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">CEBM Level 1A vs 1B</div>
+            <div class="hy-label"><strong>1A</strong> = Systematic Review (homogen) dari RCT; <strong>1B</strong> = Individual RCT dengan <em>narrow CI</em>.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Grade A – B – C – D</div>
+            <div class="hy-label"><strong>A:</strong> Strong rec; <strong>B:</strong> Recommendation; <strong>C:</strong> Option (temuan inkonsisten); <strong>D:</strong> Option (Level V).</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">10 Pertanyaan Kritis</div>
+            <div class="hy-label">Relevansi, kebaruan, tipe, desain, bias, protokol, hipotesis, uji statistik, data–kesimpulan, COI.</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">B. Daftar Jebakan Umum (Common Pitfalls) Saat Ujian</h3>
+        <div class="pitfall-item">
+          <strong>Jebakan 1 — Menganggap EBM hanya berarti mengikuti jurnal penelitian tanpa mempertimbangkan pasien dan pengalaman dokter:</strong><br/>
+          <em>Fakta Benar:</em> EBM adalah integrasi seimbang ketiga komponen <strong>Triad EBM</strong> (bukti riset terbaik, keterampilan klinis dokter/ilmu &amp; seni, serta nilai-nilai dan ekspektasi pasien). Mengabaikan salah satunya bukan praktik EBM yang utuh.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 2 — Tertukar posisi Critical Appraisal dalam urutan langkah EBM:</strong><br/>
+          <em>Fakta Benar:</em> Critical appraisal berada pada <strong>Langkah ke-3 (Appraising)</strong>, dilakukan <em>setelah</em> merumuskan pertanyaan PICO (Langkah 1: Asking) dan mencari literatur (Langkah 2: Acquiring), serta <em>sebelum</em> menerapkan bukti ke pasien (Langkah 4: Applying).
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 3 — Mengira RCT selalu menjadi Level 1 untuk semua jenis pertanyaan klinis (termasuk studi prognostik):</strong><br/>
+          <em>Fakta Benar:</em> RCT menduduki Level 1 pada <strong>studi terapi</strong>. Untuk <strong>studi prognostik (Prognostic Studies)</strong>, Level 1 ditempati oleh <strong>High quality prospective cohort study</strong> dengan <em>power</em> memadai (atau <em>systematic review</em>-nya).
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 4 — Tertukar perbedaan antara Grade B dan Grade C pada Grade Practice Recommendations:</strong><br/>
+          <em>Fakta Benar:</em> Keduanya sama-sama berasal dari bukti Level II, III, atau IV. Bedanya, pada <strong>Grade B (Recommendation)</strong> temuannya <em>umumnya konsisten</em>, sedangkan pada <strong>Grade C (Option)</strong> temuannya <em>tidak konsisten (inconsistent)</em> sehingga preferensi pasien berperan sangat besar.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 5 — Menggunakan satu jenis checklist untuk semua desain artikel penelitian:</strong><br/>
+          <em>Fakta Benar:</em> Instrumen telaah kritis wajib dipilih sesuai desain studi artikel (misalnya <strong>JBI Qualitative Checklist</strong> untuk penelitian kualitatif dan <strong>CASP RCT Checklist</strong> untuk uji klinis acak terkontrol).
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-4">← Bagian 04: Contoh Kasus</button>
+        <button class="nav-step-btn next-primary" data-go="sec-6">Lanjut ke Bagian 06: Flashcard →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 06: FLASHCARD 3D ==================== -->
+    <section class="module-section theme-6" id="sec-6">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 06 dari 07 • Active Recall Bolak-Balik</div>
+        <h2 class="section-title">🗂️ Flashcard 3D Pemahaman Konsep</h2>
+        <p class="section-subtitle">12 kartu pemicu konsep, perbandingan klasifikasi bukti, dan kriteria telaah kritis—klik kartu untuk membalik</p>
+      </div>
+      <div class="section-body">
+        <div class="fc-meta">
+          <span id="fc-counter" style="font-weight:700; color:var(--s6-solid-1);">Kartu 1 dari 12</span>
+          <span id="fc-mastered-count" style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Dikuasai: 0 / 12 kartu</span>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Klik untuk membalik kartu flashcard">
+            <div class="fc-face fc-front">
+              <div class="fc-side-tag">PERTANYAAN / PEMICU KONSEP</div>
+              <div class="fc-text" id="fc-front-text">Memuat kartu...</div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-side-tag">JAWABAN RINGKAS &amp; KATA KUNCI</div>
+              <div class="fc-text" id="fc-back-text">Memuat jawaban...</div>
+              <div class="fc-hint">Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="outline-btn" id="fc-prev">← Sebelumnya</button>
+          <button class="action-btn" id="fc-flip">Balik Kartu</button>
+          <button class="outline-btn" id="fc-master">Tandai Sudah Paham ✓</button>
+          <button class="outline-btn" id="fc-shuffle">Acak Urutan</button>
+          <button class="outline-btn" id="fc-next">Selanjutnya →</button>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-5">← Bagian 05: High-Yield</button>
+        <button class="nav-step-btn next-primary" data-go="sec-7">Lanjut ke Bagian 07: Kuis 20 MCQ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 07: KUIS EVALUASI 20 MCQ ==================== -->
+    <section class="module-section theme-1" id="sec-7">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Komprehensif Mandiri</div>
+        <h2 class="section-title">🎯 Kuis Evaluasi (20 Soal Pilihan Ganda)</h2>
+        <p class="section-subtitle">Distribusi: 30% Konsep Dasar (No. 1–6) • 40% Aplikasi Konsep (No. 7–14) • 30% Analisis Kasus (No. 15–20)</p>
+      </div>
+      <div class="section-body">
+        <div class="quiz-intro">
+          <div>
+            <strong>Petunjuk Latihan Mandiri:</strong> Pilih satu jawaban (A–E) pada setiap soal. Kunci jawaban dan pembahasan lengkap tetap tersembunyi selama Anda mengerjakan, dan akan muncul setelah Anda menekan tombol <em>Periksa Semua Jawaban</em> di bawah.
+          </div>
+          <span id="quiz-answered-status" style="font-weight:800; color:var(--s1-solid-1); white-space:nowrap;">Terjawab: 0 / 20</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
+          <button class="action-btn" id="btn-submit-quiz" style="font-size:0.95rem; padding:0.7rem 1.35rem;">Periksa Semua Jawaban &amp; Lihat Pembahasan</button>
+          <button class="outline-btn" id="btn-reset-quiz" style="font-size:0.9rem; padding:0.65rem 1.1rem;">Reset Jawaban Kuis</button>
+        </div>
+
+        <div class="quiz-result-box" id="quiz-result-box"></div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-6">← Bagian 06: Flashcard</button>
+        <button class="nav-step-btn next-primary" data-go="sec-1">Kembali ke Bagian 01: Overview ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== 1. DATA FLASHCARD (12 KARTU) ====================
+    const flashcardsData = [
+      {
+        q: "Bagaimana hubungan konseptual antara epidemiologi populasi, epidemiologi klinik, dan Evidence-Based Medicine (EBM)?",
+        a: "Epidemiologi klinik adalah penerapan prinsip epidemiologi populasi ke dalam pengambilan keputusan klinis pada individu pasien (John R. Paul). EBM adalah istilah modern penerapan epidemiologi klinik dalam pelayanan pasien (Fletcher & Fletcher, 2005)."
+      },
+      {
+        q: "Sebutkan 3 komponen utama pembentuk Triad EBM menurut Sackett et al. (2000) beserta tujuan utamanya!",
+        a: "1) Best research evidence (bukti riset terbaik yang tersedia); 2) Clinical expertise (keterampilan klinis dokter); dan 3) Patient values (nilai-nilai dan ekspektasi pasien). Tujuannya memberikan pelayanan medis terbaik agar tercapai keadaan klinis pasien yang optimal."
+      },
+      {
+        q: "Uraikan 5 langkah EBM ('5A') secara berurutan beserta inti aktivitas masing-masing!",
+        a: "1) Asking (rumuskan pertanyaan klinis format PICO); 2) Acquiring (cari bukti terbaik, misal PubMed Clinical Queries); 3) Appraising (telaah kritis VIA: valid, importance, applicability); 4) Applying (integrasikan bukti dengan keahlian klinis & nilai pasien); 5) Assessing (evaluasi efektivitas & efisiensi)."
+      },
+      {
+        q: "Mengapa terdapat perbedaan urutan dan rincian klasifikasi Level of Evidence (LOE) antara Canadian Task Force (1979), Sackett (1989), dan CEBM Oxford?",
+        a: "Disebabkan oleh dua faktor utama: 1) Perkembangan metode penelitian klinis; dan 2) Perkembangan pemahaman dalam metodologi serta prinsip-prinsip penelitian dan epidemiologi."
+      },
+      {
+        q: "Apa perbedaan kriteria bukti dan makna klinis antara Level 1A, 1B, dan 1C pada klasifikasi CEBM Oxford untuk studi terapi?",
+        a: "• 1A: Systematic review (dengan homogenitas) dari berbagai RCT.\n• 1B: Individual RCT dengan interval kepercayaan (confidence interval) yang sempit.\n• 1C: Studi 'All or none' (semua pasien meninggal sebelum terapi ada, lalu sebagian bertahan setelah terapi tersedia)."
+      },
+      {
+        q: "Bagaimana perbedaan mendasar antara Grade B (Recommendation) dan Grade C (Option) pada Grade Practice Recommendations?",
+        a: "Keduanya didasarkan pada bukti Level II, III, atau IV. Pada Grade B temuannya umumnya konsisten sehingga klinisi umumnya mengikuti rekomendasi; pada Grade C temuannya tidak konsisten (inconsistent) sehingga klinisi fleksibel dan preferensi pasien berperan sangat besar."
+      },
+      {
+        q: "Mengapa desain penelitian terbaik (Level 1) berbeda antara studi terapi dan studi prognostik?",
+        a: "Pada studi terapi, Level 1 adalah RCT (atau SR dari RCT) karena perlakuan dapat diacak. Pada studi prognostik, Level 1 adalah High quality prospective cohort study dengan power memadai (atau SR-nya) karena faktor pajanan/prognostik pasien diamati secara alami ke depan."
+      },
+      {
+        q: "Jelaskan posisi Telaah Kritis EBM dalam alur pelayanan pasien rumah sakit/klinik menurut kerangka Soeroso (2014)!",
+        a: "Artikel riset terapan dari jurnal kedokteran disaring melalui Telaah Kritis EBM (menguji Sahih–Manfaat–Aplikabel) menjadi Pedoman Praktek Klinis / Clinical Pathway, lalu dipadukan dengan Dokter sebagai Ilmu (logika, pengetahuan, pengalaman) dan Seni (kemantapan, pertimbangan, intuisi) untuk menyehatkan pasien secara efektif dan efisien."
+      },
+      {
+        q: "Apa definisi Critical Appraisal, berada pada langkah EBM ke berapa, dan bagian jurnal apa saja (IMRAD) yang ditelaah?",
+        a: "Critical appraisal adalah proses sistematik mengidentifikasi kekuatan dan kelemahan artikel penelitian untuk menilai kemanfaatan dan keterpercayaan temuannya. Merupakan langkah ke-3 EBM, menelaah bagian Introduction, Method, Result, dan Discussion/Conclusion."
+      },
+      {
+        q: "Sebutkan minimal 6 dari 10 pertanyaan penting dalam menelaah artikel jurnal secara kritis menurut Ichsan (2020)!",
+        a: "1) Relevansi pertanyaan penelitian; 2) Kebaruan temuan; 3) Tipe pertanyaan; 4) Kesesuaian desain penelitian; 5) Pengendalian sumber bias potensial; 6) Kesesuaian dengan protokol asli; 7) Pengujian hipotesis; 8) Ketepatan uji statistik; 9) Dukungan data terhadap kesimpulan; 10) Ada tidaknya konflik kepentingan."
+      },
+      {
+        q: "Sebutkan 3 sumber utama penyedia instrument/worksheet telaah kritis beserta prinsip pemilihan worksheet tersebut!",
+        a: "Tiga sumber utama: 1) CEBM Oxford, 2) CASP UK (8 checklists), dan 3) JBI (Joanna Briggs Institute). Prinsip pemilihan: worksheet wajib disesuaikan dengan desain penelitian artikel yang sedang ditelaah."
+      },
+      {
+        q: "Worksheet apa yang tepat digunakan untuk menelaah jurnal survei kualitatif manajemen obesitas oleh GP (Ashman et al., 2016) dan jurnal uji klinis acak kayu manis pada DM tipe 2 (Crawford, 2009)?",
+        a: "• Jurnal Ashman et al. (2016) berdesain kualitatif → gunakan JBI Critical Appraisal Checklist for Qualitative Research.\n• Jurnal Crawford (2009) berdesain RCT → gunakan CASP Randomised Controlled Trials Checklist (atau CEBM/JBI RCT checklist)."
+      }
+    ];
+
+    // ==================== 2. DATA KUIS 20 SOAL MCQ ====================
+    const quizData = [
+      // KONSEP DASAR (1-6)
+      {
+        level: "Konsep Dasar",
+        stem: "1. Menurut Fletcher dan Fletcher (2005) serta John R. Paul, hubungan yang paling tepat antara epidemiologi klinik dan Evidence-Based Medicine (EBM) adalah...",
+        options: [
+          "EBM adalah cabang ilmu laboratorium yang menggantikan peran epidemiologi populasi",
+          "EBM merupakan istilah modern bagi penerapan epidemiologi klinik dalam pelayanan pasien",
+          "Epidemiologi klinik hanya berfokus pada biaya pengobatan, sedangkan EBM berfokus pada anatomi",
+          "EBM adalah metode penelitian kualitatif murni tanpa konsep kuantitatif epidemiologi",
+          "Epidemiologi klinik adalah bagian kecil dari administrasi rumah sakit tanpa keputusan klinis"
+        ],
+        ans: 1,
+        exp: "Fletcher & Fletcher (2005) menegaskan bahwa EBM adalah istilah modern untuk penerapan epidemiologi klinik (perpaduan konsep kuantitatif epidemiologi populasi dan pengambilan keputusan kasus individu) dalam perawatan pasien."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "2. Tiga elemen utama yang membentuk Triad EBM menurut definisi Sackett et al. (2000) adalah...",
+        options: [
+          "Validitas, kepentingan klinis, dan kemampuan penerapan",
+          "Bukti riset terbaik yang tersedia, keterampilan klinis, dan nilai-nilai pasien",
+          "Pendahuluan, metode penelitian, dan hasil uji statistik",
+          "Randomisasi, penyamaran ganda, dan analisis intention-to-treat",
+          "Pedoman praktik klinis, clinical pathway, dan pembiayaan kesehatan"
+        ],
+        ans: 1,
+        exp: "Triad EBM menurut Sackett et al. (2000) terdiri atas: (1) best research evidence, (2) clinical expertise, dan (3) patient values."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "3. Dalam urutan 5 langkah Evidence-Based Medicine yang disingkat '5A' (Asking, Acquiring, Appraising, Applying, Assessing), kegiatan critical appraisal merupakan langkah ke-...",
+        options: [
+          "Langkah ke-1 (Asking)",
+          "Langkah ke-2 (Acquiring)",
+          "Langkah ke-3 (Appraising)",
+          "Langkah ke-4 (Applying)",
+          "Langkah ke-5 (Assessing)"
+        ],
+        ans: 2,
+        exp: "Critical appraisal atau penilaian kritis terhadap bukti ilmiah (valid, importance, applicability) merupakan langkah ke-3 dalam siklus EBM (Appraising)."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "4. Pada klasifikasi Levels of Evidence for Therapeutic Studies dari Centre for Evidence-Based Medicine (CEBM Oxford), peringkat tertinggi (Level 1A) ditempati oleh jenis bukti...",
+        options: [
+          "Individual Randomized Controlled Trial dengan interval kepercayaan sempit",
+          "Systematic review (dengan homogenitas) dari berbagai Randomized Controlled Trials",
+          "Studi kohort prospektif tunggal dengan angka follow-up di atas 80%",
+          "Konsensus pendapat pakar dari organisasi profesi internasional",
+          "Laporan serial kasus (case series) dari berbagai pusat rujukan"
+        ],
+        ans: 1,
+        exp: "Dalam tabel CEBM Oxford untuk studi terapi, Level 1A adalah Systematic review (with homogeneity) of RCTs, sedangkan Level 1B adalah Individual RCT (with narrow confidence intervals)."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "5. Menurut penjelasan dalam materi perkuliahan, dua faktor utama yang menyebabkan adanya perbedaan struktur Level of Evidence antara sistem Canadian Task Force (1979), Sackett (1989), dan CEBM Oxford adalah...",
+        options: [
+          "Perbedaan bahasa penerjemah dan jumlah halaman jurnal yang diterbitkan",
+          "Perkembangan metode penelitian serta perkembangan pemahaman dalam metodologi dan prinsip epidemiologi",
+          "Perubahan kurikulum pendidikan dokter spesialis bedah dan penyakit dalam",
+          "Perbedaan sistem asuransi kesehatan di Amerika Utara dan Eropa",
+          "Keterbatasan akses internet dan jumlah perpustakaan kedokteran"
+        ],
+        ans: 1,
+        exp: "Slide kuliah secara eksplisit menyebutkan dua penyebab perbedaan LOE pada ketiga sistem tersebut: (1) perkembangan metode penelitian, dan (2) perkembangan pemahaman dalam metodologi dan prinsip-prinsip penelitian dan epidemiologi."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "6. Dalam Grade Practice Recommendations dari American Society of Plastic Surgeons (ASPS), rekomendasi yang dikategorikan sebagai 'Grade A (Strong recommendation)' didukung oleh bukti...",
+        options: [
+          "Bukti Level V yang berasal dari pendapat pakar atau riset laboratorium dasar",
+          "Bukti Level I atau temuan yang konsisten dari berbagai studi Level II, III, atau IV",
+          "Bukti Level II, III, atau IV dengan temuan yang saling bertentangan (inkonsisten)",
+          "Satu laporan kasus tunggal dengan hasil klinis yang tidak terduga",
+          "Studi ekologis tanpa kelompok pembanding yang jelas"
+        ],
+        ans: 1,
+        exp: "Grade A (Strong recommendation) memenuhi syarat apabila didukung oleh bukti Level I atau temuan yang konsisten dari beberapa studi Level II, III, atau IV."
+      },
+
+      // APLIKASI KONSEP (7-14)
+      {
+        level: "Aplikasi Konsep",
+        stem: "7. Seorang dokter keluarga merumuskan pertanyaan klinis: 'Pada pasien dewasa dengan hipertensi derajat 1 (P), apakah diet rendah garam DASH (I) dibandingkan edukasi diet standar (C) lebih efektif menurunkan tekanan darah sistolik dalam 3 bulan (O)?' Tahapan EBM yang sedang dilakukan dokter tersebut adalah...",
+        options: [
+          "Langkah 1 — Asking",
+          "Langkah 2 — Acquiring",
+          "Langkah 3 — Appraising",
+          "Langkah 4 — Applying",
+          "Langkah 5 — Assessing"
+        ],
+        ans: 0,
+        exp: "Menyusun pertanyaan klinis terstruktur ke dalam 4 komponen PICO (Patient, Intervention, Comparison, Outcome) adalah Langkah 1 EBM (Asking)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "8. Seorang peneliti menyusun pedoman praktik klinis dan menemukan bahwa suatu intervensi didukung oleh beberapa studi Level II dan III, tetapi hasil antar-penelitiannya tidak konsisten. Menurut Grade Practice Recommendations, derajat rekomendasi dan implikasi klinis yang paling tepat adalah...",
+        options: [
+          "Grade A; klinisi wajib mengikuti rekomendasi tanpa pengecualian",
+          "Grade B; klinisi harus mengikuti rekomendasi tanpa memperhatikan preferensi pasien",
+          "Grade C (Option); klinisi fleksibel dalam mengambil keputusan dan preferensi pasien memegang peran pengaruh substansial",
+          "Grade D (Option); intervensi dilarang digunakan pada seluruh fasilitas kesehatan",
+          "Grade A; bukti dianggap setara dengan systematic review of RCT"
+        ],
+        ans: 2,
+        exp: "Bukti Level II, III, atau IV dengan temuan yang tidak konsisten masuk ke Grade C (Option), di mana klinisi bersikap fleksibel dan preferensi pasien memiliki peran pengaruh yang substansial."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "9. Sebuah studi meneliti faktor-faktor yang memengaruhi angka kesintasan (survival) 5 tahun pasien gagal jantung menggunakan desain kohort prospektif berkualitas tinggi dengan kekuatan statistik (power) yang memadai. Dalam klasifikasi Levels of Evidence for Prognostic Studies, studi ini berada pada...",
+        options: [
+          "Level 1",
+          "Level II",
+          "Level III",
+          "Level IV",
+          "Level V"
+        ],
+        ans: 0,
+        exp: "Pada Levels of Evidence for Prognostic Studies, Level 1 ditempati oleh studi kohort prospektif berkualitas tinggi dengan power memadai atau systematic review dari studi-studi tersebut."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "10. Saat melakukan telaah kritis terhadap artikel jurnal terapi, seorang dokter mengevaluasi apakah hasil penelitian tersebut secara substansial memberikan dampak klinis yang bermakna bagi pasien (misalnya selisih penurunan HbA1c atau NNT), bukan sekadar signifikan secara statistik. Aspek VIA yang sedang dinilai adalah...",
+        options: [
+          "Validity (kesahihan metode)",
+          "Importance (kepentingan / kemaknaan klinis)",
+          "Applicability (kemampuan penerapan di tempat praktik)",
+          "Anonymity (kerahasiaan identitas subjek)",
+          "Accessibility (keterbukaan akses jurnal)"
+        ],
+        ans: 1,
+        exp: "Dalam kerangka VIA (Validity, Importance, Applicability), aspek Importance menilai seberapa besar dan bermakna efek/temuan penelitian tersebut secara klinis."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "11. Berdasarkan 10 pertanyaan penting dalam menelaah artikel penelitian secara kritis (Ichsan, 2020), manakah pasangan pertanyaan yang secara khusus menguji integritas metodologi dan potensi penyimpangan hasil penelitian?",
+        options: [
+          "Apakah judul artikel menarik dan apakah jumlah halaman kurang dari 10?",
+          "Apakah metode penelitian sudah mencermati sumber-sumber bias potensial dan apakah uji statistik dilakukan dengan benar?",
+          "Apakah penulis utama berasal dari universitas terkenal dan apakah jurnal berbayar?",
+          "Apakah artikel ditulis dalam bahasa Inggris dan memiliki lebih dari 50 daftar pustaka?",
+          "Apakah abstrak memuat tabel berwarna dan apakah penelitian dilakukan di rumah sakit swasta?"
+        ],
+        ans: 1,
+        exp: "Dua dari 10 pertanyaan kritis Ichsan (2020) adalah apakah metode penelitian sudah mencermati sumber-sumber bias yang potensial (No. 5) dan apakah uji statistik dilakukan dengan benar (No. 8)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "12. Berdasarkan kerangka Soeroso (2014) mengenai posisi telaah kritis dalam tatalaksana pasien, dua dimensi kompetensi yang harus dimiliki dokter untuk mendampingi Pedoman Praktek Klinis / Clinical Pathway adalah...",
+        options: [
+          "Dokter sebagai peneliti laboratorium dan dokter sebagai administrator",
+          "Dokter sebagai Ilmu (logika, pengetahuan, pengalaman) dan Dokter sebagai Seni (kemantapan, pertimbangan, intuisi)",
+          "Dokter sebagai penulis jurnal dan dokter sebagai penyusun anggaran",
+          "Dokter sebagai epidemiolog populasi dan dokter sebagai ahli statistik",
+          "Dokter sebagai promotor kesehatan dan dokter sebagai apoteker"
+        ],
+        ans: 1,
+        exp: "Gambar 2 (Soeroso, 2014) menggambarkan bahwa Pedoman Praktek Klinis hasil Telaah Kritis EBM dipadukan dengan Dokter sebagai Ilmu (logika, pengetahuan, pengalaman) dan Dokter sebagai Seni (kemantapan, pertimbangan, intuisi)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "13. Seorang dokter keluarga ingin menelaah sebuah artikel uji diagnostik baru untuk skrining diabetes gestasional di layanan primer. Manakah pilihan instrumen telaah kritis yang paling tepat digunakan?",
+        options: [
+          "JBI Critical Appraisal Checklist for Qualitative Research",
+          "CASP Qualitative Studies Checklist",
+          "CEBM Diagnostics Critical Appraisal Sheet atau JBI Diagnostic Test Accuracy Studies Checklist",
+          "CEBM IPD Review Sheet",
+          "JBI Quasi-Experimental Studies Checklist"
+        ],
+        ans: 2,
+        exp: "Pemilihan worksheet telaah kritis bergantung pada desain penelitian. Untuk studi diagnostik, tersedia Diagnostics Critical Appraisal Sheet (CEBM), Diagnostic Studies Checklist (CASP), atau Diagnostic Test Accuracy Studies Checklist (JBI)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "14. Dalam menerapkan prinsip critical appraisal terhadap struktur standar artikel jurnal (IMRAD), langkah yang benar sebelum menjadikan temuan jurnal sebagai dasar pengelolaan pasien atau kebijakan kesehatan komunitas adalah...",
+        options: [
+          "Langsung menerapkan kesimpulan di abstrak apabila jurnal terbit pada tahun berjalan",
+          "Mencermati bagian demi bagian artikel (Introduction, Method, Result, Discussion/Conclusion) untuk memastikan ditulis dan dilakukan secara baik dan benar",
+          "Hanya membaca bagian pembahasan (Discussion) tanpa memeriksa bagian metode (Method)",
+          "Mengabaikan bagian konflik kepentingan selama nilai p-value kurang dari 0,05",
+          "Menerapkan semua rekomendasi jurnal luar negeri tanpa mempertimbangkan kondisi lokal pasien"
+        ],
+        ans: 1,
+        exp: "Prinsip critical appraisal (Ichsan, 2020) adalah mencermati bagian demi bagian jurnal (Introduction, Method, Result, Discussion/Conclusion) karena hanya jurnal berkualitas yang layak menjadi landasan pengelolaan pasien individu maupun komunitas."
+      },
+
+      // ANALISIS KASUS (15-20)
+      {
+        level: "Analisis Kasus",
+        stem: "15. Seorang dokter umum di klinik layanan primer membaca artikel 'Exploring Self-Efficacy in Australian General Practitioners Managing Patient Obesity: A Qualitative Survey Study' oleh Ashman et al. (2016) yang mewawancarai 12 dokter umum secara semiterstruktur. Untuk melakukan telaah kritis yang sahih terhadap artikel tersebut, langkah pemilihan instrumen yang tepat adalah...",
+        options: [
+          "Mengunduh CASP Randomised Controlled Trials Checklist dan menilai proses randomisasi 12 dokter umum",
+          "Memilih JBI Critical Appraisal Checklist for Qualitative Research untuk menilai kongruensi perspektif filosofis, metodologi, pengumpulan data, dan analisis tema",
+          "Menggunakan CEBM Prognosis Critical Appraisal Sheet untuk menghitung hazard ratio penurunan berat badan",
+          "Menggunakan JBI Prevalence Studies Checklist karena sampel berjumlah 12 orang",
+          "Menolak artikel tersebut karena tidak memiliki kelompok plasebo"
+        ],
+        ans: 1,
+        exp: "Sebagaimana dicontohkan dalam kuliah (slide 25–28), studi Ashman et al. (2016) memiliki desain kualitatif sehingga harus ditelaah menggunakan worksheet kualitatif seperti JBI Critical Appraisal Checklist for Qualitative Research."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "16. Dalam menelaah artikel RCT karya Paul Crawford (2009) tentang efektivitas kapsul kayu manis 1 g/hari selama 90 hari terhadap penurunan HbA1c pada 109 pasien DM tipe 2, dokter keluarga menggunakan CASP RCT Checklist. Pada bagian akhir lembar kerja CASP (Appraisal Summary), pertanyaan reflektif utama yang harus dijawab klinisi sebelum menerapkan hasil studi ke pasiennya adalah...",
+        options: [
+          "Berapa biaya langganan jurnal J Am Board Fam Med per tahun?",
+          "Apakah hasil penelitian ini dapat mengubah praktik saya dan dapatkah saya menerapkannya secara bijaksana pada pasien/organisasi saya tanpa penundaan?",
+          "Siapa nama editor yang menerima naskah pada tanggal 4 September 2009?",
+          "Apakah semua pasien dalam penelitian tersebut berasal dari benua Asia?",
+          "Berapa jumlah kata pada bagian pendahuluan artikel tersebut?"
+        ],
+        ans: 1,
+        exp: "Pada bagian Appraisal Summary CASP RCT Checklist (slide 34), klinisi diminta merangkum poin kunci dan menjawab apakah bukti tersebut mengubah praktik, direkomendasikan bagi organisasi, serta dapat diterapkan secara bijaksana pada pasien."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "17. Sebuah RCT berskala kecil (n = 28 pasien) melaporkan efek obat herbal baru untuk menurunkan tekanan darah, namun 35% peserta hilang dari pemantauan (loss to follow-up >20%) dan interval kepercayaannya (95% CI) sangat lebar. Jika mengacu pada klasifikasi CEBM Oxford untuk studi terapi, peringkat bukti artikel ini turun dari 1B menjadi...",
+        options: [
+          "Level 1A (Systematic review of RCTs)",
+          "Level 1C (All or none study)",
+          "Level 2B (Individual cohort study / low quality RCT, misalnya follow-up <80%)",
+          "Level 3A (Systematic review of case-control studies)",
+          "Level 5 (Expert opinion)"
+        ],
+        ans: 2,
+        exp: "Dalam tabel CEBM Oxford (slide 8), RCT dengan kualitas rendah—seperti angka follow-up <80%—diklasifikasikan turun ke Level 2B bersama studi kohort individual."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "18. Dokter A menemukan sebuah pedoman terapi yang berstatus Grade B untuk pencegahan sekunder stroke. Saat berkonsultasi, pasien menyampaikan kekhawatiran mendalam terhadap efek samping obat tertentu dan memiliki preferensi cara minum obat yang berbeda. Berdasarkan implikasi praktik Grade B (ASPS), sikap terbaik dokter A adalah...",
+        options: [
+          "Memaksakan obat tersebut tanpa diskusi karena Grade B melarang pertimbangan preferensi pasien",
+          "Mengikuti rekomendasi tersebut sebagai acuan umum sambil tetap waspada terhadap informasi baru dan peka terhadap preferensi pasien",
+          "Mengabaikan sepenuhnya pedoman Grade B dan menggantinya dengan terapi yang belum pernah diteliti",
+          "Menunda pengobatan selama 5 tahun hingga terbit studi kohort retrospektif",
+          "Menyerahkan seluruh keputusan medis kepada pasien tanpa memberikan penjelasan klinis"
+        ],
+        ans: 1,
+        exp: "Implikasi praktik Grade B (Recommendation) menyatakan: 'Generally, clinicians should follow a recommendation but should remain alert to new information and sensitive to patient preferences.'"
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "19. Saat membaca sebuah artikel uji klinis obat antihipertensi terbaru, dokter keluarga mendapati bahwa kesimpulan penulis sangat memuji keunggulan obat tersebut, padahal pada tabel hasil (Result) perbedaan tekanan darah antar-kelompok tidak bermakna secara statistik dan penelitian didanai penuh oleh produsen obat tanpa deklarasi transparansi. Pertanyaan kritis Ichsan (2020) nomor berapakah yang paling relevan menyoroti dua kelemahan ini?",
+        options: [
+          "Pertanyaan No. 1 (relevansi pertanyaan) dan No. 3 (tipe pertanyaan)",
+          "Pertanyaan No. 9 (apakah data mendukung kesimpulan) dan No. 10 (apakah ada konflik kepentingan)",
+          "Pertanyaan No. 2 (kebaruan penelitian) dan No. 4 (kesesuaian desain)",
+          "Pertanyaan No. 6 (kesesuaian protokol asli) dan No. 7 (pengujian hipotesis)",
+          "Pertanyaan No. 3 (tipe pertanyaan) dan No. 5 (sumber bias seleksi)"
+        ],
+        ans: 1,
+        exp: "Pertanyaan kritis No. 9 mengevaluasi apakah data benar-benar mendukung/mengonfirmasi kesimpulan, sedangkan pertanyaan No. 10 mengevaluasi ada tidaknya konflik kepentingan (conflict of interest)."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "20. Seorang dokter keluarga telah menerapkan bukti dari uji klinis tervalidasi (Langkah 4: Applying) kepada pasien diabetes di kliniknya selama 6 bulan. Ia kemudian melakukan audit rekam medis untuk menilai apakah pasiennya benar-benar mencapai target kendali glikemik dan apakah proses penelusuran hingga penerapan EBM di kliniknya berjalan efisien. Tindakan dokter ini mencerminkan...",
+        options: [
+          "Langkah 1 EBM — Asking",
+          "Langkah 2 EBM — Acquiring",
+          "Langkah 3 EBM — Appraising",
+          "Langkah 4 EBM — Applying",
+          "Langkah 5 EBM — Assessing"
+        ],
+        ans: 4,
+        exp: "Langkah ke-5 EBM (Assessing) adalah melakukan evaluasi diri dan audit terhadap efektivitas luaran klinis pasien serta efisiensi pelaksanaan keempat langkah EBM sebelumnya."
+      }
+    ];
+
+    // ==================== 3. NAVIGASI BAGIAN & PROGRES ====================
+    const sections = Array.from(document.querySelectorAll('.module-section'));
+    const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+    const visitedSet = new Set(['sec-1']);
+    let currentSectionId = 'sec-1';
+
+    function updateProgress() {
+      const count = visitedSet.size;
+      const total = sections.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progress-text').textContent = `${count} / ${total} Bagian (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function activateSection(targetId, scrollToTop = true) {
+      currentSectionId = targetId;
+      visitedSet.add(targetId);
+
+      sections.forEach(sec => {
+        sec.classList.toggle('active-section', sec.id === targetId);
+      });
+
+      navBtns.forEach(btn => {
+        const isTarget = btn.dataset.target === targetId;
+        btn.classList.toggle('active', isTarget);
+        if (visitedSet.has(btn.dataset.target)) {
+          btn.classList.add('visited');
+        }
+      });
+
+      updateProgress();
+
+      if (scrollToTop) {
+        const toolbar = document.querySelector('.toolbar');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl && toolbar) {
+          const y = targetEl.getBoundingClientRect().top + window.scrollY - toolbar.offsetHeight - 14;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateSection(btn.dataset.target, true));
+    });
+
+    document.querySelectorAll('[data-go]').forEach(btn => {
+      btn.addEventListener('click', () => activateSection(btn.dataset.go, true));
+    });
+
+    // Mode Per Bagian vs Semua Bagian
+    const btnModeSingle = document.getElementById('btn-mode-single');
+    const btnModeAll = document.getElementById('btn-mode-all');
+
+    btnModeSingle.addEventListener('click', () => {
+      document.body.classList.remove('show-all-mode');
+      btnModeSingle.classList.add('active-ctrl');
+      btnModeAll.classList.remove('active-ctrl');
+      activateSection(currentSectionId, false);
+    });
+
+    btnModeAll.addEventListener('click', () => {
+      document.body.classList.add('show-all-mode');
+      btnModeAll.classList.add('active-ctrl');
+      btnModeSingle.classList.remove('active-ctrl');
+      sections.forEach(s => visitedSet.add(s.id));
+      navBtns.forEach(b => b.classList.add('visited'));
+      updateProgress();
+    });
+
+    // ==================== 4. ACTIVE RECALL (UJI INGATAN) ====================
+    const btnRecall = document.getElementById('btn-recall');
+    let recallOn = false;
+
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      btnRecall.classList.toggle('recall-active', recallOn);
+      btnRecall.textContent = recallOn ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      if (recallOn) {
+        document.querySelectorAll('.recall-term').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (recallOn && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // ==================== 5. TYPOGRAPHY CONTROLS ====================
+    const btnFontSm = document.getElementById('btn-font-sm');
+    const btnFontMd = document.getElementById('btn-font-md');
+    const btnFontLg = document.getElementById('btn-font-lg');
+    const btnFontFamily = document.getElementById('btn-font-family');
+    let isSerif = false;
+
+    function setFontSize(sizePx, activeBtn) {
+      document.documentElement.style.setProperty('--base-font-size', sizePx);
+      [btnFontSm, btnFontMd, btnFontLg].forEach(b => b.classList.remove('active-ctrl'));
+      activeBtn.classList.add('active-ctrl');
+    }
+
+    btnFontSm.addEventListener('click', () => setFontSize('14.5px', btnFontSm));
+    btnFontMd.addEventListener('click', () => setFontSize('16px', btnFontMd));
+    btnFontLg.addEventListener('click', () => setFontSize('18px', btnFontLg));
+
+    btnFontFamily.addEventListener('click', () => {
+      isSerif = !isSerif;
+      document.documentElement.style.setProperty('--active-font', isSerif ? 'var(--font-serif)' : 'var(--font-sans)');
+      btnFontFamily.textContent = isSerif ? 'Font: Serif' : 'Font: Sans';
+      btnFontFamily.classList.toggle('active-ctrl', isSerif);
+    });
+
+    // ==================== 6. INSTANT KEYWORD SEARCH ====================
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      document.querySelectorAll('.match-badge').forEach(b => {
+        b.classList.remove('visible');
+        b.textContent = '0';
+      });
+    }
+
+    function highlightInElement(rootEl, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentNode && node.parentNode.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'MARK') return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) textNodes.push(current);
+
+      textNodes.forEach(node => {
+        const text = node.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(text)) return;
+
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          count++;
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        node.parentNode.replaceChild(frag, node);
+      });
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = term ? 'block' : 'none';
+      if (term.length < 2) return;
+
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      sections.forEach(sec => {
+        const bodyEl = sec.querySelector('.section-body');
+        const matches = highlightInElement(bodyEl, regex);
+        const badge = document.getElementById(`badge-${sec.id}`);
+        if (badge && matches > 0) {
+          badge.textContent = matches;
+          badge.classList.add('visible');
+        }
+      });
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      clearHighlights();
+      searchClear.style.display = 'none';
+    });
+
+    // ==================== 7. MIND MAP & PILLARS & CASE STEPPER ====================
+    document.querySelectorAll('.mm-branch-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('collapsed');
+      });
+    });
+
+    document.getElementById('mm-expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.mm-branch').forEach(b => b.classList.remove('collapsed'));
+    });
+
+    document.getElementById('mm-collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.mm-branch').forEach(b => b.classList.add('collapsed'));
+    });
+
+    document.getElementById('mm-copy-mermaid').addEventListener('click', function() {
+      const mermaidCode = `mindmap
+  root((Telaah Kritis dan EBM dalam Praktek Kedokteran Keluarga))
+    Fondasi Epidemiologi Klinik & Triad EBM
+      Epidemiologi Klinik (John R. Paul)
+      Best Research Evidence
+      Clinical Expertise (Ilmu & Seni Dokter)
+      Patient Values
+    Lima Langkah EBM (5A)
+      1. Asking (PICO)
+      2. Acquiring (PubMed Clinical Queries)
+      3. Appraising (Critical Appraisal - VIA)
+      4. Applying (Integrasi Bukti + Klinis + Pasien)
+      5. Assessing (Evaluasi Efektivitas & Efisiensi)
+    Level of Evidence & Grade Rekomendasi
+      Canadian Task Force (1979)
+      Sackett (1989)
+      CEBM Oxford (1A, 1B, 1C, 2A-2C, 3A-3B, 4, 5)
+      LOE Prognostic Studies (Kohort Prospektif Level 1)
+      Grade Practice Recommendations (Grade A, B, C, D)
+    Prinsip & 10 Pertanyaan Critical Appraisal
+      Struktur IMRAD (Intro, Method, Result, Discussion)
+      Kriteria VIA (Validity, Importance, Applicability)
+      10 Pertanyaan Kritis Ichsan (2020)
+    Worksheet & Aplikasi Kedokteran Keluarga
+      CEBM Oxford, CASP UK, JBI
+      Studi Kualitatif GP Obesitas -> JBI Qualitative Checklist
+      Studi RCT Kayu Manis DM2 -> CASP RCT Checklist`;
+      navigator.clipboard.writeText(mermaidCode).then(() => {
+        const orig = this.textContent;
+        this.textContent = 'Tersalin ke Clipboard ✓';
+        setTimeout(() => { this.textContent = orig; }, 2000);
+      });
+    });
+
+    // Pillar Tabs (Bagian 03)
+    const pillarTabs = Array.from(document.querySelectorAll('.pillar-tab'));
+    const pillarPanes = Array.from(document.querySelectorAll('.pillar-pane'));
+    const pillarsContainer = document.getElementById('pillars-container');
+    const btnShowAllPillars = document.getElementById('btn-show-all-pillars');
+    let allPillarsShown = false;
+
+    pillarTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        allPillarsShown = false;
+        pillarsContainer.classList.remove('pillars-all');
+        btnShowAllPillars.textContent = 'Tampilkan Semua Sub-Topik';
+        pillarTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        pillarPanes.forEach(p => p.classList.toggle('active', p.id === tab.dataset.pillar));
+      });
+    });
+
+    btnShowAllPillars.addEventListener('click', () => {
+      allPillarsShown = !allPillarsShown;
+      pillarsContainer.classList.toggle('pillars-all', allPillarsShown);
+      btnShowAllPillars.textContent = allPillarsShown ? 'Kembali ke Mode Tab' : 'Tampilkan Semua Sub-Topik';
+    });
+
+    // Case Stepper (Bagian 04)
+    document.querySelectorAll('.step-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    let allStepsOpen = false;
+    document.getElementById('btn-toggle-all-steps').addEventListener('click', () => {
+      allStepsOpen = !allStepsOpen;
+      document.querySelectorAll('.step-item').forEach(item => {
+        item.classList.toggle('open', allStepsOpen);
+      });
+    });
+
+    // ==================== 8. FLASHCARD 3D ENGINE ====================
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let fcPos = 0;
+    const masteredCards = new Set();
+    const fcCardEl = document.getElementById('fc-card');
+
+    function renderFlashcard() {
+      const idx = fcOrder[fcPos];
+      const item = flashcardsData[idx];
+      fcCardEl.classList.remove('flipped');
+      document.getElementById('fc-front-text').textContent = item.q;
+      document.getElementById('fc-back-text').textContent = item.a;
+      document.getElementById('fc-counter').textContent = `Kartu ${fcPos + 1} dari ${fcOrder.length}`;
+      document.getElementById('fc-mastered-count').textContent = `Dikuasai: ${masteredCards.size} / ${fcOrder.length} kartu`;
+      const btnMaster = document.getElementById('fc-master');
+      btnMaster.textContent = masteredCards.has(idx) ? 'Sudah Paham ✓ (Batalkan)' : 'Tandai Sudah Paham ✓';
+    }
+
+    fcCardEl.addEventListener('click', () => fcCardEl.classList.toggle('flipped'));
+    document.getElementById('fc-flip').addEventListener('click', () => fcCardEl.classList.toggle('flipped'));
+    document.getElementById('fc-prev').addEventListener('click', () => {
+      fcPos = (fcPos - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-next').addEventListener('click', () => {
+      fcPos = (fcPos + 1) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-master').addEventListener('click', () => {
+      const idx = fcOrder[fcPos];
+      if (masteredCards.has(idx)) masteredCards.delete(idx);
+      else masteredCards.add(idx);
+      renderFlashcard();
+    });
+    document.getElementById('fc-shuffle').addEventListener('click', () => {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcPos = 0;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+
+    // ==================== 9. QUIZ 20 MCQ ENGINE ====================
+    const quizContainer = document.getElementById('quiz-container');
+    const userAnswers = new Array(quizData.length).fill(null);
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${qIdx}`;
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+        header.innerHTML = `<span class="q-num">Soal ${qIdx + 1} dari 20</span><span class="q-level">${item.level}</span>`;
+
+        const stem = document.createElement('div');
+        stem.className = 'q-stem';
+        stem.textContent = item.stem;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'q-options';
+
+        item.options.forEach((optText, oIdx) => {
+          const optEl = document.createElement('label');
+          optEl.className = 'q-opt';
+          optEl.dataset.q = qIdx;
+          optEl.dataset.o = oIdx;
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `quiz-q-${qIdx}`;
+          radio.value = oIdx;
+          radio.style.marginTop = '4px';
+
+          radio.addEventListener('change', () => {
+            userAnswers[qIdx] = oIdx;
+            optsWrap.querySelectorAll('.q-opt').forEach(el => el.classList.remove('selected'));
+            optEl.classList.add('selected');
+            const answered = userAnswers.filter(v => v !== null).length;
+            document.getElementById('quiz-answered-status').textContent = `Terjawab: ${answered} / 20`;
+          });
+
+          const span = document.createElement('span');
+          span.innerHTML = `<strong>${letters[oIdx]}.</strong> ${optText}`;
+
+          optEl.appendChild(radio);
+          optEl.appendChild(span);
+          optsWrap.appendChild(optEl);
+        });
+
+        const exp = document.createElement('div');
+        exp.className = 'q-explanation';
+        exp.id = `q-exp-${qIdx}`;
+        exp.innerHTML = `<strong>Kunci Jawaban: ${letters[item.ans]}</strong> — ${item.exp}`;
+
+        card.appendChild(header);
+        card.appendChild(stem);
+        card.appendChild(optsWrap);
+        card.appendChild(exp);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    renderQuiz();
+
+    document.getElementById('btn-submit-quiz').addEventListener('click', () => {
+      let score = 0;
+      let basicScore = 0;
+      let appScore = 0;
+      let caseScore = 0;
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const optEls = card.querySelectorAll('.q-opt');
+        const chosen = userAnswers[qIdx];
+
+        optEls.forEach((el, oIdx) => {
+          el.classList.remove('correct-opt', 'wrong-opt');
+          if (oIdx === item.ans) {
+            el.classList.add('correct-opt');
+          } else if (chosen === oIdx && chosen !== item.ans) {
+            el.classList.add('wrong-opt');
+          }
+        });
+
+        if (chosen === item.ans) {
+          score++;
+          if (qIdx < 6) basicScore++;
+          else if (qIdx < 14) appScore++;
+          else caseScore++;
+        }
+
+        document.getElementById(`q-exp-${qIdx}`).classList.add('visible');
+      });
+
+      const pct = Math.round((score / 20) * 100);
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.innerHTML = `
+        <h3 style="margin-bottom:0.4rem; color:var(--s1-solid-2);">Hasil Evaluasi Kuis: ${score} / 20 Benar (${pct}%)</h3>
+        <p style="margin-bottom:0.6rem;">Rincian capaian per tingkat kognitif:</p>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li><strong>Konsep Dasar (No. 1–6):</strong> ${basicScore} / 6 benar</li>
+          <li><strong>Aplikasi Konsep (No. 7–14):</strong> ${appScore} / 8 benar</li>
+          <li><strong>Analisis Kasus (No. 15–20):</strong> ${caseScore} / 6 benar</li>
+        </ul>
+      `;
+      resBox.classList.add('visible');
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      userAnswers.fill(null);
+      document.getElementById('quiz-answered-status').textContent = 'Terjawab: 0 / 20';
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.classList.remove('visible');
+      resBox.innerHTML = '';
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

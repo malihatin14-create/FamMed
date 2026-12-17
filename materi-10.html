@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Palliative Care in Family Medicine — FK UMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F8F7F4;
+      --bg-card: #FFFFFF;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --hero-bg: #182232;
+      --border-subtle: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --current-font: var(--font-sans);
+      --base-font-size: 16px;
+
+      /* Palette Baru: 7 Warna Solid Kalem & Berbeda Per Bagian */
+      /* 01: Deep Cobalt Indigo */
+      --s1-solid-1: #294C7A;
+      --s1-solid-2: #1E385B;
+      --s1-soft: #EDF2F9;
+      --s1-border: #B8CBE4;
+
+      /* 02: Eucalyptus Olive */
+      --s2-solid-1: #4A6B42;
+      --s2-solid-2: #375131;
+      --s2-soft: #EFF5ED;
+      --s2-border: #C0D6BA;
+
+      /* 03: Burnt Amber Ochre */
+      --s3-solid-1: #9E5F1E;
+      --s3-solid-2: #7A4815;
+      --s3-soft: #FBF3EA;
+      --s3-border: #E8CCA8;
+
+      /* 04: Mulberry Plum Wine */
+      --s4-solid-1: #78385E;
+      --s4-solid-2: #5A2846;
+      --s4-soft: #F7EDF3;
+      --s4-border: #DFBDD1;
+
+      /* 05: Deep Pine Cyan */
+      --s5-solid-1: #1E636E;
+      --s5-solid-2: #154A53;
+      --s5-soft: #E9F4F6;
+      --s5-border: #B0D8DF;
+
+      /* 06: Warm Rust Copper */
+      --s6-solid-1: #9B3F34;
+      --s6-solid-2: #772E26;
+      --s6-soft: #FAEEEC;
+      --s6-border: #E5BDB8;
+
+      /* 07: Midnight Violet Slate */
+      --s7-solid-1: #4B487E;
+      --s7-solid-2: #373560;
+      --s7-soft: #EFEFF7;
+      --s7-border: #C4C2DF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--current-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif {
+      --current-font: var(--font-serif);
+    }
+
+    body.size-sm { --base-font-size: 14.5px; }
+    body.size-md { --base-font-size: 16px; }
+    body.size-lg { --base-font-size: 17.5px; }
+
+    /* HERO HEADER */
+    .hero {
+      background: linear-gradient(135deg, #182232 0%, #223047 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      max-width: 72ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-wrapper {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .progress-label {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #F1F5F9;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #60A5FA, #34D399, #FBBF24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-COLOR SPECTRUM BAR */
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .spectrum-bar span:nth-child(1) { background: var(--s1-solid-1); }
+    .spectrum-bar span:nth-child(2) { background: var(--s2-solid-1); }
+    .spectrum-bar span:nth-child(3) { background: var(--s3-solid-1); }
+    .spectrum-bar span:nth-child(4) { background: var(--s4-solid-1); }
+    .spectrum-bar span:nth-child(5) { background: var(--s5-solid-1); }
+    .spectrum-bar span:nth-child(6) { background: var(--s6-solid-1); }
+    .spectrum-bar span:nth-child(7) { background: var(--s7-solid-1); }
+
+    /* STICKY TOOLBAR */
+    .toolbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .nav-pill {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--pill-color);
+      background: #FFFFFF;
+      color: var(--pill-color);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-pill:hover {
+      background: var(--pill-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active {
+      background: var(--pill-color);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-pill .done-check {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .nav-pill.completed .done-check {
+      display: inline;
+    }
+
+    .match-badge {
+      display: none;
+      background: #FEF08A;
+      color: #854D0E;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.38rem;
+      border-radius: 999px;
+      margin-left: 0.15rem;
+    }
+    .match-badge.visible {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #294C7A;
+      box-shadow: 0 0 0 3px rgba(41, 76, 122, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .tool-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .tool-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .tool-btn.active-toggle {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+
+    .size-group {
+      display: inline-flex;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .size-group button {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.36rem 0.55rem;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .size-group button.active {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER & SECTION CARDS */
+    .main-wrap {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1.5px solid var(--sec-border);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.045);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-card.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION COLOR BINDINGS */
+    .sec-1 { --sec-solid-1: var(--s1-solid-1); --sec-solid-2: var(--s1-solid-2); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .sec-2 { --sec-solid-1: var(--s2-solid-1); --sec-solid-2: var(--s2-solid-2); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .sec-3 { --sec-solid-1: var(--s3-solid-1); --sec-solid-2: var(--s3-solid-2); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .sec-4 { --sec-solid-1: var(--s4-solid-1); --sec-solid-2: var(--s4-solid-2); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .sec-5 { --sec-solid-1: var(--s5-solid-1); --sec-solid-2: var(--s5-solid-2); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .sec-6 { --sec-solid-1: var(--s6-solid-1); --sec-solid-2: var(--s6-solid-2); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .sec-7 { --sec-solid-1: var(--s7-solid-1); --sec-solid-2: var(--s7-solid-2); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid-1) 0%, var(--sec-solid-2) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 72ch;
+    }
+
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .readable-prose {
+      max-width: 74ch;
+    }
+
+    .readable-prose p {
+      margin-bottom: 1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--sec-solid-1);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    h3.sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid-1);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--sec-solid-1);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ACTIVE RECALL TERMS */
+    .recall-term {
+      font-weight: 700;
+      color: var(--sec-solid-1);
+      background: var(--sec-soft);
+      padding: 0.06rem 0.35rem;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-active .recall-term:not(.revealed) {
+      background: var(--sec-solid-1);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    body.recall-active .recall-term:not(.revealed)::after {
+      content: "klik buka";
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      margin-left: -3.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    body.recall-active .recall-term.revealed {
+      background: #FEF9C3;
+      color: #854D0E;
+      border: 1px dashed #CA8A04;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.15rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--sec-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sec-solid-1);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.84rem;
+    }
+
+    tbody td {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #FAFAFA;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* GRID & PILLAR CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 0.95rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .info-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+
+    .info-box-head {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--sec-solid-1);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-box ul, .styled-list {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0;
+    }
+
+    .info-box li, .styled-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* INTERACTIVE TABS (PILLAR EXPLORER) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.75rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-solid-1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--sec-solid-1);
+      color: #FFFFFF;
+      border-color: var(--sec-solid-1);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* MIND MAP TREE */
+    .mindmap-tree {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .mindmap-tree details {
+      margin-left: 1.1rem;
+      margin-top: 0.4rem;
+      border-left: 2px solid var(--sec-border);
+      padding-left: 0.85rem;
+    }
+
+    .mindmap-tree > details {
+      margin-left: 0;
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .mindmap-tree summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--sec-solid-1);
+      padding: 0.2rem 0;
+    }
+
+    .mindmap-leaf {
+      margin-left: 1.1rem;
+      padding: 0.18rem 0 0.18rem 0.85rem;
+      border-left: 2px dashed var(--sec-border);
+      color: var(--text-primary);
+    }
+
+    pre.mermaid-code {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* CASE STUDY STEPPER */
+    .case-card {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1.35rem;
+      background: #FFFFFF;
+    }
+
+    .case-head {
+      background: var(--sec-soft);
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--sec-border);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      color: var(--sec-solid-1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .case-body {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .case-step {
+      margin-top: 0.85rem;
+      border-top: 1px dashed var(--sec-border);
+      padding-top: 0.85rem;
+    }
+
+    .case-step-content {
+      display: none;
+      margin-top: 0.55rem;
+      background: #FAFAFA;
+      padding: 0.85rem 1rem;
+      border-radius: 9px;
+      border-left: 3px solid var(--sec-solid-1);
+    }
+
+    .case-step-content.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-solid {
+      background: var(--sec-solid-1);
+      color: #FFFFFF;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-solid:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--sec-solid-1);
+      border: 1.5px solid var(--sec-solid-1);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.46rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--sec-soft);
+    }
+
+    /* FLASHCARDS 3D */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.1rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--s6-soft) 100%);
+      border: 2px solid var(--s6-border);
+      color: var(--text-primary);
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, var(--s6-solid-1) 0%, var(--s6-solid-2) 100%);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-tag {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .fc-main-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 1rem 0;
+    }
+
+    .fc-back .fc-main-text {
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .fc-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    /* QUIZ SECTION */
+    .quiz-dashboard {
+      background: var(--s7-soft);
+      border: 1.5px solid var(--s7-border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .quiz-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.1rem;
+      background: #FFFFFF;
+    }
+
+    .quiz-meta {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--s7-solid-1);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      max-width: 74ch;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--current-font);
+      font-size: 0.92rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.5;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--s7-soft);
+      border-color: var(--s7-solid-1);
+    }
+
+    .quiz-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      background: var(--s7-soft);
+      border-left: 4px solid var(--s7-solid-1);
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* SECTION FOOTER NAV */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.1rem 1.75rem;
+      background: #FAFAFA;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    mark.search-hl {
+      background: #FEF08A;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* SURPRISE QUESTION SIMULATOR */
+    .sq-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .section-header, .section-body, .section-footer {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+      }
+      .fc-card {
+        min-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body class="size-md">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge-row">
+        <span class="hero-badge">Department of Family Medicine • FK UMS</span>
+        <span class="hero-badge">Semester 7 • Blok Family Medicine &amp; Community Health</span>
+        <span class="hero-badge">Rangkuman Terintegrasi 7 Bagian</span>
+      </div>
+      <h1>Palliative Care in Family Medicine</h1>
+      <p class="hero-sub">Providing Compassionate, Holistic, and Continuous Care — Sintesis Komprehensif Slide Kuliah, Kerangka Klinis WHO/NICE/KMK RI, Studi Kasus Bertahap, Flashcard 3D, dan Evaluasi 20 Soal MCQ.</p>
+      <div class="progress-wrapper">
+        <span class="progress-label" id="progressText">Progres Belajar: 1 / 7 Bagian Selesai (14%)</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="modeIndicator">Mode: Per Bagian</span>
+      </div>
+    </div>
+  </header>
+  <div class="spectrum-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- STICKY NAVIGATION & STUDY TOOLBAR -->
+  <nav class="toolbar-sticky" aria-label="Navigasi Modul Belajar">
+    <div class="toolbar-inner">
+      <div class="nav-pills" id="navPills">
+        <button class="nav-pill active completed" data-sec="1" style="--pill-color:#294C7A; --pill-soft:#EDF2F9;">
+          <span class="done-check">✓</span> 01 Overview &amp; Mind Map <span class="match-badge" id="badge-1">0</span>
+        </button>
+        <button class="nav-pill" data-sec="2" style="--pill-color:#4A6B42; --pill-soft:#EFF5ED;">
+          <span class="done-check">✓</span> 02 Konsep &amp; Trajektori <span class="match-badge" id="badge-2">0</span>
+        </button>
+        <button class="nav-pill" data-sec="3" style="--pill-color:#9E5F1E; --pill-soft:#FBF3EA;">
+          <span class="done-check">✓</span> 03 Pengkajian &amp; Nyeri <span class="match-badge" id="badge-3">0</span>
+        </button>
+        <button class="nav-pill" data-sec="4" style="--pill-color:#78385E; --pill-soft:#F7EDF3;">
+          <span class="done-check">✓</span> 04 Emergensi, SPIKES &amp; Etika <span class="match-badge" id="badge-4">0</span>
+        </button>
+        <button class="nav-pill" data-sec="5" style="--pill-color:#1E636E; --pill-soft:#E9F4F6;">
+          <span class="done-check">✓</span> 05 Kasus &amp; High-Yield <span class="match-badge" id="badge-5">0</span>
+        </button>
+        <button class="nav-pill" data-sec="6" style="--pill-color:#9B3F34; --pill-soft:#FAEEEC;">
+          <span class="done-check">✓</span> 06 Flashcard (15) <span class="match-badge" id="badge-6">0</span>
+        </button>
+        <button class="nav-pill" data-sec="7" style="--pill-color:#4B487E; --pill-soft:#EFEFF7;">
+          <span class="done-check">✓</span> 07 Kuis MCQ (20) <span class="match-badge" id="badge-7">0</span>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Cari istilah (mis. SPIKES, Total Pain, DNAR)..." aria-label="Cari materi" />
+          <button class="search-clear" id="searchClear" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="tool-buttons">
+          <button class="tool-btn" id="toggleAllBtn">Mode: Semua Bagian</button>
+          <button class="tool-btn" id="recallToggleBtn">Uji Ingatan: Off</button>
+          <div class="size-group" role="group" aria-label="Ukuran huruf">
+            <button data-size="size-sm">Kecil</button>
+            <button data-size="size-md" class="active">Normal</button>
+            <button data-size="size-lg">Besar</button>
+          </div>
+          <button class="tool-btn" id="fontToggleBtn">Font: Sans</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN STUDY CONTENT -->
+  <main class="main-wrap" id="mainWrap">
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 01: OVERVIEW AWAL & MIND MAP MATERI                -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-1 visible" id="section-1" data-sec="1">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 01 • Sintesis Rangkuman Bagian 1 &amp; 2</span>
+        <h2>🧭 Overview Awal Seluruh PPT &amp; Mind Map Materi</h2>
+        <p>Gambaran besar ruang lingkup pelayanan paliatif di layanan kedokteran keluarga, capaian pembelajaran, serta peta konsep hierarkis seluruh materi.</p>
+      </div>
+      <div class="section-body">
+        <div class="callout">
+          <div class="callout-title">Catatan Integrasi Sumber</div>
+          <p>Rangkuman ini disintesis secara menyeluruh dari 25 halaman slide kuliah <em>Palliative Care in Family Medicine</em> (Departemen Kedokteran Keluarga FK UMS, Semester 7) yang merujuk pada pedoman WHO (2018/2020), NICE (NG142, NG31, CG140, NG234), RCGP, EAPC-WONCA, serta KMK RI No. HK.01.07/MENKES/2180/2023. Apabila transkrip rekaman kuliah menyusul, penekanan lisan dosen dapat disisipkan langsung ke tiap sub-bagian.</p>
+        </div>
+
+        <h3 class="sub-heading">1. Overview Awal Seluruh Materi</h3>
+        <div class="readable-prose">
+          <p>Materi <strong>Palliative Care in Family Medicine</strong> menempatkan dokter keluarga sebagai garda terdepan dalam memberikan perawatan yang <span class="recall-term">welas asih (compassionate)</span>, <span class="recall-term">holistik</span>, dan <span class="recall-term">berkesinambungan (continuous)</span> bagi pasien dengan penyakit serius yang mengancam jiwa beserta keluarganya. Alur pembelajaran dibangun secara sistematis mulai dari pelurusan paradigma dasar (bahwa perawatan paliatif adalah perawatan aktif yang berfokus pada manusia, bukan sekadar perawatan menjelang ajal atau pasien kanker), pengenalan tiga pola trajektori penurunan fungsi penyakit, hingga deteksi dini kebutuhan paliatif di layanan primer menggunakan indikator klinis (SPICT) dan <em>The Surprise Question</em>.</p>
+
+          <p>Selanjutnya, modul ini membekali mahasiswa dengan keterampilan klinis praktis untuk melakukan <span class="recall-term">pengkajian holistik 6 domain</span>, mengevaluasi <span class="recall-term">Total Pain</span> (konsep Dame Cicely Saunders), mengukur status fungsional (Katz Index ADL) dan beban gejala (ESAS-r), serta menerapkan tata laksana nyeri (tangga analgesik WHO, adjuvan, dan modalitas non-farmakologis) dan gejala umum lainnya. Pada paruh kedua, pembahasan diperluas menuju pengenalan kegawatdaruratan paliatif (<em>red flags</em>), komunikasi terapeutik (kerangka ICE dan protokol <span class="recall-term">SPIKES</span>), perencanaan perawatan lanjut (<span class="recall-term">Advance Care Planning</span>), prinsip bioetika medis (termasuk ketegasan bahwa <span class="recall-term">DNAR tidak berarti Do Not Treat</span>), serta kolaborasi antara layanan paliatif primer dan spesialistik.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <div class="info-box-head">Fokus Utama 1: Paradigma &amp; Deteksi Dini</div>
+            <p>Integrasi dini perawatan paliatif berdampingan dengan terapi kuratif/penyakit berdasarkan kebutuhan pasien, bukan semata-mata prognosis terminal.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">Fokus Utama 2: Pengkajian &amp; Kendali Gejala</div>
+            <p>Pendekatan sistematis 5 langkah terhadap nyeri (somatik, viseral, neuropatik) dan gejala umum dengan memperhatikan empat dimensi penderitaan.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">Fokus Utama 3: Komunikasi, Etika &amp; Kontinuitas</div>
+            <p>Penyampaian berita buruk empatik (SPIKES), penyelarasan tujuan perawatan (GOC &amp; ACP), penghormatan otonomi, dan koordinasi dokter keluarga.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">6 Capaian Pembelajaran (Learning Objectives)</h3>
+        <div class="grid-2">
+          <div class="info-box">
+            <ul>
+              <li><strong>LO 01:</strong> Menjelaskan konsep dan prinsip dasar perawatan paliatif.</li>
+              <li><strong>LO 02:</strong> Mengidentifikasi pasien dengan kebutuhan perawatan paliatif.</li>
+              <li><strong>LO 03:</strong> Melakukan pengkajian dasar perawatan paliatif secara holistik.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <ul>
+              <li><strong>LO 04:</strong> Menjelaskan prinsip manajemen nyeri dan gejala lain.</li>
+              <li><strong>LO 05:</strong> Memahami prinsip komunikasi dan etika dalam perawatan paliatif.</li>
+              <li><strong>LO 06:</strong> Mendeskripsikan peran dokter keluarga dalam perawatan paliatif komprehensif dan berkesinambungan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Mind Map Materi PPT (Hierarki Konsep)</h3>
+        <p style="margin-bottom:0.75rem; color:var(--text-secondary); font-size:0.9rem;">Klik cabang di bawah ini untuk menelusuri alur dari konsep dasar hingga aplikasi klinis, atau tampilkan sintaks Mermaid untuk disalin ke Notion/Obsidian.</p>
+
+        <div style="margin-bottom:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn-solid" id="expandAllTreeBtn">Buka Semua Cabang</button>
+          <button class="btn-outline" id="collapseAllTreeBtn">Tutup Cabang</button>
+          <button class="btn-outline" id="toggleMermaidBtn">Tampilkan Kode Mermaid</button>
+        </div>
+
+        <div class="mindmap-tree" id="mindmapTree">
+          <details open>
+            <summary>PALLIATIVE CARE IN FAMILY MEDICINE (Fokus pada Manusia, Bukan Hanya Penyakit)</summary>
+            <details open>
+              <summary>1. Konsep Dasar, Populasi &amp; Trajektori Penyakit</summary>
+              <div class="mindmap-leaf">Definisi WHO: Meningkatkan kualitas hidup pasien &amp; keluarga melalui identifikasi dini, pengkajian tepat, &amp; peredaan penderitaan</div>
+              <div class="mindmap-leaf">4 Dimensi: Fisik, Psikologis, Sosial, Spiritual</div>
+              <div class="mindmap-leaf">Perbandingan: Kuratif (sembuhkan penyakit) vs Paliatif (kualitas hidup, bisa paralel) vs End-of-Life (kenyamanan menjelang ajal)</div>
+              <div class="mindmap-leaf">6 Populasi Utama: Kanker lanjut, Gagal Jantung lanjut, PPOK lanjut, PGK (CKD) lanjut, Demensia &amp; Frailty, Penyakit Neurologis Progresif</div>
+              <div class="mindmap-leaf">3 Trajektori: (1) Kanker (penurunan cepat di akhir), (2) Gagal Organ (eksaserbasi berulang, tak terduga), (3) Frailty/Demensia (penurunan lambat berkepanjangan)</div>
+            </details>
+            <details open>
+              <summary>2. Identifikasi Dini &amp; Pengkajian Holistik</summary>
+              <div class="mindmap-leaf">6 Indikator Klinis (SPICT): Penyakit progresif, beban gejala menetap, rawat inap berulang, penurunan fungsional, ketergantungan meningkat, beban caregiver meningkat</div>
+              <div class="mindmap-leaf">The Surprise Question: "Apakah saya akan terkejut jika pasien ini meninggal dalam 12 bulan ke depan?" (Prompt klinis, bukan alat prognostik pasti)</div>
+              <div class="mindmap-leaf">Total Pain (Dame Cicely Saunders): Interaksi nyeri Fisik, Psikologis, Sosial, &amp; Spiritual</div>
+              <div class="mindmap-leaf">6 Domain Pengkajian Holistik + Pertanyaan Inti ("Apa yang paling bermakna bagi Anda pada tahap penyakit ini?")</div>
+              <div class="mindmap-leaf">Instrumen Praktis: Katz Index ADL (6 aktivitas harian) &amp; ESAS-r (skala gejala 0–10)</div>
+            </details>
+            <details>
+              <summary>3. Manajemen Nyeri &amp; Gejala Umum</summary>
+              <div class="mindmap-leaf">5 Langkah Sistematis: Identifikasi/Kaji → Cari Penyebab Reversibel → Tetapkan Tujuan → Intervensi → Reassess &amp; Sesuaikan</div>
+              <div class="mindmap-leaf">Pengkajian Nyeri: Tipe (Somatik, Viseral, Neuropatik), OPQRST, NRS 0–10, Dampak fungsional</div>
+              <div class="mindmap-leaf">Farmakologi: Tangga Analgesik WHO (Step 1 Non-opioid, Step 2 Opioid lemah, Step 3 Opioid kuat) + Adjuvan (Gabapentin/Pregabalin, Amitriptilin/Duloksetin) + Profilaksis konstipasi opioid</div>
+              <div class="mindmap-leaf">Non-Farmakologi: Posisi nyaman, fisioterapi/rehabilitasi, relaksasi, dukungan psikologis, spiritual, terapi komplementer</div>
+              <div class="mindmap-leaf">6 Gejala Umum: Dispnea (kipas wajah, posisi), Mual/Muntah, Konstipasi, Fatigue, Anoreksia, Delirium</div>
+            </details>
+            <details>
+              <summary>4. Kegawatdaruratan Paliatif (Red Flags)</summary>
+              <div class="mindmap-leaf">6 Kondisi Gawat: Kompresi Medula Spinalis Metastatik (MSCC), Hiperkalsemia Malignansi, Obstruksi Usus Maligna, Perdarahan Masif, Distres Napas Akut, Sepsis</div>
+              <div class="mindmap-leaf">Alur Respons Primer: Recognize → Assess (ABCDE + Goals of Care) → Escalate (proporsional terhadap preferensi pasien)</div>
+            </details>
+            <details>
+              <summary>5. Komunikasi Terapeutik, ACP, Etika &amp; Peran Dokter Keluarga</summary>
+              <div class="mindmap-leaf">Komunikasi: 6 Keterampilan Esensial + Kerangka ICE (Ideas, Concerns, Expectations)</div>
+              <div class="mindmap-leaf">Breaking Bad News: Protokol SPIKES (Setting, Perception, Invitation, Knowledge, Empathy, Strategy &amp; Summary)</div>
+              <div class="mindmap-leaf">Goals of Care (saat ini) vs Advance Care Planning (preferensi masa depan: 5 komponen inti)</div>
+              <div class="mindmap-leaf">Etika Medis: Autonomy, Beneficence, Non-Maleficence, Justice | DNAR ≠ Do Not Treat | Withholding vs Withdrawing | KMK 2180/2023</div>
+              <div class="mindmap-leaf">6 Peran Dokter Keluarga: Identifikasi dini, Pengkajian holistik, Manajemen gejala, Dukungan keluarga/caregiver, Koordinasi perawatan, Kontinuitas layanan</div>
+            </details>
+          </details>
+        </div>
+
+        <pre class="mermaid-code" id="mermaidCodeBlock">mindmap
+  root((Palliative Care in Family Medicine))
+    Konsep &amp; Paradigma
+      Definisi WHO: Kualitas hidup &amp; peredaan penderitaan
+      4 Dimensi: Fisik, Psikologis, Sosial, Spiritual
+      Kuratif vs Paliatif vs End-of-Life
+      3 Trajektori: Kanker, Gagal Organ, Frailty/Demensia
+    Deteksi &amp; Pengkajian Holistik
+      6 Indikator SPICT &amp; Surprise Question 12 Bulan
+      Total Pain (Cicely Saunders)
+      6 Domain Holistik + Katz Index ADL + ESAS-r
+    Manajemen Nyeri &amp; Gejala
+      5 Langkah Sistematis + Terapi Penyebab Reversibel
+      Nyeri: Somatik, Viseral, Neuropatik + OPQRST + NRS
+      WHO Analgesic Ladder + Adjuvan + Safe Opioid Use
+      6 Gejala: Dispnea, Mual, Konstipasi, Fatigue, Anoreksia, Delirium
+    Red Flags Emergensi
+      MSCC, Hiperkalsemia, Obstruksi Usus, Perdarahan, Distres Napas, Sepsis
+      Recognize -&gt; Assess ABCDE -&gt; Escalate Proporsional
+    Komunikasi, Etika &amp; Dokter Keluarga
+      ICE Framework &amp; Protokol SPIKES
+      Goals of Care vs Advance Care Planning (5 Komponen)
+      4 Prinsip Bioetika &amp; DNAR != Do Not Treat
+      6 Peran Dokter Keluarga &amp; Kolaborasi Spesialis</pre>
+      </div>
+      <div class="section-footer">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 1 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(2)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 02: KONSEP DASAR, TRAJEKTORI & IDENTIFIKASI        -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-2" id="section-2" data-sec="2">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 02 • Penjelasan Komprehensif (Slide 3–8)</span>
+        <h2>🌿 Konsep Dasar, Trajektori Penyakit &amp; Identifikasi Kebutuhan</h2>
+        <p>Definisi WHO, empat dimensi perawatan paliatif, perbedaan dengan terapi kuratif dan end-of-life, pola penurunan fungsional, serta deteksi dini di layanan primer.</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">1. Definisi &amp; Empat Dimensi Perawatan Paliatif (WHO)</h3>
+        <div class="readable-prose">
+          <p>Menurut <strong>World Health Organization (WHO)</strong>, perawatan paliatif adalah pendekatan yang bertujuan meningkatkan <span class="recall-term">kualitas hidup (quality of life)</span> pasien dan keluarga yang menghadapi masalah terkait penyakit yang mengancam jiwa, melalui <span class="recall-term">identifikasi dini (early identification)</span>, <span class="recall-term">pengkajian yang tepat (impeccable assessment)</span>, serta penanganan nyeri dan masalah lain baik fisik, psikososial, maupun spiritual.</p>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.4rem;">Klik setiap dimensi di bawah ini untuk mengeksplorasi fokus intervensinya pada pasien dan keluarga:</p>
+        <div class="tab-bar" data-tabgroup="dimensi">
+          <button class="tab-btn active" data-tab="dim-fisik">1. Dimensi Fisik</button>
+          <button class="tab-btn" data-tab="dim-psiko">2. Dimensi Psikologis</button>
+          <button class="tab-btn" data-tab="dim-sosial">3. Dimensi Sosial</button>
+          <button class="tab-btn" data-tab="dim-spiritual">4. Dimensi Spiritual</button>
+        </div>
+        <div class="tab-panel active" id="dim-fisik">
+          <strong>Dimensi Fisik (Pain &amp; Symptom Relief):</strong> Berfokus pada pengendalian nyeri, sesak napas (dispnea), kelelahan, mual, konstipasi, serta menjaga kapasitas fungsional dan kenyamanan tubuh pasien seoptimal mungkin.
+        </div>
+        <div class="tab-panel" id="dim-psiko">
+          <strong>Dimensi Psikologis (Emotional Wellbeing &amp; Coping):</strong> Menangani kecemasan, ketakutan terhadap progresivitas penyakit atau kematian, depresi, rasa berduka, serta membantu mekanisme koping pasien dan keluarga.
+        </div>
+        <div class="tab-panel" id="dim-sosial">
+          <strong>Dimensi Sosial (Family Relationships &amp; Support):</strong> Memperkuat hubungan keluarga, mengatasi isolasi sosial, perubahan peran dalam keluarga, beban pengasuh (<em>caregiver burden</em>), serta kekhawatiran finansial.
+        </div>
+        <div class="tab-panel" id="dim-spiritual">
+          <strong>Dimensi Spiritual (Meaning, Beliefs &amp; Inner Peace):</strong> Mendampingi pencarian makna hidup, penghormatan terhadap keyakinan dan nilai personal/agama, serta penyelesaian distres eksistensial untuk mencapai ketenangan batin.
+        </div>
+
+        <h3 class="sub-heading">2. Tujuh Prinsip Utama Perawatan Paliatif</h3>
+        <div class="info-box">
+          <ol class="styled-list">
+            <li><strong>Menghargai kehidupan (affirms life)</strong> dan memandang proses kematian sebagai proses yang alami (<em>regards dying as a natural process</em>).</li>
+            <li><strong>Tidak bertujuan mempercepat maupun menunda kematian</strong> (<span class="recall-term">neither intends to hasten nor postpone death</span>) — menegaskan bahwa perawatan paliatif bukanlah eutanasia maupun distanasia.</li>
+            <li>Memberikan peredaan terhadap nyeri dan gejala lain yang menimbulkan distres.</li>
+            <li>Mengintegrasikan aspek fisik, psikologis, sosial, dan spiritual dalam perawatan pasien.</li>
+            <li>Menawarkan sistem dukungan agar pasien dapat hidup seaktif mungkin hingga akhir hayat.</li>
+            <li>Mendukung keluarga dalam beradaptasi selama pasien sakit maupun pada masa <span class="recall-term">berduka (bereavement)</span>.</li>
+            <li><strong>Dapat diberikan sejak dini bersamaan dengan terapi yang menargetkan penyakit</strong> (<span class="recall-term">disease-directed treatment</span>) seperti kemoterapi, radioterapi, atau terapi gagal jantung optimal.</li>
+          </ol>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Key Take-Home Message</div>
+          <p><strong>Perawatan paliatif adalah perawatan aktif, bukan menyerah ("active care, not giving up").</strong> Fokus utamanya adalah pada manusianya, bukan semata-mata penyakitnya.</p>
+        </div>
+
+        <h3 class="sub-heading">3. Perbandingan: Curative Care vs Palliative Care vs End-of-Life Care</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Curative Care</th>
+                <th>Palliative Care (Fokus Utama)</th>
+                <th>End-of-Life Care</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tujuan Utama</strong></td>
+                <td>Menyembuhkan penyakit</td>
+                <td><span class="recall-term">Meningkatkan kualitas hidup</span> dan meredakan penderitaan</td>
+                <td>Kenyamanan dan martabat menjelang akhir hayat</td>
+              </tr>
+              <tr>
+                <td><strong>Fokus Primer</strong></td>
+                <td>Penyakit dan pemulihan biologis</td>
+                <td><span class="recall-term">Pasien dan keluarga</span> secara utuh</td>
+                <td>Kenyamanan, martabat, dan dukungan keluarga</td>
+              </tr>
+              <tr>
+                <td><strong>Waktu Pemberian</strong></td>
+                <td>Ketika kesembuhan masih memungkinkan</td>
+                <td><span class="recall-term">Sepanjang perjalanan penyakit serius</span> sesuai kebutuhan</td>
+                <td>Ketika mendekati fase akhir kehidupan</td>
+              </tr>
+              <tr>
+                <td><strong>Terapi Penyakit (Disease-Directed)</strong></td>
+                <td>Merupakan intervensi utama</td>
+                <td><span class="recall-term">Dapat berjalan berdampingan</span> dengan perawatan paliatif</td>
+                <td>Diindividualisasi sesuai tujuan perawatan (<em>goals of care</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">4. Siapa yang Membutuhkan Perawatan Paliatif? (Tidak Terbatas Kanker)</h3>
+        <p style="margin-bottom:0.6rem;">Kebutuhan perawatan paliatif ditentukan berdasarkan <strong>kebutuhan pasien, bukan diagnosis semata</strong>. Enam kelompok penyakit utama meliputi:</p>
+        <div class="grid-3">
+          <div class="info-box"><div class="info-box-head">1. Kanker Stadium Lanjut</div><p>Gejala menetap dan penyakit yang terus mengalami progresivitas.</p></div>
+          <div class="info-box"><div class="info-box-head">2. Gagal Jantung Lanjut</div><p>Eksaserbasi akut berulang, sesak napas kronis, dan kelelahan berat.</p></div>
+          <div class="info-box"><div class="info-box-head">3. PPOK (COPD) Lanjut</div><p>Sesak napas persisten dan penurunan status fungsional bertahap.</p></div>
+          <div class="info-box"><div class="info-box-head">4. Penyakit Ginjal Kronis (PGK)</div><p>Beban gejala tinggi dan kompleksitas pilihan terapi pengganti ginjal.</p></div>
+          <div class="info-box"><div class="info-box-head">5. Demensia &amp; Frailty</div><p>Penurunan fungsi progresif dan meningkatnya ketergantungan harian.</p></div>
+          <div class="info-box"><div class="info-box-head">6. Neurologis Progresif</div><p>Penurunan mobilitas (mis. ALS, Parkinson lanjut, stroke berat) dan kebutuhan rawat tinggi.</p></div>
+        </div>
+
+        <h3 class="sub-heading">5. Tiga Pola Trajektori Penyakit &amp; Model Integrasi Dini (Murray et al.)</h3>
+        <div class="grid-3">
+          <div class="info-box">
+            <div class="info-box-head">Trajektori 1: Kanker Lanjut</div>
+            <svg viewBox="0 0 220 90" width="100%" height="80" aria-label="Grafik Trajektori Kanker">
+              <line x1="20" y1="75" x2="205" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <line x1="20" y1="10" x2="20" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M 22 18 Q 130 20 155 45 T 195 73" fill="none" stroke="#294C7A" stroke-width="3"/>
+              <text x="25" y="86" font-size="9" fill="#475569">Waktu →</text>
+              <text x="115" y="34" font-size="9" fill="#294C7A" font-weight="bold">Turun cepat di akhir</text>
+            </svg>
+            <p style="font-size:0.86rem;">Fungsi relatif terjaga pada awalnya, lalu terjadi <span class="recall-term">penurunan fungsional cepat</span> menjelang akhir hayat.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">Trajektori 2: Gagal Organ</div>
+            <svg viewBox="0 0 220 90" width="100%" height="80" aria-label="Grafik Trajektori Gagal Organ">
+              <line x1="20" y1="75" x2="205" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <line x1="20" y1="10" x2="20" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M 22 20 L 65 24 L 78 52 L 95 30 L 125 34 L 138 60 L 155 42 L 180 48 L 195 72" fill="none" stroke="#4A6B42" stroke-width="3"/>
+              <text x="25" y="86" font-size="9" fill="#475569">Waktu →</text>
+              <text x="88" y="20" font-size="9" fill="#4A6B42" font-weight="bold">Eksaserbasi berulang</text>
+            </svg>
+            <p style="font-size:0.86rem;">Gagal jantung, PPOK, PGK: <span class="recall-term">eksaserbasi akut berulang</span> dengan pemulihan parsial dan progresivitas tak terduga.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">Trajektori 3: Frailty &amp; Demensia</div>
+            <svg viewBox="0 0 220 90" width="100%" height="80" aria-label="Grafik Trajektori Frailty">
+              <line x1="20" y1="75" x2="205" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <line x1="20" y1="10" x2="20" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+              <path d="M 22 36 Q 110 52 195 68" fill="none" stroke="#9E5F1E" stroke-width="3"/>
+              <text x="25" y="86" font-size="9" fill="#475569">Waktu →</text>
+              <text x="72" y="34" font-size="9" fill="#9E5F1E" font-weight="bold">Penurunan lambat &amp; lama</text>
+            </svg>
+            <p style="font-size:0.86rem;">Perburukan lambat dan progresif dari garis dasar rendah, ketergantungan ADL meningkat, kebutuhan dukungan caregiver jangka panjang.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Early Integration Model (Bow-Tie / Wedge Model)</div>
+          <p>Perawatan paliatif diperkenalkan <strong>sejak diagnosis penyakit serius ditegakkan</strong> sesuai kebutuhan pasien—bukan menunggu fase terminal. Proporsinya meningkat seiring bertambahnya beban gejala, lalu berlanjut ke <em>End-of-Life Care</em> dan <em>Bereavement Support</em> bagi keluarga setelah pasien wafat.</p>
+        </div>
+
+        <h3 class="sub-heading">6. Identifikasi Kebutuhan Paliatif: Indikator SPICT &amp; The Surprise Question</h3>
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="info-box-head">6 Indikator Klinis Umum (SPICT)</div>
+            <ol class="styled-list" style="font-size:0.9rem;">
+              <li><strong>Penyakit Progresif:</strong> Terus memburuk meski sudah mendapat terapi optimal.</li>
+              <li><strong>Beban Gejala Menetap:</strong> Nyeri, sesak, atau kelelahan persisten/memburuk.</li>
+              <li><strong>Rawat Inap Berulang:</strong> Admisi rumah sakit tidak terencana yang sering.</li>
+              <li><strong>Penurunan Status Fungsional:</strong> Penurunan mobilitas dan fungsi fisik progresif.</li>
+              <li><strong>Ketergantungan Meningkat:</strong> Butuh bantuan lebih besar dalam aktivitas harian (ADL).</li>
+              <li><strong>Kebutuhan Caregiver Meningkat:</strong> Beban tanggung jawab pengasuh keluarga makin berat.</li>
+            </ol>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-head">The Surprise Question (Simulasi Klinis)</div>
+            <p style="font-size:0.9rem; margin-bottom:0.6rem;">Pertanyaan refleksi klinis bagi dokter: <em><strong>“Apakah saya akan terkejut jika pasien ini meninggal dalam 12 bulan ke depan?”</strong></em></p>
+            <div class="sq-box">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                <button class="btn-solid" onclick="showSQResult('no')">TIDAK — Saya Tidak Terkejut</button>
+                <button class="btn-outline" onclick="showSQResult('yes')">YA — Saya Akan Terkejut</button>
+              </div>
+              <div id="sqResult" style="font-size:0.88rem; color:var(--text-primary);">
+                Pilih salah satu respons klinis di atas untuk melihat tindak lanjut yang direkomendasikan.
+              </div>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.6rem;"><strong>Catatan Penting:</strong> <em>The Surprise Question</em> adalah <span class="recall-term">pemicu klinis (clinical prompt)</span>, bukan alat diagnostik atau prognostik yang definitif.</p>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(1)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 2 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(3)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 03: PENGKAJIAN HOLISTIK, NYERI & MANAJEMEN GEJALA  -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-3" id="section-3" data-sec="3">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 03 • Penjelasan Komprehensif (Slide 9–16)</span>
+        <h2>🩺 Pengkajian Holistik, Total Pain &amp; Manajemen Nyeri-Gejala</h2>
+        <p>Konsep Total Pain Dame Cicely Saunders, 6 domain pengkajian holistik, instrumen Katz ADL &amp; ESAS-r, tangga analgesik WHO, serta tata laksana gejala umum.</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">1. Konsep Total Pain (Dame Cicely Saunders)</h3>
+        <div class="readable-prose">
+          <p>Konsep <span class="recall-term">Total Pain</span> yang diperkenalkan oleh pelopor perawatan paliatif modern, <strong>Dame Cicely Saunders</strong>, menegaskan bahwa penderitaan pasien dengan penyakit serius bersifat multidimensi. Keempat komponen nyeri saling berinteraksi dan saling memperkuat penderitaan pasien secara keseluruhan. Pertanyaan refleksi klinis: <em>“Ketika pasien berkata, ‘Saya kesakitan,’ hal lain apa lagi yang mungkin sedang ia alami?”</em></p>
+        </div>
+
+        <div class="tab-bar" data-tabgroup="totalpain">
+          <button class="tab-btn active" data-tab="tp-fisik">Physical Pain</button>
+          <button class="tab-btn" data-tab="tp-psiko">Psychological Pain</button>
+          <button class="tab-btn" data-tab="tp-sosial">Social Pain</button>
+          <button class="tab-btn" data-tab="tp-spiritual">Spiritual Pain</button>
+        </div>
+        <div class="tab-panel active" id="tp-fisik">
+          <strong>Physical Pain:</strong> Nyeri nosiseptif maupun neuropatik, sesak napas (dispnea), kelelahan ekstrem, mual, dan ketidaknyamanan fisik lainnya.
+        </div>
+        <div class="tab-panel" id="tp-psiko">
+          <strong>Psychological Pain:</strong> Kecemasan berat, ketakutan terhadap progresivitas penyakit atau kematian, depresi, rasa kehilangan kendali, dan distres emosional.
+        </div>
+        <div class="tab-panel" id="tp-sosial">
+          <strong>Social Pain:</strong> Kesulitan finansial akibat pengobatan, perubahan peran dalam keluarga, isolasi sosial, serta rasa bersalah karena merasa menjadi beban bagi keluarga.
+        </div>
+        <div class="tab-panel" id="tp-spiritual">
+          <strong>Spiritual Pain:</strong> Kehilangan makna dan tujuan hidup, distres eksistensial, rasa bersalah yang belum terselesaikan, atau keraguan spiritual.
+        </div>
+
+        <h3 class="sub-heading">2. Enam Domain Pengkajian Holistik &amp; Instrumen Klinis</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain Pengkajian</th>
+                <th>Area Kunci yang Dieksplorasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Physical</strong></td><td>Nyeri, sesak napas, fatigue, gejala penyerta lain, status penyakit, dan obat-obatan saat ini.</td></tr>
+              <tr><td><strong>2. Functional</strong></td><td>Mobilitas, aktivitas hidup sehari-hari (ADL), kemandirian, dan laju penurunan fungsi.</td></tr>
+              <tr><td><strong>3. Psychological</strong></td><td>Suasana hati (<em>mood</em>), kecemasan, depresi, ketakutan, dan mekanisme koping.</td></tr>
+              <tr><td><strong>4. Social &amp; Family</strong></td><td>Dukungan keluarga, ketersediaan caregiver, masalah finansial, dan sumber daya sosial.</td></tr>
+              <tr><td><strong>5. Spiritual</strong></td><td>Keyakinan personal, nilai hidup, makna, harapan, dan distres spiritual.</td></tr>
+              <tr><td><strong>6. Patient Preferences &amp; Goals</strong></td><td>Prioritas pasien, preferensi terapi, ekspektasi, dan tujuan perawatan (<em>goals of care</em>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Pertanyaan Klinis Esensial (Patient-Centered Care)</div>
+          <p><strong>“Apa yang paling penting/bermakna bagi Anda pada tahap penyakit Anda saat ini?”</strong> (<em>“What matters most to you at this stage of your illness?”</em>)</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="info-box-head">Katz Index of ADL (6 Aktivitas Dasar)</div>
+            <p style="font-size:0.86rem; margin-bottom:0.4rem;">Menilai kemandirian fungsional pasien untuk menentukan kebutuhan dukungan pengasuh:</p>
+            <ul style="font-size:0.88rem;">
+              <li><strong>Bathing:</strong> Menjaga kebersihan diri / mandi mandiri.</li>
+              <li><strong>Dressing:</strong> Berpakaian secara mandiri.</li>
+              <li><strong>Toileting:</strong> Menggunakan toilet dengan aman.</li>
+              <li><strong>Transferring:</strong> Berpindah antara tempat tidur dan kursi.</li>
+              <li><strong>Continence:</strong> Mengontrol fungsi berkemih dan defekasi.</li>
+              <li><strong>Feeding:</strong> Makan secara mandiri.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">ESAS-r (Edmonton Symptom Assessment System)</div>
+            <p style="font-size:0.86rem; margin-bottom:0.5rem;">Skala numerik <strong>0–10</strong> (0 = tidak ada gejala, 10 = terburuk yang dapat dibayangkan). Contoh profil gejala pasien:</p>
+            <div style="font-size:0.8rem; display:flex; flex-direction:column; gap:0.35rem;">
+              <div>Pain (7/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:70%; background:#9E5F1E; height:100%; border-radius:4px;"></div></div></div>
+              <div>Tiredness (6/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:60%; background:#9E5F1E; height:100%; border-radius:4px;"></div></div></div>
+              <div>Anxiety (5/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:50%; background:#4A6B42; height:100%; border-radius:4px;"></div></div></div>
+              <div>Lack of Appetite (5/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:50%; background:#4A6B42; height:100%; border-radius:4px;"></div></div></div>
+              <div>Shortness of Breath (4/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:40%; background:#294C7A; height:100%; border-radius:4px;"></div></div></div>
+              <div>Nausea (2/10): <div style="background:#E2E8F0; height:8px; border-radius:4px;"><div style="width:20%; background:#294C7A; height:100%; border-radius:4px;"></div></div></div>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Alur: <strong>Step 1 Assess → Step 2 Document → Step 3 Reassess</strong>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">3. Prinsip Sistematis Manajemen Gejala (5 Langkah)</h3>
+        <div class="info-box">
+          <p style="font-size:0.9rem;"><strong>Prinsip Fundamental:</strong> Tangani <span class="recall-term">penyebab yang reversibel (reversible causes)</span> apabila sesuai secara klinis dan selaras dengan tujuan perawatan pasien.</p>
+          <ol class="styled-list" style="font-size:0.9rem; margin-top:0.5rem;">
+            <li><strong>Step 1 — Identify &amp; Assess the Symptom:</strong> Anamnesis terarah, pemeriksaan fisik relevan, nilai keparahan &amp; dampak pada kualitas hidup.</li>
+            <li><strong>Step 2 — Identify Underlying Cause:</strong> Evaluasi etiologi terkait penyakit, faktor reversibel, dan efek samping obat.</li>
+            <li><strong>Step 3 — Determine Treatment Goals:</strong> Pertimbangkan kondisi klinis, prioritas pasien, dan tetapkan target yang realistis.</li>
+            <li><strong>Step 4 — Provide Appropriate Interventions:</strong> Kombinasikan terapi farmakologis, non-farmakologis, psikososial, dan spiritual.</li>
+            <li><strong>Step 5 — Reassess and Adjust:</strong> Evaluasi perbaikan gejala, pantau efek samping, dan modifikasi rencana perawatan secara berkesinambungan.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">4. Pengkajian &amp; Manajemen Nyeri (Farmakologis &amp; Non-Farmakologis)</h3>
+        <div class="grid-3">
+          <div class="info-box">
+            <div class="info-box-head">1. Nyeri Somatik</div>
+            <p style="font-size:0.88rem;">Terlokalisasi jelas, terasa ngilu (<em>aching</em>), berdenyut (<em>throbbing</em>), atau tajam. <strong>Contoh:</strong> Metastasis tulang.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">2. Nyeri Viseral</div>
+            <p style="font-size:0.88rem;">Dalam, sulit dilokalisasi (<em>poorly localized</em>), kram, atau tertekan. <strong>Contoh:</strong> Keterlibatan organ abdomen.</p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">3. Nyeri Neuropatik</div>
+            <p style="font-size:0.88rem;">Terasa panas terbakar (<em>burning</em>), menembak (<em>shooting</em>), atau tersetrum. <strong>Contoh:</strong> Kompresi saraf oleh tumor.</p>
+          </div>
+        </div>
+
+        <p style="font-size:0.9rem; margin:0.6rem 0;"><strong>Pengkajian Terstruktur OPQRST &amp; NRS:</strong> <strong>O</strong>nset (kapan mulai) • <strong>P</strong>rovocation/Palliation (pemicu/pereda) • <strong>Q</strong>uality (karakteristik nyeri) • <strong>R</strong>egion/Radiation (lokasi &amp; penjalaran) • <strong>S</strong>everity (skala NRS 0–10) • <strong>T</strong>iming (terus-menerus atau hilang timbul), ditambah dampak terhadap tidur, mobilitas, dan kualitas hidup.</p>
+
+        <div class="tab-bar" data-tabgroup="who-ladder">
+          <button class="tab-btn active" data-tab="who-1">Step 1: Nyeri Ringan</button>
+          <button class="tab-btn" data-tab="who-2">Step 2: Nyeri Sedang</button>
+          <button class="tab-btn" data-tab="who-3">Step 3: Nyeri Berat</button>
+          <button class="tab-btn" data-tab="who-adj">Adjuvan &amp; Keamanan Opioid</button>
+        </div>
+        <div class="tab-panel active" id="who-1">
+          <strong>Step 1 — Mild Pain (Non-Opioid Analgesics):</strong> Paracetamol atau OAINS (NSAIDs), dapat dikombinasikan dengan <em>± Adjuvant analgesics</em> sesuai mekanisme nyeri.
+        </div>
+        <div class="tab-panel" id="who-2">
+          <strong>Step 2 — Moderate Pain (Weak Opioids):</strong> <span class="recall-term">Codeine</span> atau <span class="recall-term">Tramadol</span>, dengan <em>± Non-opioid analgesics</em> dan <em>± Adjuvant analgesics</em>.
+        </div>
+        <div class="tab-panel" id="who-3">
+          <strong>Step 3 — Severe Pain (Strong Opioids):</strong> <span class="recall-term">Morphine</span> atau <span class="recall-term">Oxycodone</span>, dengan <em>± Non-opioid analgesics</em> dan <em>± Adjuvant analgesics</em>.<br>
+          <em>Catatan Klinis Penting:</em> Tangga analgesik WHO adalah <strong>kerangka konseptual</strong>, bukan protokol sekuensial yang kaku. Opioid kuat dapat langsung diberikan sebagai terapi awal pada nyeri kanker sedang-berat sesuai penilaian klinis.
+        </div>
+        <div class="tab-panel" id="who-adj">
+          <strong>Analgesik Adjuvan (terutama nyeri neuropatik):</strong> Antikonvulsan (<span class="recall-term">gabapentin</span> atau <span class="recall-term">pregabalin</span>) dan Antidepresan (<span class="recall-term">amitriptyline</span> atau <span class="recall-term">duloxetine</span>).<br>
+          <strong>6 Prinsip Keamanan Opioid:</strong> (1) Indikasi klinis tepat, (2) Individualisasi jenis &amp; dosis, (3) Pertimbangkan fungsi ginjal &amp; hepar, (4) Pantau efektivitas &amp; efek samping, (5) <strong>Antisipasi dan cegah konstipasi akibat opioid (profilaksis laksatif)</strong>, (6) Reassess nyeri, fungsi, dan kualitas hidup.
+        </div>
+
+        <p style="font-size:0.9rem; margin-top:0.85rem;"><strong>6 Intervensi Nyeri Non-Farmakologis:</strong> (1) <em>Comfort &amp; Positioning</em> (bantalan anti-dekubitus, posisi terapeutik), (2) <em>Physical Therapy &amp; Rehabilitation</em> (mobilisasi lembut, latihan terindividualisasi), (3) <em>Relaxation Techniques</em> (napas dalam, relaksasi otot progresif, <em>guided imagery</em>), (4) <em>Psychological Support</em>, (5) <em>Spiritual Support</em>, dan (6) <em>Complementary Therapies</em> (akupunktur medis adjuvan, hipnoterapi klinis).</p>
+
+        <h3 class="sub-heading">5. Manajemen 6 Gejala Umum dalam Perawatan Paliatif</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gejala Umum</th>
+                <th>Pengkajian Awal</th>
+                <th>Prinsip Manajemen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dispnea (Sesak)</strong></td>
+                <td>Nilai keparahan, saturasi oksigen (SpO₂), dan penyebab yang mendasari.</td>
+                <td>Posisi nyaman, <span class="recall-term">aliran udara ke wajah (facial airflow / kipas genggam)</span>, terapi penyebab reversibel, oksigen bila ada indikasi klinis.</td>
+              </tr>
+              <tr>
+                <td><strong>Mual &amp; Muntah</strong></td>
+                <td>Identifikasi etiologi (metabolik, obstruksi, stasis lambung), efek obat, masalah GI.</td>
+                <td><span class="recall-term">Antiemetik spesifik sesuai penyebab</span>, penyesuaian diet, dan hidrasi sesuai kondisi.</td>
+              </tr>
+              <tr>
+                <td><strong>Konstipasi</strong></td>
+                <td>Evaluasi pola BAB, penggunaan obat (terutama opioid), kemungkinan obstruksi usus.</td>
+                <td>Laksatif yang sesuai, hidrasi cukup, dan mobilisasi bila memungkinkan.</td>
+              </tr>
+              <tr>
+                <td><strong>Fatigue (Kelelahan)</strong></td>
+                <td>Nilai penyebab reversibel (anemia, infeksi, depresi), kualitas tidur, status fungsional.</td>
+                <td><span class="recall-term">Konservasi energi (energy conservation)</span>, adaptasi aktivitas, terapi penyebab reversibel.</td>
+              </tr>
+              <tr>
+                <td><strong>Anoreksia</strong></td>
+                <td>Nilai asupan nutrisi, gejala penyerta (mual, sariawan), dan preferensi makanan pasien.</td>
+                <td>Dukungan nutrisi terindividualisasi, <span class="recall-term">porsi kecil makanan yang disukai</span>, <em>comfort-focused feeding</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Delirium</strong></td>
+                <td>Nilai perubahan akut pada atensi, kesadaran, dan kognisi.</td>
+                <td>Identifikasi penyebab reversibel (infeksi, obat, retensi urin), ciptakan <span class="recall-term">lingkungan tenang</span>, orientasi realitas, dan terapi klinis tepat.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(2)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 3 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(4)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 04: EMERGENSI, KOMUNIKASI, ETIKA & DOKTER KELUARGA -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-4" id="section-4" data-sec="4">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 04 • Penjelasan Komprehensif (Slide 17–24)</span>
+        <h2>⚖️ Emergensi Paliatif, Komunikasi SPIKES, ACP, Etika &amp; Peran Dokter Keluarga</h2>
+        <p>Tanda bahaya gawat darurat paliatif, kerangka komunikasi ICE &amp; protokol SPIKES, Advance Care Planning, prinsip bioetika medis, serta peran dokter keluarga.</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">1. Red Flags &amp; Kegawatdaruratan Perawatan Paliatif</h3>
+        <div class="readable-prose">
+          <p>Perawatan paliatif <strong>tidak berarti menahan terapi kegawatdaruratan</strong>. Deteksi dini komplikasi yang mengancam jiwa sangat penting untuk mencegah penderitaan yang sebenarnya dapat dihindari, dengan tetap menjaga prinsip bahwa tindakan emergensi harus <span class="recall-term">proporsional</span> terhadap kondisi klinis, preferensi pasien, dan tujuan perawatan (<em>goals of care</em>).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kegawatdaruratan Klinis</th>
+                <th>Tanda Bahaya Kunci (Key Red Flags)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Metastatic Spinal Cord Compression (MSCC)</strong></td>
+                <td><span class="recall-term">Nyeri punggung baru atau progresif</span>, kelemahan ekstremitas, gangguan sensorik, serta disfungsi kandung kemih atau usus.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Hypercalcemia of Malignancy</strong></td>
+                <td>Kebingungan baru (<em>new confusion</em>), dehidrasi, rasa haus berlebihan (polidipsia), konstipasi, dan kelemahan progresif.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Malignant Bowel Obstruction</strong></td>
+                <td>Muntah persisten, distensi abdomen, nyeri perut kolik, serta berkurang atau tidak adanya flatus maupun BAB.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Major Hemorrhage</strong></td>
+                <td>Perdarahan masif, pucat, pusing, hipotensi, atau tanda ketidakstabilan sirkulasi.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Acute Respiratory Distress</strong></td>
+                <td>Sesak napas berat mendadak, peningkatan kerja napas, hipoksemia, atau penurunan kesadaran.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Sepsis</strong></td>
+                <td>Kecurigaan infeksi disertai perburukan klinis akut, perubahan status mental, hipotensi, atau tanda disfungsi organ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Alur Respons Awal di Layanan Primer (3 Langkah)</div>
+          <p><strong>Step 1 — Recognize:</strong> Kenali tanda bahaya &amp; komplikasi reversibel/kritis waktu → <strong>Step 2 — Assess:</strong> Evaluasi <span class="recall-term">ABCDE</span>, tanda vital, serta tinjau ulang <em>goals of care</em> &amp; preferensi terdokumentasi → <strong>Step 3 — Escalate:</strong> Berikan tata laksana awal sesuai kompetensi, lakukan konsultasi/rujukan emergensi segera bila terindikasi, komunikasikan dengan keluarga &amp; tim penerima, serta lanjutkan terapi pereda gejala.</p>
+        </div>
+
+        <h3 class="sub-heading">2. Komunikasi Terapeutik, Kerangka ICE &amp; Protokol SPIKES</h3>
+        <div class="readable-prose">
+          <p>Komunikasi bukanlah sekadar keterampilan tambahan, melainkan <strong>bagian dari terapi itu sendiri</strong>. Prinsip fundamentalnya: <em>“Pahami apa yang bermakna bagi pasien, bukan hanya apa penyakit yang diderita pasien.”</em> Enam keterampilan inti meliputi: (1) <em>Active Listening</em>, (2) <em>Empathy</em>, (3) <em>Exploring Patient Concerns</em>, (4) <em>Providing Clear Information</em> (hindari jargon medis), (5) <em>Responding to Emotions</em> (validasi perasaan dan izinkan <span class="recall-term">therapeutic silence</span>), dan (6) <em>Shared Decision-Making</em>.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <div class="info-box-head">I — Ideas (Gagasan Pasien)</div>
+            <p style="font-size:0.88rem;">Memahami persepsi pasien tentang penyakitnya.<br><em>“Apa yang Bapak/Ibu pahami mengenai kondisi penyakit saat ini?”</em></p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">C — Concerns (Kekhawatiran)</div>
+            <p style="font-size:0.88rem;">Menggali ketakutan dan sumber distres.<br><em>“Hal apa yang paling membuat Bapak/Ibu khawatir?”</em></p>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">E — Expectations (Harapan)</div>
+            <p style="font-size:0.88rem;">Memahami harapan dan preferensi perawatan.<br><em>“Apa yang Bapak/Ibu harapkan dari perawatan ini?”</em></p>
+          </div>
+        </div>
+
+        <p style="font-size:0.9rem; margin-top:0.85rem;"><strong>Breaking Bad News — Protokol SPIKES (Baile et al.):</strong> Prinsip esensialnya adalah <em>“Jujur tanpa merampas harapan; penuh welas asih tanpa memberi harapan palsu (false reassurance).”</em> Klik tiap tahap SPIKES di bawah ini:</p>
+        <div class="tab-bar" data-tabgroup="spikes">
+          <button class="tab-btn active" data-tab="sp-s">1. S — Setting</button>
+          <button class="tab-btn" data-tab="sp-p">2. P — Perception</button>
+          <button class="tab-btn" data-tab="sp-i">3. I — Invitation</button>
+          <button class="tab-btn" data-tab="sp-k">4. K — Knowledge</button>
+          <button class="tab-btn" data-tab="sp-e">5. E — Empathy</button>
+          <button class="tab-btn" data-tab="sp-s2">6. S — Strategy</button>
+        </div>
+        <div class="tab-panel active" id="sp-s">
+          <strong>S — Setting Up the Interview:</strong> Pastikan privasi ruangan, minimalkan interupsi (matikan dering ponsel), duduk sejajar dengan pandangan mata pasien (<em>eye level</em>), dan libatkan anggota keluarga sesuai keinginan pasien.
+        </div>
+        <div class="tab-panel" id="sp-p">
+          <strong>P — Assessing Patient’s Perception:</strong> Gali pemahaman pasien sebelum menyampaikan informasi baru untuk mendeteksi kesalahpahaman. Contoh: <em>“Boleh diceritakan apa yang sudah Bapak/Ibu ketahui tentang kondisi sejauh ini?”</em>
+        </div>
+        <div class="tab-panel" id="sp-i">
+          <strong>I — Obtaining the Patient’s Invitation:</strong> Tanyakan seberapa rinci informasi yang ingin diketahui pasien. Contoh: <em>“Apakah Bapak/Ibu ingin saya menjelaskan hasil pemeriksaan ini secara lebih rinci?”</em>
+        </div>
+        <div class="tab-panel" id="sp-k">
+          <strong>K — Giving Knowledge &amp; Information:</strong> Awali dengan kalimat peringatan (<span class="recall-term">warning shot</span>), gunakan bahasa sederhana, bertahap, dan cek pemahaman. Contoh: <em>“Saya khawatir hasilnya tidak seperti yang kita harapkan. Kanker ini mengalami progresivitas meski sudah diterapi.”</em>
+        </div>
+        <div class="tab-panel" id="sp-e">
+          <strong>E — Addressing Emotions with Empathy:</strong> Kenali dan validasi respons emosional pasien, berikan keheningan terapeutik, dan hadir secara empatik. Contoh: <em>“Saya dapat memahami betapa beratnya berita ini bagi Bapak/Ibu. Sangat wajar bila merasa terpukul.”</em>
+        </div>
+        <div class="tab-panel" id="sp-s2">
+          <strong>S — Strategy and Summary:</strong> Rangkum diskusi, eksplorasi prioritas pasien, susun rencana perawatan bersama, dan jadwalkan tindak lanjut (<em>follow-up</em>) yang jelas.
+        </div>
+
+        <h3 class="sub-heading">3. Goals of Care (GOC) vs Advance Care Planning (ACP)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Goals of Care (GOC)</th>
+                <th>Advance Care Planning (ACP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fokus Utama</strong></td><td>Prioritas perawatan <span class="recall-term">saat ini</span></td><td>Preferensi perawatan kesehatan <span class="recall-term">di masa depan</span></td></tr>
+              <tr><td><strong>Pertanyaan Kunci</strong></td><td>“Apa yang paling bermakna bagi Anda sekarang?”</td><td>“Apa yang paling penting bagi Anda jika kondisi memburuk?”</td></tr>
+              <tr><td><strong>Tujuan Utama</strong></td><td>Menyelaraskan terapi saat ini dengan prioritas pasien</td><td>Mempersiapkan keputusan medis bila pasien kehilangan kapasitas</td></tr>
+              <tr><td><strong>Proses Klinis</strong></td><td>Pengambilan keputusan bersama (<em>shared decision-making</em>)</td><td>Diskusi antisipatif mengenai nilai, preferensi, &amp; skenario masa depan</td></tr>
+              <tr><td><strong>Luaran (Outcome)</strong></td><td>Rencana perawatan &amp; terapi yang terindividualisasi</td><td>Preferensi perawatan masa depan yang <span class="recall-term">terdokumentasi</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem;"><strong>5 Komponen Esensial ACP:</strong> (1) <em>Explore Values</em> (gali nilai &amp; prioritas), (2) <em>Discuss Scenarios</em> (diskusikan skenario perjalanan penyakit), (3) <em>Explore Preferences</em> (preferensi intervensi &amp; tempat perawatan), (4) <em>Identify Trusted Person</em> (tentukan wali/pengambil keputusan pengganti / <em>surrogate</em>), dan (5) <em>Document &amp; Review</em> secara berkala.</p>
+
+        <h3 class="sub-heading">4. Prinsip Bioetika &amp; Keputusan Etis dalam Perawatan Paliatif</h3>
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="info-box-head">4 Prinsip Dasar Etika Medis</div>
+            <ul style="font-size:0.88rem;">
+              <li><strong>Autonomy:</strong> Menghormati hak pasien membuat keputusan berdasarkan informasi yang memadai &amp; menilai kapasitas pengambilan keputusan.</li>
+              <li><strong>Beneficence:</strong> Bertindak demi kepentingan terbaik pasien (meredakan nyeri, menjaga martabat &amp; kualitas hidup).</li>
+              <li><strong>Non-Maleficence:</strong> Menghindari bahaya dan beban intervensi yang tidak proporsional atau sia-sia (<em>futile</em>).</li>
+              <li><strong>Justice:</strong> Menjamin keadilan dan akses yang setara terhadap layanan paliatif serta manajemen nyeri.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <div class="info-box-head">Keputusan Etis Spesifik (KMK RI No. 2180/2023)</div>
+            <ul style="font-size:0.88rem;">
+              <li><strong>Do Not Attempt Resuscitation (DNAR):</strong> Keputusan untuk <span class="recall-term">tidak melakukan resusitasi jantung paru (RJP/CPR)</span> apabila terjadi henti jantung atau henti napas.</li>
+              <li><strong>Withholding Treatment:</strong> Keputusan untuk <span class="recall-term">tidak memulai</span> suatu intervensi medis tertentu karena tidak sesuai indikasi klinis atau preferensi pasien.</li>
+              <li><strong>Withdrawing Treatment:</strong> Keputusan untuk <span class="recall-term">menghentikan</span> intervensi medis yang sedang berjalan ketika kelanjutannya tidak lagi bermanfaat secara klinis atau bertentangan dengan keputusan pasien.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Prinsip Etis Krusial (Sering Diujikan!)</div>
+          <p><strong>DNAR TIDAK BERARTI DO NOT TREAT!</strong> Keputusan DNAR hanya berlaku secara spesifik untuk tindakan resusitasi jantung paru (RJP/CPR), dan sama sekali tidak menggugurkan terapi antibiotik yang tepat, pengendalian nyeri, oksigenasi suportif, maupun perawatan paliatif lainnya.</p>
+        </div>
+
+        <h3 class="sub-heading">5. Peran Dokter Keluarga &amp; Kolaborasi Multidisiplin</h3>
+        <div class="grid-3">
+          <div class="info-box"><div class="info-box-head">1. Early Identification</div><p style="font-size:0.86rem;">Mengenali kebutuhan paliatif sejak dini di layanan primer dan menginisiasi diskusi tepat waktu.</p></div>
+          <div class="info-box"><div class="info-box-head">2. Holistic Assessment</div><p style="font-size:0.86rem;">Mengkaji kebutuhan fisik, psikologis, sosial, spiritual, status fungsional, serta nilai pasien.</p></div>
+          <div class="info-box"><div class="info-box-head">3. Pain &amp; Symptom Care</div><p style="font-size:0.86rem;">Memberikan tata laksana gejala dasar serta mengenali tanda bahaya (<em>red flags</em>).</p></div>
+          <div class="info-box"><div class="info-box-head">4. Family &amp; Caregiver Support</div><p style="font-size:0.86rem;">Menilai beban pengasuh, memberikan edukasi perawatan di rumah, dan dukungan emosional.</p></div>
+          <div class="info-box"><div class="info-box-head">5. Care Coordination</div><p style="font-size:0.86rem;">Berkolaborasi dengan tim paliatif spesialistik untuk gejala kompleks/refrakter serta sumber daya komunitas.</p></div>
+          <div class="info-box"><div class="info-box-head">6. Continuity of Care</div><p style="font-size:0.86rem;">Menjaga hubungan terapeutik longitudinal, kunjungan rumah (<em>home visit</em>), hingga dukungan masa berduka.</p></div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(3)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 4 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(5)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 05: CONTOH KASUS BERTAHAP & HIGH-YIELD REVIEW      -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-5" id="section-5" data-sec="5">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 05 • Sintesis Rangkuman Bagian 4 &amp; 5</span>
+        <h2>🔬 Studi Kasus Klinis Bertahap &amp; High-Yield Review</h2>
+        <p>Tiga skenario kasus klinis terintegrasi di layanan kedokteran keluarga dengan pembahasan bertahap, diikuti intisari high-yield dan jebakan umum ujian.</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">1. Contoh Kasus Klinis dan Penyelesaian Bertahap</h3>
+
+        <!-- KASUS 1 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span>Kasus 1: Kanker Paru Lanjut, Nyeri Campuran &amp; Total Pain</span>
+            <span style="font-size:0.78rem; font-weight:600;">Fokus: Total Pain, WHO Ladder, Opioid Safety</span>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Tn. H, usia 62 tahun, pasien kanker paru stadium IV yang masih menjalani kemoterapi paliatif, datang ke klinik dokter keluarga bersama istrinya. Pasien mengeluh nyeri dada kanan yang menetap dan terasa ngilu seperti ditusuk di area iga (NRS 8/10), disertai rasa panas menjalar ke lengan kanan. Pasien sulit tidur, tampak cemas karena memikirkan biaya sekolah anak bungsunya, dan merasa menjadi beban bagi istrinya yang harus berhenti berjualan.</p>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 1: Identifikasi Data Kunci</button>
+              <div class="case-step-content">
+                <ul class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Komponen Nyeri Fisik:</strong> Nyeri berat (<span class="recall-term">NRS 8/10</span>) dengan dua mekanisme: nyeri somatik terlokalisasi pada iga (metastasis tulang) dan nyeri neuropatik (panas menjalar ke lengan akibat kompresi pleksus/saraf).</li>
+                  <li><strong>Dimensi Total Pain:</strong> Teridentifikasi nyeri psikologis (cemas, gangguan tidur) dan nyeri sosial (masalah finansial, rasa bersalah terhadap istri).</li>
+                  <li><strong>Status Terapi:</strong> Sedang menjalani kemoterapi—membuktikan perawatan paliatif berjalan paralel dengan terapi penyakit.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 2: Langkah Analisis &amp; Penyelesaian</button>
+              <div class="case-step-content">
+                <ol class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Farmakoterapi Analgesik:</strong> Karena nyeri berat (NRS 8/10), langsung masuk ke <strong>Step 3 WHO Analgesic Ladder</strong> menggunakan <span class="recall-term">opioid kuat (morfin oral)</span> yang dititrasi individual tanpa harus menunggu kegagalan opioid lemah.</li>
+                  <li><strong>Penambahan Adjuvan Neuropatik:</strong> Tambahkan <span class="recall-term">gabapentin atau pregabalin</span> (atau amitriptilin) untuk komponen nyeri panas menjalar.</li>
+                  <li><strong>Profilaksis Efek Samping Opioid:</strong> Wajib meresepkan <span class="recall-term">laksatif stimulan/osmotik</span> sejak hari pertama pemberian morfin untuk mencegah konstipasi akibat opioid.</li>
+                  <li><strong>Intervensi Total Pain (Sosial &amp; Psikologis):</strong> Lakukan konseling empatik bersama pasien dan istri, edukasi teknik relaksasi napas sebelum tidur, serta koordinasikan dengan pekerja sosial medis/BPJS untuk meringankan beban finansial.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 3: Kesimpulan Praktis</button>
+              <div class="case-step-content">
+                <p style="font-size:0.9rem;">Pengendalian nyeri berat pada kanker membutuhkan kombinasi opioid kuat, adjuvan neuropatik, profilaksis konstipasi, serta intervensi psikososial agar seluruh dimensi <em>Total Pain</em> tertangani.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span>Kasus 2: Gagal Jantung Lanjut, Surprise Question &amp; Advance Care Planning</span>
+            <span style="font-size:0.78rem; font-weight:600;">Fokus: Trajektori Gagal Organ, SPICT, ACP</span>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Ny. S, usia 74 tahun dengan gagal jantung kronis NYHA III–IV, telah dirawat inap sebanyak 3 kali dalam 6 bulan terakhir akibat edema paru akut. Saat kunjungan rumah (<em>home visit</em>), pasien tampak mudah lelah saat berpakaian (Katz ADL menurun), sesak ringan saat istirahat, dan berkata kepada dokter keluarga: <em>“Dok, saya capek sekali bolak-balik masuk ICU dan dipasang selang napas. Saya ingin lebih banyak di rumah bersama cucu.”</em></p>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 1: Identifikasi Data Kunci</button>
+              <div class="case-step-content">
+                <ul class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Trajektori Penyakit:</strong> Trajektori 2 (<span class="recall-term">Gagal Organ</span>) dengan pola eksaserbasi akut berulang dan penurunan cadangan fungsional.</li>
+                  <li><strong>Indikator SPICT &amp; Surprise Question:</strong> Terpenuhi ≥3 indikator SPICT (rawat inap berulang, gejala menetap, penurunan ADL) dan jawaban atas <em>Surprise Question</em> adalah <strong>“Tidak, saya tidak akan terkejut jika pasien meninggal dalam 12 bulan ke depan.”</strong></li>
+                  <li><strong>Isyarat Preferensi Pasien:</strong> Pasien secara eksplisit menyampaikan nilai dan preferensi menghindari intubasi/ICU berulang.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 2: Langkah Analisis &amp; Penyelesaian</button>
+              <div class="case-step-content">
+                <ol class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Inisiasi Pengkajian Holistik:</strong> Lakukan pengkajian 6 domain dan tanyakan: <em>“Apa yang paling bermakna bagi Ibu pada tahap penyakit ini?”</em></li>
+                  <li><strong>Pelaksanaan 5 Komponen Advance Care Planning (ACP):</strong> (1) Gali nilai pasien (kenyamanan di rumah bersama keluarga), (2) Diskusikan skenario eksaserbasi gagal jantung di masa depan, (3) Dokumentasikan preferensi terkait intubasi/RJP dan tempat perawatan, (4) Tetapkan wali pengambil keputusan pengganti (<em>trusted surrogate</em>) dari keluarga, (5) Dokumentasikan dalam rekam medis dan bagikan salinannya kepada keluarga.</li>
+                  <li><strong>Manajemen Gejala &amp; Dukungan Caregiver:</strong> Optimalisasi terapi gagal jantung yang berorientasi kenyamanan, edukasi konservasi energi, penggunaan kipas genggam (<em>facial airflow</em>) saat sesak, serta pelatihan keluarga mengenai tanda awal retensi cairan.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 3: Kesimpulan Praktis</button>
+              <div class="case-step-content">
+                <p style="font-size:0.9rem;">Pada penyakit gagal organ kronis, dokter keluarga tidak boleh menunda diskusi <em>Advance Care Planning</em> hingga pasien mengalami krisis akut di IGD. Menggali nilai pasien saat kondisi stabil menjamin penghormatan terhadap prinsip bioetika <em>Autonomy</em>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 3 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span>Kasus 3: Tanda Bahaya (Red Flag) di Puskesmas &amp; Klarifikasi Status DNAR</span>
+            <span style="font-size:0.78rem; font-weight:600;">Fokus: MSCC Emergency, ABCDE, Prinsip DNAR</span>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Tn. R, usia 58 tahun dengan riwayat kanker prostat metastasis tulang dan status <strong>DNAR terdokumentasi</strong>, dibawa keluarganya ke layanan primer karena sejak 24 jam terakhir mengalami nyeri punggung bawah yang memberat drastis disertai kesemutan di kedua tungkai, kelemahan saat berdiri, dan sulit buang air kecil. Keluarga bertanya: <em>“Dok, karena Bapak sudah tanda tangan DNAR, berarti tidak perlu dibawa ke rumah sakit atau diobati lagi ya?”</em></p>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 1: Identifikasi Data Kunci</button>
+              <div class="case-step-content">
+                <ul class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Kegawatdaruratan Paliatif:</strong> Gambaran klasik <span class="recall-term">Metastatic Spinal Cord Compression (MSCC)</span>: nyeri punggung progresif + defisit motorik/sensorik tungkai + disfungsi kandung kemih (retensi urin).</li>
+                  <li><strong>Kesalahpahaman Etis Keluarga:</strong> Keluarga menyamakan status DNAR dengan penghentian seluruh pengobatan (<em>Do Not Treat</em>).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 2: Langkah Analisis &amp; Penyelesaian</button>
+              <div class="case-step-content">
+                <ol class="styled-list" style="font-size:0.9rem;">
+                  <li><strong>Edukasi Etis yang Tegas dan Empatik:</strong> Jelaskan kepada keluarga bahwa <strong>DNAR hanya berarti tidak dilakukan resusitasi jantung paru (RJP) bila jantung berhenti</strong>, dan <span class="recall-term">tidak berarti Do Not Treat</span>. Pencegahan kelumpuhan permanen dan nyeri hebat tetap merupakan prioritas utama.</li>
+                  <li><strong>Respons Emergensi 3 Langkah (Recognize → Assess → Escalate):</strong> Nilai <strong>ABCDE</strong> dan tanda vital, berikan analgesik kuat untuk nyeri akut serta kortikosteroid dosis tinggi sesuai protokol/konsultasi spesialis, pasang kateter urin bila terjadi retensi akut, lalu lakukan <strong>rujukan emergensi segera</strong> ke rumah sakit rujukan untuk MRI vertebra dan dekompresi/radioterapi emergensi.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="case-step">
+              <button class="btn-outline" onclick="toggleCaseStep(this)">Buka Tahap 3: Kesimpulan Praktis</button>
+              <div class="case-step-content">
+                <p style="font-size:0.9rem;">Kompresi medula spinalis metastatik adalah kegawatdaruratan onkologi-paliatif yang memerlukan eskalasi cepat demi mempertahankan fungsi neurologis dan martabat pasien, terlepas dari status DNAR.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Ringkasan Akhir PPT (High-Yield Review &amp; Common Pitfalls)</h3>
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="info-box-head">Kerangka &amp; Angka Kunci Wajib Hafal</div>
+            <ul class="styled-list" style="font-size:0.88rem;">
+              <li><strong>Surprise Question:</strong> Batas waktu refleksi klinis = <strong>12 bulan ke depan</strong>.</li>
+              <li><strong>Katz Index of ADL:</strong> <strong>6 fungsi dasar</strong> (Bathing, Dressing, Toileting, Transferring, Continence, Feeding).</li>
+              <li><strong>ESAS-r &amp; NRS Nyeri:</strong> Skala <strong>0–10</strong> (0 = tidak ada gejala, 10 = terburuk).</li>
+              <li><strong>OPQRST:</strong> Onset, Provocation/Palliation, Quality, Region/Radiation, Severity, Timing.</li>
+              <li><strong>WHO Ladder:</strong> Step 1 (Non-opioid), Step 2 (Codeine/Tramadol), Step 3 (Morphine/Oxycodone) ± Adjuvan.</li>
+              <li><strong>Regulasi Nasional:</strong> KMK RI No. <strong>HK.01.07/MENKES/2180/2023</strong> tentang Pedoman Penyelenggaraan Pelayanan Paliatif.</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-head">Jebakan Umum Ujian (Common Pitfalls)</div>
+            <ul class="styled-list" style="font-size:0.88rem;">
+              <li><strong>Jebakan 1:</strong> Mengira perawatan paliatif baru dimulai saat terapi kuratif dihentikan atau hanya untuk pasien kanker terminal. <em>(Fakta: diberikan sejak dini paralel dengan terapi penyakit pada berbagai penyakit kronis lanjut).</em></li>
+              <li><strong>Jebakan 2:</strong> Menggunakan <em>Surprise Question</em> sebagai alat penentu prognosis pasti. <em>(Fakta: hanya clinical prompt untuk memicu pengkajian paliatif).</em></li>
+              <li><strong>Jebakan 3:</strong> Memaksakan pasien nyeri kanker berat (NRS 8/10) melewati Step 1 dan Step 2 WHO terlebih dahulu. <em>(Fakta: tangga WHO bersifat konseptual; opioid kuat dapat langsung diberikan).</em></li>
+              <li><strong>Jebakan 4:</strong> Meresepkan morfin tanpa laksatif profilaksis. <em>(Fakta: toleransi terhadap konstipasi opioid tidak terbentuk, sehingga laksatif wajib diberikan).</em></li>
+              <li><strong>Jebakan 5:</strong> Menyamakan <strong>DNAR</strong> dengan penghentian seluruh terapi medis atau mengira <em>Withholding</em> dan <em>Withdrawing</em> berbeda secara moral/etis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(4)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 5 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(6)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 06: FLASHCARD ACTIVE RECALL 3D (15 KARTU)          -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-6" id="section-6" data-sec="6">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 06 • Sintesis Rangkuman Bagian 6 (15 Kartu)</span>
+        <h2>🗂️ Flashcard Active Recall 3D</h2>
+        <p>Uji daya ingat aktif Anda pada 15 konsep mekanisme, perbandingan klinis, protokol komunikasi, dan prinsip etika perawatan paliatif.</p>
+      </div>
+      <div class="section-body">
+        <div class="fc-controls">
+          <span style="font-family:var(--font-sans); font-weight:700; font-size:0.88rem; color:var(--s6-solid-1);" id="fcCounter">Kartu 1 dari 15 • Dikuasai: 0</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn-outline" id="fcShuffleBtn">Acak Kartu</button>
+            <button class="btn-outline" id="fcResetBtn">Reset Progres</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" onclick="flipFlashcard()">
+            <div class="fc-face fc-front">
+              <div class="fc-tag" id="fcCategoryFront">Kategori</div>
+              <div class="fc-main-text" id="fcFrontText">Memuat pertanyaan...</div>
+              <div class="fc-hint">Klik kartu untuk membalik dan melihat jawaban ↻</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-tag" id="fcCategoryBack">Jawaban &amp; Kata Kunci</div>
+              <div class="fc-main-text" id="fcBackText">Memuat jawaban...</div>
+              <div class="fc-hint">Klik kartu untuk kembali ke pertanyaan ↺</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav-row">
+          <button class="btn-outline" id="fcPrevBtn">← Sebelumnya</button>
+          <button class="btn-solid" id="fcMasteredBtn">✓ Tandai Dikuasai</button>
+          <button class="btn-outline" id="fcNextBtn">Selanjutnya →</button>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(5)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 6 dari 7</span>
+        <button class="btn-solid" onclick="goToSection(7)">Bagian Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)         -->
+    <!-- ========================================================= -->
+    <section class="section-card sec-7" id="section-7" data-sec="7">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 07 • Sintesis Rangkuman Bagian 7 (20 Soal)</span>
+        <h2>📝 Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p>Distribusi proporsional: 30% Pemahaman Konsep Dasar (6 soal), 40% Aplikasi Konsep (8 soal), dan 30% Analisis Kasus Klinis Terintegrasi (6 soal).</p>
+      </div>
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <strong style="font-family:var(--font-sans); color:var(--s7-solid-1);" id="quizScoreText">Skor Sementara: 0 / 20 (Terjawab: 0)</strong>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Klik opsi jawaban A–E pada setiap soal untuk koreksi instan dan pembahasan.</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn-outline" id="toggleAnswerKeyBtn">Lihat Kunci &amp; Pembahasan Lengkap</button>
+            <button class="btn-solid" id="resetQuizBtn">Ulangi Semua Soal</button>
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <!-- KUNCI JAWABAN & PEMBAHASAN LENGKAP DI BAGIAN PALING AKHIR -->
+        <div id="answerKeySection" style="display:none; margin-top:2rem; border-top:2px solid var(--s7-border); padding-top:1.5rem;">
+          <h3 class="sub-heading">Kunci Jawaban dan Pembahasan Lengkap (Soal 1–20)</h3>
+          <div id="answerKeyList"></div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToSection(6)">← Bagian Sebelumnya</button>
+        <span style="font-size:0.82rem; color:var(--text-muted);">Bagian 7 dari 7 • Selesai</span>
+        <button class="btn-solid" onclick="goToSection(1)">Kembali ke Bagian 01 ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & NAVIGATION (DEFAULT: MODE BACA PER BAGIAN)
+    // =========================================================================
+    let currentSec = 1;
+    let showAllMode = false;
+    const completedSections = new Set([1]);
+
+    const navPills = document.querySelectorAll('.nav-pill');
+    const sectionCards = document.querySelectorAll('.section-card');
+
+    function updateProgressUI() {
+      const count = completedSections.size;
+      const pct = Math.round((count / 7) * 100);
+      document.getElementById('progressText').textContent = `Progres Belajar: ${count} / 7 Bagian Selesai (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      navPills.forEach(pill => {
+        const secNum = Number(pill.dataset.sec);
+        if (completedSections.has(secNum)) {
+          pill.classList.add('completed');
+        }
+      });
+    }
+
+    function renderSections() {
+      sectionCards.forEach(card => {
+        const secNum = Number(card.dataset.sec);
+        if (showAllMode || secNum === currentSec) {
+          card.classList.add('visible');
+        } else {
+          card.classList.remove('visible');
+        }
+      });
+
+      navPills.forEach(pill => {
+        const secNum = Number(pill.dataset.sec);
+        pill.classList.toggle('active', !showAllMode && secNum === currentSec);
+      });
+
+      document.getElementById('modeIndicator').textContent = showAllMode ? 'Mode: Semua Bagian' : 'Mode: Per Bagian';
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      toggleBtn.textContent = showAllMode ? 'Mode: Baca Per Bagian' : 'Mode: Semua Bagian';
+      toggleBtn.classList.toggle('active-toggle', showAllMode);
+    }
+
+    function goToSection(secNum) {
+      currentSec = secNum;
+      completedSections.add(secNum);
+      if (showAllMode) {
+        renderSections();
+        const target = document.getElementById(`section-${secNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        renderSections();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      updateProgressUI();
+    }
+
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        goToSection(Number(pill.dataset.sec));
+      });
+    });
+
+    document.getElementById('toggleAllBtn').addEventListener('click', () => {
+      showAllMode = !showAllMode;
+      renderSections();
+    });
+
+    // =========================================================================
+    // 2. TYPOGRAPHY & ACTIVE RECALL CONTROLS
+    // =========================================================================
+    document.querySelectorAll('.size-group button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('size-sm', 'size-md', 'size-lg');
+        document.body.classList.add(btn.dataset.size);
+      });
+    });
+
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+    fontToggleBtn.addEventListener('click', () => {
+      const isSerif = document.body.classList.toggle('font-serif');
+      fontToggleBtn.textContent = isSerif ? 'Font: Serif' : 'Font: Sans';
+    });
+
+    const recallToggleBtn = document.getElementById('recallToggleBtn');
+    recallToggleBtn.addEventListener('click', () => {
+      const isRecall = document.body.classList.toggle('recall-active');
+      recallToggleBtn.textContent = isRecall ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      recallToggleBtn.classList.toggle('active-toggle', isRecall);
+      if (!isRecall) {
+        document.querySelectorAll('.recall-term.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (document.body.classList.contains('recall-active') && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // =========================================================================
+    // 3. INTERACTIVE TABS, MIND MAP, SURPRISE QUESTION & CASE STEPPERS
+    // =========================================================================
+    document.querySelectorAll('.tab-bar').forEach(bar => {
+      const buttons = bar.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const targetId = btn.dataset.tab;
+          let el = bar.nextElementSibling;
+          while (el && el.classList.contains('tab-panel')) {
+            el.classList.toggle('active', el.id === targetId);
+            el = el.nextElementSibling;
+          }
+        });
+      });
+    });
+
+    document.getElementById('expandAllTreeBtn').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAllTreeBtn').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree details').forEach((d, idx) => {
+        if (idx > 0) d.open = false;
+      });
+    });
+    document.getElementById('toggleMermaidBtn').addEventListener('click', (e) => {
+      const block = document.getElementById('mermaidCodeBlock');
+      const isShown = block.style.display === 'block';
+      block.style.display = isShown ? 'none' : 'block';
+      e.target.textContent = isShown ? 'Tampilkan Kode Mermaid' : 'Sembunyikan Kode Mermaid';
+    });
+
+    function showSQResult(ans) {
+      const box = document.getElementById('sqResult');
+      if (ans === 'no') {
+        box.innerHTML = `<strong style="color:#375131;">Tindak Lanjut (NO — Tidak Terkejut):</strong> Lakukan <strong>pengkajian holistik kebutuhan perawatan paliatif</strong> secara komprehensif serta eksplorasi nilai, prioritas pasien, dan <em>Goals of Care / Advance Care Planning</em>.`;
+      } else {
+        box.innerHTML = `<strong style="color:#294C7A;">Tindak Lanjut (YES — Akan Terkejut):</strong> Lanjutkan pemantauan klinis rutin, namun tetap evaluasi dan tangani bila terdapat gejala atau kebutuhan suportif yang belum terpenuhi.`;
+      }
+    }
+
+    function toggleCaseStep(btn) {
+      const content = btn.nextElementSibling;
+      const isOpen = content.classList.toggle('open');
+      if (isOpen) {
+        btn.textContent = btn.textContent.replace('Buka ', 'Tutup ');
+      } else {
+        btn.textContent = btn.textContent.replace('Tutup ', 'Buka ');
+      }
+    }
+
+    // =========================================================================
+    // 4. KEYWORD SEARCH WITH LIVE SECTION BADGES
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      for (let i = 1; i <= 7; i++) {
+        const badge = document.getElementById(`badge-${i}`);
+        badge.textContent = '0';
+        badge.classList.remove('visible');
+      }
+    }
+
+    function highlightTextNodes(root, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentNode.nodeName;
+          if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA', 'PRE'].includes(tag)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        const val = textNode.nodeValue;
+        regex.lastIndex = 0;
+        if (regex.test(val)) {
+          regex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+          while ((match = regex.exec(val)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-hl';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            count++;
+            lastIdx = regex.lastIndex;
+          }
+          if (lastIdx < val.length) {
+            frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        }
+      });
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? 'block' : 'none';
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      for (let i = 1; i <= 7; i++) {
+        const secEl = document.getElementById(`section-${i}`);
+        const matches = highlightTextNodes(secEl, regex);
+        const badge = document.getElementById(`badge-${i}`);
+        if (matches > 0) {
+          badge.textContent = matches;
+          badge.classList.add('visible');
+        }
+      }
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      clearHighlights();
+    });
+
+    // =========================================================================
+    // 5. FLASHCARDS DATA & 3D ENGINE (15 KARTU)
+    // =========================================================================
+    const flashcardsData = [
+      { cat: "Konsep Dasar", q: "Apa perbedaan utama antara Palliative Care, Curative Care, dan End-of-Life Care?", a: "Curative bertujuan menyembuhkan penyakit; Palliative berfokus pada kualitas hidup dan peredaan penderitaan sepanjang penyakit serius (bisa paralel dengan terapi kuratif); End-of-Life berfokus pada kenyamanan & martabat menjelang akhir hayat." },
+      { cat: "Paradigma Klinis", q: "Mengapa perawatan paliatif disebut sebagai 'active care, not giving up'?", a: "Karena perawatan paliatif secara aktif mengidentifikasi dan mengatasi penderitaan fisik, psikologis, sosial, dan spiritual sejak dini tanpa mempercepat maupun menunda kematian." },
+      { cat: "Trajektori Penyakit", q: "Bandingkan 3 pola trajektori penurunan fungsional menurut Murray et al.!", a: "(1) Kanker lanjut: fungsi stabil lalu turun cepat di akhir; (2) Gagal Organ (HF, PPOK, PGK): eksaserbasi akut berulang dengan pemulihan parsial; (3) Frailty & Demensia: penurunan lambat dan berkepanjangan dari garis dasar rendah." },
+      { cat: "Deteksi Dini", q: "Apa bunyi 'The Surprise Question' dan bagaimana interpretasi klinisnya?", a: "'Apakah saya akan terkejut jika pasien ini meninggal dalam 12 bulan ke depan?' Jawaban 'Tidak' memicu pengkajian paliatif komprehensif & diskusi Goals of Care. Ini adalah clinical prompt, bukan alat prognostik pasti." },
+      { cat: "Konsep Total Pain", q: "Jelaskan 4 komponen 'Total Pain' menurut Dame Cicely Saunders!", a: "Penderitaan pasien merupakan interaksi dari (1) Physical pain, (2) Psychological pain (cemas/depresi), (3) Social pain (finansial/beban keluarga), dan (4) Spiritual pain (hilang makna/distres eksistensial)." },
+      { cat: "Pengkajian Holistik", q: "Sebutkan 6 domain pengkajian holistik dan pertanyaan klinis esensial yang menyertainya!", a: "6 Domain: Physical, Functional, Psychological, Social & Family, Spiritual, serta Patient Preferences & Goals. Pertanyaan kunci: 'Apa yang paling penting/bermakna bagi Anda pada tahap penyakit ini?'" },
+      { cat: "Instrumen Fungsional", q: "Apa saja 6 aktivitas dasar dalam Katz Index of ADL dan skala pada ESAS-r?", a: "Katz ADL: Bathing, Dressing, Toileting, Transferring, Continence, Feeding. ESAS-r menilai intensitas gejala pada skala numerik 0–10 (0 = tidak ada gejala, 10 = terburuk)." },
+      { cat: "Klasifikasi Nyeri", q: "Bedakan karakteristik nyeri somatik, viseral, dan neuropatik!", a: "Somatik: terlokalisasi jelas, ngilu/berdenyut/tajam (mis. metastasis tulang). Viseral: dalam, difus/kram (organ abdomen). Neuropatik: panas terbakar, menembak, atau tersetrum (kompresi saraf)." },
+      { cat: "Tangga Analgesik WHO", q: "Sebutkan obat tiap tingkat WHO Analgesic Ladder dan catatan klinis pentingnya!", a: "Step 1 (Ringan): Paracetamol/NSAIDs; Step 2 (Sedang): Codeine/Tramadol; Step 3 (Berat): Morphine/Oxycodone (± adjuvan). Catatan: bersifat kerangka konseptual, bukan protokol kaku—opioid kuat dapat langsung diberikan pada nyeri kanker berat." },
+      { cat: "Keamanan Opioid", q: "Mengapa laksatif wajib diberikan bersamaan saat memulai terapi opioid kuat pada pasien paliatif?", a: "Karena konstipasi akibat opioid (opioid-induced constipation) tidak mengalami toleransi seiring waktu, sehingga pencegahan sejak awal wajib dilakukan selain memantau fungsi ginjal/hepar." },
+      { cat: "Manajemen Gejala", q: "Apa intervensi non-farmakologis sederhana namun efektif untuk dispnea paliatif selain posisi nyaman?", a: "Aliran udara sejuk ke wajah (facial airflow menggunakan kipas genggam) yang menstimulasi reseptor nervus trigeminus dan menurunkan persepsi sesak napas." },
+      { cat: "Red Flag Emergensi", q: "Sebutkan tanda bahaya klasik Metastatic Spinal Cord Compression (MSCC) dan 3 langkah respons primer!", a: "Red flags MSCC: nyeri punggung baru/progresif, kelemahan tungkai, gangguan sensorik, serta disfungsi kandung kemih/usus. Respons: Recognize → Assess (ABCDE & Goals of Care) → Escalate segera." },
+      { cat: "Komunikasi SPIKES", q: "Uraikan kepanjangan 6 langkah protokol SPIKES dalam menyampaikan berita buruk!", a: "S: Setting up interview; P: Perception; I: Invitation; K: Knowledge & information (warning shot); E: Emotions with empathy (therapeutic silence); S: Strategy & Summary." },
+      { cat: "GOC vs ACP", q: "Apa perbedaan mendasar antara Goals of Care (GOC) dan Advance Care Planning (ACP)?", a: "GOC berfokus pada penyelarasan prioritas perawatan SAAT INI ('Apa yang paling bermakna sekarang?'), sedangkan ACP mempersiapkan dan mendokumentasikan preferensi perawatan MASA DEPAN bila pasien kehilangan kapasitas." },
+      { cat: "Etika Medis", q: "Mengapa pernyataan 'DNAR does not mean Do Not Treat' sangat penting dalam etika perawatan paliatif?", a: "Karena keputusan DNAR hanya berlaku spesifik untuk tidak melakukan RJP/CPR saat henti jantung/napas, dan tidak menggugurkan terapi simptomatik, antibiotik yang tepat, maupun perawatan suportif lainnya." }
+    ];
+
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let fcIndex = 0;
+    const fcMastered = new Set();
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById('fcCard');
+      cardEl.classList.remove('flipped');
+      const item = flashcardsData[fcOrder[fcIndex]];
+      document.getElementById('fcCategoryFront').textContent = `Kartu ${fcIndex + 1} • ${item.cat}`;
+      document.getElementById('fcFrontText').textContent = item.q;
+      document.getElementById('fcCategoryBack').textContent = `Jawaban • ${item.cat}`;
+      document.getElementById('fcBackText').textContent = item.a;
+      document.getElementById('fcCounter').textContent = `Kartu ${fcIndex + 1} dari ${fcOrder.length} • Dikuasai: ${fcMastered.size}`;
+
+      const masterBtn = document.getElementById('fcMasteredBtn');
+      const origIdx = fcOrder[fcIndex];
+      if (fcMastered.has(origIdx)) {
+        masterBtn.textContent = '✓ Sudah Dikuasai';
+        masterBtn.style.opacity = '0.8';
+      } else {
+        masterBtn.textContent = '✓ Tandai Dikuasai';
+        masterBtn.style.opacity = '1';
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fcCard').classList.toggle('flipped');
+    }
+
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex + 1) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fcMasteredBtn').addEventListener('click', () => {
+      const origIdx = fcOrder[fcIndex];
+      if (fcMastered.has(origIdx)) fcMastered.delete(origIdx);
+      else fcMastered.add(origIdx);
+      renderFlashcard();
+    });
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+    document.getElementById('fcResetBtn').addEventListener('click', () => {
+      fcMastered.clear();
+      fcOrder = flashcardsData.map((_, i) => i);
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    // =========================================================================
+    // 6. COMPREHENSIVE 20 MCQ QUIZ (30% DASAR, 40% APLIKASI, 30% KASUS)
+    // =========================================================================
+    const quizData = [
+      // 6 SOAL PEMAHAMAN KONSEP DASAR (30%)
+      {
+        level: "Pemahaman Konsep Dasar (1/6)",
+        q: "1. Menurut definisi World Health Organization (WHO), tujuan utama dari pendekatan perawatan paliatif adalah...",
+        opts: [
+          "A. Mempercepat proses kematian secara bermartabat pada pasien kanker stadium terminal",
+          "B. Menggantikan seluruh terapi kuratif ketika diagnosis penyakit kronis ditegakkan",
+          "C. Meningkatkan kualitas hidup pasien dan keluarga yang menghadapi penyakit mengancam jiwa melalui identifikasi dini, pengkajian tepat, dan peredaan penderitaan",
+          "D. Menunda kematian selama mungkin menggunakan dukungan ventilator mekanik di ruang intensif",
+          "E. Membatasi pelayanan medis hanya pada aspek kenyamanan fisik menjelang 48 jam terakhir kehidupan"
+        ],
+        ans: 2,
+        exp: "WHO mendefinisikan perawatan paliatif sebagai pendekatan yang meningkatkan kualitas hidup pasien dan keluarga menghadapi penyakit mengancam jiwa melalui identifikasi dini, pengkajian tepat, serta penanganan masalah fisik, psikososial, dan spiritual."
+      },
+      {
+        level: "Pemahaman Konsep Dasar (2/6)",
+        q: "2. Manakah pernyataan berikut yang paling tepat menggambarkan hubungan antara perawatan paliatif dan terapi yang menargetkan penyakit (disease-directed treatment)?",
+        opts: [
+          "A. Perawatan paliatif hanya boleh dimulai setelah seluruh regimen kemoterapi atau terapi gagal jantung dihentikan",
+          "B. Perawatan paliatif dapat diberikan sejak dini secara paralel berdampingan dengan terapi yang menargetkan penyakit",
+          "C. Perawatan paliatif identik dengan perawatan end-of-life pada fase sekarat",
+          "D. Pemberian perawatan paliatif menandakan bahwa tim medis telah menyerah mengobati pasien",
+          "E. Perawatan paliatif hanya diindikasikan bagi pasien dengan keganasan padat yang bermetastasis"
+        ],
+        ans: 1,
+        exp: "Salah satu prinsip inti WHO adalah bahwa perawatan paliatif merupakan perawatan aktif (bukan menyerah) yang dapat dimulai sejak dini berdampingan dengan disease-directed treatment berdasarkan kebutuhan pasien."
+      },
+      {
+        level: "Pemahaman Konsep Dasar (3/6)",
+        q: "3. Konsep 'Total Pain' yang diperkenalkan oleh Dame Cicely Saunders menekankan bahwa pengalaman nyeri pasien dipengaruhi oleh interaksi empat dimensi, yaitu...",
+        opts: [
+          "A. Nosiseptif, neuropatik, iskemik, dan psikogenik",
+          "B. Akut, subakut, kronis, dan refrakter",
+          "C. Fisik, psikologis, sosial, dan spiritual",
+          "D. Somatik, viseral, otonom, dan sentral",
+          "E. Biologis, farmakologis, rehabilitatif, dan lingkungan"
+        ],
+        ans: 2,
+        exp: "Dame Cicely Saunders merumuskan Total Pain sebagai penderitaan multidimensi yang mencakup nyeri fisik, psikologis, sosial, dan spiritual yang saling berinteraksi dan memperberat satu sama lain."
+      },
+      {
+        level: "Pemahaman Konsep Dasar (4/6)",
+        q: "4. Pola trajektori penyakit yang ditandai dengan episode eksaserbasi akut berulang, pemulihan parsial setelah setiap episode rawat inap, serta perjalanan klinis yang sulit diprediksi merupakan ciri khas dari...",
+        opts: [
+          "A. Kanker paru stadium lanjut",
+          "B. Penyakit gagal organ lanjut seperti gagal jantung kronis dan PPOK",
+          "C. Demensia vaskular dan frailty usia lanjut",
+          "D. Trauma medula spinalis akut",
+          "E. Infeksi saluran napas akut tanpa komorbid"
+        ],
+        ans: 1,
+        exp: "Menurut Murray et al., Trajektori 2 (Gagal Organ: gagal jantung, PPOK, PGK) menunjukkan penurunan bertahap yang diselingi eksaserbasi akut berulang dengan pemulihan parsial."
+      },
+      {
+        level: "Pemahaman Konsep Dasar (5/6)",
+        q: "5. Enam aktivitas dasar yang dinilai dalam instrumen Katz Index of Activities of Daily Living (ADL) meliputi...",
+        opts: [
+          "A. Berjalan jauh, memasak, berbelanja, menggunakan telepon, mengelola keuangan, dan minum obat",
+          "B. Bathing, dressing, toileting, transferring, continence, dan feeding",
+          "C. Nyeri, kelelahan, mual, depresi, kecemasan, dan nafsu makan",
+          "D. Orientasi waktu, memori jangka pendek, atensi, bahasa, kalkulasi, dan praksis",
+          "E. Tekanan darah, frekuensi nadi, laju napas, suhu, saturasi oksigen, dan tingkat kesadaran"
+        ],
+        ans: 1,
+        exp: "Katz Index of ADL mengevaluasi 6 aktivitas perawatan diri dasar: Bathing (mandi), Dressing (berpakaian), Toileting, Transferring (berpindah), Continence, dan Feeding (makan)."
+      },
+      {
+        level: "Pemahaman Konsep Dasar (6/6)",
+        q: "6. Dalam kerangka komunikasi eksplorasi perspektif pasien 'ICE', pertanyaan 'Hal apa yang paling membuat Bapak/Ibu takut atau cemas mengenai kondisi saat ini?' mewakili komponen...",
+        opts: [
+          "A. Ideas",
+          "B. Interventions",
+          "C. Concerns",
+          "D. Expectations",
+          "E. Empathy"
+        ],
+        ans: 2,
+        exp: "ICE terdiri dari Ideas (persepsi pasien tentang penyakit), Concerns (kekhawatiran/ketakutan pasien), dan Expectations (harapan/preferensi terhadap perawatan)."
+      },
+
+      // 8 SOAL APLIKASI KONSEP (40%)
+      {
+        level: "Aplikasi Konsep (7/14)",
+        q: "7. Seorang dokter keluarga melakukan evaluasi pada pasien PPOK berat dan bertanya pada dirinya sendiri: 'Apakah saya akan terkejut jika pasien ini meninggal dalam 12 bulan ke depan?' dan menjawab 'Tidak'. Langkah klinis yang paling tepat dilakukan selanjutnya adalah...",
+        opts: [
+          "A. Segera menghentikan seluruh bronkodilator dan merujuk pasien ke ruang rawat terminal",
+          "B. Menyampaikan kepada keluarga bahwa pasien dipastikan meninggal dalam waktu kurang dari satu tahun",
+          "C. Melakukan pengkajian kebutuhan perawatan paliatif secara holistik serta mengeksplorasi prioritas dan tujuan perawatan pasien",
+          "D. Melakukan tindakan resusitasi profilaksis dan membatasi kunjungan keluarga",
+          "E. Menunda diskusi rencana perawatan hingga pasien mengalami gagal napas akut"
+        ],
+        ans: 2,
+        exp: "Jawaban 'Tidak' pada The Surprise Question (12 bulan) merupakan clinical prompt untuk memulai pengkajian kebutuhan paliatif komprehensif dan berdiskusi tentang prioritas serta Goals of Care."
+      },
+      {
+        level: "Aplikasi Konsep (8/14)",
+        q: "8. Pada langkah pertama manajemen gejala paliatif yang sistematis, seorang pasien dengan penyakit lanjut mengalami delirium akut. Berdasarkan prinsip klinis fundamental dalam slide kuliah, tindakan prioritas utama adalah...",
+        opts: [
+          "A. Langsung memberikan sedasi dalam jangka panjang tanpa pemeriksaan lanjutan",
+          "B. Mengidentifikasi dan menangani penyebab yang reversibel (seperti infeksi, efek samping obat, atau retensi urin) bila sesuai tujuan perawatan",
+          "C. Memindahkan pasien ke ruangan dengan pencahayaan terang dan stimulasi suara tinggi",
+          "D. Menghentikan seluruh asupan cairan oral dan parenteral",
+          "E. Menunggu selama satu minggu untuk melihat apakah gejala membaik spontan"
+        ],
+        ans: 1,
+        exp: "Prinsip fundamental manajemen gejala adalah mengidentifikasi dan mengobati penyebab yang reversibel (reversible causes) apabila sesuai secara klinis dan selaras dengan goals of care pasien."
+      },
+      {
+        level: "Aplikasi Konsep (9/14)",
+        q: "9. Seorang pasien kanker kolon mengeluh nyeri perut bagian dalam yang terasa tumpul, kram, dan sulit ditunjuk lokasinya dengan satu jari. Karakteristik nyeri ini paling sesuai dengan klasifikasi...",
+        opts: [
+          "A. Nyeri somatik superfisial",
+          "B. Nyeri viseral",
+          "C. Nyeri neuropatik perifer",
+          "D. Nyeri phantom limb",
+          "E. Nyeri alih kardiogenik"
+        ],
+        ans: 1,
+        exp: "Nyeri viseral berasal dari organ dalam (seperti keterlibatan organ abdomen), bersifat dalam, difus/sulit dilokalisasi (poorly localized), dan terasa kram atau tertekan."
+      },
+      {
+        level: "Aplikasi Konsep (10/14)",
+        q: "10. Dalam penerapan tangga analgesik WHO pada nyeri kanker, manakah pernyataan yang sesuai dengan catatan klinis pedoman WHO/NICE?",
+        opts: [
+          "A. Pasien nyeri kanker dengan skor NRS 9/10 wajib dicoba paracetamol tunggal selama 7 hari sebelum mendapat opioid",
+          "B. Tangga analgesik WHO adalah kerangka konseptual; opioid kuat dapat langsung diberikan sebagai terapi awal pada nyeri kanker sedang-berat",
+          "C. Tramadol dan kodein diklasifikasikan sebagai opioid kuat pada Step 3 WHO",
+          "D. Analgesik adjuvan seperti gabapentin hanya boleh diberikan pada Step 1 WHO",
+          "E. Penggunaan morfin oral tidak memerlukan pemantauan fungsi ginjal maupun hepar"
+        ],
+        ans: 1,
+        exp: "Tangga analgesik WHO adalah kerangka konseptual, bukan protokol sekuensial kaku. Opioid kuat (morfin/oksikodon) dapat langsung digunakan sebagai terapi awal untuk nyeri kanker sedang hingga berat."
+      },
+      {
+        level: "Aplikasi Konsep (11/14)",
+        q: "11. Obat manakah yang merupakan pilihan analgesik adjuvan lini pertama untuk komponen nyeri neuropatik (sensasi terbakar atau tersetrum) pada pasien paliatif?",
+        opts: [
+          "A. Paracetamol atau Ibuprofen",
+          "B. Gabapentin atau Amitriptyline",
+          "C. Loperamide atau Bisacodyl",
+          "D. Furosemide atau Spironolactone",
+          "E. Salbutamol atau Ipratropium"
+        ],
+        ans: 1,
+        exp: "Analgesik adjuvan untuk nyeri neuropatik meliputi golongan antikonvulsan (gabapentin, pregabalin) dan antidepresan (amitriptyline, duloxetine)."
+      },
+      {
+        level: "Aplikasi Konsep (12/14)",
+        q: "12. Dalam protokol SPIKES untuk menyampaikan berita buruk, langkah 'I' (Obtaining the Patient's Invitation) dilakukan dengan cara...",
+        opts: [
+          "A. Langsung membacakan hasil biopsi patologi anatomi tanpa menanyakan kesiapan pasien",
+          "B. Menanyakan seberapa rinci informasi medis yang ingin diketahui pasien saat itu",
+          "C. Memberikan kalimat peringatan bahwa hasil pemeriksaan menunjukkan perburukan",
+          "D. Mengundang seluruh kerabat jauh masuk ke ruang periksa tanpa persetujuan pasien",
+          "E. Menyusun jadwal kemoterapi siklus berikutnya sebelum pasien merespons emosi"
+        ],
+        ans: 1,
+        exp: "Langkah I (Invitation) bertujuan mengeksplorasi seberapa banyak dan seberapa rinci informasi yang diinginkan pasien ('Apakah Bapak/Ibu ingin saya menjelaskan hasil ini secara rinci?')."
+      },
+      {
+        level: "Aplikasi Konsep (13/14)",
+        q: "13. Perbedaan mendasar antara Goals of Care (GOC) dan Advance Care Planning (ACP) terletak pada...",
+        opts: [
+          "A. GOC hanya dilakukan oleh dokter spesialis bedah, sedangkan ACP dilakukan oleh perawat",
+          "B. GOC berfokus menyelaraskan prioritas perawatan saat ini, sedangkan ACP mempersiapkan preferensi perawatan kesehatan di masa depan",
+          "C. GOC memerlukan tanda tangan notaris, sedangkan ACP hanya bersifat lisan dan tidak dicatat",
+          "D. GOC berlaku setelah pasien wafat, sedangkan ACP berlaku saat pasien sehat",
+          "E. Tidak ada perbedaan antara keduanya karena istilah tersebut bermakna identik"
+        ],
+        ans: 1,
+        exp: "Goals of Care menyelaraskan keputusan terapi dengan prioritas pasien saat ini, sedangkan Advance Care Planning adalah proses antisipatif mendokumentasikan preferensi perawatan masa depan bila pasien kehilangan kapasitas."
+      },
+      {
+        level: "Aplikasi Konsep (14/14)",
+        q: "14. Keputusan etis untuk menghentikan alat bantu ventilasi mekanik yang sedang terpasang pada pasien terminal karena tidak lagi memberikan manfaat klinis dan sesuai dengan keputusan informed consent pasien/wali disebut...",
+        opts: [
+          "A. Withholding treatment",
+          "B. Withdrawing treatment",
+          "C. Active euthanasia",
+          "D. Therapeutic privilege",
+          "E. Paternalistic beneficence"
+        ],
+        ans: 1,
+        exp: "Withdrawing treatment adalah keputusan menghentikan intervensi medis yang sudah berjalan ketika kelanjutannya tidak lagi sesuai secara klinis atau bertentangan dengan keputusan perawatan yang terinformasi."
+      },
+
+      // 6 SOAL ANALISIS KASUS TERINTEGRASI (30%)
+      {
+        level: "Analisis Kasus Terintegrasi (15/20)",
+        q: "15. Ny. M, 65 tahun dengan kanker payudara metastasis tulang, mendapat resep morfin lepas cepat oral 5 mg setiap 4 jam karena nyeri tulang skala 8/10. Setelah 4 hari, nyeri membaik menjadi skala 2/10, namun pasien mengeluh belum buang air besar selama 4 hari dan perut terasa penuh. Langkah pencegahan yang seharusnya dilakukan sejak awal terapi morfin adalah...",
+        opts: [
+          "A. Menghentikan morfin segera dan menggantinya kembali dengan paracetamol tunggal",
+          "B. Meresepkan laksatif profilaksis sejak awal pemberian opioid karena toleransi terhadap konstipasi opioid tidak terbentuk",
+          "C. Memberikan obat antidiare untuk mengurangi motilitas usus",
+          "D. Membatasi asupan air minum pasien agar tidak terjadi distensi abdomen",
+          "E. Menurunkan dosis morfin menjadi satu kali sehari meskipun nyeri kembali berat"
+        ],
+        ans: 1,
+        exp: "Salah satu prinsip keamanan opioid adalah mengantisipasi dan mencegah opioid-induced constipation dengan memberikan laksatif profilaksis sejak hari pertama terapi opioid."
+      },
+      {
+        level: "Analisis Kasus Terintegrasi (16/20)",
+        q: "16. Tn. B, 68 tahun dengan kanker paru stadium lanjut dan metastasis vertebra torakal, datang ke Puskesmas dengan keluhan nyeri punggung tengah yang makin berat sejak 2 hari terakhir disertai rasa baal dari pusar ke bawah, kedua kaki terasa berat saat digerakkan, dan tidak bisa berkemih sejak pagi. Tindakan dokter keluarga yang paling tepat adalah...",
+        opts: [
+          "A. Memberikan relaksan otot oral, menyarankan kompres hangat di rumah, dan kontrol 1 minggu lagi",
+          "B. Mengenali tanda bahaya Metastatic Spinal Cord Compression (MSCC), menilai ABCDE, dan melakukan eskalasi/rujukan emergensi segera",
+          "C. Menjelaskan bahwa kelumpuhan adalah hal wajar pada kanker sehingga tidak perlu dirujuk",
+          "D. Melakukan fisioterapi mobilisasi aktif berat pada punggung pasien di Puskesmas",
+          "E. Hanya memberikan edukasi teknik relaksasi napas dalam tanpa evaluasi neurologis"
+        ],
+        ans: 1,
+        exp: "Nyeri punggung progresif + defisit sensorik/motorik tungkai + disfungsi kandung kemih pada pasien kanker merupakan tanda bahaya klasik Metastatic Spinal Cord Compression (MSCC) yang membutuhkan pengenalan dini, penilaian ABCDE, dan rujukan emergensi segera."
+      },
+      {
+        level: "Analisis Kasus Terintegrasi (17/20)",
+        q: "17. Ny. L, 54 tahun, baru saja mendengar hasil CT-scan bahwa kanker ovariumnya mengalami kekambuhan luas. Ia terdiam membeku dan mulai menangis pelan di depan dokter keluarga. Berdasarkan protokol SPIKES langkah 'E' (Addressing Emotions with Empathy), respons dokter yang paling tepat adalah...",
+        opts: [
+          "A. Segera memotong tangisannya dengan berkata, 'Ibu jangan menangis, masih banyak yang lebih parah dari Ibu'",
+          "B. Langsung menjelaskan detail dosis kemoterapi lini kedua agar pasien melupakan kesedihannya",
+          "C. Memberikan keheningan terapeutik (therapeutic silence), mengakui kesedihannya dengan empati, dan hadir secara suportif",
+          "D. Meninggalkan ruangan selama 30 menit tanpa penjelasan agar pasien tenang sendiri",
+          "E. Memberikan jaminan palsu bahwa penyakitnya pasti akan sembuh total 100%"
+        ],
+        ans: 2,
+        exp: "Pada langkah Empathy (SPIKES), dokter mengenali dan memvalidasi emosi pasien, mengizinkan therapeutic silence untuk pemrosesan emosional, serta menunjukkan kehadiran empatik tanpa memberi false reassurance."
+      },
+      {
+        level: "Analisis Kasus Terintegrasi (18/20)",
+        q: "18. Tn. K, 79 tahun dengan demensia lanjut dan frailty berat, telah memiliki dokumen Advance Care Planning dan status DNAR yang sah. Suatu malam pasien mengalami demam tinggi dan infeksi saluran kemih bergejala yang membuatnya gelisah dan kesakitan. Anak pasien ragu membawa ayahnya berobat karena status DNAR. Sikap dokter keluarga yang sesuai prinsip etika paliatif adalah...",
+        opts: [
+          "A. Menyetujui keluarga untuk tidak memberikan obat apa pun karena pasien berstatus DNAR",
+          "B. Menjelaskan bahwa DNAR hanya berlaku untuk tindakan RJP saat henti jantung/napas, sehingga infeksi simptomatik dan nyeri tetap harus diobati sesuai kenyamanan pasien",
+          "C. Membatalkan status DNAR secara sepihak tanpa persetujuan keluarga",
+          "D. Segera melakukan intubasi profilaksis di rumah pasien",
+          "E. Menolak melakukan kunjungan rumah karena pasien sudah memiliki dokumen DNAR"
+        ],
+        ans: 1,
+        exp: "Prinsip etis fundamental: DNAR does not mean Do Not Treat. Terapi antibiotik yang proporsional serta pengendalian nyeri/demam untuk meningkatkan kenyamanan tetap wajib diberikan."
+      },
+      {
+        level: "Analisis Kasus Terintegrasi (19/20)",
+        q: "19. Ny. R, 60 tahun dengan karsinoma nasofaring metastatik, mengalami kebingungan akut (new confusion), rasa haus berlebihan, dehidrasi, konstipasi berat, dan kelemahan otot progresif dalam 3 hari terakhir. Berdasarkan tabel kegawatdaruratan paliatif, kondisi yang paling patut dicurigai adalah...",
+        opts: [
+          "A. Perdarahan masif saluran cerna",
+          "B. Hypercalcemia of malignancy",
+          "C. Obstruksi usus mekanik total",
+          "D. Hipoglikemia reaktif ringan",
+          "E. Pneumotoraks spontan primer"
+        ],
+        ans: 1,
+        exp: "Trias/tetrad gejala kebingungan baru, dehidrasi dengan rasa haus berlebihan, konstipasi, dan kelemahan progresif pada pasien keganasan merupakan red flag khas Hypercalcemia of Malignancy."
+      },
+      {
+        level: "Analisis Kasus Terintegrasi (20/20)",
+        q: "20. Seorang pasien PPOK stadium akhir mengeluh sesak napas yang menimbulkan kecemasan meski saturasi oksigen perifer saat istirahat 93% dan penyebab reversibel telah dioptimalkan. Berdasarkan manajemen gejala umum paliatif, intervensi non-farmakologis sederhana yang direkomendasikan untuk membantu meredakan sensasi sesak adalah...",
+        opts: [
+          "A. Memposisikan pasien terlentang datar tanpa bantal",
+          "B. Memberikan aliran udara sejuk ke wajah (facial airflow menggunakan kipas genggam) serta mengatur posisi nyaman",
+          "C. Menganjurkan olahraga aerobik intensitas tinggi setiap pagi",
+          "D. Memberikan oksigen aliran tinggi 15 L/menit secara terus-menerus tanpa indikasi hipoksemia",
+          "E. Membatasi seluruh komunikasi keluarga agar pasien tidak berbicara"
+        ],
+        ans: 1,
+        exp: "Pada manajemen dispnea paliatif, posisi nyaman (seperti duduk condong ke depan) dan facial airflow (kipas genggam yang mengarahkan udara sejuk ke wajah) terbukti efektif mengurangi persepsi sesak napas."
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const keyList = document.getElementById('answerKeyList');
+      container.innerHTML = '';
+      keyList.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.id = `quiz-q-${qIdx}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'quiz-meta';
+        meta.textContent = item.level;
+
+        const qText = document.createElement('div');
+        qText.className = 'quiz-q';
+        qText.textContent = item.q;
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'quiz-options';
+
+        const fbDiv = document.createElement('div');
+        fbDiv.className = 'quiz-feedback';
+        fbDiv.id = `quiz-fb-${qIdx}`;
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => handleQuizAnswer(qIdx, oIdx));
+          optsDiv.appendChild(btn);
+        });
+
+        div.appendChild(meta);
+        div.appendChild(qText);
+        div.appendChild(optsDiv);
+        div.appendChild(fbDiv);
+        container.appendChild(div);
+
+        // Populate bottom answer key
+        const keyItem = document.createElement('div');
+        keyItem.className = 'info-box';
+        keyItem.style.marginBottom = '0.75rem';
+        keyItem.innerHTML = `<strong>Soal ${qIdx + 1}:</strong> Kunci <strong>${item.opts[item.ans].slice(0, 2)}</strong> — ${item.exp}`;
+        keyList.appendChild(keyItem);
+      });
+    }
+
+    function handleQuizAnswer(qIdx, chosenIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = chosenIdx;
+
+      const item = quizData[qIdx];
+      const qEl = document.getElementById(`quiz-q-${qIdx}`);
+      const optBtns = qEl.querySelectorAll('.quiz-opt');
+      const fbEl = document.getElementById(`quiz-fb-${qIdx}`);
+
+      optBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.ans) btn.classList.add('correct');
+        else if (idx === chosenIdx) btn.classList.add('wrong');
+      });
+
+      const isRight = chosenIdx === item.ans;
+      fbEl.innerHTML = `<strong>${isRight ? '✓ Jawaban Tepat!' : '✕ Kurang Tepat.'}</strong> ${item.exp}`;
+      fbEl.classList.add('show');
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const answered = Object.keys(userAnswers).length;
+      let correct = 0;
+      for (const [k, v] of Object.entries(userAnswers)) {
+        if (quizData[Number(k)].ans === v) correct++;
+      }
+      document.getElementById('quizScoreText').textContent = `Skor Sementara: ${correct} / 20 (Terjawab: ${answered})`;
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      for (const k in userAnswers) delete userAnswers[k];
+      renderQuiz();
+      updateQuizScore();
+    });
+
+    document.getElementById('toggleAnswerKeyBtn').addEventListener('click', (e) => {
+      const sec = document.getElementById('answerKeySection');
+      const isShown = sec.style.display === 'block';
+      sec.style.display = isShown ? 'none' : 'block';
+      e.target.textContent = isShown ? 'Lihat Kunci & Pembahasan Lengkap' : 'Sembunyikan Kunci & Pembahasan';
+      if (!isShown) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // INITIALIZE
+    renderSections();
+    updateProgressUI();
+    renderFlashcard();
+    renderQuiz();
+  </script>
+</body>
+</html>

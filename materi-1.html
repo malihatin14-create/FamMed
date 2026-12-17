@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Transitional Care (Kedokteran Keluarga)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Linen Paper Canvas & Pure White Card Surface */
+      --bg-canvas: #F8F7F4;
+      --bg-card: #FFFFFF;
+      --bg-toolbar: rgba(255, 255, 255, 0.96);
+      --text-main: #1C2526;
+      --text-muted: #505D5E;
+      --border-subtle: #E1DFD8;
+
+      /* Custom 7-Section Solid Header Palette (Coastal Nordic & Botanical Clay) */
+      /* Bagian 01: Nordic Petrol Blue */
+      --s1-solid: #1D5B79;
+      --s1-dark: #15455C;
+      --s1-soft: #EAF3F7;
+      --s1-border: #B3D3E2;
+
+      /* Bagian 02: Eucalyptus Teal-Green */
+      --s2-solid: #2A6F68;
+      --s2-dark: #1F544E;
+      --s2-soft: #EBF5F4;
+      --s2-border: #B5DAD6;
+
+      /* Bagian 03: Spiced Amber Bronze */
+      --s3-solid: #8F5B1E;
+      --s3-dark: #704616;
+      --s3-soft: #FAF3EA;
+      --s3-border: #E6CCA8;
+
+      /* Bagian 04: Plum Fig Burgundy */
+      --s4-solid: #743652;
+      --s4-dark: #59283E;
+      --s4-soft: #F7EEF2;
+      --s4-border: #DFBCCD;
+
+      /* Bagian 05: Steel Sapphire Slate */
+      --s5-solid: #3B5278;
+      --s5-dark: #2C3E5C;
+      --s5-soft: #EEF1F7;
+      --s5-border: #BDC8DE;
+
+      /* Bagian 06: Cedar Olive Sage */
+      --s6-solid: #5C6430;
+      --s6-dark: #464D24;
+      --s6-soft: #F2F4EA;
+      --s6-border: #CDD4AE;
+
+      /* Bagian 07: Sienna Rust Clay */
+      --s7-solid: #8C3F32;
+      --s7-dark: #6E3026;
+      --s7-soft: #F9EFEA;
+      --s7-border: #E3C0B8;
+
+      /* Typography Controls */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-sm { --base-size: 14.5px; }
+    body.size-md { --base-size: 16px; }
+    body.size-lg { --base-size: 18px; }
+
+    /* HERO HEADER - Deep Pine Slate */
+    .hero {
+      background: linear-gradient(135deg, #162A2C 0%, #0F1E20 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E8F1F2;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: #C7D6D8;
+      font-size: 0.96rem;
+      max-width: 72ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: #DCE7E8;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #5BB5D5, #69C2B6, #E2A35B);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-Color Spectrum Bar at Bottom of Hero */
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .sp-1 { background: var(--s1-solid); }
+    .sp-2 { background: var(--s2-solid); }
+    .sp-3 { background: var(--s3-solid); }
+    .sp-4 { background: var(--s4-solid); }
+    .sp-5 { background: var(--s5-solid); }
+    .sp-6 { background: var(--s6-solid); }
+    .sp-7 { background: var(--s7-solid); }
+
+    /* STICKY NAVIGATION & LEARNING TOOLBAR */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 18px rgba(22, 42, 44, 0.06);
+    }
+
+    .toolbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--btn-color, #1D5B79);
+      background: #FFFFFF;
+      color: var(--btn-color, #1D5B79);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft, #EAF3F7);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color, #1D5B79);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.75rem;
+    }
+
+    .nav-btn.visited .check-mark {
+      display: inline;
+    }
+
+    .match-badge {
+      display: none;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .match-badge.has-match {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 230px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      background: #F8F7F4;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #1D5B79;
+      background: #FFFFFF;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #EFECE6;
+    }
+
+    .ctrl-btn.is-on {
+      background: #162A2C;
+      color: #FFFFFF;
+      border-color: #162A2C;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #F8F7F4;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.36rem 0.58rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .segmented button.active {
+      background: #162A2C;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER & SECTION CARDS */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1.5px solid var(--sec-border, var(--border-subtle));
+      box-shadow: 0 8px 28px rgba(22, 42, 44, 0.05);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-card.active,
+    body.show-all .section-card {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL SOLID HEADER PER SECTION */
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-desc {
+      margin-top: 0.45rem;
+      font-size: 0.92rem;
+      opacity: 0.93;
+      max-width: 72ch;
+    }
+
+    /* Section Color Themes */
+    .theme-s1 { --sec-solid: var(--s1-solid); --sec-dark: var(--s1-dark); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .theme-s2 { --sec-solid: var(--s2-solid); --sec-dark: var(--s2-dark); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .theme-s3 { --sec-solid: var(--s3-solid); --sec-dark: var(--s3-dark); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .theme-s4 { --sec-solid: var(--s4-solid); --sec-dark: var(--s4-dark); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .theme-s5 { --sec-solid: var(--s5-solid); --sec-dark: var(--s5-dark); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .theme-s6 { --sec-solid: var(--s6-solid); --sec-dark: var(--s6-dark); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .theme-s7 { --sec-solid: var(--s7-solid); --sec-dark: var(--s7-dark); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    /* CONTENT BODY & READABILITY (MAX 74CH) */
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1.05rem;
+    }
+
+    .sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    .sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callout Boxes matching Section Color */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .tag-note {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      padding: 0.12rem 0.52rem;
+      border-radius: 5px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Lists */
+    .styled-list {
+      margin: 0.6rem 0 1.2rem 1.25rem;
+      max-width: 72ch;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.55rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Tables with Solid Section Header */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--sec-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+    }
+
+    tbody td {
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--sec-soft);
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .badge-stop {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .badge-new {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1E40AF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* ACTIVE RECALL TERM MASKING */
+    .recall-term {
+      font-weight: 600;
+      color: var(--sec-solid);
+      border-bottom: 1.5px dashed var(--sec-solid);
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-on .recall-term:not(.revealed) {
+      background-color: var(--sec-solid);
+      color: transparent;
+      border-bottom: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.05rem 0.45rem;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+    }
+
+    body.recall-on .recall-term:not(.revealed)::after {
+      content: "?";
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-left: -0.35rem;
+    }
+
+    body.recall-on .recall-term.revealed {
+      background-color: var(--sec-soft);
+      color: var(--sec-solid);
+      padding: 0.05rem 0.35rem;
+    }
+
+    /* INTERACTIVE MIND MAP TREE (SECTION 02) */
+    .mindmap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-solid);
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sec-dark);
+    }
+
+    .action-btn.outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+    }
+
+    .action-btn.outline:hover {
+      background: var(--sec-soft);
+    }
+
+    .mindmap-root {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .mm-center {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .mm-branch {
+      margin-bottom: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mm-branch summary {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      color: var(--sec-solid);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mm-branch summary::-webkit-details-marker { display: none; }
+
+    .mm-branch[open] summary {
+      background: var(--sec-soft);
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .mm-children {
+      padding: 0.85rem 1.25rem 0.95rem 2rem;
+      font-size: 0.92rem;
+    }
+
+    .mm-children li {
+      margin-bottom: 0.4rem;
+    }
+
+    .mermaid-box {
+      display: none;
+      margin-top: 1rem;
+      background: #162A2C;
+      color: #E3F0F1;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .mermaid-box.visible { display: block; }
+
+    /* INTERACTIVE TABS EXPLORER (SECTION 03) */
+    .explorer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.85rem;
+    }
+
+    .exp-tab {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .exp-tab.active {
+      background: var(--sec-solid);
+      border-color: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .exp-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .exp-panel.active {
+      display: block;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .pillar-item {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pillar-item h4 {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.88rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* STEPWISE CLINICAL CASES (SECTION 04) */
+    .case-card {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1.4rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .case-badge {
+      background: var(--sec-soft);
+      color: var(--sec-solid);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .case-step {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 9px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      display: none;
+    }
+
+    .case-step.revealed {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .case-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    /* HIGH-YIELD METRICS GRID (SECTION 05) */
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .hy-stat {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.95rem;
+      text-align: center;
+    }
+
+    .hy-num {
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      line-height: 1.2;
+    }
+
+    .hy-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* 3D FLIP FLASHCARDS (SECTION 06) */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .fc-stage {
+      perspective: 1100px;
+      max-width: 680px;
+      margin: 0 auto 1.1rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(22, 42, 44, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      border: 2px solid var(--sec-solid);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .fc-content {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.65;
+      padding: 0.75rem 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      opacity: 0.78;
+      text-align: right;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* 20-QUESTION MCQ QUIZ (SECTION 07) */
+    .quiz-dashboard {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .q-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.15rem;
+      background: #FFFFFF;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered-correct { border-color: #16A34A; }
+    .q-card.answered-wrong { border-color: #DC2626; }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sec-solid);
+      margin-bottom: 0.45rem;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 74ch;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      font-family: var(--active-font);
+      font-size: 0.93rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: #F8F7F4;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 700;
+    }
+
+    .q-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .opt-letter {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      min-width: 1.4rem;
+    }
+
+    .q-rationale {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      font-size: 0.9rem;
+    }
+
+    .q-rationale.visible {
+      display: block;
+    }
+
+    /* BOTTOM SECTION NAVIGATION */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.75rem;
+      background: #F8F7F4;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    body.show-all .section-footer {
+      display: none;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--sec-solid);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .footer-nav-btn.primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    mark.search-hl {
+      background: #FDE047;
+      color: #1C2526;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .section-header, .section-body, .section-footer {
+        padding: 1.2rem;
+      }
+      .fc-card {
+        min-height: 315px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hero-badge">Materi Kuliah Semester 7 &bull; Kedokteran Keluarga</span>
+        <span class="hero-badge">FK Universitas Muhammadiyah Surakarta</span>
+        <span class="hero-badge">Sintesis Terintegrasi 7 Bagian (35 Slide)</span>
+      </div>
+      <h1>Transitional Care: Menjamin Pelayanan Pasien yang Aman, Terkoordinasi, dan Berkesinambungan</h1>
+      <p class="hero-subtitle">
+        Modul belajar interaktif hasil sintesis komprehensif materi kuliah <strong>dr. Harti Rahmi A.L., Sp.KKLP</strong> — memadukan peta konsep, uraian sistematis, studi kasus klinis bertahap, flashcard 3D, dan 20 soal latihan MCQ.
+      </p>
+      <div class="hero-meta-row">
+        <div>Palet Warna: Coastal Nordic &amp; Botanical Clay (7 Bagian) &bull; Mode Baca Per Bagian</div>
+        <div class="progress-pill">
+          <span id="progress-label">Progres Baca: 1 / 7 Bagian</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="spectrum-bar" aria-hidden="true">
+    <div class="sp-1"></div>
+    <div class="sp-2"></div>
+    <div class="sp-3"></div>
+    <div class="sp-4"></div>
+    <div class="sp-5"></div>
+    <div class="sp-6"></div>
+    <div class="sp-7"></div>
+  </div>
+
+  <!-- STICKY NAVIGATION & LEARNING TOOLBAR -->
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <nav class="nav-pills" aria-label="Navigasi Bagian Modul">
+        <button class="nav-btn active visited" data-target="sec-1" style="--btn-color: var(--s1-solid); --btn-soft: var(--s1-soft);">
+          <span class="check-mark">&#10003;</span> 01. Overview <span class="match-badge" id="badge-sec-1">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-2" style="--btn-color: var(--s2-solid); --btn-soft: var(--s2-soft);">
+          <span class="check-mark">&#10003;</span> 02. Mind Map <span class="match-badge" id="badge-sec-2">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-3" style="--btn-color: var(--s3-solid); --btn-soft: var(--s3-soft);">
+          <span class="check-mark">&#10003;</span> 03. Penjelasan PPT <span class="match-badge" id="badge-sec-3">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-4" style="--btn-color: var(--s4-solid); --btn-soft: var(--s4-soft);">
+          <span class="check-mark">&#10003;</span> 04. Contoh Kasus <span class="match-badge" id="badge-sec-4">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-5" style="--btn-color: var(--s5-solid); --btn-soft: var(--s5-soft);">
+          <span class="check-mark">&#10003;</span> 05. High-Yield <span class="match-badge" id="badge-sec-5">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-6" style="--btn-color: var(--s6-solid); --btn-soft: var(--s6-soft);">
+          <span class="check-mark">&#10003;</span> 06. Flashcard (12) <span class="match-badge" id="badge-sec-6">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-7" style="--btn-color: var(--s7-solid); --btn-soft: var(--s7-soft);">
+          <span class="check-mark">&#10003;</span> 07. Kuis MCQ (20) <span class="match-badge" id="badge-sec-7">0</span>
+        </button>
+      </nav>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah (mis. Naylor, SBAR, Teach-Back, PRB)..." aria-label="Cari kata kunci materi" />
+          <button class="search-clear" id="search-clear" title="Hapus pencarian">&#10005;</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="ctrl-btn" id="toggle-recall" title="Sembunyikan istilah kunci untuk melatih ingatan aktif">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="reveal-all-terms" style="display:none;">Buka Semua Istilah</button>
+          <button class="ctrl-btn" id="toggle-mode">Mode: Per Bagian</button>
+
+          <div class="segmented" aria-label="Ukuran Huruf">
+            <button type="button" data-size="size-sm">Kecil</button>
+            <button type="button" data-size="size-md" class="active">Normal</button>
+            <button type="button" data-size="size-lg">Besar</button>
+          </div>
+
+          <div class="segmented" aria-label="Jenis Huruf">
+            <button type="button" data-font="sans" class="active">Sans</button>
+            <button type="button" data-font="serif">Serif</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 01: OVERVIEW AWAL SELURUH PPT                                  -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s1 active" id="sec-1">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 01 dari 07 &bull; Nordic Petrol Blue</span>
+        <h2><span>🧭</span> Overview Awal Seluruh Materi PPT</h2>
+        <p class="section-desc">Gambaran menyeluruh ruang lingkup Transitional Care, alur pembelajaran perkuliahan, dan fokus utama yang ditekankan dosen.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+          <div class="callout">
+            <span class="callout-title">Catatan Sumber Materi</span>
+            Paket belajar ini disintesis secara menyeluruh dari 35 slide presentasi kuliah <strong>"Transitional Care: Menjamin Pelayanan Pasien yang Aman, Terkoordinasi, dan Berkesinambungan"</strong> oleh <strong>dr. Harti Rahmi A.L., Sp.KKLP</strong> (Departemen Kedokteran Keluarga FK UMS). Apabila rekaman suara atau transkrip lisan perkuliahan tersedia di kemudian hari, penekanan lisan dosen dapat langsung diintegrasikan ke dalam setiap bagian modul ini.
+          </div>
+
+          <h3 class="sub-heading">Ruang Lingkup dan Alur Logika Materi</h3>
+          <p>
+            Materi ini membahas konsep, kerangka model, dan keterampilan klinis praktis dari <span class="recall-term">Transitional Care</span> dalam konteks pelayanan kedokteran keluarga dan sistem rujukan di Indonesia. Alur perkuliahan diawali dengan ilustrasi kasus nyata pasien geriatri multimorbiditas (Tn. Ahmad) yang mengalami readmisi ke IGD dalam 7 hari akibat celah perawatan (<span class="recall-term">gap of care</span>) pascarawat inap. Dari masalah klinis tersebut, materi menguraikan definisi resmi, perbedaan konseptual dengan <span class="recall-term">Continuity of Care</span> dan <span class="recall-term">Discharge Planning</span>, identifikasi populasi risiko tinggi, serta perbandingan tiga model intervensi global utama (<span class="recall-term">Naylor TCM</span>, <span class="recall-term">Coleman CTI</span>, dan <span class="recall-term">AHRQ IDEAL</span>).
+          </p>
+          <p>
+            Selanjutnya, pembahasan bergerak menuju operasionalisasi klinis di sepanjang <strong>tiga fase transisi</strong> (<em>Pre-transition, Transition, Post-transition</em>) dengan menekankan <strong>enam keterampilan klinis esensial</strong>—mulai dari pengkajian komprehensif hingga <span class="recall-term">rekonsiliasi obat</span>, serah terima klinis <span class="recall-term">SBAR</span>, edukasi <span class="recall-term">Teach-Back</span>, dan <span class="recall-term">Safety Netting</span>—serta ditutup dengan integrasi peran dokter keluarga, tim interprofesional, dan landasan regulasi Indonesia (<span class="recall-term">Permenkes RI No. 16 Tahun 2024</span>).
+          </p>
+
+          <h3 class="sub-heading">Tiga Fokus Utama yang Paling Ditekankan</h3>
+          <ol class="styled-list">
+            <li>
+              <strong>Stabilitas Medis Tidak Sama dengan Kesiapan Pulang yang Lengkap:</strong> Terapi farmakologis rumah sakit yang adekuat tidak menjamin keselamatan pasien setelah pulang bila tidak disertai kesiapan medikasi, fungsional, kapasitas <em>caregiver</em>, lingkungan rumah, dan rencana tindak lanjut ke FKTP.
+            </li>
+            <li>
+              <strong>Transitional Care Lebih Luas daripada Discharge Planning maupun Program Rujuk Balik (PRB):</strong> <em>Discharge planning</em> hanyalah komponen persiapan awal sebelum pulang, sedangkan <em>Transitional Care</em> mencakup keseluruhan rangkaian lintas fase (sebelum, saat, dan sesudah perpindahan setting) yang menuntut komunikasi dua arah aktif, bukan sekadar mekanisme administratif rujukan.
+            </li>
+            <li>
+              <strong>Intervensi Sederhana, Terstruktur, dan Konsisten Lebih Bermakna daripada Kompleksitas Mahal:</strong> Berdasarkan bukti meta-analisis <strong>Tyler et al. (2023)</strong> terhadap 126 RCT, intervensi transisional yang terstruktur dan disesuaikan dengan kebutuhan individual pasien terbukti menurunkan readmisi rumah sakit secara signifikan tanpa harus selalu menggunakan sistem yang rumit atau berbiaya tinggi.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" disabled>&larr; Bagian Sebelumnya</button>
+        <button class="footer-nav-btn primary" data-goto="sec-2">Bagian Selanjutnya: Mind Map &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 02: MIND MAP MATERI PPT                                        -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s2" id="sec-2">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 02 dari 07 &bull; Eucalyptus Teal-Green</span>
+        <h2><span>🌿</span> Mind Map Materi PPT (Peta Konsep Hierarkis)</h2>
+        <p class="section-desc">Peta alur konseptual dari definisi dan risiko transisi hingga model intervensi, fase, dan implementasi di sistem kesehatan Indonesia.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="mindmap-actions">
+          <button class="action-btn" id="mm-expand-all">Buka Semua Cabang</button>
+          <button class="action-btn outline" id="mm-collapse-all">Tutup Semua Cabang</button>
+          <button class="action-btn outline" id="mm-toggle-mermaid">Lihat Sintaks Mermaid Mindmap</button>
+        </div>
+
+        <div class="mindmap-root">
+          <div class="mm-center">Transitional Care dalam Kedokteran Keluarga</div>
+
+          <details class="mm-branch" open>
+            <summary>1. Konsep Dasar, Urgensi &amp; Perbedaan Istilah <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Definisi (Coleman &amp; Boult, 2003):</strong> Serangkaian tindakan terkoordinasi untuk menjamin kesinambungan &amp; keselamatan saat pasien berpindah antar fasilitas/penyedia layanan (<em>Transition, Coordination, Continuity, Patient Safety</em>).</li>
+              <li><strong>Gap of Care (RS &rarr; Rumah/FKTP):</strong> Memicu <em>medication errors</em>, <em>information loss</em>, dan <em>delayed follow-up</em> &rarr; berujung pada readmisi tak terencana.</li>
+              <li><strong>Pembedaan Konsep Kunci:</strong>
+                <ul>
+                  <li><em>Continuity of Care:</em> Tujuan jangka panjang &amp; hubungan longitudinal.</li>
+                  <li><em>Transitional Care:</em> Fokus pada periode perpindahan antar setting yang rentan.</li>
+                  <li><em>Discharge Planning:</em> Komponen persiapan kepulangan (bukan keseluruhan proses).</li>
+                  <li><em>Clinical Handover:</em> Transfer informasi &amp; tanggung jawab klinis.</li>
+                </ul>
+              </li>
+              <li><strong>Catatan Penting Readmisi:</strong> Tidak semua readmisi adalah kegagalan; merujuk kembali saat pasien memang butuh rawat inap adalah keputusan klinis yang tepat.</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch" open>
+            <summary>2. Populasi Risiko Tinggi &amp; Masalah Umum Transisi <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>8 Faktor Risiko Tinggi (Naylor et al., 2004; WHO, 2019):</strong> Lansia &amp; <em>frail</em>, multimorbiditas, polifarmasi, gangguan kognitif, keterbatasan fungsional, riwayat rawat inap berulang, literasi kesehatan rendah, dukungan sosial terbatas.</li>
+              <li><strong>6 Masalah Umum Selama Transisi:</strong> Kesalahan obat, kehilangan informasi, kegagalan komunikasi, kontrol terlewat (<em>missed follow-up</em>), beban <em>caregiver</em>, dan hambatan lingkungan rumah.</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>3. Tiga Model Utama Transitional Care <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Naylor TCM (Transitional Care Model):</strong> Dipimpin profesional, koordinasi komprehensif lintas setting (6 langkah: identifikasi risiko tinggi, pengkajian komprehensif, perencanaan individual, koordinasi interprofesional, kunjungan rumah, dukungan caregiver).</li>
+              <li><strong>Coleman CTI (Care Transitions Intervention):</strong> Berbasis <em>coaching</em> &amp; pemberdayaan pasien melalui <strong>4 Pilar</strong> (<em>Medication Self-Management, Patient-Centered Health Record, Follow-up Care, Knowledge of Red Flags</em>).</li>
+              <li><strong>AHRQ IDEAL Discharge Planning:</strong> Kemitraan persiapan pulang (<strong>I</strong>nclude, <strong>D</strong>iscuss, <strong>E</strong>ducate, <strong>A</strong>ssess via <em>teach-back</em>, <strong>L</strong>isten).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>4. Tiga Fase &amp; Enam Keterampilan Klinis Esensial <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>3 Fase Berkesinambungan:</strong> (01) <em>Pre-Transition (Prepare)</em> &rarr; (02) <em>Transition (Transfer)</em> &rarr; (03) <em>Post-Transition (Follow-up)</em>.</li>
+              <li><strong>6 Keterampilan Esensial:</strong>
+                <ol>
+                  <li><em>Pengkajian Komprehensif Pra-Transisi</em> (6 domain: klinis, fungsional, kognitif/literasi, psikologis, kapasitas caregiver, akses/lingkungan).</li>
+                  <li><em>Discharge Planning</em> (6 kesiapan pulang; stabilitas medis &ne; kesiapan pulang lengkap; 10 item checklist kesiapan pulang).</li>
+                  <li><em>Rekonsiliasi Obat</em> (4 langkah: Verifikasi &rarr; Bandingkan &amp; Klarifikasi &rarr; Rekonsiliasi &rarr; Komunikasi; wajib tanya OTC, herbal, suplemen).</li>
+                  <li><em>Clinical Handover dengan SBAR</em> (Situation, Background, Assessment, Recommendation).</li>
+                  <li><em>Edukasi dengan Teach-Back</em> (Jelaskan &rarr; Tanya &rarr; Klarifikasi &rarr; Nilai ulang; evaluasi komunikasi nakes, bukan ujian pasien).</li>
+                  <li><em>Safety Netting &amp; Rencana Tindak Lanjut</em> (Apa tanda bahaya, Kapan ke faskes, Di mana pertolongan; Siapa/Kapan/Di mana/Apa/Bagaimana tindak lanjut).</li>
+                </ol>
+              </li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>5. Peran Dokter Keluarga, Tim Interprofesional &amp; Regulasi Indonesia <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>5 Peran Dokter Keluarga (WONCA Europe, 2023):</strong> <em>Care Provider, Care Coordinator, Patient Advocate, Educator, Longitudinal Care Provider</em>.</li>
+              <li><strong>4 Pendekatan Holistik:</strong> PCC (<em>Patient-Centered</em>), FOMC (<em>Family-Oriented</em>), COPC (<em>Community-Oriented</em>) yang diintegrasikan dalam <strong>CoC (<em>Continuity of Care</em>)</strong>.</li>
+              <li><strong>6 Anggota Tim Interprofesional:</strong> Dokter RS, Dokter Layanan Primer, Perawat, Apoteker, Fisioterapis, Ahli Gizi (berpusat pada pasien &amp; keluarga).</li>
+              <li><strong>Sistem Indonesia:</strong> <strong>Permenkes RI No. 16 Tahun 2024</strong> (Sistem Rujukan Perseorangan: FKTP &rarr; RS &rarr; FKTP Rujuk Balik). Transitional Care lebih luas dari sekadar PRB.</li>
+              <li><strong>Bukti Efektivitas (Tyler et al., 2023):</strong> 126 RCT (97.408 partisipan) &rarr; menurunkan readmisi; intervensi sederhana, terstruktur, dan konsisten sudah efektif.</li>
+            </ul>
+          </details>
+        </div>
+
+        <pre class="mermaid-box" id="mermaid-code">mindmap
+  root((Transitional Care))
+    Konsep &amp; Risiko
+      Definisi Coleman &amp; Boult 2003
+      Gap of Care: Obat, Informasi, Follow-up
+      Continuity vs Transitional vs Discharge Planning
+      8 Kelompok Risiko Tinggi &amp; 6 Masalah Umum
+    Model Intervensi
+      Naylor TCM: Koordinasi Profesional
+      Coleman CTI: 4 Pilar Coaching Pasien
+      AHRQ IDEAL: Kemitraan Pulang RS
+    Fase &amp; Keterampilan Klinis
+      3 Fase: Pre, Transition, Post
+      Pengkajian Komprehensif &amp; Discharge Planning
+      Rekonsiliasi Obat 4 Langkah
+      SBAR Handover &amp; Teach-Back
+      Safety Netting &amp; Follow-up Plan
+    Implementasi &amp; Regulasi RI
+      5 Peran Dokter Keluarga WONCA
+      Holistik: PCC, FOMC, COPC -> CoC
+      Kolaborasi 6 Profesi Kesehatan
+      Permenkes No. 16 Tahun 2024 &amp; Tyler et al. 2023</pre>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-1">&larr; Bagian 01: Overview</button>
+        <button class="footer-nav-btn primary" data-goto="sec-3">Bagian Selanjutnya: Penjelasan PPT &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 03: PENJELASAN PPT KOMPREHENSIF                                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s3" id="sec-3">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 03 dari 07 &bull; Spiced Amber Bronze</span>
+        <h2><span>📖</span> Penjelasan Komprehensif Materi PPT</h2>
+        <p class="section-desc">Uraian lengkap seluruh 35 slide perkuliahan dilengkapi tabel perbandingan anti-tertukar dan eksplorer interaktif.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+
+          <!-- SUB-TOPIK 3.1 -->
+          <h3 class="sub-heading">3.1 Urgensi, Definisi, dan Pembedaan Konsep Terkait</h3>
+          <p>
+            Periode perpindahan pasien dari rumah sakit menuju rumah atau fasilitas kesehatan tingkat pertama (FKTP) merupakan fase kritis yang sangat rentan menimbulkan celah perawatan (<span class="recall-term">gap of care</span>). Ketika koordinasi terputus, tiga risiko langsung muncul: kesalahan obat (<span class="recall-term">medication errors</span>), hilangnya informasi klinis (<span class="recall-term">information loss</span>), dan keterlambatan kontrol lanjutan (<span class="recall-term">delayed follow-up</span>). Kondisi ini berujung pada ketidaksesuaian obat, komplikasi yang sebenarnya dapat dicegah, hingga <strong>readmisi tak terencana</strong> ke IGD—sebagaimana dialami Tn. Ahmad yang kembali sesak napas 7 hari setelah pulang rawat inap. WHO (2019) secara khusus menyoroti keselamatan penggunaan obat pada periode transisi ini.
+          </p>
+          <p>
+            Menurut <strong>Coleman &amp; Boult (2003)</strong>, <span class="recall-term">Transitional Care</span> adalah <strong>serangkaian tindakan terkoordinasi untuk menjamin kesinambungan dan keselamatan pelayanan kesehatan ketika pasien berpindah antar fasilitas atau antar penyedia layanan</strong>. Konsep ini bertumpu pada empat elemen kunci: <em>Transition</em> (perpindahan setting), <em>Coordination</em> (koordinasi antar penyedia), <em>Continuity</em> (kesinambungan), dan <em>Patient Safety</em> (keselamatan pasien). Jenis transisi mencakup perpindahan dari layanan primer ke RS, RS ke layanan primer, RS ke rumah, RS ke rehabilitasi, pediatri ke dewasa, maupun antar penyedia layanan—dengan fokus utama kedokteran keluarga pada segitiga <strong>layanan primer &ndash; rumah sakit &ndash; rumah pasien</strong>.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Istilah Konsep</th>
+                  <th>Fokus &amp; Batasan Operasional</th>
+                  <th>Pembeda Kunci Agar Tidak Tertukar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Continuity of Care</strong></td>
+                  <td>Pelayanan longitudinal jangka panjang antara pasien dan dokternya.</td>
+                  <td>Merupakan <strong>tujuan jangka panjang</strong> dari keseluruhan sistem layanan primer.</td>
+                </tr>
+                <tr>
+                  <td><strong>Transitional Care</strong></td>
+                  <td>Transfer pelayanan yang aman antar setting atau antar penyedia layanan.</td>
+                  <td>Berfokus khusus pada <strong>periode perpindahan</strong> yang rentan dan butuh koordinasi aktif.</td>
+                </tr>
+                <tr>
+                  <td><strong>Discharge Planning</strong></td>
+                  <td>Persiapan kepulangan pasien saat masih berada di rumah sakit.</td>
+                  <td>Hanya merupakan <strong>salah satu komponen</strong> Transitional Care, bukan keseluruhan prosesnya.</td>
+                </tr>
+                <tr>
+                  <td><strong>Coordination of Care</strong></td>
+                  <td>Integrasi pelayanan antar berbagai penyedia dan disiplin ilmu.</td>
+                  <td>Mekanisme penyelarasan kerja lintas profesi dan fasilitas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Referral (Rujukan)</strong></td>
+                  <td>Transfer pasien ke fasilitas/spesialis sesuai kebutuhan klinis.</td>
+                  <td>Bersifat alur pemindahan kewenangan klinis sesuai kompetensi fasilitas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clinical Handover</strong></td>
+                  <td>Transfer informasi klinis dan tanggung jawab perawatan antar petugas/fasilitas.</td>
+                  <td>Komunikasi serah terima terstruktur (misalnya dengan metode <span class="recall-term">SBAR</span>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <span class="callout-title"><span class="tag-note">Pesan Kunci</span> Tujuan Transitional Care &amp; Nuansa Readmisi</span>
+            Transitional Care memiliki <strong>8 tujuan utama</strong>: (1) meningkatkan keselamatan pasien, (2) mengurangi kesalahan obat, (3) mengurangi readmisi yang dapat dicegah, (4) mencegah komplikasi, (5) memberdayakan pasien &amp; keluarga, (6) meningkatkan koordinasi pelayanan, (7) meningkatkan kualitas hidup, dan (8) mengoptimalkan sumber daya. Namun perlu diingat: <strong>tidak semua readmisi merupakan kegagalan pelayanan</strong>—apabila kondisi klinis pasien memang mengalami perburukan yang membutuhkan rawat inap, merujuk kembali ke RS adalah keputusan klinis yang tepat.
+          </div>
+
+          <!-- SUB-TOPIK 3.2 -->
+          <h3 class="sub-heading">3.2 Populasi Risiko Tinggi dan Masalah Umum Selama Transisi</h3>
+          <p>
+            Tidak semua pasien memiliki tingkat kerentanan yang sama saat berpindah setting perawatan. Dokter wajib melakukan penapisan dini terhadap <strong>delapan kelompok berisiko tinggi</strong> (Naylor et al., 2004; WHO, 2019): (1) <span class="recall-term">lansia dan frail</span>, (2) <span class="recall-term">multimorbiditas</span>, (3) <span class="recall-term">polifarmasi</span>, (4) gangguan kognitif, (5) keterbatasan fungsional, (6) riwayat rawat inap berulang, (7) literasi kesehatan rendah, dan (8) dukungan sosial terbatas.
+          </p>
+          <p>
+            Pada kelompok rentan tersebut, kegagalan transisi paling sering bermanifestasi dalam <strong>enam masalah umum</strong>: (1) kesalahan obat (<em>medication errors</em>), (2) kehilangan informasi medis (<em>information loss</em>), (3) kegagalan komunikasi antar penyedia maupun ke keluarga (<em>communication failure</em>), (4) jadwal kontrol yang terlewat (<em>missed follow-up</em>), (5) beban berat pada pendamping rumah (<span class="recall-term">caregiver burden</span>), dan (6) hambatan lingkungan rumah (<em>environmental barriers</em>, seperti tangga curam bagi pasien gangguan mobilitas).
+          </p>
+
+          <!-- SUB-TOPIK 3.3: INTERACTIVE MODEL EXPLORER -->
+          <h3 class="sub-heading">3.3 Tiga Model Utama Transitional Care</h3>
+          <p>Dalam literatur internasional terdapat tiga pendekatan terstruktur yang saling melengkapi untuk menjamin transisi pelayanan yang aman. Bandingkan ketiganya melalui tabel dan panel interaktif di bawah ini:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Perbandingan</th>
+                  <th>Naylor TCM (<em>Transitional Care Model</em>)</th>
+                  <th>Coleman CTI (<em>Care Transitions Intervention</em>)</th>
+                  <th>AHRQ IDEAL Discharge Planning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fokus Utama</strong></td>
+                  <td>Koordinasi komprehensif</td>
+                  <td>Pemberdayaan pasien &amp; caregiver</td>
+                  <td>Persiapan kepulangan dari RS</td>
+                </tr>
+                <tr>
+                  <td><strong>Pendekatan</strong></td>
+                  <td>Dipimpin oleh profesional kesehatan</td>
+                  <td><em>Coaching</em> (pendampingan kemandirian)</td>
+                  <td>Kemitraan aktif pasien &amp; keluarga</td>
+                </tr>
+                <tr>
+                  <td><strong>Aktivitas Kunci</strong></td>
+                  <td>Pengkajian menyeluruh &amp; pemantauan (termasuk kunjungan rumah)</td>
+                  <td><em>Self-management</em> (4 pilar kemandirian)</td>
+                  <td>Edukasi &amp; komunikasi dua arah (<em>teach-back</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Aplikasi Utama</strong></td>
+                  <td>Pasien kompleks dengan risiko tinggi</td>
+                  <td>Pasien dan <em>caregiver</em> saat transisi pulang</td>
+                  <td>Fase persiapan kepulangan rawat inap RS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="explorer-tabs" role="tablist">
+            <button class="exp-tab active" data-tab="tab-naylor">1. Naylor TCM (6 Langkah)</button>
+            <button class="exp-tab" data-tab="tab-coleman">2. Coleman CTI (4 Pilar)</button>
+            <button class="exp-tab" data-tab="tab-ideal">3. AHRQ IDEAL (5 Prinsip)</button>
+            <button class="exp-tab" data-tab="tab-tyler">4. Bukti Ilmiah (Tyler et al., 2023)</button>
+          </div>
+
+          <div class="exp-panel active" id="tab-naylor">
+            <p><strong>Prinsip Kunci Naylor TCM (2004):</strong> Dukungan profesional berkelanjutan lintas setting pelayanan melalui enam tahapan berurutan:</p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>01. Identifikasi Pasien Risiko Tinggi</h4>
+                <p>Skrining dini saat pasien masuk rawat inap berdasarkan usia, multimorbiditas, dan polifarmasi.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>02. Pengkajian Komprehensif</h4>
+                <p>Evaluasi kebutuhan klinis, fungsional, kognitif, serta kesiapan dukungan keluarga secara utuh.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>03. Perencanaan Individual</h4>
+                <p>Menyusun rencana transisi yang dipersonalisasi bersama tim medis dan keluarga.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>04. Koordinasi Interprofesional</h4>
+                <p>Menyelaraskan komunikasi antara dokter RS, perawat, apoteker, dan dokter layanan primer.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>05. Kunjungan Rumah &amp; Pemantauan</h4>
+                <p>Tindak lanjut aktif pascapulang melalui kunjungan rumah (<em>home visit</em>) dan pemantauan telepon.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>06. Dukungan Pasien &amp; Caregiver</h4>
+                <p>Melatih keterampilan perawatan harian serta mencegah kelelahan dan beban berlebih pada <em>caregiver</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-coleman">
+            <p><strong>Prinsip Kunci Coleman CTI (2006):</strong> Pemberdayaan pasien dan <em>caregiver</em> melalui <em>transition coach</em> pada empat pilar utama:</p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Medication Self-Management</h4>
+                <p>Pasien dan keluarga memahami fungsi, dosis, jadwal, dan cara mengelola obat secara mandiri di rumah.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Patient-Centered Health Record</h4>
+                <p>Pasien memegang catatan ringkasan kesehatan pribadi yang mudah dibawa setiap kali kontrol ke fasilitas mana pun.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Follow-up Care</h4>
+                <p>Pasien mengetahui secara pasti kapan, di mana, dan kepada dokter siapa ia harus melakukan kunjungan kontrol.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>4. Knowledge of Red Flags</h4>
+                <p>Pasien mampu mengenali tanda bahaya perburukan penyakit serta mengetahui langkah pertolongan segera.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-ideal">
+            <p><strong>Kerangka Kemitraan AHRQ IDEAL Discharge Planning:</strong></p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>I — Include</h4>
+                <p>Melibatkan pasien dan keluarga sejak awal sebagai mitra penuh dalam setiap perencanaan kepulangan.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>D — Discuss</h4>
+                <p>Membahas lima aspek penting pascapulang: kehidupan di rumah, obat-obatan, tanda bahaya, hasil pemeriksaan, dan jadwal kontrol.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>E — Educate</h4>
+                <p>Memberikan edukasi bertahap menggunakan bahasa sehari-hari yang jelas dan bebas jargon medis rumit.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>A — Assess</h4>
+                <p>Menilai tingkat pemahaman pasien dan keluarga secara objektif menggunakan metode <span class="recall-term">teach-back</span>.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>L — Listen</h4>
+                <p>Mendengarkan secara aktif tujuan, preferensi, nilai budaya, dan kekhawatiran pasien maupun keluarganya.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-tyler">
+            <p><strong>Bukti Efektivitas Global (Tyler et al., <em>JAMA Network Open</em>, 2023):</strong></p>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Skala Bukti:</strong> Tinjauan sistematis dan <em>Network Meta-Analysis</em> terhadap <strong>126 RCTs</strong> dengan total <strong>97.408 partisipan</strong>.</li>
+              <li><strong>Temuan Utama:</strong> Intervensi transisional terbukti dapat menurunkan readmisi rumah sakit dan memperbaiki berbagai <em>outcome</em> klinis bila dijalankan secara terstruktur.</li>
+              <li><strong>Implikasi Klinis Penting:</strong> <em>Kompleksitas tidak selalu menghasilkan outcome yang lebih baik.</em> Transitional Care yang efektif tidak selalu membutuhkan program mahal atau rumit; intervensi sederhana, terstruktur, konsisten, dan disesuaikan kebutuhan pasien sudah sangat bermanfaat.</li>
+            </ul>
+          </div>
+
+          <!-- SUB-TOPIK 3.4 -->
+          <h3 class="sub-heading">3.4 Tiga Fase Transisi dan Enam Keterampilan Klinis Esensial</h3>
+          <p>
+            Transitional Care berjalan sebagai satu rangkaian utuh lintas <strong>tiga fase</strong>: <strong>01. Pre-Transition (<em>Prepare</em>)</strong> berupa pengkajian dan persiapan sebelum berpindah; <strong>02. Transition (<em>Transfer</em>)</strong> berupa pemindahan fisik dan serah terima informasi klinis; serta <strong>03. Post-Transition (<em>Follow-up</em>)</strong> berupa pemantauan dan tindak lanjut di layanan primer/rumah. Pelayanan tidak berhenti saat pasien melangkah keluar dari pintu rumah sakit.
+          </p>
+          <p>Untuk menjalankan ketiga fase tersebut secara aman, dokter wajib menguasai <strong>enam keterampilan klinis esensial</strong>:</p>
+          <ol class="styled-list">
+            <li>
+              <strong>Pengkajian Komprehensif Pra-Transisi:</strong> Menjawab pertanyaan kunci <em>"Apakah pasien siap untuk setting pelayanan berikutnya?"</em> melalui enam aspek: kondisi klinis, status fungsional, kognitif &amp; literasi kesehatan, kesiapan psikologis, kapasitas <em>caregiver</em>, serta akses &amp; lingkungan rumah.
+            </li>
+            <li>
+              <strong>Discharge Planning &amp; Checklist Kesiapan Pulang:</strong> Kesiapan pulang menuntut enam kesiapan sekaligus (medis, medikasi, fungsional, pasien &amp; caregiver, lingkungan rumah, dan tindak lanjut). Pada pasien pascastroke yang stabil hemodinamik namun masih hemiparesis dan keluarga belum mampu merawat, <strong>stabilitas medis &ne; kesiapan pulang yang lengkap</strong>. Sebelum pulang, tim mengevaluasi <strong>10 item checklist kesiapan pulang</strong> (stabilitas klinis, rekonsiliasi obat selesai, paham instruksi obat, paham tanda bahaya, caregiver siap, kebutuhan perawatan rumah terpenuhi, ringkasan pulang tersedia, jadwal kontrol diatur, penyedia penerima teridentifikasi, kekhawatiran dibahas)—dengan catatan bahwa checklist ini adalah alat bantu pembelajaran dan keputusan pulang tetap kewenangan dokter penanggung jawab.
+            </li>
+            <li>
+              <strong>Rekonsiliasi Obat (<em>Medication Reconciliation</em>):</strong> Proses sistematis 4 langkah—(1) <em>Verifikasi</em> riwayat obat lengkap (wajib menanyakan obat bebas/OTC, herbal, dan suplemen), (2) <em>Bandingkan &amp; Klarifikasi</em> obat sebelum masuk vs saat pulang, (3) <em>Rekonsiliasi</em> untuk menyelesaikan ketidaksesuaian, dan (4) <em>Komunikasi &amp; Dokumentasi</em> daftar obat final. Sebagai contoh pada pasien DM tipe 2 yang mengalami hipoglikemia saat dirawat lalu terapi diganti dari Glimepiride ke Insulin basal, kelalaian mengonfirmasi penghentian Glimepiride dapat menyebabkan pasien meminum keduanya sekaligus dan memicu hipoglikemia berat berulang.
+            </li>
+            <li>
+              <strong>Serah Terima Klinis dengan SBAR:</strong> Komunikasi terstruktur antar tenaga/fasilitas kesehatan mencakup <span class="recall-term">Situation</span> (apa yang terjadi saat ini), <span class="recall-term">Background</span> (riwayat klinis relevan), <span class="recall-term">Assessment</span> (penilaian klinis terkini), dan <span class="recall-term">Recommendation</span> (tindak lanjut yang diperlukan).
+            </li>
+            <li>
+              <strong>Edukasi Pasien &amp; Keluarga dengan Teach-Back:</strong> Dilakukan dalam 4 siklus: <em>Jelaskan &rarr; Tanya &rarr; Klarifikasi &rarr; Nilai ulang</em> (meminta pasien/keluarga menceritakan kembali cara minum obat dengan bahasa mereka sendiri). Ingat prinsip utamanya: <strong>Teach-back bukan ujian bagi pasien, melainkan evaluasi terhadap efektivitas komunikasi tenaga kesehatan.</strong>
+            </li>
+            <li>
+              <strong>Safety Netting &amp; Perencanaan Tindak Lanjut:</strong> <em>Safety netting</em> menjawab 3 pertanyaan: <strong>APA</strong> tanda bahayanya (misal pada gagal jantung: sesak berat saat istirahat, nyeri dada, penurunan kesadaran), <strong>KAPAN</strong> harus mencari pertolongan, dan <strong>DI MANA</strong> mencari pertolongan. Sementara perencanaan tindak lanjut merinci <em>siapa, kapan &amp; di mana, apa yang dipantau, dan bagaimana komunikasi dilakukan</em> sesuai tingkat risiko pasien.
+            </li>
+          </ol>
+
+          <!-- SUB-TOPIK 3.5 -->
+          <h3 class="sub-heading">3.5 Peran Dokter Keluarga, Tim Interprofesional, dan Regulasi Indonesia</h3>
+          <p>
+            Dalam kerangka <strong>WONCA Europe (2023)</strong>, dokter keluarga menghubungkan pelayanan yang terfragmentasi menjadi berkesinambungan melalui <strong>lima peran utama</strong>: (1) <em>Care Provider</em> (memberikan pelayanan klinis), (2) <em>Care Coordinator</em> (mengoordinasikan berbagai layanan), (3) <em>Patient Advocate</em> (membantu pasien memperoleh layanan sesuai hak dan kebutuhannya), (4) <em>Educator</em> (meningkatkan kapasitas pasien &amp; keluarga), dan (5) <em>Longitudinal Care Provider</em> (menjaga keberlanjutan perawatan pascatransisi). Praktik ini memadukan pendekatan holistik <span class="recall-term">Patient-Centered Care (PCC)</span>, <span class="recall-term">Family-Oriented Medical Care (FOMC)</span>, dan <span class="recall-term">Community-Oriented Primary Care (COPC)</span> yang seluruhnya diikat oleh <span class="recall-term">Continuity of Care (CoC)</span>.
+          </p>
+          <p>
+            Keberhasilan transisi menuntut <strong>kolaborasi interprofesional</strong> yang berpusat pada pasien dan keluarga: <em>Dokter RS</em> (pengelolaan klinis rawat inap &amp; rencana lanjutan), <em>Dokter Layanan Primer</em> (melanjutkan pengelolaan &amp; pemantauan pascatransisi), <em>Perawat</em> (edukasi, pemantauan, pelatihan caregiver), <em>Apoteker</em> (keamanan penggunaan obat &amp; rekonsiliasi), <em>Fisioterapis</em> (pemulihan fungsi), dan <em>Ahli Gizi</em> (pemenuhan nutrisi).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Informasi Rujukan (FKTP &rarr; RS)</th>
+                  <th>Informasi Rujuk Balik (RS &rarr; FKTP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Identitas pasien</td>
+                  <td>1. Diagnosis akhir</td>
+                </tr>
+                <tr>
+                  <td>2. Diagnosis kerja</td>
+                  <td>2. Ringkasan terapi rumah sakit</td>
+                </tr>
+                <tr>
+                  <td>3. Temuan klinis</td>
+                  <td>3. Daftar obat terbaru (hasil rekonsiliasi)</td>
+                </tr>
+                <tr>
+                  <td>4. Pemeriksaan relevan yang telah dilakukan</td>
+                  <td>4. Target terapi yang harus dicapai</td>
+                </tr>
+                <tr>
+                  <td>5. Terapi yang telah diberikan</td>
+                  <td>5. Pemeriksaan tindak lanjut yang diperlukan</td>
+                </tr>
+                <tr>
+                  <td>6. Alasan rujukan</td>
+                  <td>6. Tanda bahaya (<em>red flags</em>)</td>
+                </tr>
+                <tr>
+                  <td>7. Kondisi klinis saat ini</td>
+                  <td>7. Kriteria rujuk kembali ke RS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <span class="callout-title"><span class="tag-note">Landasan Regulasi RI</span> Permenkes RI Nomor 16 Tahun 2024</span>
+            Di Indonesia, alur transisi berjenjang (<strong>FKTP &rarr; Rumah Sakit &rarr; FKTP / Rujuk Balik</strong>) diatur dalam <strong>Permenkes RI Nomor 16 Tahun 2024 tentang Sistem Rujukan Pelayanan Kesehatan Perseorangan</strong>. Namun, mekanisme administratif surat rujukan saja tidak cukup. <strong>Transitional Care lebih luas daripada Program Rujuk Balik (PRB)</strong> karena memastikan setiap perpindahan disertai komunikasi klinis dua arah, edukasi pasien/keluarga, rekonsiliasi obat, dan rencana tindak lanjut yang nyata.
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-2">&larr; Bagian 02: Mind Map</button>
+        <button class="footer-nav-btn primary" data-goto="sec-4">Bagian Selanjutnya: Contoh Kasus &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 04: CONTOH KASUS DAN PENYELESAIANNYA (BERTAHAP)                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s4" id="sec-4">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 04 dari 07 &bull; Plum Fig Burgundy</span>
+        <h2><span>🩺</span> Contoh Kasus dan Penyelesaian Bertahap</h2>
+        <p class="section-desc">Analisis mendalam kasus utama perkuliahan (Tn. Ahmad) serta kasus klinis aplikasi rekonsiliasi obat &amp; discharge planning pascastroke. Buka langkah pembahasan secara bertahap.</p>
+      </div>
+
+      <div class="section-body">
+
+        <!-- KASUS 1: KASUS UTAMA KULIAH TN. AHMAD -->
+        <article class="case-card" id="case-1">
+          <div class="case-header">
+            <strong>Kasus 1 (Kasus Kuliah): Penyusunan Transitional Care Plan pada Tn. Ahmad (68 Tahun)</strong>
+            <span class="case-badge">Fokus: Identifikasi Risiko 5 Domain &amp; Rencana 3 Fase</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Tn. Ahmad, 68 tahun, dirawat inap selama 6 hari akibat dekompensasi <strong>gagal jantung</strong> dengan komorbid <strong>diabetes melitus tipe 2</strong> dan <strong>hipertensi</strong>. Kondisi hemodinamiknya saat ini stabil dan dokter merencanakan kepulangan hari ini. Data sosial-keluarga menunjukkan ia tinggal hanya berdua dengan istrinya yang berusia 65 tahun, anak-anaknya tinggal di luar kota, akses transportasi menuju fasilitas kesehatan terbatas, ia mengonsumsi <strong>7 macam obat rutin</strong>, dan pemahaman pasien maupun istrinya terhadap jadwal serta kegunaan obat masih terbatas. <em>Pertanyaan: Apakah Tn. Ahmad siap pulang, dan bagaimana Transitional Care Plan disusun?</em>
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-1">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-1">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci &amp; Risiko 5 Domain:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Status Kesiapan:</strong> Tn. Ahmad <strong>stabil secara medis, tetapi BELUM siap pulang secara lengkap</strong> karena tingginya risiko pascatransisi (mengulang pola readmisi IGD 7 hari pascapulang jika tidak diintervensi).</li>
+              <li><strong>Domain Klinis:</strong> Lansia dengan multimorbiditas berat (gagal jantung + DM tipe 2 + hipertensi) berisiko tinggi mengalami retensi cairan ulang atau hipoglikemia.</li>
+              <li><strong>Domain Medikasi:</strong> Polifarmasi (7 jenis obat) disertai literasi/pemahaman obat yang rendah sangat rentan memicu kesalahan dosis atau duplikasi obat.</li>
+              <li><strong>Domain Fungsional, Keluarga &amp; Sosial:</strong> <em>Caregiver</em> tunggal juga berusia lanjut (istri 65 tahun) tanpa dukungan anak serumah dan terkendala transportasi untuk kontrol rutin ke FKTP.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyusunan Transitional Care Plan (Apa, Siapa, Kapan, Di mana, Bagaimana):</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Fase Pre-Transition (Di RS sebelum pulang):</strong>
+                <br>&bull; <em>Pengkajian &amp; Discharge Planning (Tim RS):</em> Evaluasi kesiapan 6 domain bersama istri pasien (AHRQ IDEAL: <em>Include &amp; Listen</em>).
+                <br>&bull; <em>Rekonsiliasi Obat &amp; Edukasi Teach-Back (Dokter RS, Apoteker, Perawat):</em> Sederhanakan jadwal 7 obat dengan alat bantu tabel visual/kotak obat harian, verifikasi obat lama di rumah, latih istri pasien dengan <em>teach-back</em>, serta berikan <em>safety netting</em> gagal jantung (sesak saat istirahat, bengkak tungkai bertambah, kenaikan berat badan mendadak).</li>
+              <li><strong>Fase Transition (Saat pemulangan):</strong>
+                <br>&bull; <em>Ringkasan Pulang &amp; Handover SBAR (Tim RS &rarr; Dokter Puskesmas/FKTP):</em> Kirim informasi rujuk balik lengkap (diagnosis akhir, daftar obat terbaru, target terapi, tanda bahaya) dan tetapkan jadwal kontrol pasti sebelum pasien meninggalkan RS.</li>
+              <li><strong>Fase Post-Transition &amp; Jangka Panjang (Di FKTP &amp; Rumah):</strong>
+                <br>&bull; <em>Kontak Awal &amp; Kunjungan Rumah (Dokter Keluarga &amp; Perawat Puskesmas):</em> Lakukan kontak telepon dalam 48–72 jam pascapulang dan jadwalkan <em>home visit</em> terpadu (mengatasi keterbatasan transportasi &amp; beban caregiver lansia) untuk memantau tanda vital, kepatuhan 7 obat, serta pembatasan cairan/garam bersama ahli gizi.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Pada pasien geriatri multimorbiditas dengan polifarmasi dan dukungan sosial terbatas, keberhasilan terapi rawat inap sangat rapuh. Integrasi rekonsiliasi obat oleh apoteker, edukasi <em>teach-back</em> kepada <em>caregiver</em>, komunikasi SBAR ke dokter keluarga, serta kunjungan rumah FKTP adalah kunci mencegah readmisi yang dapat dicegah.
+          </div>
+        </article>
+
+        <!-- KASUS 2: REKONSILIASI OBAT & KESIAPAN PULANG PASCASTROKE -->
+        <article class="case-card" id="case-2" style="margin-bottom:0;">
+          <div class="case-header">
+            <strong>Kasus 2: Rekonsiliasi Obat Hipoglikemia &amp; Evaluasi Kesiapan Pulang Pascastroke</strong>
+            <span class="case-badge">Fokus: Rekonsiliasi Obat 4 Langkah &amp; Stabilitas Medis vs Kesiapan Pulang</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Ny. R, 61 tahun, dirawat inap karena stroke iskemik dengan riwayat DM tipe 2 dan hipertensi. Selama perawatan terjadi episode hipoglikemia berat sehingga dokter mengganti regimen obat antidiabetik dari <em>Glimepiride</em> menjadi <em>Insulin basal</em>, sementara <em>Metformin</em> dan <em>Amlodipine</em> dilanjutkan. Saat ini tekanan darah dan neurologisnya sudah stabil secara hemodinamik, namun ia masih mengalami hemiparesis kanan dan membutuhkan bantuan penuh untuk makan, mandi, berpindah, serta ke toilet. Anak perempuannya yang bekerja penuh waktu tampak cemas karena belum pernah merawat pasien tirah baring dan masih menyimpan stok obat Glimepiride di rumah.
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-2">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-2">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Kesenjangan Kesiapan Pulang:</strong> Secara medis stabil hemodinamik, tetapi secara fungsional mengalami ketergantungan ADL (<em>hemiparesis</em>) dan <em>caregiver</em> belum terlatih serta belum siap secara jadwal kerja.</li>
+              <li><strong>Bahaya Rekonsiliasi Obat:</strong> Stok <em>Glimepiride</em> lama masih ada di rumah; jika tidak diklarifikasi penghentiannya saat pulang, pasien berisiko mengonsumsi Glimepiride bersamaan dengan Insulin basal baru &rarr; memicu hipoglikemia fatal di rumah.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyelesaian Klinis:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Rekonsiliasi Obat 4 Langkah:</strong> (1) <em>Verifikasi</em> seluruh obat yang ada di rumah pasien; (2) <em>Bandingkan</em> dengan resep pulang; (3) <em>Rekonsiliasi</em> dengan memberi label tegas <strong>"STOP / JANGAN DIMINUM LAGI"</strong> pada Glimepiride dan memisahkan obat lama; (4) <em>Komunikasikan</em> daftar obat final (Metformin lanjut, Amlodipine lanjut, Insulin basal baru, Glimepiride stop) secara tertulis dan lisan dengan teknik <em>teach-back</em> cara penyuntikan insulin serta tanda hipoglikemia.</li>
+              <li><strong>Pelatihan Caregiver &amp; Kolaborasi Interprofesional:</strong> Libatkan perawat dan fisioterapis sebelum pasien pulang untuk melatih anak pasien teknik mobilisasi aman, pencegahan dekubitus, dan bantuan toileting, serta identifikasi dukungan keluarga bergantian.</li>
+              <li><strong>Handover ke FKTP (Permenkes No. 16 Tahun 2024):</strong> Kirim surat rujuk balik memuat target tekanan darah, target glukosa, kebutuhan fisioterapi lanjutan, serta kriteria rujuk kembali bila muncul defisit neurologis baru.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Memulangkan pasien pascastroke hanya berdasarkan stabilitas tanda vital tanpa melatih <em>caregiver</em> dan tanpa menghentikan obat lama secara eksplisit adalah sumber utama komplikasi pascarawat inap. Rekonsiliasi obat dan pemberdayaan keluarga wajib tuntas sebelum pasien meninggalkan bangsal.
+          </div>
+        </article>
+
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-3">&larr; Bagian 03: Penjelasan PPT</button>
+        <button class="footer-nav-btn primary" data-goto="sec-5">Bagian Selanjutnya: High-Yield Review &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 05: RINGKASAN AKHIR PPT (HIGH-YIELD REVIEW)                    -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s5" id="sec-5">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 05 dari 07 &bull; Steel Sapphire Slate</span>
+        <h2><span>⚡</span> Ringkasan Akhir PPT (High-Yield Review)</h2>
+        <p class="section-desc">Intisari cepat untuk review menjelang ujian, kerangka angka kunci, dan daftar jebakan umum (common pitfalls) yang sering mengecoh.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="hy-grid">
+          <div class="hy-stat">
+            <div class="hy-num">3</div>
+            <div class="hy-label">Model Utama: Naylor TCM, Coleman CTI, AHRQ IDEAL</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">3 Fase</div>
+            <div class="hy-label">Pre-Transition, Transition, Post-Transition</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">6</div>
+            <div class="hy-label">Keterampilan Klinis Esensial Transisi Aman</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">126 RCT</div>
+            <div class="hy-label">97.408 Partisipan (Meta-Analisis Tyler et al., 2023)</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">PMK 16/2024</div>
+            <div class="hy-label">Regulasi Sistem Rujukan Perseorangan RI</div>
+          </div>
+        </div>
+
+        <div class="prose-block">
+          <h3 class="sub-heading">Intisari Paling Esensial (Rapid Review)</h3>
+          <ul class="styled-list">
+            <li><strong>4 Pilar Definisi Transitional Care (Coleman &amp; Boult, 2003):</strong> <em>Transition</em> (perpindahan), <em>Coordination</em> (koordinasi antar penyedia), <em>Continuity</em> (kesinambungan), dan <em>Patient Safety</em> (keselamatan pasien).</li>
+            <li><strong>3 Celah pada Gap of Care (RS &rarr; Rumah/FKTP):</strong> <em>Medication errors</em>, <em>Information loss</em>, dan <em>Delayed follow-up</em>.</li>
+            <li><strong>Perbedaan 3 Model:</strong> <em>Naylor TCM</em> = dipimpin profesional, koordinasi komprehensif &amp; kunjungan rumah untuk risiko tinggi; <em>Coleman CTI</em> = coaching pemberdayaan pasien lewat 4 pilar (Medication Self-Management, Patient-Centered Health Record, Follow-up Care, Knowledge of Red Flags); <em>AHRQ IDEAL</em> = kemitraan persiapan pulang (Include, Discuss, Educate, Assess, Listen).</li>
+            <li><strong>Rekonsiliasi Obat 4 Langkah:</strong> (1) Verifikasi (termasuk OTC, herbal, suplemen), (2) Bandingkan &amp; Klarifikasi, (3) Rekonsiliasi, (4) Komunikasi &amp; Dokumentasi.</li>
+            <li><strong>SBAR Handover:</strong> <em>Situation</em> (kondisi saat ini), <em>Background</em> (riwayat relevan), <em>Assessment</em> (penilaian klinis), <em>Recommendation</em> (tindak lanjut).</li>
+            <li><strong>Teach-Back 4 Siklus:</strong> Jelaskan &rarr; Tanya &rarr; Klarifikasi &rarr; Nilai ulang.</li>
+            <li><strong>Safety Netting 3 Pertanyaan:</strong> <em>Apa</em> tanda bahayanya? <em>Kapan</em> mencari pertolongan? <em>Di mana</em> mencari pertolongan?</li>
+            <li><strong>5 Peran Dokter Keluarga (WONCA Europe, 2023):</strong> <em>Care Provider, Care Coordinator, Patient Advocate, Educator, Longitudinal Care Provider</em>.</li>
+          </ul>
+
+          <h3 class="sub-heading">Daftar Jebakan Umum Ujian (Common Pitfalls)</h3>
+          <div class="callout">
+            <span class="callout-title">Waspadai 5 Jebakan Konsep yang Sering Muncul di Soal!</span>
+            <ol class="styled-list" style="margin-bottom:0;">
+              <li><strong>Menyamakan Discharge Planning dengan Transitional Care:</strong> <em>Discharge planning</em> hanyalah bagian/komponen persiapan pulang di RS, bukan keseluruhan proses Transitional Care yang berlanjut hingga pemantauan di rumah/FKTP.</li>
+              <li><strong>Menganggap Stabilitas Medis = Siap Pulang:</strong> Pasien bisa stabil secara hemodinamik (misal pascastroke), tetapi <em>belum siap pulang</em> jika masih memiliki keterbatasan fungsional dan <em>caregiver</em> belum siap merawat.</li>
+              <li><strong>Menganggap Semua Readmisi adalah Kegagalan:</strong> Tidak semua readmisi berarti kegagalan pelayanan; merujuk kembali pasien yang memang mengalami perburukan dan membutuhkan rawat inap adalah keputusan klinis yang tepat.</li>
+              <li><strong>Memahami Teach-Back sebagai Ujian untuk Pasien:</strong> Teach-back BUKAN ujian menguji kecerdasan pasien, melainkan metode mengevaluasi <em>efektivitas komunikasi tenaga kesehatan</em>.</li>
+              <li><strong>Mengira Intervensi Transitional Care Harus Kompleks &amp; Mahal:</strong> Meta-analisis Tyler et al. (2023) membuktikan bahwa kompleksitas tidak selalu menghasilkan <em>outcome</em> lebih baik; intervensi sederhana, terstruktur, dan konsisten sudah efektif menurunkan readmisi.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-4">&larr; Bagian 04: Contoh Kasus</button>
+        <button class="footer-nav-btn primary" data-goto="sec-6">Bagian Selanjutnya: Flashcard 3D &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 06: FLASHCARD 3D ACTIVE RECALL (12 KARTU)                      -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s6" id="sec-6">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 06 dari 07 &bull; Cedar Olive Sage</span>
+        <h2><span>🗂️</span> Flashcard 3D (Active Recall — 12 Kartu)</h2>
+        <p class="section-desc">Klik kartu untuk membalik dan menguji ingatan Anda tentang definisi, perbedaan model, keterampilan klinis, dan regulasi.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-toolbar">
+          <div id="fc-counter" style="font-family: var(--font-sans); font-weight: 700; color: var(--sec-solid);">
+            Kartu 1 dari 12 &bull; Dikuasai: 0 / 12
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="fc-shuffle">Acak Urutan</button>
+            <button class="action-btn" id="fc-mark-mastered">Tandai Dikuasai &#10003;</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Klik untuk membalik flashcard">
+            <div class="fc-face fc-front">
+              <div class="fc-top-meta">
+                <span id="fc-topic">Topik: Konsep Dasar</span>
+                <span>DEPAN (PERTANYAAN)</span>
+              </div>
+              <div class="fc-content" id="fc-front-text"></div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban kunci &rarr;</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-top-meta">
+                <span id="fc-topic-back">Topik: Konsep Dasar</span>
+                <span>BELAKANG (JAWABAN KUNCI)</span>
+              </div>
+              <div class="fc-content" id="fc-back-text"></div>
+              <div class="fc-hint">&larr; Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="action-btn outline" id="fc-prev">&larr; Kartu Sebelumnya</button>
+          <button class="action-btn outline" id="fc-flip-btn">Balik Kartu</button>
+          <button class="action-btn" id="fc-next">Kartu Selanjutnya &rarr;</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-5">&larr; Bagian 05: High-Yield Review</button>
+        <button class="footer-nav-btn primary" data-goto="sec-7">Bagian Selanjutnya: Kuis MCQ (20 Soal) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)                     -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s7" id="sec-7">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 07 dari 07 &bull; Sienna Rust Clay</span>
+        <h2><span>📝</span> Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p class="section-desc">Distribusi proporsional: 30% Pemahaman Konsep Dasar (No. 1–6), 40% Aplikasi Konsep (No. 7–14), dan 30% Analisis Kasus Terintegrasi (No. 15–20).</p>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <strong style="font-family: var(--font-sans); color: var(--sec-solid); font-size: 1.05rem;" id="quiz-score-text">
+              Skor Sementara: 0 / 20 Terjawab (0 Benar)
+            </strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="quiz-breakdown-text">
+              Pilih opsi A–E pada tiap soal untuk koreksi instan dan melihat pembahasan lengkap.
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="quiz-show-all-keys">Buka Semua Kunci &amp; Pembahasan</button>
+            <button class="action-btn" id="quiz-reset">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-6">&larr; Bagian 06: Flashcard 3D</button>
+        <button class="footer-nav-btn primary" data-goto="sec-1">Kembali ke Bagian 01 &uarr;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA FLASHCARD (12 KARTU ACTIVE RECALL)
+       ===================================================================== */
+    const flashcardsData = [
+      {
+        topic: "Definisi & Gap of Care",
+        front: "Apa definisi Transitional Care menurut Coleman & Boult (2003) dan sebutkan 3 risiko utama pada Gap of Care (RS → Rumah/FKTP)!",
+        back: "Serangkaian tindakan terkoordinasi untuk menjamin kesinambungan & keselamatan saat pasien berpindah antar fasilitas/penyedia layanan (Transition, Coordination, Continuity, Patient Safety).\n3 Risiko Gap of Care: Medication errors, Information loss, Delayed follow-up."
+      },
+      {
+        topic: "Perbedaan Konsep",
+        front: "Apa perbedaan mendasar antara Continuity of Care, Transitional Care, dan Discharge Planning?",
+        back: "• Continuity of Care: Tujuan jangka panjang & hubungan longitudinal.\n• Transitional Care: Berfokus pada periode perpindahan antar setting yang butuh koordinasi khusus.\n• Discharge Planning: Hanya komponen persiapan kepulangan di RS, bukan keseluruhan proses Transitional Care."
+      },
+      {
+        topic: "Nuansa Readmisi",
+        front: "Apakah setiap kejadian readmisi ke rumah sakit selalu menandakan kegagalan pelayanan Transitional Care?",
+        back: "Tidak. Tidak semua readmisi adalah kegagalan pelayanan. Apabila kondisi klinis pasien mengalami perburukan yang memang membutuhkan rawat inap, merujuk kembali ke RS adalah keputusan klinis yang tepat."
+      },
+      {
+        topic: "Populasi Risiko Tinggi",
+        front: "Sebutkan 8 kelompok pasien berisiko tinggi saat menjalani transisi pelayanan!",
+        back: "1. Lansia & frail, 2. Multimorbiditas, 3. Polifarmasi, 4. Gangguan kognitif, 5. Keterbatasan fungsional, 6. Riwayat rawat inap berulang, 7. Literasi kesehatan rendah, 8. Dukungan sosial terbatas."
+      },
+      {
+        topic: "Perbandingan Model",
+        front: "Bagaimana perbedaan fokus dan pendekatan antara Naylor TCM, Coleman CTI, dan AHRQ IDEAL?",
+        back: "• Naylor TCM: Koordinasi komprehensif dipimpin profesional (termasuk home visit) untuk pasien kompleks risiko tinggi.\n• Coleman CTI: Coaching pemberdayaan pasien & caregiver lewat 4 pilar.\n• AHRQ IDEAL: Kemitraan persiapan kepulangan di RS (Include, Discuss, Educate, Assess, Listen)."
+      },
+      {
+        topic: "Coleman CTI",
+        front: "Sebutkan 4 Pilar dalam Care Transitions Intervention (Coleman CTI)!",
+        back: "1. Medication Self-Management (kelola obat mandiri)\n2. Patient-Centered Health Record (catatan kesehatan yang dibawa pasien)\n3. Follow-up Care (tahu kapan & ke mana kontrol)\n4. Knowledge of Red Flags (kenali tanda bahaya)"
+      },
+      {
+        topic: "Kesiapan Pulang",
+        front: "Mengapa 'stabilitas medis' tidak otomatis berarti pasien memiliki 'kesiapan pulang yang lengkap'?",
+        back: "Karena kesiapan pulang mencakup 6 aspek: kesiapan medis, medikasi, fungsional, pasien & caregiver, lingkungan rumah, serta tindak lanjut. Contoh: pasien pascastroke stabil hemodinamik namun masih hemiparesis dan keluarga belum mampu merawat."
+      },
+      {
+        topic: "Rekonsiliasi Obat",
+        front: "Sebutkan 4 langkah Rekonsiliasi Obat dan jenis produk non-resep yang wajib ditanyakan!",
+        back: "4 Langkah: (1) Verifikasi riwayat obat lengkap, (2) Bandingkan & Klarifikasi obat lama vs baru, (3) Rekonsiliasi ketidaksesuaian, (4) Komunikasi & dokumentasi daftar final.\nWajib tanyakan: obat bebas (OTC), herbal, dan suplemen."
+      },
+      {
+        topic: "Komunikasi Klinis",
+        front: "Apa fungsi dan makna sebenarnya dari metode edukasi Teach-Back?",
+        back: "4 Siklus: Jelaskan → Tanya → Klarifikasi → Nilai ulang.\nPrinsip utama: Teach-back BUKAN ujian bagi pasien, melainkan evaluasi terhadap efektivitas komunikasi tenaga kesehatan."
+      },
+      {
+        topic: "Safety Netting",
+        front: "Tiga pertanyaan inti apa yang wajib dijawab dalam Safety Netting saat pasien dipulangkan?",
+        back: "1. APA tanda bahaya (red flags) yang perlu dikenali?\n2. KAPAN pasien harus mencari pertolongan?\n3. DI MANA pasien harus mencari pertolongan?"
+      },
+      {
+        topic: "Peran Dokter Keluarga",
+        front: "Sebutkan 5 peran dokter keluarga dalam Transitional Care menurut WONCA Europe (2023)!",
+        back: "1. Care Provider (pelayanan klinis), 2. Care Coordinator (koordinasi layanan), 3. Patient Advocate (advokasi kebutuhan pasien), 4. Educator (edukasi pasien & keluarga), 5. Longitudinal Care Provider (keberlanjutan pascatransisi)."
+      },
+      {
+        topic: "Regulasi & Bukti Ilmiah",
+        front: "Apa landasan regulasi sistem rujukan di Indonesia, mengapa Transitional Care lebih luas dari PRB, dan apa temuan meta-analisis Tyler et al. (2023)?",
+        back: "• Regulasi: Permenkes RI No. 16 Tahun 2024.\n• Lebih luas dari PRB: Tidak sekadar administratif rujukan, tapi mencakup komunikasi, edukasi, rekonsiliasi obat, & rencana tindak lanjut.\n• Tyler et al. (2023): 126 RCTs (97.408 partisipan) → menurunkan readmisi; intervensi sederhana, terstruktur, & konsisten sudah efektif."
+      }
+    ];
+
+    /* =====================================================================
+       DATA 20 SOAL MCQ (30% KONSEP DASAR, 40% APLIKASI, 30% ANALISIS KASUS)
+       ===================================================================== */
+    const quizData = [
+      // --- 30% PEMAHAMAN KONSEP DASAR (NO. 1 - 6) ---
+      {
+        num: 1,
+        level: "Konsep Dasar",
+        stem: "Menurut definisi Coleman & Boult (2003), Transitional Care bertumpu pada empat elemen utama yang menjamin pasien aman saat berpindah antar fasilitas atau penyedia layanan, yaitu...",
+        options: [
+          "Diagnosis, Farmakoterapi, Rehabilitasi, dan Paliatif",
+          "Transition, Coordination, Continuity, dan Patient Safety",
+          "Skrining, Rujukan, Rawat Inap, dan Pembiayaan",
+          "Struktur, Proses, Output, dan Outcome Klinis",
+          "Promotif, Preventif, Kuratif, dan Rehabilitatif"
+        ],
+        answer: 1,
+        rationale: "Dalam Slide 5, definisi Transitional Care menurut Coleman & Boult (2003) dibangun di atas 4 elemen kunci: 01 Transition, 02 Coordination, 03 Continuity, dan 04 Patient Safety."
+      },
+      {
+        num: 2,
+        level: "Konsep Dasar",
+        stem: "Pernyataan yang paling tepat menggambarkan hubungan antara Continuity of Care, Transitional Care, dan Discharge Planning adalah...",
+        options: [
+          "Discharge planning adalah keseluruhan proses Transitional Care mulai dari RS hingga kunjungan rumah",
+          "Continuity of Care hanya berlangsung selama 7 hari pertama setelah pasien pulang dari rumah sakit",
+          "Continuity of Care merupakan tujuan jangka panjang, sedangkan Discharge Planning adalah komponen dari Transitional Care",
+          "Transitional Care hanya berlaku untuk perpindahan pasien dari layanan primer ke instalasi gawat darurat",
+          "Ketiga istilah tersebut memiliki makna yang identik dan dapat saling menggantikan dalam rekam medis"
+        ],
+        answer: 2,
+        rationale: "Continuity of Care adalah tujuan jangka panjang (hubungan longitudinal), Transitional Care berfokus pada periode perpindahan antar setting, dan Discharge Planning adalah komponen persiapan pulang dari Transitional Care."
+      },
+      {
+        num: 3,
+        level: "Konsep Dasar",
+        stem: "Dalam kerangka AHRQ IDEAL Discharge Planning, huruf 'A' (Assess) merujuk pada tindakan...",
+        options: [
+          "Mengatur jadwal ambulans untuk pemulangan pasien ke rumah",
+          "Menilai tingkat pemahaman pasien dan keluarga menggunakan metode teach-back",
+          "Mengaudit kelengkapan berkas klaim asuransi sebelum pasien pulang",
+          "Menganalisis interaksi farmakokinetik seluruh obat intravena di bangsal",
+          "Mengalihkan seluruh tanggung jawab perawatan kepada kader kesehatan desa"
+        ],
+        answer: 1,
+        rationale: "Dalam AHRQ IDEAL: Include (libatkan), Discuss (bahas aspek pascapulang), Educate (edukasi bahasa sederhana), Assess (nilai pemahaman melalui teach-back), dan Listen (dengarkan tujuan & kekhawatiran)."
+      },
+      {
+        num: 4,
+        level: "Konsep Dasar",
+        stem: "Empat pilar utama dalam Care Transitions Intervention (CTI) yang dikembangkan oleh Eric Coleman (2006) meliputi...",
+        options: [
+          "Pengkajian komprehensif, Kunjungan rumah, Koordinasi interprofesional, dan Dukungan caregiver",
+          "Medication Self-Management, Patient-Centered Health Record, Follow-up Care, dan Knowledge of Red Flags",
+          "Situation, Background, Assessment, dan Recommendation",
+          "Patient-Centered Care, Family-Oriented Care, Community-Oriented Care, dan Continuity of Care",
+          "Verifikasi obat, Klarifikasi dosis, Rekonsiliasi, dan Dokumentasi"
+        ],
+        answer: 1,
+        rationale: "Keempat pilar Coleman CTI (Slide 13) adalah: (1) Medication Self-Management, (2) Patient-Centered Health Record, (3) Follow-up Care, dan (4) Knowledge of Red Flags."
+      },
+      {
+        num: 5,
+        level: "Konsep Dasar",
+        stem: "Berdasarkan tinjauan sistematis dan Network Meta-Analysis oleh Tyler et al. (JAMA Network Open, 2023) terhadap 126 RCTs (97.408 partisipan), simpulan klinis utama terkait efektivitas Transitional Care adalah...",
+        options: [
+          "Hanya intervensi dengan teknologi tinggi dan biaya mahal yang mampu menurunkan angka readmisi",
+          "Intervensi transisional tidak terbukti memengaruhi angka readmisi rumah sakit pada pasien kronis",
+          "Kompleksitas tidak selalu menghasilkan outcome lebih baik; intervensi sederhana, terstruktur, dan konsisten dapat bermanfaat",
+          "Transitional Care hanya efektif bila dilakukan pada pasien pediatri tanpa komorbiditas",
+          "Kunjungan rumah harus dilakukan setiap hari selama 6 bulan penuh agar bermakna secara statistik"
+        ],
+        answer: 2,
+        rationale: "Tyler et al. (2023) menemukan bahwa intervensi terstruktur menurunkan readmisi, kompleksitas tidak selalu menghasilkan outcome lebih baik, dan intervensi sederhana, terstruktur, serta konsisten sudah efektif."
+      },
+      {
+        num: 6,
+        level: "Konsep Dasar",
+        stem: "Landasan regulasi sistem rujukan berjenjang (FKTP → Rumah Sakit → FKTP / Rujuk Balik) dalam sistem kesehatan Indonesia yang dirujuk pada materi perkuliahan adalah...",
+        options: [
+          "Permenkes RI Nomor 16 Tahun 2024 tentang Sistem Rujukan Pelayanan Kesehatan Perseorangan",
+          "Undang-Undang Nomor 4 Tahun 1984 tentang Wabah Penyakit Menular",
+          "Permenkes RI Nomor 75 Tahun 2014 tentang Pusat Kesehatan Masyarakat",
+          "Peraturan Presiden Nomor 12 Tahun 2013 tentang Jaminan Kesehatan",
+          "Keputusan Menteri Kesehatan tentang Standar Profesi Dokter Spesialis Bedah"
+        ],
+        answer: 0,
+        rationale: "Slide 28 menetapkan Permenkes RI Nomor 16 Tahun 2024 tentang Sistem Rujukan Pelayanan Kesehatan Perseorangan sebagai landasan regulasi rujukan dan rujuk balik di Indonesia."
+      },
+
+      // --- 40% APLIKASI KONSEP (NO. 7 - 14) ---
+      {
+        num: 7,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien lansia pascarawat inap karena stroke iskemik sudah stabil secara hemodinamik, namun masih mengalami hemiparesis dan memerlukan bantuan makan, mandi, serta ke toilet, sementara istrinya yang berusia lanjut belum mampu merawatnya sendirian. Berdasarkan prinsip Discharge Planning, penilaian yang paling tepat adalah...",
+        options: [
+          "Pasien sudah siap pulang sepenuhnya karena stabilitas medis adalah satu-satunya syarat pemulangan",
+          "Stabilitas medis tidak sama dengan kesiapan pulang yang lengkap karena kebutuhan fungsional dan kapasitas caregiver belum terpenuhi",
+          "Pasien harus langsung dipulangkan tanpa edukasi agar tidak menambah beban biaya rumah sakit",
+          "Kesiapan pulang hanya ditentukan oleh hasil laboratorium darah rutin yang normal",
+          "Keluarga wajib menandatangani surat penolakan perawatan bila meminta pelatihan perawatan rumah"
+        ],
+        answer: 1,
+        rationale: "Slide 18 menegaskan contoh kasus pascastroke tersebut dengan pesan kunci: 'Stabilitas medis ≠ kesiapan pulang yang lengkap' apabila kesiapan fungsional dan kapasitas caregiver belum terpenuhi."
+      },
+      {
+        num: 8,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien DM tipe 2 mengalami episode hipoglikemia saat rawat inap sehingga terapi pulangnya diubah: Metformin dan Amlodipine dilanjutkan, Glimepiride dihentikan, dan Insulin basal baru diresepkan. Langkah rekonsiliasi obat yang paling krusial untuk mencegah hipoglikemia berulang di rumah adalah...",
+        options: [
+          "Menyerahkan resep insulin baru tanpa menanyakan obat-obatan yang masih disimpan pasien di rumah",
+          "Mengonfirmasi penghentian Glimepiride secara eksplisit kepada pasien/keluarga serta mendokumentasikannya pada daftar obat final",
+          "Menyarankan pasien meminum setengah tablet Glimepiride bila merasa pusing setelah menyuntik insulin",
+          "Menunda pemberian ringkasan pulang hingga jadwal kontrol bulan berikutnya",
+          "Hanya menanyakan obat resep dokter dan mengabaikan obat bebas atau herbal yang dikonsumsi pasien"
+        ],
+        answer: 1,
+        rationale: "Contoh klinis pada Slide 21 menyoroti pentingnya konfirmasi penghentian Glimepiride saat pasien beralih ke Insulin basal agar pasien tidak melanjutkan Glimepiride di rumah dan mengalami hipoglikemia ulang."
+      },
+      {
+        num: 9,
+        level: "Aplikasi Konsep",
+        stem: "Saat memulangkan pasien gagal jantung, dokter bertanya: 'Pak, untuk memastikan penjelasan saya tadi sudah cukup jelas, boleh Bapak ceritakan kembali bagaimana cara meminum obat dan mengenali tanda bahaya setelah sampai di rumah?' Teknik komunikasi yang diterapkan dokter tersebut adalah...",
+        options: [
+          "SBAR Handover",
+          "Teach-Back Method",
+          "Paternalistic Counseling",
+          "Motivational Interviewing Tahap Lanjut",
+          "Clinical Audit"
+        ],
+        answer: 1,
+        rationale: "Kalimat tersebut merupakan contoh langsung pada Slide 23 mengenai metode Teach-Back (Jelaskan → Tanya → Klarifikasi → Nilai ulang) untuk mengevaluasi efektivitas komunikasi tenaga kesehatan."
+      },
+      {
+        num: 10,
+        level: "Aplikasi Konsep",
+        stem: "Seorang dokter layanan primer menerima pasien rujuk balik pascarawat inap gagal jantung dan melakukan penyusunan Safety Netting. Contoh instruksi Safety Netting yang paling tepat dan spesifik untuk kondisi gagal jantung adalah...",
+        options: [
+          "Datang kembali ke Puskesmas 6 bulan lagi apabila seluruh obat habis",
+          "Segera mencari pertolongan ke IGD apabila muncul sesak berat saat istirahat, nyeri dada, atau penurunan kesadaran",
+          "Menghentikan seluruh obat diuretik secara mandiri bila frekuensi buang air kecil meningkat",
+          "Menunggu jadwal kunjungan rumah bulan depan meskipun berat badan naik 3 kg dalam 2 hari disertai sesak",
+          "Hanya menghubungi dokter apabila hasil pemeriksaan laboratorium kolesterol meningkat"
+        ],
+        answer: 1,
+        rationale: "Slide 24 memberikan contoh langsung Safety Netting pada gagal jantung: sesak berat saat istirahat, nyeri dada, atau penurunan kesadaran membutuhkan pertolongan segera (menjawab Apa, Kapan, dan Di mana)."
+      },
+      {
+        num: 11,
+        level: "Aplikasi Konsep",
+        stem: "Ketika dokter ruang rawat inap menghubungi dokter Puskesmas untuk melakukan serah terima klinis pasien yang akan dipulangkan, informasi mengenai tekanan darah terkini, status cairan, serta risiko tinggi terjadinya readmisi dimasukkan ke dalam komponen SBAR bagian...",
+        options: [
+          "Situation",
+          "Background",
+          "Assessment",
+          "Recommendation",
+          "Discharge Checklist"
+        ],
+        answer: 2,
+        rationale: "Dalam SBAR (Slide 22): Situation = apa yang terjadi saat ini; Background = riwayat klinis relevan; Assessment = penilaian klinis saat ini; Recommendation = apa yang perlu dilakukan selanjutnya."
+      },
+      {
+        num: 12,
+        level: "Aplikasi Konsep",
+        stem: "Sebuah rumah sakit ingin menerapkan model Transitional Care yang berfokus pada coaching pemberdayaan pasien dan caregiver agar pasien memiliki catatan kesehatan pribadi yang dapat dibawa ke mana saja serta mampu mengelola obatnya sendiri. Model yang paling sesuai adalah...",
+        options: [
+          "Naylor Transitional Care Model (TCM)",
+          "Coleman Care Transitions Intervention (CTI)",
+          "Donabedian Quality Framework",
+          "COPC Epidemiological Model",
+          "Acute Inpatient Rapid Response"
+        ],
+        answer: 1,
+        rationale: "Coleman CTI menggunakan pendekatan coaching untuk memberdayakan pasien & caregiver melalui 4 pilar termasuk Medication Self-Management dan Patient-Centered Health Record."
+      },
+      {
+        num: 13,
+        level: "Aplikasi Konsep",
+        stem: "Dalam proses rujuk balik dari Rumah Sakit ke FKTP sesuai kerangka Transitional Care dan Permenkes RI No. 16 Tahun 2024, elemen informasi berikut wajib tercantum dalam dokumen Rujuk Balik, KECUALI...",
+        options: [
+          "Diagnosis akhir dan ringkasan terapi rumah sakit",
+          "Daftar obat terbaru dan target terapi yang harus dicapai",
+          "Tanda bahaya (red flags) dan kriteria rujuk kembali ke RS",
+          "Pemeriksaan tindak lanjut yang diperlukan di FKTP",
+          "Rincian tarif jasa medis seluruh dokter konsulen selama rawat inap"
+        ],
+        answer: 4,
+        rationale: "Slide 29 merinci 7 informasi Rujuk Balik: diagnosis akhir, ringkasan terapi RS, daftar obat terbaru, target terapi, pemeriksaan tindak lanjut, tanda bahaya, dan kriteria rujuk kembali."
+      },
+      {
+        num: 14,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien hipertensi terkontrol kembali mengalami kenaikan tekanan darah berat disertai edema paru akut 10 hari setelah pulang dari RS meskipun sudah mendapat edukasi dan kepatuhan obat baik, sehingga dokter keluarga segera merujuknya kembali ke RS. Penilaian yang paling tepat atas situasi ini adalah...",
+        options: [
+          "Program Transitional Care gagal total sehingga harus dihentikan",
+          "Dokter keluarga lalai menjalankan fungsi gatekeeper di layanan primer",
+          "Tidak semua readmisi adalah kegagalan pelayanan; merujuk kembali saat pasien membutuhkan rawat inap adalah keputusan klinis yang tepat",
+          "Pasien tidak boleh dirujuk kembali sebelum melewati masa tunggu 30 hari",
+          "Kesalahan sepenuhnya terletak pada apoteker yang menyerahkan obat pulang"
+        ],
+        answer: 2,
+        rationale: "Slide 9 menegaskan: 'Tidak semua readmisi adalah kegagalan pelayanan. Bila kondisi pasien memang membutuhkan rawat inap, merujuk kembali adalah keputusan klinis yang tepat.'"
+      },
+
+      // --- 30% ANALISIS KASUS TERINTEGRASI (NO. 15 - 20) ---
+      {
+        num: 15,
+        level: "Analisis Kasus",
+        stem: "Ny. M, 74 tahun, tinggal sendiri, memiliki riwayat gagal jantung, penyakit ginjal kronis stadium 3, dan gangguan pendengaran ringan. Ia baru saja dirawat 7 hari dan mendapat 8 jenis obat berbeda. Pendekatan Transitional Care yang paling komprehensif dan sesuai untuk profil pasien ini adalah...",
+        options: [
+          "Memberikan brosur edukasi tertulis ukuran huruf kecil tanpa melibatkan keluarga atau kader",
+          "Menerapkan Naylor TCM yang dipimpin profesional dengan pengkajian komprehensif, koordinasi interprofesional, dan kunjungan rumah pascapulang",
+          "Hanya memberikan surat rujuk balik administratif tanpa jadwal kontrol spesifik",
+          "Menyerahkan seluruh pengaturan dosis obat kepada pasien tanpa rekonsiliasi",
+          "Menunda komunikasi dengan Puskesmas sampai pasien datang sendiri jika keluhan kambuh"
+        ],
+        answer: 1,
+        rationale: "Ny. M memiliki banyak faktor risiko tinggi (lansia, multimorbiditas, polifarmasi 8 obat, dukungan sosial terbatas, gangguan pendengaran), sehingga model komprehensif berbasis profesional seperti Naylor TCM dengan home visit sangat tepat."
+      },
+      {
+        num: 16,
+        level: "Analisis Kasus",
+        stem: "Tn. D, 65 tahun, pulang setelah rawat inap infark miokard. Saat kunjungan rumah oleh tim Puskesmas pada hari ke-3, perawat menemukan Tn. D masih mengonsumsi obat pereda nyeri bebas (OAINS) dan ramuan herbal pengencer darah yang dibelinya sendiri sebelum masuk RS, selain obat antiplatelet ganda dari RS. Akar masalah transisi yang terjadi pada kasus ini adalah...",
+        options: [
+          "Kegagalan tahap verifikasi dan klarifikasi obat bebas serta herbal pada proses rekonsiliasi obat",
+          "Kelebihan durasi rawat inap di rumah sakit rujukan",
+          "Tidak adanya fasilitas rehabilitasi jantung tersier di desa",
+          "Ketidakpatuhan pasien terhadap jadwal imunisasi dewasa",
+          "Kegagalan dokter keluarga melakukan tindakan kateterisasi jantung"
+        ],
+        answer: 0,
+        rationale: "Slide 20 menekankan bahwa langkah pertama rekonsiliasi obat (Verifikasi) wajib menanyakan seluruh obat termasuk obat bebas (OTC), herbal, dan suplemen agar tidak terjadi interaksi berbahaya (seperti risiko perdarahan akibat OAINS/herbal + antiplatelet)."
+      },
+      {
+        num: 17,
+        level: "Analisis Kasus",
+        stem: "Sebuah Puskesmas mengevaluasi angka readmisi pasien PPOK dan gagal jantung dalam 30 hari pascapulang RS. Ditemukan bahwa sebagian besar pasien tidak pernah kontrol ke Puskesmas pada minggu pertama karena surat rujuk balik hanya dibawa pasien tanpa ada kontak langsung antara RS dan Puskesmas, serta keluarga bingung kapan harus mencari pertolongan darurat. Intervensi terpadu yang paling tepat untuk memperbaiki sistem ini adalah...",
+        options: [
+          "Mewajibkan pasien menyetor jaminan uang tunai sebelum menerima surat rujuk balik",
+          "Menerapkan serah terima klinis SBAR antara RS-FKTP, menjadwalkan kontrol pasti sebelum pulang, dan memberikan edukasi safety netting dengan teach-back",
+          "Menghapus kewajiban kontrol ke FKTP dan menyuruh semua pasien langsung ke IGD RS",
+          "Mengganti seluruh obat kronis dengan terapi simtomatik jangka pendek",
+          "Meminta pasien mempelajari sendiri pedoman klinis PPOK melalui internet"
+        ],
+        answer: 1,
+        rationale: "Masalah tersebut mencerminkan Gap of Care (information loss, delayed follow-up, kurangnya pengetahuan red flags) yang diatasi melalui SBAR handover RS-FKTP, penjadwalan follow-up sebelum pulang, dan edukasi safety netting berbasis teach-back."
+      },
+      {
+        num: 18,
+        level: "Analisis Kasus",
+        stem: "Dalam pengelolaan pascatransisi seorang pasien lansia dengan stroke dan diabetes di wilayah kerja Puskesmas, dokter keluarga mengoordinasikan apoteker untuk memantau kepatuhan insulin, fisioterapis untuk latihan mobilisasi di rumah, ahli gizi untuk pengaturan diet rendah garam-rendah gula, serta kader posyandu untuk dukungan lingkungan. Praktik ini mencerminkan integrasi dari...",
+        options: [
+          "Fragmented care dan sub-spesialisasi tunggal",
+          "Peran Care Coordinator dokter keluarga, pendekatan holistik (PCC, FOMC, COPC), dan kolaborasi interprofesional",
+          "Discharge planning administratif tanpa tindak lanjut klinis",
+          "Sistem rujukan satu arah dari layanan primer ke rumah sakit",
+          "Penggantian peran seluruh tenaga kesehatan oleh dokter keluarga seorang diri"
+        ],
+        answer: 1,
+        rationale: "Kasus ini memadukan peran Care Coordinator dokter keluarga (Slide 25), pendekatan holistik PCC-FOMC-COPC yang terintegrasi dalam Continuity of Care (Slide 26), serta kolaborasi interprofesional lintas profesi (Slide 27)."
+      },
+      {
+        num: 19,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter muda menganggap bahwa setelah pasien dengan gagal jantung dan DM tipe 2 menandatangani ringkasan pulang dan keluar dari ruang rawat inap, tugas Transitional Care telah selesai sepenuhnya. Kekeliruan konseptual utama dari anggapan tersebut adalah...",
+        options: [
+          "Transitional Care hanya berlangsung pada fase Post-Transition di rumah pasien",
+          "Transitional Care terdiri dari 3 fase berkesinambungan (Pre-Transition, Transition, Post-Transition) dan tidak selesai hanya karena pasien meninggalkan RS",
+          "Ringkasan pulang tidak diperlukan apabila pasien sudah memiliki kartu asuransi kesehatan",
+          "Pasien gagal jantung tidak memerlukan tindak lanjut di fasilitas kesehatan tingkat pertama",
+          "Edukasi tanda bahaya hanya boleh diberikan oleh dokter spesialis jantung di poli rawat jalan"
+        ],
+        answer: 1,
+        rationale: "Slide 16 menegaskan: 'Ketiga fase (Pre-Transition, Transition, Post-Transition) adalah satu rangkaian. Pelayanan transisional tidak selesai hanya karena pasien telah meninggalkan rumah sakit.'"
+      },
+      {
+        num: 20,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter keluarga membantu pasien pasca-amputasi kaki diabetikum yang mengalami kesulitan ekonomi dan hambatan akses kursi roda untuk mendapatkan bantuan alat bantu gerak serta menjadwalkan kunjungan rumah tim rehabilitasi Puskesmas agar kesinambungan perawatannya terjaga. Peran spesifik dokter keluarga menurut WONCA Europe (2023) yang paling menonjol dalam tindakan ini adalah...",
+        options: [
+          "Patient Advocate dan Care Coordinator",
+          "Ahli Farmakologi Klinis",
+          "Auditor Klaim Rumah Sakit",
+          "Penyedia Layanan Gawat Darurat Tersier",
+          "Pengawas Administrasi Pendaftaran"
+        ],
+        answer: 0,
+        rationale: "Membantu pasien mendapatkan layanan/alat bantu sesuai kebutuhannya mencerminkan peran Patient Advocate, sedangkan mengoordinasikan tim rehabilitasi dan kunjungan rumah mencerminkan peran Care Coordinator (Slide 25)."
+      }
+    ];
+
+    /* =====================================================================
+       STATE & SECTION NAVIGATION LOGIC
+       ===================================================================== */
+    const sectionOrder = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6", "sec-7"];
+    const visitedSections = new Set(["sec-1"]);
+    let showAllMode = false;
+
+    function updateProgress() {
+      const count = visitedSections.size;
+      const pct = (count / sectionOrder.length) * 100;
+      document.getElementById("progress-label").textContent = `Progres Baca: ${count} / ${sectionOrder.length} Bagian`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function activateSection(secId, shouldScroll = true) {
+      visitedSections.add(secId);
+      updateProgress();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const target = btn.dataset.target;
+        btn.classList.toggle("active", target === secId && !showAllMode);
+        if (visitedSections.has(target)) {
+          btn.classList.add("visited");
+        }
+      });
+
+      document.querySelectorAll(".section-card").forEach((card) => {
+        card.classList.toggle("active", card.id === secId);
+      });
+
+      if (shouldScroll) {
+        const targetEl = document.getElementById(secId);
+        if (targetEl) {
+          const yOffset = -115;
+          const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.target, true);
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.goto, true);
+      });
+    });
+
+    // Toggle Mode: Per Bagian vs Semua Bagian
+    const toggleModeBtn = document.getElementById("toggle-mode");
+    toggleModeBtn.addEventListener("click", () => {
+      showAllMode = !showAllMode;
+      document.body.classList.toggle("show-all", showAllMode);
+      toggleModeBtn.textContent = showAllMode ? "Mode: Semua Bagian" : "Mode: Per Bagian";
+      toggleModeBtn.classList.toggle("is-on", showAllMode);
+
+      if (showAllMode) {
+        sectionOrder.forEach((id) => visitedSections.add(id));
+        updateProgress();
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.add("visited"));
+      } else {
+        const activeBtn = document.querySelector(".nav-btn.active") || document.querySelector(".nav-btn");
+        activateSection(activeBtn.dataset.target, false);
+      }
+    });
+
+    /* =====================================================================
+       TYPOGRAPHY CONTROLS (SIZE & FONT FAMILY)
+       ===================================================================== */
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.remove("size-sm", "size-md", "size-lg");
+        document.body.classList.add(btn.dataset.size);
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-font]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.toggle("font-serif", btn.dataset.font === "serif");
+        document.querySelectorAll("[data-font]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       ACTIVE RECALL MODE (UJI INGATAN)
+       ===================================================================== */
+    const toggleRecallBtn = document.getElementById("toggle-recall");
+    const revealAllTermsBtn = document.getElementById("reveal-all-terms");
+    let recallOn = false;
+
+    toggleRecallBtn.addEventListener("click", () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle("recall-on", recallOn);
+      toggleRecallBtn.textContent = recallOn ? "Uji Ingatan: On" : "Uji Ingatan: Off";
+      toggleRecallBtn.classList.toggle("is-on", recallOn);
+      revealAllTermsBtn.style.display = recallOn ? "inline-block" : "none";
+
+      if (recallOn) {
+        document.querySelectorAll(".recall-term").forEach((el) => el.classList.remove("revealed"));
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (recallOn && e.target.classList.contains("recall-term")) {
+        e.target.classList.toggle("revealed");
+      }
+    });
+
+    revealAllTermsBtn.addEventListener("click", () => {
+      document.querySelectorAll(".recall-term").forEach((el) => el.classList.add("revealed"));
+    });
+
+    /* =====================================================================
+       INSTANT KEYWORD SEARCH WITH SECTION MATCH BADGES
+       ===================================================================== */
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.search-hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      document.querySelectorAll(".match-badge").forEach((b) => {
+        b.textContent = "0";
+        b.classList.remove("has-match");
+      });
+    }
+
+    function highlightTextNodes(root, regex) {
+      let matches = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !["SCRIPT", "STYLE", "MARK", "INPUT", "BUTTON"].includes(node.parentElement.tagName)) {
+          if (regex.test(node.nodeValue)) {
+            nodes.push(node);
+          }
+        }
+      }
+      nodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        textNode.nodeValue.replace(regex, (match, offset) => {
+          matches++;
+          frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx, offset)));
+          const mark = document.createElement("mark");
+          mark.className = "search-hl";
+          mark.textContent = match;
+          frag.appendChild(mark);
+          lastIdx = offset + match.length;
+        });
+        frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx)));
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return matches;
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? "block" : "none";
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+
+      sectionOrder.forEach((secId) => {
+        const secEl = document.getElementById(secId);
+        const count = highlightTextNodes(secEl, regex);
+        const badge = document.getElementById(`badge-${secId}`);
+        if (badge && count > 0) {
+          badge.textContent = count;
+          badge.classList.add("has-match");
+        }
+      });
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.style.display = "none";
+      clearHighlights();
+    });
+
+    /* =====================================================================
+       MIND MAP CONTROLS (SECTION 02)
+       ===================================================================== */
+    document.getElementById("mm-expand-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = true));
+    });
+    document.getElementById("mm-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = false));
+    });
+    document.getElementById("mm-toggle-mermaid").addEventListener("click", (e) => {
+      const box = document.getElementById("mermaid-code");
+      box.classList.toggle("visible");
+      e.target.textContent = box.classList.contains("visible")
+        ? "Sembunyikan Sintaks Mermaid"
+        : "Lihat Sintaks Mermaid Mindmap";
+    });
+
+    /* =====================================================================
+       MODEL TABS EXPLORER (SECTION 03)
+       ===================================================================== */
+    document.querySelectorAll(".exp-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.tab;
+        document.querySelectorAll(".exp-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".exp-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       STEPWISE CLINICAL CASES (SECTION 04)
+       ===================================================================== */
+    document.querySelectorAll(".step-next-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        const hiddenSteps = caseEl.querySelectorAll(".case-step:not(.revealed)");
+        if (hiddenSteps.length > 0) {
+          hiddenSteps[0].classList.add("revealed");
+          const remaining = hiddenSteps.length - 1;
+          const total = caseEl.querySelectorAll(".case-step").length;
+          const shown = total - remaining;
+          btn.textContent = remaining > 0
+            ? `Tampilkan Langkah Berikutnya (${shown + 1}/${total})`
+            : "Semua Langkah Terbuka ✓";
+          if (remaining === 0) btn.disabled = true;
+        }
+      });
+    });
+
+    document.querySelectorAll(".step-all-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        caseEl.querySelectorAll(".case-step").forEach((s) => s.classList.add("revealed"));
+        const nextBtn = caseEl.querySelector(".step-next-btn");
+        if (nextBtn) {
+          nextBtn.textContent = "Semua Langkah Terbuka ✓";
+          nextBtn.disabled = true;
+        }
+      });
+    });
+
+    /* =====================================================================
+       3D FLIP FLASHCARD ENGINE (SECTION 06)
+       ===================================================================== */
+    let fcDeck = flashcardsData.map((item, idx) => ({ ...item, id: idx }));
+    let fcIndex = 0;
+    const masteredIds = new Set();
+
+    const fcCardEl = document.getElementById("fc-card");
+    const fcCounterEl = document.getElementById("fc-counter");
+    const fcTopicEl = document.getElementById("fc-topic");
+    const fcTopicBackEl = document.getElementById("fc-topic-back");
+    const fcFrontTextEl = document.getElementById("fc-front-text");
+    const fcBackTextEl = document.getElementById("fc-back-text");
+    const fcMasterBtn = document.getElementById("fc-mark-mastered");
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      fcCardEl.classList.remove("flipped");
+      fcTopicEl.textContent = `Topik: ${card.topic}`;
+      fcTopicBackEl.textContent = `Topik: ${card.topic}`;
+      fcFrontTextEl.textContent = card.front;
+      fcBackTextEl.innerHTML = card.back.replace(/\n/g, "<br>");
+      fcCounterEl.textContent = `Kartu ${fcIndex + 1} dari ${fcDeck.length} • Dikuasai: ${masteredIds.size} / ${fcDeck.length}`;
+
+      const isMastered = masteredIds.has(card.id);
+      fcMasterBtn.textContent = isMastered ? "Sudah Dikuasai ✓" : "Tandai Dikuasai ✓";
+      fcMasterBtn.classList.toggle("outline", isMastered);
+    }
+
+    fcCardEl.addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-flip-btn").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    fcMasterBtn.addEventListener("click", () => {
+      const card = fcDeck[fcIndex];
+      if (masteredIds.has(card.id)) {
+        masteredIds.delete(card.id);
+      } else {
+        masteredIds.add(card.id);
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+
+    /* =====================================================================
+       20-QUESTION INTERACTIVE MCQ QUIZ ENGINE (SECTION 07)
+       ===================================================================== */
+    const quizContainer = document.getElementById("quiz-container");
+    const letters = ["A", "B", "C", "D", "E"];
+    const userAnswers = {};
+
+    function updateQuizScore() {
+      const answeredCount = Object.keys(userAnswers).length;
+      let correctCount = 0;
+      quizData.forEach((q) => {
+        if (userAnswers[q.num] === q.answer) correctCount++;
+      });
+      const pct = answeredCount > 0 ? Math.round((correctCount / quizData.length) * 100) : 0;
+      document.getElementById("quiz-score-text").textContent =
+        `Skor: ${correctCount} / ${quizData.length} Benar (${pct}%) — ${answeredCount} dari ${quizData.length} Terjawab`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      quizData.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${q.num}`;
+
+        const optsHtml = q.options
+          .map(
+            (opt, idx) => `
+            <button type="button" class="q-opt" data-q="${q.num}" data-idx="${idx}">
+              <span class="opt-letter">${letters[idx]}.</span>
+              <span>${opt}</span>
+            </button>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>Soal ${q.num} dari 20</span>
+            <span>Kategori: ${q.level}</span>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-rationale" id="rat-${q.num}">
+            <strong>Kunci Jawaban: ${letters[q.answer]}</strong> — ${q.rationale}
+          </div>
+        `;
+        quizContainer.appendChild(card);
+      });
+
+      document.querySelectorAll(".q-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.q);
+          const chosenIdx = Number(btn.dataset.idx);
+          const qObj = quizData.find((item) => item.num === qNum);
+          userAnswers[qNum] = chosenIdx;
+
+          const cardEl = document.getElementById(`q-card-${qNum}`);
+          const allOpts = cardEl.querySelectorAll(".q-opt");
+          allOpts.forEach((o, i) => {
+            o.disabled = true;
+            if (i === qObj.answer) o.classList.add("correct");
+            if (i === chosenIdx && chosenIdx !== qObj.answer) o.classList.add("wrong");
+          });
+
+          cardEl.classList.toggle("answered-correct", chosenIdx === qObj.answer);
+          cardEl.classList.toggle("answered-wrong", chosenIdx !== qObj.answer);
+          document.getElementById(`rat-${qNum}`).classList.add("visible");
+          updateQuizScore();
+        });
+      });
+    }
+
+    document.getElementById("quiz-show-all-keys").addEventListener("click", () => {
+      quizData.forEach((q) => {
+        const cardEl = document.getElementById(`q-card-${q.num}`);
+        cardEl.querySelectorAll(".q-opt").forEach((o, i) => {
+          if (i === q.answer) o.classList.add("correct");
+        });
+        document.getElementById(`rat-${q.num}`).classList.add("visible");
+      });
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", () => {
+      for (const key in userAnswers) delete userAnswers[key];
+      renderQuiz();
+      updateQuizScore();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Konsultasi Dokter Keluarga & Model Stott-Davis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F6F5F1;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-subtle: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+
+      /* Palette 6 Warna Solid + Soft + Border */
+      --sec1-solid: #2C6E58;
+      --sec1-solid-end: #225645;
+      --sec1-soft: #ECF6F2;
+      --sec1-border: #B7DEC9;
+
+      --sec2-solid: #2B5B84;
+      --sec2-solid-end: #214768;
+      --sec2-soft: #EDF3F9;
+      --sec2-border: #B9D1E8;
+
+      --sec3-solid: #9A5628;
+      --sec3-solid-end: #7A431E;
+      --sec3-soft: #FBF2EB;
+      --sec3-border: #E8C7AE;
+
+      --sec4-solid: #5B4682;
+      --sec4-solid-end: #473666;
+      --sec4-soft: #F2EFF9;
+      --sec4-border: #CEC2E6;
+
+      --sec5-solid: #1F6A73;
+      --sec5-solid-end: #175259;
+      --sec5-soft: #EAF5F6;
+      --sec5-border: #B2DCE0;
+
+      --sec6-solid: #8C3B4E;
+      --sec6-solid-end: #6E2D3C;
+      --sec6-soft: #F9EEF1;
+      --sec6-border: #E5BDC7;
+
+      /* Bagian 07 mengulang warna 01 */
+      --sec7-solid: #2C6E58;
+      --sec7-solid-end: #225645;
+      --sec7-soft: #ECF6F2;
+      --sec7-border: #B7DEC9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.font-serif-mode {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-small { --base-font-size: 14.5px; }
+    body.size-normal { --base-font-size: 16px; }
+    body.size-large { --base-font-size: 18px; }
+
+    /* HERO HEADER */
+    .hero {
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      color: #CBD5E1;
+      font-size: 0.98rem;
+      max-width: 72ch;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-progress-bar-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-sans);
+    }
+
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .progress-stats strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, #4ADE80, #38BDF8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-spectrum {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .hero-spectrum span:nth-child(1) { background: var(--sec1-solid); }
+    .hero-spectrum span:nth-child(2) { background: var(--sec2-solid); }
+    .hero-spectrum span:nth-child(3) { background: var(--sec3-solid); }
+    .hero-spectrum span:nth-child(4) { background: var(--sec4-solid); }
+    .hero-spectrum span:nth-child(5) { background: var(--sec5-solid); }
+    .hero-spectrum span:nth-child(6) { background: var(--sec6-solid); }
+
+    /* STICKY TOOLBAR */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 245, 241, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #DCD9D0;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      border: 1.5px solid var(--btn-color, #CBD5E1);
+      color: var(--btn-color, #1E293B);
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft, #F1F5F9);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.78rem;
+    }
+
+    .nav-btn.visited .check-mark {
+      display: inline;
+    }
+
+    .nav-btn .search-badge {
+      display: none;
+      background: #FEF08A;
+      color: #854D0E;
+      font-size: 0.72rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .nav-btn .search-badge.has-hits {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #2B5B84;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tool-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #334155;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .tool-btn.active-toggle {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+
+    .tool-btn.recall-active {
+      background: #9A5628;
+      color: #FFFFFF;
+      border-color: #9A5628;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.36rem 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1040px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    /* SECTION CARD */
+    .section-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(30, 41, 59, 0.05);
+      margin-bottom: 2rem;
+      display: none;
+    }
+
+    .section-card.active-section {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    body.view-all-mode .section-card {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid), var(--sec-solid-end));
+      color: #FFFFFF;
+      padding: 1.4rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .section-emoji {
+      font-size: 1.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-body {
+      padding: 1.85rem 1.75rem;
+    }
+
+    .prose-col {
+      max-width: 74ch;
+    }
+
+    .prose-col p {
+      margin-bottom: 1.1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    h3.sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    h4.mini-heading {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    ul.clean-list, ol.clean-list {
+      max-width: 74ch;
+      padding-left: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .lecturer-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+      max-width: 74ch;
+      font-size: 0.95rem;
+    }
+
+    .lecturer-tag {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      vertical-align: baseline;
+    }
+
+    /* ACTIVE RECALL TERM */
+    .recall-term {
+      font-weight: 700;
+      color: var(--sec-solid);
+      border-bottom: 1.5px dashed var(--sec-solid);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term:not(.revealed) {
+      background-color: var(--sec-solid);
+      color: transparent !important;
+      cursor: pointer;
+      user-select: none;
+      padding: 1px 8px;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    }
+
+    body.recall-mode .recall-term:not(.revealed):hover {
+      opacity: 0.88;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background-color: var(--sec-soft);
+      color: var(--sec-solid);
+      cursor: pointer;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--sec-border);
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    table.styled-table thead th {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+    }
+
+    table.styled-table tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--sec-border);
+      vertical-align: top;
+    }
+
+    table.styled-table tbody tr:nth-child(even) {
+      background: var(--sec-soft);
+    }
+
+    /* INTERACTIVE PILLAR / TAB EXPLORER */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0.9rem;
+    }
+
+    .tab-pill {
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border-color: var(--sec-solid);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* GRID CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .mini-card-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      color: var(--sec-solid);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* MIND MAP TREE */
+    .mindmap-tree {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      font-family: var(--font-sans);
+    }
+
+    .mm-root {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .mm-branch {
+      border-left: 2.5px solid var(--sec-solid);
+      margin-left: 0.85rem;
+      padding-left: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .mm-branch-header {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 9px;
+      padding: 0.55rem 0.9rem;
+      font-weight: 700;
+      color: var(--sec-solid);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .mm-leaves {
+      padding-left: 1rem;
+      border-left: 1.5px dashed var(--sec-border);
+      margin-left: 0.5rem;
+      display: block;
+    }
+
+    .mm-leaves.collapsed {
+      display: none;
+    }
+
+    .mm-leaf {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .code-box {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 0.75rem;
+    }
+
+    /* CASE STUDY STEP-BY-STEP */
+    .case-box {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--sec-soft);
+      margin-bottom: 1rem;
+    }
+
+    .case-step {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .case-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--sec-soft);
+      border: none;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--sec-solid);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .case-step-content {
+      padding: 1rem 1.15rem;
+      background: #FFFFFF;
+      display: none;
+    }
+
+    .case-step.open .case-step-content {
+      display: block;
+    }
+
+    /* FLASHCARDS 3D */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--sec6-border);
+      box-shadow: 0 8px 24px rgba(140, 59, 78, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec6-solid), var(--sec6-solid-end));
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+      border-color: var(--sec6-solid);
+    }
+
+    .fc-label {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .fc-text {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin: auto 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      border: 1.5px solid var(--sec-solid);
+      padding: 0.5rem 1rem;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--sec-soft);
+    }
+
+    /* QUIZ MCQ */
+    .quiz-summary-bar {
+      background: var(--sec7-soft);
+      border: 1.5px solid var(--sec7-border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-family: var(--font-sans);
+    }
+
+    .mcq-item {
+      border: 1.5px solid var(--sec7-border);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.2rem;
+      background: #FFFFFF;
+    }
+
+    .mcq-meta {
+      display: inline-block;
+      background: var(--sec7-soft);
+      color: var(--sec7-solid);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 74ch;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: var(--active-font);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--sec7-solid);
+      background: var(--sec7-soft);
+    }
+
+    .mcq-opt.selected-correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .mcq-opt.selected-wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .mcq-opt.reveal-correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .mcq-exp {
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border-left: 4px solid var(--sec7-solid);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .mcq-exp.show {
+      display: block;
+    }
+
+    /* FOOTER NAV */
+    .section-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.75rem;
+      background: var(--sec-soft);
+      border-top: 1.5px solid var(--sec-border);
+      font-family: var(--font-sans);
+    }
+
+    body.view-all-mode .section-footer-nav {
+      display: none;
+    }
+
+    mark.search-hl {
+      background: #FEF08A;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .section-header { padding: 1.15rem 1.25rem; }
+      .section-body { padding: 1.35rem 1.25rem; }
+      .section-footer-nav { padding: 1rem 1.25rem; }
+    }
+  </style>
+</head>
+<body class="size-normal">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Kedokteran Keluarga &amp; Layanan Primer • Sintesis Terintegrasi</div>
+      <h1>Konsultasi Dokter Keluarga: Aplikasi Model Stott-Davis &amp; Prinsip Kedokteran Keluarga</h1>
+      <p class="hero-subtitle">
+        Modul pembelajaran interaktif yang mensintesis materi kuliah dr. Agil Priambodo, M.BioMed, Sp.KKLP (UMS) ke dalam 7 bagian terstruktur: mulai dari fondasi Biopsikososial, Patient-Centered Care, eksplorasi 4 area Stott-Davis, studi kasus klinis bertahap, hingga flashcard 3D dan 20 soal latihan MCQ.
+      </p>
+      <div class="hero-progress-bar-wrap">
+        <div class="progress-stats">
+          <span>Progres Baca: <strong id="progress-read-text">1 / 7 Bagian</strong></span>
+          <span>Flashcard Hafal: <strong id="progress-fc-text">0 / 15 Kartu</strong></span>
+          <span>Skor Kuis: <strong id="progress-quiz-text">0 / 20 Benar</strong></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-spectrum" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- STICKY TOOLBAR -->
+  <nav class="toolbar" aria-label="Navigasi Bagian dan Pengaturan Baca">
+    <div class="toolbar-inner">
+      <div class="section-nav" id="section-nav">
+        <button class="nav-btn active" data-sec="1" style="--btn-color: var(--sec1-solid); --btn-soft: var(--sec1-soft);">
+          <span class="check-mark">✓</span> 01. Overview <span class="search-badge" id="badge-1">0</span>
+        </button>
+        <button class="nav-btn" data-sec="2" style="--btn-color: var(--sec2-solid); --btn-soft: var(--sec2-soft);">
+          <span class="check-mark">✓</span> 02. Mind Map <span class="search-badge" id="badge-2">0</span>
+        </button>
+        <button class="nav-btn" data-sec="3" style="--btn-color: var(--sec3-solid); --btn-soft: var(--sec3-soft);">
+          <span class="check-mark">✓</span> 03. Penjelasan PPT <span class="search-badge" id="badge-3">0</span>
+        </button>
+        <button class="nav-btn" data-sec="4" style="--btn-color: var(--sec4-solid); --btn-soft: var(--sec4-soft);">
+          <span class="check-mark">✓</span> 04. Studi Kasus <span class="search-badge" id="badge-4">0</span>
+        </button>
+        <button class="nav-btn" data-sec="5" style="--btn-color: var(--sec5-solid); --btn-soft: var(--sec5-soft);">
+          <span class="check-mark">✓</span> 05. High-Yield <span class="search-badge" id="badge-5">0</span>
+        </button>
+        <button class="nav-btn" data-sec="6" style="--btn-color: var(--sec6-solid); --btn-soft: var(--sec6-soft);">
+          <span class="check-mark">✓</span> 06. Flashcard 3D <span class="search-badge" id="badge-6">0</span>
+        </button>
+        <button class="nav-btn" data-sec="7" style="--btn-color: var(--sec7-solid); --btn-soft: var(--sec7-soft);">
+          <span class="check-mark">✓</span> 07. Kuis 20 MCQ <span class="search-badge" id="badge-7">0</span>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah (mis. ICE, Stott-Davis, NURSE, 5 A's)..." aria-label="Cari kata kunci" />
+          <button class="search-clear" id="search-clear" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="btn-recall" title="Sembunyikan istilah penting untuk menguji ingatan">Uji Ingatan: Off</button>
+          <button class="tool-btn" id="btn-view-mode" title="Ubah tampilan antara satu bagian atau semua bagian">Mode: Per Bagian</button>
+
+          <div class="segmented" aria-label="Ukuran Huruf">
+            <button type="button" data-size="size-small">Kecil</button>
+            <button type="button" data-size="size-normal" class="active">Normal</button>
+            <button type="button" data-size="size-large">Besar</button>
+          </div>
+
+          <div class="segmented" aria-label="Jenis Huruf">
+            <button type="button" data-font="sans" class="active">Sans</button>
+            <button type="button" data-font="serif">Serif</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main-container">
+
+    <!-- =========================================================
+         BAGIAN 01: OVERVIEW AWAL SELURUH PPT
+         ========================================================= -->
+    <section class="section-card active-section" id="sec-1" style="--sec-solid: var(--sec1-solid); --sec-solid-end: var(--sec1-solid-end); --sec-soft: var(--sec1-soft); --sec-border: var(--sec1-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🎯</div>
+          <div>
+            <div class="section-kicker">Bagian 01 dari 07 • Ruang Lingkup &amp; Peta Jalan</div>
+            <h2>Overview Awal Seluruh Materi Kuliah</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <h3 class="sub-heading">Gambaran Umum &amp; Alur Logika Materi</h3>
+          <p>
+            Materi kuliah <strong>"Konsultasi Dokter Keluarga: Aplikasi Model Stott-Davis dan Prinsip Kedokteran Keluarga"</strong> membahas fondasi konseptual hingga keterampilan praktis dalam menjalankan konsultasi layanan primer yang bermutu. Alur pembahasan bergerak secara sistematis dari filosofi makro <span class="recall-term">Kedokteran Keluarga</span>—yang menempatkan pasien dalam konteks keluarga dan komunitas sepanjang rentang kehidupan (<em>from cradle to grave</em>)—menuju kerangka berpikir <span class="recall-term">Model Biopsikososial</span> (George Engel, 1977) serta pergeseran paradigma dari konsultasi berpusat dokter (<em>Doctor-Centered</em>) ke konsultasi berpusat pasien (<span class="recall-term">Patient-Centered Care</span>).
+          </p>
+          <p>
+            Selanjutnya, perkuliahan membedah instrumen operasional utama dokter keluarga dalam mengatasi keterbatasan waktu praktik primer (10–15 menit), yakni <span class="recall-term">Model Konsultasi Stott-Davis (1979)</span> dengan empat area potensialnya (<em>Acute, Behavioral, Chronic, Disease Prevention</em>). Konsep ini diperkuat dengan teknik komunikasi klinis terstruktur (<span class="recall-term">NURSE Model</span>, <em>Teach-Back Method</em>, dan <span class="recall-term">Motivational Interviewing</span>), ilustrasi aplikasi kasus klinis terpadu, serta adaptasinya pada era kesehatan digital modern (<em>Telemedicine</em> dan <em>Electronic Health Records</em>).
+          </p>
+
+          <div class="callout">
+            <div class="callout-title">Catatan Sumber Materi</div>
+            Sintesis modul ini disusun secara utuh berdasarkan 29 halaman slide presentasi dosen (dr. Agil Priambodo, M.BioMed, Sp.KKLP). Penanda <strong>[Catatan Dosen]</strong> disertakan untuk menyoroti penekanan klinis dan potensi jebakan ujian/OSCE yang lazim diujikan dari kerangka materi ini. Apabila transkrip rekaman lisan tersedia di kemudian hari, wawasan lisan tambahan dapat diintegrasikan langsung.
+          </div>
+
+          <h3 class="sub-heading">Tiga Fokus Utama yang Ditekankan Dosen</h3>
+          <div class="grid-3">
+            <div class="mini-card">
+              <div class="mini-card-title">1. Integrasi Disease &amp; Illness via ICE</div>
+              Dokter tidak cukup hanya menegakkan diagnosis biomedis (<em>Disease</em>), tetapi wajib menggali pengalaman subjektif sakit pasien (<em>Illness</em>) melalui eksplorasi <span class="recall-term">Ideas, Concerns, Expectations (ICE)</span> untuk mencapai kesepakatan bersama (<em>Common Ground</em>).
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">2. The Exceptional Potential (Stott-Davis)</div>
+              Setiap kunjungan keluhan akut adalah pintu masuk strategis untuk mengeksplorasi empat area sekaligus: penanganan masalah akut (A), modifikasi perilaku sehat (B), pengelolaan penyakit kronis tersembunyi (C), dan pencegahan penyakit oportunistik (D).
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">3. Komunikasi Empatik &amp; Perubahan Perilaku</div>
+              Keberhasilan rencana terapi jangka panjang bergantung pada <span class="recall-term">Shared Decision Making (SDM)</span>, validasi emosi dengan <span class="recall-term">NURSE Model</span>, verifikasi pemahaman lewat <span class="recall-term">Teach-Back</span>, serta teknik <span class="recall-term">Motivational Interviewing (MI)</span>.
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Lima Capaian Pembelajaran Mahasiswa</h3>
+          <ol class="clean-list">
+            <li>Menjelaskan ruang lingkup dan prinsip dasar Kedokteran Keluarga.</li>
+            <li>Memahami Model Biopsikososial sebagai kerangka berpikir dokter keluarga.</li>
+            <li>Mengidentifikasi perbedaan mendasar antara konsultasi berpusat dokter dan berpusat pasien.</li>
+            <li>Menganalisis empat area potensial dalam Model Konsultasi Stott-Davis.</li>
+            <li>Mengaplikasikan teknik konseling dan komunikasi efektif dalam praktik klinis maupun simulasi OSCE.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <span></span>
+        <button class="btn-primary" onclick="goToSection(2)">Bagian Selanjutnya: Mind Map Materi →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 02: MIND MAP MATERI PPT
+         ========================================================= -->
+    <section class="section-card" id="sec-2" style="--sec-solid: var(--sec2-solid); --sec-solid-end: var(--sec2-solid-end); --sec-soft: var(--sec2-soft); --sec-border: var(--sec2-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🗺️</div>
+          <div>
+            <div class="section-kicker">Bagian 02 dari 07 • Peta Konsep Hierarkis</div>
+            <h2>Mind Map Materi Konsultasi Dokter Keluarga</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <p class="prose-col" style="margin-bottom: 1rem;">
+          Klik pada setiap cabang utama di bawah ini untuk membuka atau menutup rincian sub-konsep, atau salin sintaks <strong>Mermaid Mindmap</strong> di bagian bawah untuk ditempelkan ke aplikasi catatan seperti Notion atau Obsidian.
+        </p>
+
+        <div class="mindmap-tree">
+          <div class="mm-root">KONSULTASI DOKTER KELUARGA &amp; MODEL STOTT-DAVIS</div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>1. Fondasi &amp; Prinsip Kedokteran Keluarga</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Cakupan Layanan:</strong> Promotif, Preventif, Kuratif, Rehabilitatif, Paliatif (<em>from cradle to grave</em>).</div>
+              <div class="mm-leaf"><strong>Peran Kunci:</strong> Orientasi pasien-keluarga-komunitas, <em>Continuity of Care</em>, <em>Gatekeeper</em> (koordinator perawatan), humanistik &amp; etika.</div>
+              <div class="mm-leaf"><strong>Kerangka Biopsikososial (Engel, 1977):</strong> Bio (<em>Disease</em>/patofisiologi) + Psycho (<em>Illness</em>/emosi &amp; persepsi) + Social (<em>Sickness</em>/keluarga, budaya, ekonomi).</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>2. Transformasi Konsultasi: Doctor-Centered vs Patient-Centered (PCCM)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Tantangan Primer:</strong> Waktu singkat (10–15 menit), keluhan tidak terdiferensiasi, kebutuhan integrasi <em>Disease</em> &amp; <em>Illness</em>.</div>
+              <div class="mm-leaf"><strong>3 Pilar PCCM:</strong> (1) <em>Exploring Disease &amp; Illness</em>; (2) <em>Finding the Whole Person</em> (ICE: <em>Ideas, Concerns, Expectations</em>); (3) <em>Finding Common Ground</em> (SDM).</div>
+              <div class="mm-leaf"><strong>Shared Decision Making (SDM):</strong> Kolaborasi bukti medis dokter + nilai/preferensi pasien → meningkatkan <em>adherence</em>, kepuasan, dan luaran klinis.</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>3. Empat Area Potensial Model Stott-Davis (1979)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Area A (Acute):</strong> Kelola keluhan utama + eksplorasi ICE → membangun kepercayaan sebagai pintu masuk Area B–D.</div>
+              <div class="mm-leaf"><strong>Area B (Behavioral):</strong> Koreksi miskonsepsi, literasi kesehatan, dan modifikasi perilaku via <em>Motivational Interviewing</em>.</div>
+              <div class="mm-leaf"><strong>Area C (Chronic):</strong> Deteksi &amp; tata laksana penyakit kronis berkelanjutan berbasis 6 komponen <em>Chronic Care Model</em> (Wagner, 1998).</div>
+              <div class="mm-leaf"><strong>Area D (Disease Prevention):</strong> Promosi kesehatan &amp; skrining oportunistik menggunakan kerangka <em>5 A's</em> (<em>Ask, Advise, Assess, Assist, Arrange</em>).</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>4. Keterampilan Komunikasi &amp; Motivational Interviewing (MI)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Komunikasi Inti:</strong> <em>Active Listening</em> (non-verbal, tanpa interupsi), <em>Empathy</em> (validasi tanpa meminimalkan), <em>Teach-Back Method</em>.</div>
+              <div class="mm-leaf"><strong>NURSE Model (Respons Emosi):</strong> <em>Naming, Understanding, Respecting, Supporting, Exploring</em>.</div>
+              <div class="mm-leaf"><strong>Motivational Interviewing:</strong> Mengatasi ambivalensi; <em>Spirit of MI</em> (Partnership, Acceptance, Compassion, Evocation) &amp; <em>RULE</em> (Resist, Understand, Listen, Empower).</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>5. Aplikasi Praktis &amp; Era Digital (2020–2025)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Studi Kasus Terpadu:</strong> Bp. Suharto (ISPA viral → koreksi antibiotik → deteksi HT $160/100$ mmHg → 5 A's berhenti merokok).</div>
+              <div class="mm-leaf"><strong>Integrasi Digital:</strong> <em>Telemedicine</em> (eksplorasi ICE jarak jauh), <em>Electronic Health Records (EHR)</em> untuk pelacakan Area A–D, dan <em>Asynchronous Care</em>.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Sintaks Kode Mermaid Mindmap (Siap Salin)</h3>
+        <button class="btn-outline" onclick="copyMermaid()">Salin Kode Mermaid</button>
+        <div class="code-box" id="mermaid-code">mindmap
+  root((Konsultasi Dokter Keluarga))
+    Prinsip Kedokteran Keluarga
+      Cakupan: Promotif, Preventif, Kuratif, Rehabilitatif, Paliatif
+      Continuity of Care &amp; Gatekeeper
+      Model Biopsikososial (Engel, 1977)
+        Bio (Disease)
+        Psycho (Illness)
+        Social (Sickness/Context)
+    Patient-Centered Care (PCCM)
+      Pilar 1: Exploring Disease &amp; Illness
+      Pilar 2: Finding the Whole Person (ICE)
+      Pilar 3: Finding Common Ground (SDM)
+    Model Stott-Davis (1979)
+      Area A: Acute (Keluhan Utama &amp; ICE)
+      Area B: Behavioral (Koreksi Miskonsepsi &amp; MI)
+      Area C: Chronic (Chronic Care Model - 6 Komponen)
+      Area D: Disease Prevention (5 A's Brief Intervention)
+    Komunikasi &amp; Konseling
+      Active Listening &amp; Empati
+      NURSE Model (Naming, Understanding, Respecting, Supporting, Exploring)
+      Teach-Back Method
+      Motivational Interviewing (Spirit PACE &amp; Prinsip RULE)
+    Praktik Modern (2020-2025)
+      Telemedicine &amp; Remote Consultation
+      Electronic Health Records (EHR) &amp; Asynchronous Care</div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(1)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(3)">Bagian Selanjutnya: Penjelasan PPT →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 03: PENJELASAN PPT (RINGKAS, KOMPREHENSIF, MUDAH DIPAHAMI)
+         ========================================================= -->
+    <section class="section-card" id="sec-3" style="--sec-solid: var(--sec3-solid); --sec-solid-end: var(--sec3-solid-end); --sec-soft: var(--sec3-soft); --sec-border: var(--sec3-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">📖</div>
+          <div>
+            <div class="section-kicker">Bagian 03 dari 07 • Uraian Sistematis Seluruh Slide</div>
+            <h2>Penjelasan Komprehensif Materi Kuliah</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <!-- SUB-TOPIK 1 -->
+          <h3 class="sub-heading">1. Prinsip Kedokteran Keluarga &amp; Model Biopsikososial</h3>
+          <p>
+            <strong>Kedokteran Keluarga</strong> adalah disiplin pelayanan medis primer yang berfokus menyediakan layanan kesehatan yang <span class="recall-term">komprehensif dan berkelanjutan</span> bagi individu dan keluarga tanpa memandang usia, jenis kelamin, maupun sistem organ. Cakupannya meliputi lima tingkat pelayanan utuh: <strong>promotif, preventif, kuratif, rehabilitatif, dan paliatif</strong>, dengan filosofi perawatan sepanjang hayat (<em>from cradle to grave</em>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Orientasi Kontekstual:</strong> Berorientasi pada pasien, keluarga, dan komunitas (<em>Patient, Family, and Community-Oriented Care</em>).</li>
+            <li><strong>Aspek Humanistik &amp; Etika:</strong> Mengintegrasikan nilai kemanusiaan, empati, dan etika dalam hubungan terapeutik dokter-pasien.</li>
+            <li><strong>Perawatan Berkelanjutan (<span class="recall-term">Continuity of Care</span>):</strong> Dokter memantau perjalanan kesehatan pasien lintas waktu dan lintas episode sakit.</li>
+            <li><strong>Koordinator Perawatan (<span class="recall-term">Gatekeeper</span>):</strong> Mengelola layanan primer secara efektif dan mengoordinasikan rujukan ke layanan sekunder/tersier bila diperlukan.</li>
+          </ul>
+
+          <h4 class="mini-heading">Eksplorasi Interaktif: Model Biopsikososial (George Engel, 1977)</h4>
+          <p>Klik tab di bawah ini untuk membedah tiga dimensi keluhan pasien menurut Engel:</p>
+          <div class="tab-bar" data-group="bps">
+            <button class="tab-pill active" onclick="switchTab('bps', 'bio', this)">BIO (Disease)</button>
+            <button class="tab-pill" onclick="switchTab('bps', 'psycho', this)">PSYCHO (Illness)</button>
+            <button class="tab-pill" onclick="switchTab('bps', 'social', this)">SOCIAL (Sickness/Context)</button>
+          </div>
+          <div class="tab-panel active" id="bps-bio">
+            <strong>Dimensi Biologis (Disease):</strong> Berfokus pada aspek fisik, patofisiologi, dan kelainan biomedis objektif. Komponennya mencakup gejala fisik, tanda klinis pada pemeriksaan fisik, hasil laboratorium/pencitraan (<em>imaging</em>), serta penegakan diagnosis medis.
+          </div>
+          <div class="tab-panel" id="bps-psycho">
+            <strong>Dimensi Psikologis (Illness):</strong> Berfokus pada pengalaman subjektif pasien terhadap sakit yang dialaminya. Mencakup persepsi pasien tentang penyebab penyakit, kecemasan atau ketakutan (misalnya takut komplikasi berat), dampak keluhan terhadap fungsi sehari-hari, serta perilaku kesehatan.
+          </div>
+          <div class="tab-panel" id="bps-social">
+            <strong>Dimensi Sosial (Sickness &amp; Context):</strong> Berfokus pada konteks lingkungan eksternal yang memengaruhi kesehatan pasien, meliputi dukungan keluarga, status sosial ekonomi, kepercayaan budaya/tradisi lokal, serta tuntutan atau paparan lingkungan kerja.
+          </div>
+
+          <div class="lecturer-note">
+            <span class="lecturer-tag">[Catatan Dosen]</span>
+            Setiap keluhan yang dibawa pasien ke klinik primer selalu mengandung kombinasi konsekuensi fisik, psikologis, dan sosial dengan proporsi yang berbeda-beda. Kegagalan menggali dimensi <em>Psycho</em> dan <em>Social</em> sering menyebabkan terapi biomedis (<em>Bio</em>) tidak dipatuhi pasien.
+          </div>
+
+          <!-- SUB-TOPIK 2 -->
+          <h3 class="sub-heading">2. Evolusi Konsultasi: Doctor-Centered vs Patient-Centered Care</h3>
+          <p>
+            Konsultasi adalah jantung praktik kedokteran keluarga. Di layanan primer, dokter menghadapi tantangan berupa <strong>keterbatasan waktu (10–15 menit)</strong>, kompleksitas masalah yang saling tumpang tindih, serta gejala awal yang sering kali masih <strong>tidak terdiferensiasi</strong> (<em>undifferentiated symptoms</em>). Oleh karena itu, pendekatan konsultasi berevolusi dari model paternalistik menuju <em>Patient-Centered Clinical Method</em> (PCCM).
+          </p>
+
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Aspek Konsultasi</th>
+                  <th style="width: 39%;">Berpusat Dokter (Doctor-Centered)</th>
+                  <th style="width: 39%;">Berpusat Pasien (Patient-Centered)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Agenda</strong></td>
+                  <td>Didominasi oleh agenda dokter.</td>
+                  <td>Memprioritaskan agenda pasien (termasuk <span class="recall-term">ICE</span>: <em>Ideas, Concerns, Expectations</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Fokus Pertanyaan</strong></td>
+                  <td>"Apa diagnosis medisnya?" (fokus pada <em>Disease</em>).</td>
+                  <td>"Apa masalah yang dialami dan dirasakan pasien?" (integrasi <em>Disease</em> &amp; <em>Illness</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Pola Pemikiran</strong></td>
+                  <td><span class="recall-term">Konvergen</span> (menyempit langsung menuju satu diagnosis spesifik).</td>
+                  <td><span class="recall-term">Divergen</span> (menjelajahi berbagai kemungkinan <em>Illness</em> dan konteks masalah).</td>
+                </tr>
+                <tr>
+                  <td><strong>Peran Pasien</strong></td>
+                  <td>Pasif (hanya menjawab pertanyaan yang diajukan dokter).</td>
+                  <td>Aktif (mengungkapkan ide, kekhawatiran, dan harapannya).</td>
+                </tr>
+                <tr>
+                  <td><strong>Bentuk Intervensi</strong></td>
+                  <td>Pemberian resep dan instruksi searah (dokter memberi solusi).</td>
+                  <td>Katalisis, katarsis, dan dukungan (membantu pasien menemukan solusi bersama).</td>
+                </tr>
+                <tr>
+                  <td><strong>Teknik Pertanyaan</strong></td>
+                  <td>Pertanyaan tertutup (jawaban ya/tidak atau fakta spesifik).</td>
+                  <td>Pertanyaan terbuka di awal diikuti mendengarkan aktif.</td>
+                </tr>
+                <tr>
+                  <td><strong>Manajemen Waktu</strong></td>
+                  <td>Kontrol waktu ketat oleh dokter demi efisiensi semata.</td>
+                  <td>Alokasi waktu terstruktur untuk eksplorasi aspek relevan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kontrol &amp; Keputusan</strong></td>
+                  <td><span class="recall-term">Paternalistik</span> (dokter memutuskan terapi untuk pasien).</td>
+                  <td><span class="recall-term">Konseling / Kolaboratif</span> (keputusan bersama atau dipimpin pasien).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="mini-heading">Tiga Pilar Utama Patient-Centered Care (PCCM) &amp; Shared Decision Making</h4>
+          <div class="grid-3">
+            <div class="mini-card">
+              <div class="mini-card-title">Pilar 1: Exploring Disease &amp; Illness</div>
+              Memadukan diagnosis medis objektif (<em>Disease</em>) dengan pengalaman subjektif pasien serta dampaknya pada aktivitas harian (<em>Illness</em>).
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">Pilar 2: Finding the Whole Person</div>
+              Menggali konteks utuh pasien melalui akronim <span class="recall-term">ICE</span>: <strong>Ideas</strong> (dugaan penyebab), <strong>Concerns</strong> (ketakutan utama), dan <strong>Expectations</strong> (harapan kunjungan).
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">Pilar 3: Finding Common Ground</div>
+              Membangun kesepakatan bersama mengenai: (1) definisi masalah utama, (2) tujuan perawatan, dan (3) rencana tata laksana melalui <span class="recall-term">Shared Decision Making (SDM)</span>.
+            </div>
+          </div>
+          <p>
+            <strong>Shared Decision Making (SDM)</strong> mempertemukan keahlian bukti medis dari dokter dengan nilai serta preferensi pasien. Bukti terkini (2024–2025) menunjukkan bahwa literasi digital meningkatkan partisipasi aktif pasien dalam SDM, efektivitasnya terbukti baik di klinik tatap muka maupun <em>telemedicine</em> dengan penyesuaian budaya lokal, serta secara konsisten meningkatkan <strong>kepatuhan (<em>adherence</em>), kepuasan pasien, dan luaran kesehatan jangka panjang</strong>.
+          </p>
+
+          <!-- SUB-TOPIK 3 -->
+          <h3 class="sub-heading">3. Model Konsultasi Stott-Davis (1979): Empat Area Potensial</h3>
+          <p>
+            Diperkenalkan oleh <strong>Nigel Stott dan R.H. Davis (1979)</strong> melalui konsep <em>"The exceptional potential in each primary care consultation"</em>, model ini menegaskan bahwa setiap konsultasi primer memiliki potensi luar biasa untuk melampaui sekadar keluhan utama pasien. Tujuannya mencakup manajemen komprehensif (akut, kronis, pencegahan), pendekatan holistik biopsikososial, serta optimalisasi perawatan berkelanjutan.
+          </p>
+
+          <p>Klik masing-masing tab di bawah ini untuk mempelajari rincian keempat area Model Stott-Davis:</p>
+          <div class="tab-bar" data-group="sd">
+            <button class="tab-pill active" onclick="switchTab('sd', 'area-a', this)">Area A: Acute</button>
+            <button class="tab-pill" onclick="switchTab('sd', 'area-b', this)">Area B: Behavioral</button>
+            <button class="tab-pill" onclick="switchTab('sd', 'area-c', this)">Area C: Chronic</button>
+            <button class="tab-pill" onclick="switchTab('sd', 'area-d', this)">Area D: Prevention</button>
+          </div>
+
+          <div class="tab-panel active" id="sd-area-a">
+            <strong>Area A — Management of Presenting Problems (Mengelola Keluhan Utama/Akut):</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li>Menangani keluhan utama adalah prioritas pertama pasien saat datang berobat.</li>
+              <li>Kepuasan dan rasa lega pasien atas penanganan keluhan akut membangun kepercayaan (<em>trust</em>) yang menjadi pintu pembuka untuk mengeksplorasi Area B, C, dan D.</li>
+              <li>Wajib mengintegrasikan <strong>Disease</strong> (anamnesis terarah, pemeriksaan fisik, penunjang) dan <strong>Illness / ICE</strong> (<em>Ideas, Concerns, Expectations</em>).</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="sd-area-b">
+            <strong>Area B — Modification of Health-Seeking Behavior (Modifikasi Perilaku Kesehatan):</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li>Berfokus pada koreksi miskonsepsi pasien mengenai penyakit dan pengobatan (misalnya anggapan bahwa semua batuk-pilek butuh antibiotik atau pemeriksaan penunjang mahal).</li>
+              <li>Meningkatkan literasi kesehatan dan memberdayakan kemandirian pasien dalam mengambil keputusan sehat.</li>
+              <li>Menggunakan teknik <span class="recall-term">Motivational Interviewing (MI)</span> berupa refleksi empatik, pertanyaan terbuka, dan dukungan otonomi perubahan.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="sd-area-c">
+            <strong>Area C — Management of Continuing Problems (Mengelola Masalah Berkelanjutan/Kronis):</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li>Mengidentifikasi masalah kronis yang sudah diketahui maupun yang belum terdeteksi (misalnya hipertensi asimtomatik saat pasien berobat batuk).</li>
+              <li>Mengacu pada <strong>Chronic Care Model (CCM) oleh Wagner (1998)</strong> yang bertumpu pada <strong>6 komponen kunci</strong>:
+                <ol class="clean-list" style="margin-top: 0.35rem;">
+                  <li><strong>Fasilitas Kesehatan</strong> (organisasi &amp; budaya keselamatan/mutu layanan).</li>
+                  <li><strong>Dukungan Masyarakat</strong> (sumber daya komunitas &amp; kebijakan pendukung).</li>
+                  <li><strong>Manajemen Diri (<em>Self-Management Support</em>)</strong> (pemberdayaan pasien memantau kondisinya).</li>
+                  <li><strong>Dukungan Keputusan (<em>Decision Support</em>)</strong> (praktik berbasis bukti &amp; panduan klinis).</li>
+                  <li><strong>Akses Layanan Kesehatan (<em>Delivery System Design</em>)</strong> (tim proaktif &amp; tindak lanjut terencana).</li>
+                  <li><strong>Sistem Informasi Klinis (<em>Clinical Information Systems</em>)</strong> (registri pasien &amp; pengingat kontrol).</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="sd-area-d">
+            <strong>Area D — Opportunistic Health Promotion / Disease Prevention (Pencegahan Penyakit Oportunistik):</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li>Memanfaatkan setiap kunjungan klinis sebagai kesempatan melakukan skrining faktor risiko serta pencegahan primer dan sekunder yang lebih <em>cost-effective</em> daripada pengobatan komplikasi.</li>
+              <li>Menggunakan kerangka <strong>Brief Intervention: 5 A's</strong>:
+                <ol class="clean-list" style="margin-top: 0.35rem;">
+                  <li><span class="recall-term">Ask</span>: Tanyakan dan dokumentasikan perilaku berisiko (misalnya status merokok).</li>
+                  <li><span class="recall-term">Advise</span>: Berikan saran yang jelas, tegas, dan personal untuk berhenti/berubah.</li>
+                  <li><span class="recall-term">Assess</span>: Nilai kesiapan pasien untuk melakukan perubahan dalam jangka waktu tertentu (misalnya 30 hari atau 3 bulan).</li>
+                  <li><span class="recall-term">Assist</span>: Bantu menyusun strategi perubahan, terapi farmakologis/TPN, atau rujukan program.</li>
+                  <li><span class="recall-term">Arrange</span>: Jadwalkan kunjungan tindak lanjut (<em>follow-up</em>) untuk memantau progres dan mencegah relaps.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lecturer-note">
+            <span class="lecturer-tag">[Catatan Dosen]</span>
+            Dalam ujian OSCE Kedokteran Keluarga, mahasiswa sering terjebak hanya menyelesaikan <strong>Area A</strong> (mengobati keluhan akut lalu langsung menutup konsultasi). Padahal, nilai komprehensif dokter keluarga justru terletak pada kelancaran transisi dari Area A menuju Area B, C, dan D dalam satu sesi konsultasi terpadu.
+          </div>
+
+          <!-- SUB-TOPIK 4 -->
+          <h3 class="sub-heading">4. Keterampilan Komunikasi Efektif &amp; Motivational Interviewing (MI)</h3>
+          <p>
+            Untuk menjembatani teori PCCM dan Model Stott-Davis ke dalam percakapan klinis nyata, dokter keluarga mengandalkan empat perangkat komunikasi inti serta teknik konseling perubahan perilaku:
+          </p>
+
+          <div class="grid-2">
+            <div class="mini-card">
+              <div class="mini-card-title">1. Active Listening &amp; 2. Empathy</div>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li><strong>Active Listening:</strong> Kontak mata konsisten, anggukan tanda menyimak, postur tubuh terbuka menghadap pasien, menahan diri dari interupsi dini, serta memberi jeda waktu bagi pasien.</li>
+                <li><strong>Empathy:</strong> Mengakui dan memvalidasi emosi pasien (<em>"Saya tahu situasi ini tidak mudah bagi Bapak"</em>), merefleksikan perasaan, dan pantang meremehkan keluhan pasien.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">3. NURSE Model &amp; 4. Teach-Back Method</div>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li><strong>NURSE Model (Respons Emosi):</strong> <span class="recall-term">N</span>aming (sebutkan emosi), <span class="recall-term">U</span>nderstanding (tunjukkan pemahaman), <span class="recall-term">R</span>especting (hormati perasaan), <span class="recall-term">S</span>upporting (tawarkan dukungan), <span class="recall-term">E</span>xploring (gali lebih lanjut).</li>
+                <li><strong>Teach-Back Method:</strong> Meminta pasien menjelaskan kembali rencana terapi/cara minum obat dengan bahasanya sendiri untuk memverifikasi pemahaman, bukan menguji kecerdasan pasien.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 class="mini-heading">Motivational Interviewing (MI): Spirit PACE &amp; Prinsip RULE</h4>
+          <p>
+            <strong>Motivational Interviewing (MI)</strong> adalah gaya konseling kolaboratif yang berpusat pada klien untuk menggali dan memperkuat motivasi intrinsik pasien dalam mengatasi <span class="recall-term">ambivalensi</span> terhadap perubahan perilaku.
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <div class="mini-card-title">4 Elemen Spirit of MI (PACE)</div>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li><strong>Partnership (Kemitraan):</strong> Dokter dan pasien adalah mitra setara; dokter mendampingi, bukan memerintah.</li>
+                <li><strong>Acceptance (Penerimaan):</strong> Menerima tanpa menghakimi serta menghormati otonomi dan nilai pasien.</li>
+                <li><strong>Compassion (Welas Asih):</strong> Kepedulian tulus dan aktif terhadap kesejahteraan pasien.</li>
+                <li><strong>Evocation (Penggalian):</strong> Menggali alasan dan motivasi sehat yang sudah ada di dalam diri pasien.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">4 Panduan Praktis MI (RULE)</div>
+              <ul class="clean-list" style="margin-bottom: 0;">
+                <li><strong>Resist (Tahan):</strong> Tahan refleks meluruskan/menggurui (<em>righting reflex</em>) secara frontal.</li>
+                <li><strong>Understand (Pahami):</strong> Pahami motivasi, hambatan, dan sudut pandang pasien.</li>
+                <li><strong>Listen (Dengarkan):</strong> Dengarkan secara penuh dan reflektif.</li>
+                <li><strong>Empower (Berdayakan):</strong> Akui kapasitas dan dukung keyakinan diri (<em>self-efficacy</em>) pasien untuk berubah.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SUB-TOPIK 5 -->
+          <h3 class="sub-heading">5. Aplikasi Model Stott-Davis dalam Praktik Modern (2020–2025)</h3>
+          <p>
+            Kerangka Stott-Davis tetap relevan di era transformasi digital kesehatan melalui dua jalur integrasi utama:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Digital Health Integration:</strong> Konsultasi <em>telemedicine</em> berbasis video memungkinkan dokter tetap menggali <em>ICE</em> dan memberikan asuhan holistik, sementara <strong>Electronic Health Records (EHR)</strong> memudahkan pelacakan terpadu keempat area (<em>Acute, Behavioral, Chronic, Prevention</em>) lintas kunjungan.</li>
+            <li><strong>Telemedicine &amp; Asynchronous Care:</strong> Konsultasi jarak jauh mengakomodasi anamnesis dan pemeriksaan terarah (Area A), sedangkan pesan tindak lanjut dan konten edukasi digital asinkron memperkuat perubahan perilaku (Area B) serta pencegahan penyakit berkelanjutan (Area D).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(2)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(4)">Bagian Selanjutnya: Contoh Kasus →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 04: CONTOH KASUS DAN PENYELESAIANNYA
+         ========================================================= -->
+    <section class="section-card" id="sec-4" style="--sec-solid: var(--sec4-solid); --sec-solid-end: var(--sec4-solid-end); --sec-soft: var(--sec4-soft); --sec-border: var(--sec4-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🩺</div>
+          <div>
+            <div class="section-kicker">Bagian 04 dari 07 • Analisis Klinis Bertahap</div>
+            <h2>Contoh Kasus Aplikatif &amp; Penyelesaiannya</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <p class="prose-col" style="margin-bottom: 1.25rem;">
+          Pelajari dua skenario kasus klinis di bawah ini secara bertahap. Klik pada masing-masing langkah untuk melatih alur analisis dokter keluarga mulai dari identifikasi data biopsikososial-ICE hingga penerapan lengkap keempat area Model Stott-Davis.
+        </p>
+
+        <!-- KASUS 1 -->
+        <div class="case-box" id="case-1">
+          <div class="case-header">
+            <div>
+              <span class="section-kicker" style="color: var(--sec4-solid);">Kasus 01 (Studi Kasus Utama PPT)</span>
+              <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;">
+                Bp. Suharto (52 Tahun) — Batuk-Pilek Meminta Antibiotik dengan Faktor Risiko Kardiovaskular
+              </h3>
+            </div>
+            <button class="btn-outline" onclick="toggleAllCaseSteps('case-1')">Buka / Tutup Semua Langkah</button>
+          </div>
+
+          <div class="case-step open">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 1: Skenario Kasus</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Bp. Suharto, laki-laki berusia 52 tahun yang bekerja sebagai sopir taksi, datang ke klinik pratama dengan keluhan batuk-pilek sejak 3 hari lalu dan secara eksplisit meminta diresepkan antibiotik. Batuk terasa kering dan memberat pada malam hari, disertai pilek dengan sekret jernih, tanpa demam (afebris), tanpa sesak napas, dan tanpa nyeri dada. Ia sudah membeli obat batuk bebas (OTC) namun merasa perbaikannya minimal. Riwayat kebiasaan menunjukkan pasien adalah perokok berat 1–2 bungkus/hari selama 30 tahun (60 <em>pack-years</em>), jarang mengonsumsi alkohol, dan aktivitas fisiknya minimal karena tuntutan pekerjaan menyetir seharian. Pada pemeriksaan fisik tanda vital, didapatkan tekanan darah <strong>160/100 mmHg</strong> (pasien mengaku belum pernah memeriksakan tekanan darah sebelumnya).
+              </p>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 2: Identifikasi Data Kunci (Biopsikososial &amp; ICE)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ul class="clean-list">
+                <li><strong>Dimensi Bio (Disease):</strong> ISPA viral akut (batuk kering 3 hari, sekret jernih, afebris, tanpa tanda bahaya paru) + temuan insidental hipertensi derajat 2 (TD $160/100$ mmHg) yang belum pernah terdiagnosis.</li>
+                <li><strong>Dimensi Psycho (Illness &amp; ICE):</strong>
+                  <ul>
+                    <li><em>Ideas:</em> Meyakini batuk-pileknya disebabkan infeksi bakteri sehingga wajib diberi antibiotik.</li>
+                    <li><em>Concerns:</em> Takut sakitnya berkembang menjadi pneumonia atau penyakit paru berat seperti tetangganya yang baru dirawat di rumah sakit akibat batuk-pilek.</li>
+                    <li><em>Expectations:</em> Ingin cepat pulih agar segera kembali bekerja mencari nafkah.</li>
+                  </ul>
+                </li>
+                <li><strong>Dimensi Social:</strong> Sopir taksi dengan jam kerja duduk lama (aktivitas fisik minimal), paparan polusi jalan, serta perokok berat kronis (60 <em>pack-years</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 3: Langkah Analisis &amp; Penyelesaian (Model Stott-Davis A–D)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ol class="clean-list">
+                <li><strong>Area A (Acute — Keluhan Utama ISPA Viral):</strong> Validasi kekhawatiran pasien menggunakan empati/NURSE (<em>"Saya paham Bapak khawatir batuk ini menjadi radang paru berat seperti tetangga Bapak dan ingin cepat pulih untuk bekerja"</em>). Jelaskan bahwa hasil pemeriksaan menunjukkan ISPA akibat virus yang bersifat <em>self-limiting</em> dalam 7–10 hari. Berikan terapi simptomatik (Parasetamol 500 mg 3x/hari bila perlu, obat pereda batuk, hidrasi dan istirahat cukup) serta edukasi <em>red flags</em> (demam tinggi menetap, sesak napas, atau batuk darah segera kembali ke klinik).</li>
+                <li><strong>Area B (Behavioral — Modifikasi Perilaku Penggunaan Antibiotik):</strong> Gunakan pendekatan <em>Motivational Interviewing</em> untuk mengoreksi miskonsepsi bahwa antibiotik menyembuhkan infeksi virus. Jelaskan mekanisme kerja antibiotik yang hanya membunuh bakteri dan risiko resistensi bila digunakan tidak tepat, sehingga pasien menyetujui rencana terapi simptomatik tanpa antibiotik secara sadar (<em>Shared Decision Making</em>).</li>
+                <li><strong>Area C (Chronic — Deteksi &amp; Tata Laksana Hipertensi Tersembunyi):</strong> Komunikasikan temuan TD $160/100$ mmHg secara tenang. Rencanakan pemeriksaan penunjang dasar (urinalisis, elektrolit, kreatinin serum) untuk menilai fungsi ginjal/target organ, edukasi modifikasi gaya hidup (diet rendah garam, bertahap menambah aktivitas fisik di sela waktu menunggu penumpang), serta inisiasi antihipertensi golongan <strong>ACE inhibitor (ACEi)</strong> setelah evaluasi laboratorium dengan jadwal kontrol 2 minggu.</li>
+                <li><strong>Area D (Disease Prevention — Intervensi Berhenti Merokok 5 A's):</strong> Terapkan kerangka <em>5 A's</em>: <strong>Ask</strong> (konfirmasi riwayat merokok 1–2 bungkus/hari selama 30 tahun), <strong>Advise</strong> (sampaikan saran tegas dan personal bahwa berhenti merokok sangat krusial karena kombinasi merokok + hipertensi melipatgandakan risiko penyakit jantung koroner dan paru kronis), <strong>Assess</strong> (tanyakan kesiapan berhenti dalam 3 bulan ke depan → pasien menyatakan ingin mencoba), <strong>Assist</strong> (tawarkan terapi pengganti nikotin/TPN, farmakoterapi pendukung, atau rujukan klinik berhenti merokok), dan <strong>Arrange</strong> (jadwalkan <em>follow-up</em> dalam 2 minggu bersamaan dengan evaluasi hipertensi).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 4: Kesimpulan Praktis</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Penerapan Model Stott-Davis mengubah kunjungan rutin batuk-pilek 3 hari menjadi intervensi komprehensif bernilai tinggi: mencegah peresepan antibiotik yang tidak rasional (Area A &amp; B), mendeteksi dini hipertensi derajat 2 sebelum terjadi komplikasi kardiovaskular (Area C), dan menginisiasi program berhenti merokok terstruktur melalui 5 A's (Area D).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-box" id="case-2">
+          <div class="case-header">
+            <div>
+              <span class="section-kicker" style="color: var(--sec4-solid);">Kasus 02 (Kasus Pengayaan Klinis Terpadu)</span>
+              <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;">
+                Ny. Ratna (46 Tahun) — Nyeri Kepala Berulang &amp; Diabetes Melitus Putus Kontrol
+              </h3>
+            </div>
+            <button class="btn-outline" onclick="toggleAllCaseSteps('case-2')">Buka / Tutup Semua Langkah</button>
+          </div>
+
+          <div class="case-step open">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 1: Skenario Kasus</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Ny. Ratna, 46 tahun, seorang guru SD, datang dengan keluhan nyeri kepala rasa terikat di kedua sisi kepala sejak 1 minggu terakhir, terutama sore hari setelah mengoreksi tugas siswa. Tidak ada mual-muntah proyektil, gangguan penglihatan, maupun defisit neurologis fokal. Pasien tampak cemas dan meminta surat rujukan CT-scan kepala. Dari catatan rekam medis elektronik (EHR), pasien diketahui memiliki riwayat <strong>Diabetes Melitus Tipe 2</strong> sejak 3 tahun lalu, namun sudah 5 bulan tidak kontrol dan menghentikan obat metformin karena merasa badannya baik-baik saja serta takut ginjalnya rusak jika minum obat terus-menerus. Hasil gula darah sewaktu (GDS) saat kunjungan adalah <strong>248 mg/dL</strong>, dan pasien belum pernah menjalani skrining kanker serviks (IVA/Pap smear).
+              </p>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 2: Identifikasi Data Kunci (Biopsikososial &amp; ICE)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ul class="clean-list">
+                <li><strong>Dimensi Bio (Disease):</strong> <em>Tension-Type Headache (TTH)</em> akut/episodik tanpa <em>red flags</em> neurologis + Diabetes Melitus Tipe 2 tidak terkontrol (GDS 248 mg/dL, putus obat 5 bulan).</li>
+                <li><strong>Dimensi Psycho (Illness &amp; ICE):</strong>
+                  <ul>
+                    <li><em>Ideas:</em> Mengira nyeri kepalanya merupakan gejala sumbatan pembuluh darah atau tumor otak, serta meyakini obat diabetes merusak ginjal.</li>
+                    <li><em>Concerns:</em> Cemas mengalami kelumpuhan mendadak saat mengajar di kelas.</li>
+                    <li><em>Expectations:</em> Meminta dirujuk untuk CT-scan kepala agar tenang.</li>
+                  </ul>
+                </li>
+                <li><strong>Dimensi Social:</strong> Beban kerja administratif tinggi sebagai guru SD, waktu istirahat kurang, dan belum pernah mendapat skrining kesehatan reproduksi preventif.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 3: Langkah Analisis &amp; Penyelesaian (Model Stott-Davis A–D)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ol class="clean-list">
+                <li><strong>Area A (Acute — Keluhan Nyeri Kepala &amp; Respons Emosi NURSE):</strong> Lakukan pemeriksaan neurologis menyeluruh untuk menyingkirkan kelainan intrakranial. Respons kecemasan pasien dengan teknik <strong>NURSE</strong>: <em>Naming &amp; Understanding</em> (<em>"Saya melihat Ibu sangat cemas memikirkan penyebab nyeri kepala ini, dan wajar bila Ibu ingin memastikan kondisi Ibu aman"</em>), <em>Respecting</em> (apresiasi langkah Ibu segera memeriksakan diri), <em>Supporting &amp; Exploring</em>. Jelaskan temuan pemeriksaan neurologis yang normal sehingga CT-scan belum diindikasikan secara medis, lalu berikan analgesik ringan (Parasetamol/Ibuprofen) dan teknik relaksasi otot leher-bahu.</li>
+                <li><strong>Area B (Behavioral — Koreksi Miskonsepsi Obat Diabetes):</strong> Terapkan <em>Spirit of MI (PACE)</em> dan <em>RULE</em> (tahan refleks menyalahkan pasien yang putus obat). Luruskan miskonsepsi bahwa justru kadar gula darah tinggi yang tidak terkontrol yang merusak pembuluh darah ginjal (nefropati diabetik), sedangkan metformin melindungi metabolisme tubuh. Gunakan metode <strong>Teach-Back</strong> untuk memastikan pasien memahami cara kerja dan aturan pakai obatnya.</li>
+                <li><strong>Area C (Chronic — Re-aktivasi Manajemen Diabetes via Chronic Care Model):</strong> Integrasikan komponen <em>Chronic Care Model</em>: aktifkan kembali sistem informasi klinis (pengingat jadwal kontrol EHR), susun rencana <em>Self-Management Support</em> (pengaturan pola makan piring T dan jalan kaki 30 menit 5x/minggu), jadwalkan pemeriksaan HbA1c serta fungsi ginjal/ureum-kreatinin, dan mulai kembali terapi metformin sesuai toleransi.</li>
+                <li><strong>Area D (Disease Prevention — Skrining Oportunistik):</strong> Tawarkan skrining pencegahan sekunder sesuai usia wanita 46 tahun (pemeriksaan IVA/Pap smear untuk deteksi dini kanker serviks serta pemeriksaan payudara klinis/SADANIS) dengan pendekatan 5 A's dan jadwalkan pelaksanaannya pada kunjungan kontrol berikutnya.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 4: Kesimpulan Praktis</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Dengan memvalidasi kecemasan pasien terlebih dahulu (Area A), dokter berhasil mencegah pemeriksaan CT-scan yang tidak perlu sekaligus membangun aliansi terapeutik untuk meluruskan ketakutan terhadap obat diabetes (Area B), mengendalikan kembali penyakit kronis DM tipe 2 (Area C), dan melengkapi skrining preventif wanita usia reproduksi/perimenopause (Area D).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(3)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(5)">Bagian Selanjutnya: Ringkasan High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 05: RINGKASAN AKHIR PPT (HIGH-YIELD REVIEW)
+         ========================================================= -->
+    <section class="section-card" id="sec-5" style="--sec-solid: var(--sec5-solid); --sec-solid-end: var(--sec5-solid-end); --sec-soft: var(--sec5-soft); --sec-border: var(--sec5-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">⚡</div>
+          <div>
+            <div class="section-kicker">Bagian 05 dari 07 • Rapid Review Persiapan Ujian &amp; OSCE</div>
+            <h2>Ringkasan Akhir (High-Yield Review)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <h3 class="sub-heading">Angka, Ambang Batas &amp; Akronim Wajib Hafal</h3>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">Parameter / Kerangka</th>
+                  <th style="width: 70%;">Nilai Kunci &amp; Intisari High-Yield</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Durasi Konsultasi Primer</strong></td>
+                  <td>Rata-rata <strong>10–15 menit</strong> per kunjungan; menuntut kerangka sistematis (Stott-Davis) agar keluhan tak terdiferensiasi tertangani holistik.</td>
+                </tr>
+                <tr>
+                  <td><strong>5 Tingkat Cakupan Kedokteran Keluarga</strong></td>
+                  <td>Promotif, Preventif, Kuratif, Rehabilitatif, dan Paliatif — sepanjang rentang hidup (<em>from cradle to grave</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>3 Pilar PCCM &amp; ICE</strong></td>
+                  <td>(1) <em>Exploring Disease &amp; Illness</em>, (2) <em>Finding the Whole Person</em> (<span class="recall-term">ICE: Ideas, Concerns, Expectations</span>), (3) <em>Finding Common Ground</em> (SDM).</td>
+                </tr>
+                <tr>
+                  <td><strong>4 Area Model Stott-Davis (1979)</strong></td>
+                  <td><strong>A</strong>cute (keluhan utama), <strong>B</strong>ehavioral (modifikasi perilaku), <strong>C</strong>hronic (masalah berkelanjutan), <strong>D</strong>isease Prevention (promosi kesehatan oportunistik).</td>
+                </tr>
+                <tr>
+                  <td><strong>6 Komponen Chronic Care Model (Wagner, 1998)</strong></td>
+                  <td>Fasilitas Kesehatan, Dukungan Masyarakat, Manajemen Diri, Dukungan Keputusan, Akses Layanan Kesehatan, dan Sistem Informasi Klinis.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kerangka 5 A's (Area D)</strong></td>
+                  <td><span class="recall-term">Ask → Advise → Assess → Assist → Arrange</span> (pada kasus Bp. Suharto: evaluasi kesiapan berhenti merokok dalam <strong>3 bulan</strong>, kontrol <strong>2 minggu</strong>).</td>
+                </tr>
+                <tr>
+                  <td><strong>NURSE Model (Respons Emosi)</strong></td>
+                  <td><span class="recall-term">N</span>aming, <span class="recall-term">U</span>nderstanding, <span class="recall-term">R</span>especting, <span class="recall-term">S</span>upporting, <span class="recall-term">E</span>xploring.</td>
+                </tr>
+                <tr>
+                  <td><strong>Motivational Interviewing</strong></td>
+                  <td><strong>Spirit (PACE):</strong> Partnership, Acceptance, Compassion, Evocation. <strong>Prinsip (RULE):</strong> Resist (righting reflex), Understand, Listen, Empower.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Klinis Kasus Bp. Suharto</strong></td>
+                  <td>ISPA viral sembuh <strong>7–10 hari</strong>; Parasetamol <strong>500 mg 3x/hari</strong>; Hipertensi insidental <strong>160/100 mmHg</strong> (ACEi setelah cek urin, elektrolit, kreatinin; kontrol <strong>2 minggu</strong>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Jebakan Umum Ujian &amp; OSCE (Common Pitfalls)</h3>
+          <div class="callout">
+            <div class="callout-title">Waspadai 5 Kesalahan Klasik Berikut Saat Ujian</div>
+            <ol class="clean-list" style="margin-bottom: 0;">
+              <li><strong>Tertukar antara <em>Disease</em> dan <em>Illness</em>:</strong> <em>Disease</em> adalah proses patofisiologi/diagnosis objektif dokter (dimensi <em>Bio</em>), sedangkan <em>Illness</em> adalah pengalaman subjektif sakit, ketakutan, dan makna penyakit bagi pasien (dimensi <em>Psycho</em>).</li>
+              <li><strong>Menyamakan <em>Teach-Back</em> dengan Ujian Hafalan Pasien:</strong> Tujuan <em>Teach-Back</em> adalah mengevaluasi seberapa jelas dokter menjelaskan informasi (<em>"Agar saya yakin penjelasan saya tadi sudah jelas, boleh Bapak ulangi cara minum obatnya?"</em>), bukan menyalahkan daya ingat pasien.</li>
+              <li><strong>Menggunakan Pertanyaan Tertutup Sejak Awal Konsultasi:</strong> Gaya <em>Doctor-Centered</em> langsung memakai pertanyaan tertutup dan pemikiran konvergen. Pada <em>Patient-Centered</em>, awali dengan pertanyaan terbuka dan pemikiran divergen untuk menjaring ICE.</li>
+              <li><strong>Melanggar Prinsip <em>Resist</em> pada RULE (MI):</strong> Langsung mendebat atau menggurui pasien yang meminta antibiotik/merokok memicu resistensi psikologis. Validasi emosi terlebih dahulu sebelum memberi edukasi.</li>
+              <li><strong>Melupakan Area C &amp; D Setelah Keluhan Akut Selesai:</strong> Pemeriksaan fisik rutin (seperti mengukur tekanan darah pada pasien batuk-pilek) adalah kunci menemukan masalah kronis tersembunyi (Area C) dan faktor risiko preventif (Area D).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(4)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(6)">Bagian Selanjutnya: Flashcard 3D →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 06: FLASHCARD (ACTIVE RECALL) - 15 KARTU
+         ========================================================= -->
+    <section class="section-card" id="sec-6" style="--sec-solid: var(--sec6-solid); --sec-solid-end: var(--sec6-solid-end); --sec-soft: var(--sec6-soft); --sec-border: var(--sec6-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🧠</div>
+          <div>
+            <div class="section-kicker">Bagian 06 dari 07 • Latihan Ingatan Aktif Bolak-Balik</div>
+            <h2>Flashcard 3D Active Recall (15 Kartu)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-controls">
+          <div>
+            <strong>Kartu <span id="fc-index">1</span> dari 15</strong>
+            <span id="fc-mastered-badge" style="margin-left: 0.6rem; font-size: 0.82rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--sec6-soft); color: var(--sec6-solid); font-weight: 700;">Belum Ditandai Hafal</span>
+          </div>
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn-outline" onclick="shuffleFlashcards()">Acak Urutan</button>
+            <button class="btn-primary" id="btn-mark-mastered" onclick="toggleMastered()">Tandai Sudah Hafal</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" onclick="flipFlashcard()">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fc-front-label">Kartu 01 • Pertanyaan / Pemicu</div>
+              <div class="fc-text" id="fc-front-text"></div>
+              <div class="fc-hint">Klik kartu untuk membalik dan melihat jawaban</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-label">Jawaban Ringkas &amp; Kata Kunci</div>
+              <div class="fc-text" id="fc-back-text"></div>
+              <div class="fc-hint">Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="btn-outline" onclick="prevFlashcard()">← Kartu Sebelumnya</button>
+          <button class="btn-primary" onclick="flipFlashcard()">Balik Kartu</button>
+          <button class="btn-outline" onclick="nextFlashcard()">Kartu Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(5)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(7)">Bagian Selanjutnya: Kuis 20 MCQ →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)
+         ========================================================= -->
+    <section class="section-card" id="sec-7" style="--sec-solid: var(--sec7-solid); --sec-solid-end: var(--sec7-solid-end); --sec-soft: var(--sec7-soft); --sec-border: var(--sec7-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">📝</div>
+          <div>
+            <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Pemahaman, Aplikasi &amp; Kasus</div>
+            <h2>Kuis Komprehensif (20 Soal Pilihan Ganda)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-summary-bar">
+          <div>
+            <strong>Distribusi Soal:</strong> 30% Konsep Dasar (No. 1–6) • 40% Aplikasi Konsep (No. 7–14) • 30% Analisis Kasus (No. 15–20)
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+            <span style="font-weight: 800; color: var(--sec7-solid);" id="quiz-live-score">Terjawab: 0/20 | Benar: 0</span>
+            <button class="btn-outline" onclick="resetQuiz()">Reset Jawaban</button>
+          </div>
+        </div>
+
+        <div id="mcq-container"></div>
+
+        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 2px solid var(--sec7-soft); text-align: center;">
+          <button class="btn-primary" id="btn-reveal-all-keys" onclick="revealAllExplanations()">
+            Tampilkan Kunci Jawaban &amp; Pembahasan Lengkap (Semua 20 Soal)
+          </button>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(6)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(1)">Kembali ke Bagian 01 ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA FLASHCARD (15 KARTU ACTIVE RECALL)
+       ============================================================ */
+    const flashcardsData = [
+      {
+        q: "Mengapa kedokteran keluarga disebut menerapkan filosofi perawatan 'from cradle to grave' dan apa 5 tingkat cakupannya?",
+        a: "Karena dokter keluarga memberikan pelayanan komprehensif dan berkelanjutan lintas usia tanpa membatasi organ/penyakit tertentu. Cakupannya meliputi: (1) Promotif, (2) Preventif, (3) Kuratif, (4) Rehabilitatif, dan (5) Paliatif."
+      },
+      {
+        q: "Apa perbedaan mendasar antara konsep Disease, Illness, dan Sickness dalam Model Biopsikososial (Engel, 1977)?",
+        a: "• Disease (Bio): Kelainan fisik/patofisiologi objektif & diagnosis medis.\n• Illness (Psycho): Pengalaman subjektif sakit, persepsi, kecemasan, & dampak fungsi.\n• Sickness (Social): Konteks peran sosial, dukungan keluarga, budaya, & ekonomi."
+      },
+      {
+        q: "Mengapa model konsultasi sistematis sangat dibutuhkan pada praktik layanan primer?",
+        a: "Karena waktu konsultasi sangat terbatas (10–15 menit), keluhan pasien sering kompleks dan masih tidak terdiferensiasi (undifferentiated), serta dokter harus memadukan aspek Disease dan Illness secara utuh."
+      },
+      {
+        q: "Bandingkan pola pemikiran dan fokus pertanyaan antara konsultasi Doctor-Centered dengan Patient-Centered!",
+        a: "• Doctor-Centered: Pemikiran KONVERGEN (menyempit ke diagnosis), fokus 'Apa diagnosisnya?', pertanyaan tertutup, paternalistik.\n• Patient-Centered: Pemikiran DIVERGEN (menjelajahi kemungkinan Illness & konteks), fokus 'Apa masalahnya?', pertanyaan terbuka & kolaboratif."
+      },
+      {
+        q: "Sebutkan tiga pilar utama Patient-Centered Care (PCCM) beserta komponen penyusunnya!",
+        a: "1. Exploring Disease & Illness (diagnosis objektif + pengalaman sakit).\n2. Finding the Whole Person (menggali ICE: Ideas, Concerns, Expectations).\n3. Finding Common Ground (kesepakatan masalah, tujuan, & Shared Decision Making)."
+      },
+      {
+        q: "Apa hakikat Shared Decision Making (SDM) dan tiga dampak klinis utamanya?",
+        a: "Proses kolaboratif yang memadukan bukti/informasi medis dari dokter dengan nilai dan preferensi pasien. Dampak utamanya: (1) meningkatkan kepatuhan (adherence), (2) meningkatkan kepuasan pasien, dan (3) memperbaiki hasil kesehatan jangka panjang."
+      },
+      {
+        q: "Jelaskan akronim NURSE Model dalam merespons emosi pasien!",
+        a: "• N – Naming: Menyebutkan emosi pasien secara eksplisit.\n• U – Understanding: Menunjukkan pemahaman.\n• R – Respecting: Menghormati perasaan/usaha pasien.\n• S – Supporting: Menawarkan dukungan.\n• E – Exploring: Menggali penyebab emosi lebih lanjut."
+      },
+      {
+        q: "Bagaimana mekanisme kerja Teach-Back Method dan apa kesalahan yang harus dihindari saat menerapkannya?",
+        a: "Dokter meminta pasien menjelaskan kembali instruksi/cara minum obat dengan kata-katanya sendiri menggunakan bahasa sederhana. Hindari kesan sedang 'menguji kepintaran pasien'; bingkai sebagai evaluasi kejelasan penjelasan dokter."
+      },
+      {
+        q: "Apa premis utama Model Stott-Davis (1979) dan mengapa Area A menjadi pintu masuk bagi Area B, C, dan D?",
+        a: "Premis: Setiap konsultasi primer memiliki 'exceptional potential' melampaui keluhan utama. Penanganan Area A (keluhan akut) yang memuaskan membangun kepercayaan pasien sehingga pasien terbuka menerima edukasi perilaku (B), manajemen kronis (C), dan pencegahan (D)."
+      },
+      {
+        q: "Sebutkan enam komponen kunci Chronic Care Model (Wagner, 1998) yang digunakan pada Area C Stott-Davis!",
+        a: "1. Fasilitas Kesehatan\n2. Dukungan Masyarakat\n3. Manajemen Diri (Self-Management Support)\n4. Dukungan Keputusan (Decision Support)\n5. Akses Layanan Kesehatan (Delivery System Design)\n6. Sistem Informasi Klinis"
+      },
+      {
+        q: "Uraikan lima langkah kerangka Brief Intervention (5 A's) pada Area D Model Stott-Davis!",
+        a: "1. Ask (tanyakan perilaku berisiko)\n2. Advise (beri saran jelas & personal)\n3. Assess (nilai kesiapan berubah)\n4. Assist (bantu strategi/obat/rujukan)\n5. Arrange (jadwalkan tindak lanjut/follow-up)"
+      },
+      {
+        q: "Jelaskan empat elemen 'Spirit of Motivational Interviewing' (PACE)!",
+        a: "1. Partnership: Kemitraan setara, mendampingi bukan memerintah.\n2. Acceptance: Menerima tanpa menghakimi, hormati otonomi.\n3. Compassion: Kepedulian aktif pada kesejahteraan pasien.\n4. Evocation: Menggali motivasi intrinsik yang sudah ada pada pasien."
+      },
+      {
+        q: "Apa kepanjangan dan makna praktis prinsip RULE dalam Motivational Interviewing?",
+        a: "• R – Resist: Tahan refleks meluruskan/menggurui (righting reflex).\n• U – Understand: Pahami perspektif dan motivasi pasien.\n• L – Listen: Dengarkan secara penuh dan empatik.\n• E – Empower: Berdayakan otonomi dan keyakinan diri pasien."
+      },
+      {
+        q: "Pada kasus Bp. Suharto (batuk-pilek 3 hari), bagaimana penerapan lengkap Area A, B, C, dan D Stott-Davis?",
+        a: "• Area A: Diagnosis ISPA viral, simptomatik Parasetamol 500 mg 3x/hari + red flags.\n• Area B: Koreksi miskonsepsi antibiotik pada virus via MI.\n• Area C: Deteksi hipertensi insidental 160/100 mmHg, cek lab, rencana ACEi & kontrol 2 minggu.\n• Area D: Intervensi 5 A's berhenti merokok (60 pack-years)."
+      },
+      {
+        q: "Bagaimana adaptasi Model Stott-Davis pada era kesehatan digital modern (2020–2025)?",
+        a: "Melalui Telemedicine (eksplorasi ICE & anamnesis Area A jarak jauh), Electronic Health Records/EHR (melacak keempat area A–D lintas kunjungan), dan Asynchronous Care (pesan tindak lanjut & edukasi digital untuk Area B dan D)."
+      }
+    ];
+
+    /* ============================================================
+       DATA 20 SOAL MCQ (30% KONSEP DASAR, 40% APLIKASI, 30% KASUS)
+       ============================================================ */
+    const mcqData = [
+      // --- 30% PEMAHAMAN KONSEP DASAR (NO 1 - 6) ---
+      {
+        level: "Konsep Dasar (1/6)",
+        q: "Filosofi pelayanan kedokteran keluarga yang mencakup upaya promotif, preventif, kuratif, rehabilitatif, dan paliatif tanpa memandang usia maupun jenis penyakit dikenal dengan istilah...",
+        opts: [
+          "Episodic organ-specific care",
+          "Care from cradle to grave",
+          "Tertiary gatekeeping system",
+          "Convergent biomedical care",
+          "Paternalistic clinical method"
+        ],
+        ans: 1,
+        exp: "Kedokteran keluarga berfokus memberikan layanan komprehensif dan berkelanjutan dari buaian hingga liang lahat ('from cradle to grave') mencakup lima tingkat pelayanan: promotif, preventif, kuratif, rehabilitatif, dan paliatif."
+      },
+      {
+        level: "Konsep Dasar (2/6)",
+        q: "Dalam kerangka berpikir Model Biopsikososial yang diperkenalkan oleh George Engel (1977), persepsi pasien mengenai penyakit, kecemasan, dan dampaknya terhadap fungsi harian termasuk dalam dimensi...",
+        opts: [
+          "Bio (Disease)",
+          "Psycho (Illness)",
+          "Social (Sickness)",
+          "Gatekeeper (Coordination)",
+          "Biomedical (Pathophysiology)"
+        ],
+        ans: 1,
+        exp: "Dimensi Psycho merepresentasikan pengalaman subjektif pasien terhadap sakitnya (Illness), mencakup persepsi, kecemasan/kekhawatiran, dampak pada fungsi, dan perilaku kesehatan."
+      },
+      {
+        level: "Konsep Dasar (3/6)",
+        q: "Manakah karakteristik yang membedakan pola pemikiran pada konsultasi berpusat pasien (Patient-Centered) dibandingkan konsultasi berpusat dokter (Doctor-Centered)?",
+        opts: [
+          "Konvergen, menyempit langsung pada satu diagnosis organik",
+          "Divergen, menjelajahi berbagai kemungkinan Illness dan konteks masalah",
+          "Paternalistik, dokter mengambil keputusan penuh demi efisiensi",
+          "Tertutup, membatasi jawaban pasien hanya pada fakta ya/tidak",
+          "Monolog, memprioritaskan instruksi resep sejak awal pertemuan"
+        ],
+        ans: 1,
+        exp: "Konsultasi Patient-Centered menggunakan pola pikir divergen untuk menjelajahi berbagai kemungkinan Illness, ICE, dan konteks pasien, sedangkan Doctor-Centered bersifat konvergen menuju diagnosis spesifik."
+      },
+      {
+        level: "Konsep Dasar (4/6)",
+        q: "Pilar kedua dalam pelayanan kesehatan berpusat pasien (PCCM) adalah 'Finding the Whole Person'. Komponen utama yang digali pada pilar ini adalah...",
+        opts: [
+          "Symptoms, Signs, dan Laboratory Results",
+          "Ideas, Concerns, dan Expectations (ICE)",
+          "Ask, Advise, dan Assess",
+          "Naming, Understanding, dan Respecting",
+          "Partnership, Acceptance, dan Compassion"
+        ],
+        ans: 1,
+        exp: "Pilar kedua PCCM (Finding the Whole Person) berfokus menggali konteks utuh pasien melalui ICE: Ideas (dugaan penyebab), Concerns (kekhawatiran utama), dan Expectations (harapan dari konsultasi)."
+      },
+      {
+        level: "Konsep Dasar (5/6)",
+        q: "Premis utama Model Konsultasi Stott-Davis (1979) yang mendasari pemanfaatan setiap kunjungan layanan primer adalah...",
+        opts: [
+          "Setiap keluhan akut harus dirujuk ke spesialis dalam waktu 15 menit",
+          "Setiap konsultasi primer memiliki potensi luar biasa (exceptional potential) melampaui keluhan utama",
+          "Edukasi pencegahan hanya efektif dilakukan pada klinik khusus skrining",
+          "Penyakit kronis tidak boleh dibahas saat pasien datang dengan infeksi akut",
+          "Penggunaan pertanyaan tertutup merupakan standar emas efisiensi waktu"
+        ],
+        ans: 1,
+        exp: "Stott dan Davis (1979) menekankan bahwa setiap konsultasi primer memiliki 'exceptional potential' untuk melampaui keluhan utama melalui eksplorasi empat area: Acute, Behavioral, Chronic, dan Disease Prevention."
+      },
+      {
+        level: "Konsep Dasar (6/6)",
+        q: "Dalam kerangka Chronic Care Model (Wagner, 1998) yang digunakan pada Area C Model Stott-Davis, terdapat enam komponen kunci. Manakah di bawah ini yang BUKAN termasuk salah satu dari enam komponen tersebut?",
+        opts: [
+          "Dukungan Manajemen Diri (Self-Management Support)",
+          "Sistem Informasi Klinis (Clinical Information Systems)",
+          "Dukungan Keputusan (Decision Support)",
+          "Dukungan Masyarakat (Community Resources)",
+          "Kontrol Waktu Ketat (Strict Time Control)"
+        ],
+        ans: 4,
+        exp: "Enam komponen CCM Wagner (1998) adalah Fasilitas Kesehatan, Dukungan Masyarakat, Manajemen Diri, Dukungan Keputusan, Akses Layanan Kesehatan, dan Sistem Informasi Klinis. 'Kontrol waktu ketat' adalah ciri gaya konsultasi Doctor-Centered."
+      },
+
+      // --- 40% APLIKASI KONSEP (NO 7 - 14) ---
+      {
+        level: "Aplikasi Konsep (7/14)",
+        q: "Seorang pasien tampak menahan tangis saat menceritakan ketakutannya bahwa benjolan kecil di lehernya adalah kanker ganas. Dokter berkata, 'Saya melihat Ibu sangat takut memikirkan kemungkinan terburuk dari benjolan ini.' Respons dokter tersebut mencerminkan langkah pertama dalam NURSE Model, yaitu...",
+        opts: [
+          "Naming",
+          "Understanding",
+          "Respecting",
+          "Supporting",
+          "Exploring"
+        ],
+        ans: 0,
+        exp: "Naming adalah langkah menyebutkan emosi yang dialami pasien secara eksplisit ('Saya melihat Ibu sangat takut...') agar pasien merasa perasaannya dikenali."
+      },
+      {
+        level: "Aplikasi Konsep (8/14)",
+        q: "Di akhir konsultasi, dokter berkata kepada pasien hipertensi: 'Agar saya yakin penjelasan saya tadi sudah cukup jelas dan tidak membingungkan, boleh Bapak ceritakan kembali dengan bahasa Bapak sendiri bagaimana aturan minum kedua obat ini di rumah?' Teknik komunikasi yang diterapkan dokter adalah...",
+        opts: [
+          "Righting Reflex",
+          "Teach-Back Method",
+          "Divergent Questioning",
+          "Asynchronous Care",
+          "Gatekeeping Referral"
+        ],
+        ans: 1,
+        exp: "Teach-Back Method memverifikasi pemahaman pasien dengan memintanya mengulang instruksi menggunakan kata-katanya sendiri, dibingkai sebagai evaluasi kejelasan komunikasi dokter."
+      },
+      {
+        level: "Aplikasi Konsep (9/14)",
+        q: "Seorang dokter keluarga menahan dorongan untuk langsung mendebat atau menggurui pasien yang ragu menghentikan kebiasaan merokok, dan memilih mendengarkan alasan ambivalensi pasien terlebih dahulu. Tindakan dokter ini menerapkan prinsip Motivational Interviewing (RULE) pada aspek...",
+        opts: [
+          "Resist (menahan righting reflex)",
+          "Understand (memahami latar belakang)",
+          "Listen (mendengarkan pasif)",
+          "Empower (memberdayakan keputusan)",
+          "Evocation (menggali solusi)"
+        ],
+        ans: 0,
+        exp: "Prinsip pertama dalam akronim RULE adalah Resist, yaitu menahan refleks meluruskan/memberi nasihat langsung (righting reflex) yang sering memicu sikap defensif pasien."
+      },
+      {
+        level: "Aplikasi Konsep (10/14)",
+        q: "Dalam menerapkan kerangka Brief Intervention 5 A's untuk berhenti merokok pada Area D Stott-Davis, dokter bertanya: 'Apakah Bapak siap mencoba berhenti merokok dalam kurun waktu 3 bulan ke depan?' Pertanyaan ini berada pada tahapan...",
+        opts: [
+          "Ask",
+          "Advise",
+          "Assess",
+          "Assist",
+          "Arrange"
+        ],
+        ans: 2,
+        exp: "Assess adalah langkah menilai tingkat kesiapan pasien untuk melakukan perubahan perilaku dalam rentang waktu tertentu setelah dokter menanyakan (Ask) dan memberi saran personal (Advise)."
+      },
+      {
+        level: "Aplikasi Konsep (11/14)",
+        q: "Mengapa penanganan yang optimal pada Area A (Management of Presenting Problems) sangat menentukan keberhasilan eksplorasi Area B, C, dan D dalam Model Stott-Davis?",
+        opts: [
+          "Karena regulasi BPJS mewajibkan resep akut selesai sebelum edukasi",
+          "Karena kepuasan terhadap penanganan keluhan utama membangun kepercayaan pasien untuk membuka diskusi lanjutan",
+          "Karena Area A memerlukan waktu terlama sehingga Area B–D cukup diberikan brosur",
+          "Karena pasien akut tidak memiliki masalah kronis maupun faktor risiko",
+          "Karena Area A berfokus penuh pada patofisiologi tanpa menggali ICE"
+        ],
+        ans: 1,
+        exp: "Mengatasi keluhan utama adalah prioritas pertama pasien; rasa lega dan kepuasan atas penanganan Area A membangun kepercayaan (trust) yang membuka pintu eksplorasi Area B, C, dan D."
+      },
+      {
+        level: "Aplikasi Konsep (12/14)",
+        q: "Seorang pasien datang membawa hasil artikel internet mengenai pilihan terapi dislipidemia dan mendiskusikannya bersama dokter untuk memilih regimen yang paling sesuai dengan jadwal kerjanya. Fenomena ini sejalan dengan temuan terkini (2024–2025) mengenai Shared Decision Making (SDM), yaitu...",
+        opts: [
+          "Literasi digital yang lebih tinggi mendorong partisipasi aktif pasien dalam SDM",
+          "Informasi daring selalu menghambat proses pengambilan keputusan bersama",
+          "SDM hanya efektif dilakukan apabila pasien memiliki latar belakang medis",
+          "Faktor budaya lokal tidak berpengaruh terhadap preferensi keputusan pasien",
+          "SDM menggantikan sepenuhnya peran bukti ilmiah dalam praktik klinis"
+        ],
+        ans: 0,
+        exp: "Temuan penelitian terkini (2024–2025) menunjukkan bahwa peningkatan literasi digital membuat pasien lebih aktif berpartisipasi dalam SDM, baik di klinik tatap muka maupun telemedicine."
+      },
+      {
+        level: "Aplikasi Konsep (13/14)",
+        q: "Manakah pernyataan yang paling tepat menggambarkan elemen 'Evocation' dalam Spirit of Motivational Interviewing?",
+        opts: [
+          "Dokter memberikan daftar larangan tegas agar pasien takut akan komplikasi",
+          "Dokter menggali motivasi, nilai, dan alasan sehat yang sudah ada di dalam diri pasien",
+          "Dokter mengambil alih tanggung jawab penuh atas keberhasilan diet pasien",
+          "Dokter menilai kepatuhan pasien dengan memberikan skor kelulusan tiap bulan",
+          "Dokter membandingkan kegagalan pasien dengan pasien lain yang lebih patuh"
+        ],
+        ans: 1,
+        exp: "Evocation (Penggalian) berarti dokter memancing dan menggali motivasi intrinsik serta nilai-nilai yang sudah dimiliki pasien, bukan menanamkan motivasi secara paksa dari luar."
+      },
+      {
+        level: "Aplikasi Konsep (14/14)",
+        q: "Dalam praktik konsultasi modern (2020–2025), pemanfaatan Electronic Health Records (EHR) dan pesan tindak lanjut asinkron (asynchronous care) paling berperan dalam memperkuat Model Stott-Davis melalui...",
+        opts: [
+          "Menghilangkan kebutuhan pemeriksaan fisik pada seluruh keluhan akut",
+          "Pelacakan terpadu Area A–D lintas kunjungan serta dukungan edukasi berkelanjutan pada Area B dan D",
+          "Menggantikan eksplorasi ICE dengan kuesioner otomatis tanpa wawancara",
+          "Membatasi interaksi dokter-pasien hanya pada satu episode penyakit akut",
+          "Menyeragamkan resep antibiotik untuk semua pasien telekonsultasi"
+        ],
+        ans: 1,
+        exp: "EHR memudahkan dokter melacak riwayat terpadu keempat area Stott-Davis lintas kunjungan, sementara asynchronous care mendukung edukasi perilaku (Area B) dan pencegahan (Area D)."
+      },
+
+      // --- 30% ANALISIS KASUS / SKENARIO TERINTEGRASI (NO 15 - 20) ---
+      {
+        level: "Analisis Kasus (15/20)",
+        q: "Bp. Suharto (52 tahun, sopir taksi) datang dengan batuk kering dan pilek sekret jernih selama 3 hari, afebris, tanpa sesak napas, dan meminta antibiotik karena takut sakitnya berubah menjadi pneumonia seperti tetangganya. Langkah pertama yang paling tepat dilakukan dokter dalam mengintegrasikan PCCM dan Area A adalah...",
+        opts: [
+          "Langsung meresepkan amoksisilin 500 mg agar pasien tenang dan segera bekerja",
+          "Menolak permintaan antibiotik dengan tegas sambil memarahi kebiasaan merokoknya",
+          "Memvalidasi kekhawatiran pasien terhadap pneumonia, menjelaskan bahwa ISPA viral sembuh dalam 7–10 hari, dan memberi terapi simptomatik",
+          "Merujuk pasien ke dokter spesialis paru untuk foto toraks dan spirometri segera",
+          "Meminta pasien kembali 2 minggu lagi tanpa obat apa pun karena penyakit akan sembuh sendiri"
+        ],
+        ans: 2,
+        exp: "Pada Area A yang terintegrasi PCCM, dokter menggali dan memvalidasi Concerns (takut pneumonia) dan Expectations (cepat bekerja), menegakkan diagnosis ISPA viral, memberikan terapi simptomatik (Parasetamol 500 mg 3x/hari, obat batuk, istirahat), serta edukasi perjalanan penyakit 7–10 hari dan red flags."
+      },
+      {
+        level: "Analisis Kasus (16/20)",
+        q: "Pada lanjutan konsultasi Bp. Suharto, pemeriksaan tanda vital rutin menunjukkan tekanan darah 160/100 mmHg dan pasien mengaku belum pernah mengukur tekanan darah sebelumnya. Berdasarkan Model Stott-Davis, temuan ini merupakan aplikasi strategis dari...",
+        opts: [
+          "Area A, karena hipertensi adalah penyebab langsung batuk kering 3 hari",
+          "Area B, karena pasien sengaja menyembunyikan riwayat tekanan darahnya",
+          "Area C (Management of Continuing Problems), deteksi masalah kronis asimtomatik saat kunjungan keluhan akut",
+          "Area D, karena terapi ACE inhibitor diberikan sebagai imunisasi primer",
+          "Paternalistic care, karena obat antihipertensi diberikan tanpa pemeriksaan penunjang"
+        ],
+        ans: 2,
+        exp: "Menemukan hipertensi yang belum terdeteksi (TD 160/100 mmHg) saat pasien datang dengan keluhan batuk-pilek merupakan contoh klasik Area C (Management of Continuing Problems), yang dilanjutkan dengan pemeriksaan penunjang (urin, elektrolit, kreatinin), edukasi gaya hidup, dan rencana ACEi dengan kontrol 2 minggu."
+      },
+      {
+        level: "Analisis Kasus (17/20)",
+        q: "Bp. Suharto memiliki riwayat merokok 1–2 bungkus/hari selama 30 tahun (60 pack-years). Setelah dokter melakukan Ask, Advise, dan Assess (pasien menyatakan ingin mencoba berhenti dalam 3 bulan), tindakan konkret yang termasuk dalam tahapan 'Assist' dan 'Arrange' adalah...",
+        opts: [
+          "Menanyakan jumlah batang rokok per hari dan mencatatnya di rekam medis",
+          "Menjelaskan bahaya kanker paru akibat rokok secara umum",
+          "Menawarkan terapi pengganti nikotin (TPN)/rujukan program berhenti merokok serta menjadwalkan kontrol 2 minggu untuk dukungan",
+          "Menunggu hingga keluhan batuk pasien hilang total baru menanyakan kesiapan berhenti merokok",
+          "Mengganti seluruh rokok pasien dengan rokok elektrik tanpa jadwal evaluasi"
+        ],
+        ans: 2,
+        exp: "Assist mencakup pemberian bantuan praktis seperti Terapi Pengganti Nikotin (TPN), obat, atau rujukan program berhenti merokok, sedangkan Arrange adalah penjadwalan tindak lanjut (follow-up 2 minggu) untuk strategi dan dukungan."
+      },
+      {
+        level: "Analisis Kasus (18/20)",
+        q: "Ny. Dini (38 tahun) datang dengan keluhan nyeri ulu hati sejak 2 hari setelah terlambat makan. Saat digali ICE, terungkap bahwa ayahnya meninggal akibat kanker lambung 6 bulan lalu sehingga pasien sangat cemas dan menuntut endoskopi segera. Setelah pemeriksaan fisik tidak menunjukkan tanda bahaya (alarm symptoms), pendekatan dokter keluarga yang paling tepat adalah...",
+        opts: [
+          "Mengabaikan riwayat ayahnya karena usia pasien masih muda dan langsung memberi antasida",
+          "Menyatakan ketakutan pasien tidak berdasar agar kecemasannya hilang",
+          "Menggunakan NURSE Model untuk memvalidasi duka dan kecemasannya, menjelaskan tidak adanya alarm symptoms, dan menyepakati uji terapi 2 minggu dengan evaluasi ulang",
+          "Langsung merujuk endoskopi cito semata-mata untuk memenuhi harapan pasien",
+          "Memberikan kombinasi tiga jenis antibiotik untuk mengeradikasi infeksi tanpa pemeriksaan"
+        ],
+        ans: 2,
+        exp: "Dengan memahami Concerns pasien (riwayat ayah meninggal karena kanker lambung), dokter merespons emosi menggunakan NURSE Model, menjelaskan secara objektif ketiadaan alarm symptoms, dan mencapai Common Ground melalui rencana terapi terukur dengan jadwal evaluasi jelas."
+      },
+      {
+        level: "Analisis Kasus (19/20)",
+        q: "Tn. Bima (58 tahun, penyandang DM tipe 2 dan hipertensi) mengaku sering lupa minum obat pagi karena jadwal kerjanya sebagai pedagang pasar dimulai pukul 04.00 WIB. Dokter bersama pasien menyesuaikan jadwal minum obat menjadi setelah sarapan pagi pukul 07.00 dan melibatkan istrinya untuk mengingatkan. Pendekatan ini memadukan...",
+        opts: [
+          "Doctor-Centered agenda dan pemikiran konvergen",
+          "Finding Common Ground (SDM) dan dukungan keluarga dalam konteks Biopsikososial",
+          "Righting reflex dan kontrol waktu ketat",
+          "Pencegahan kuarter dan terapi paliatif",
+          "Pertanyaan tertutup dan instruksi paternalistik"
+        ],
+        ans: 1,
+        exp: "Menyesuaikan regimen terapi dengan rutinitas kerja pasien (Shared Decision Making / Finding Common Ground) serta melibatkan dukungan keluarga (dimensi Social pada Biopsikososial) terbukti meningkatkan kepatuhan pengobatan kronis."
+      },
+      {
+        level: "Analisis Kasus (20/20)",
+        q: "Dalam sebuah sesi evaluasi simulasi OSCE stasiun Kedokteran Keluarga, seorang mahasiswa berhasil mendiagnosis faringitis viral dengan tepat dan memberikan resep simptomatik sesuai dosis, namun langsung menutup sesi konsultasi pada menit ke-6 tanpa memeriksa tekanan darah, tanpa menggali kekhawatiran pasien, dan tanpa menanyakan kebiasaan merokok pasien yang terlihat dari jari tangannya. Berdasarkan kerangka Stott-Davis, kekurangan utama mahasiswa tersebut adalah...",
+        opts: [
+          "Gagal menegakkan diagnosis biomedis pada Area A",
+          "Hanya berfokus pada pendekatan Doctor-Centered Area A dan melewatkan eksplorasi ICE serta potensi Area B, C, dan D",
+          "Terlalu lama melakukan Motivational Interviewing sehingga melampaui batas waktu",
+          "Melakukan kesalahan dosis pada terapi simptomatik infeksi virus",
+          "Mengutamakan pencegahan sekunder sebelum keluhan akut tertangani"
+        ],
+        ans: 1,
+        exp: "Mahasiswa tersebut terjebak pada pola konsultasi Doctor-Centered yang berhenti setelah menyelesaikan diagnosis biomedis Area A, sehingga melewatkan eksplorasi ICE (PCCM) dan peluang strategis Area B (modifikasi perilaku), Area C (deteksi masalah kronis seperti hipertensi), serta Area D (skrining faktor risiko merokok)."
+      }
+    ];
+
+    /* ============================================================
+       STATE & RENDERING LOGIC
+       ============================================================ */
+    let currentSection = 1;
+    let visitedSections = new Set([1]);
+    let viewAllMode = false;
+    let recallMode = false;
+    let currentFcIdx = 0;
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let masteredCards = new Set();
+    let userAnswers = {};
+
+    function updateProgressUI() {
+      const readCount = visitedSections.size;
+      const fcCount = masteredCards.size;
+      let correctCount = 0;
+      Object.entries(userAnswers).forEach(([qIdx, optIdx]) => {
+        if (mcqData[qIdx].ans === optIdx) correctCount++;
+      });
+
+      document.getElementById('progress-read-text').textContent = `${readCount} / 7 Bagian`;
+      document.getElementById('progress-fc-text').textContent = `${fcCount} / 15 Kartu`;
+      document.getElementById('progress-quiz-text').textContent = `${correctCount} / 20 Benar`;
+
+      const totalScore = ((readCount / 7) * 50) + ((fcCount / 15) * 25) + ((correctCount / 20) * 25);
+      document.getElementById('progress-fill').style.width = `${Math.min(100, Math.round(totalScore))}%`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const secNum = Number(btn.dataset.sec);
+        if (visitedSections.has(secNum)) {
+          btn.classList.add('visited');
+        }
+      });
+    }
+
+    function goToSection(secNum) {
+      currentSection = secNum;
+      visitedSections.add(secNum);
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === secNum);
+      });
+
+      document.querySelectorAll('.section-card').forEach(card => {
+        card.classList.toggle('active-section', card.id === `sec-${secNum}`);
+      });
+
+      updateProgressUI();
+      if (!viewAllMode) {
+        window.scrollTo({ top: document.querySelector('.toolbar').offsetTop - 4, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById(`sec-${secNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSection(Number(btn.dataset.sec)));
+    });
+
+    // View Mode Toggle
+    const btnViewMode = document.getElementById('btn-view-mode');
+    btnViewMode.addEventListener('click', () => {
+      viewAllMode = !viewAllMode;
+      document.body.classList.toggle('view-all-mode', viewAllMode);
+      btnViewMode.classList.toggle('active-toggle', viewAllMode);
+      btnViewMode.textContent = viewAllMode ? 'Mode: Semua Bagian' : 'Mode: Per Bagian';
+      if (viewAllMode) {
+        for (let i = 1; i <= 7; i++) visitedSections.add(i);
+        updateProgressUI();
+      }
+    });
+
+    // Active Recall Mode Toggle
+    const btnRecall = document.getElementById('btn-recall');
+    btnRecall.addEventListener('click', () => {
+      recallMode = !recallMode;
+      document.body.classList.toggle('recall-mode', recallMode);
+      btnRecall.classList.toggle('recall-active', recallMode);
+      btnRecall.textContent = recallMode ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      if (recallMode) {
+        document.querySelectorAll('.recall-term').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (recallMode && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // Font Size & Family Controls
+    document.querySelectorAll('[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('size-small', 'size-normal', 'size-large');
+        document.body.classList.add(btn.dataset.size);
+        document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('[data-font]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('font-serif-mode', btn.dataset.font === 'serif');
+        document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Tabs inside Section 3
+    function switchTab(group, panelId, btnEl) {
+      const bar = btnEl.parentElement;
+      bar.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      document.querySelectorAll(`[id^="${group}-"]`).forEach(p => {
+        p.classList.toggle('active', p.id === `${group}-${panelId}`);
+      });
+    }
+
+    // Mind Map Branch Toggle
+    function toggleBranch(headerEl) {
+      const leaves = headerEl.nextElementSibling;
+      leaves.classList.toggle('collapsed');
+    }
+
+    function copyMermaid() {
+      const code = document.getElementById('mermaid-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Sintaks Mermaid Mindmap berhasil disalin ke clipboard!');
+      });
+    }
+
+    // Case Study Step-by-Step
+    function toggleCaseStep(btnEl) {
+      btnEl.parentElement.classList.toggle('open');
+    }
+
+    function toggleAllCaseSteps(caseId) {
+      const box = document.getElementById(caseId);
+      const steps = box.querySelectorAll('.case-step');
+      const anyClosed = Array.from(steps).some(s => !s.classList.contains('open'));
+      steps.forEach(s => s.classList.toggle('open', anyClosed));
+    }
+
+    // Flashcards 3D
+    function renderFlashcard() {
+      const realIdx = fcOrder[currentFcIdx];
+      const item = flashcardsData[realIdx];
+      const cardEl = document.getElementById('fc-card');
+      cardEl.classList.remove('flipped');
+
+      document.getElementById('fc-index').textContent = currentFcIdx + 1;
+      document.getElementById('fc-front-label').textContent = `Kartu ${String(realIdx + 1).padStart(2, '0')} • Pertanyaan / Pemicu`;
+      document.getElementById('fc-front-text').textContent = item.q;
+      document.getElementById('fc-back-text').innerHTML = item.a.replace(/\n/g, '<br>');
+
+      const isMastered = masteredCards.has(realIdx);
+      const badge = document.getElementById('fc-mastered-badge');
+      const btnMark = document.getElementById('btn-mark-mastered');
+      if (isMastered) {
+        badge.textContent = '✓ Sudah Hafal';
+        badge.style.background = '#DCFCE7';
+        badge.style.color = '#166534';
+        btnMark.textContent = 'Batalkan Tanda Hafal';
+      } else {
+        badge.textContent = 'Belum Ditandai Hafal';
+        badge.style.background = 'var(--sec6-soft)';
+        badge.style.color = 'var(--sec6-solid)';
+        btnMark.textContent = 'Tandai Sudah Hafal';
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fc-card').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      currentFcIdx = (currentFcIdx + 1) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFcIdx = (currentFcIdx - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      currentFcIdx = 0;
+      renderFlashcard();
+    }
+
+    function toggleMastered() {
+      const realIdx = fcOrder[currentFcIdx];
+      if (masteredCards.has(realIdx)) {
+        masteredCards.delete(realIdx);
+      } else {
+        masteredCards.add(realIdx);
+      }
+      renderFlashcard();
+      updateProgressUI();
+    }
+
+    // MCQ Quiz Rendering
+    function renderQuiz() {
+      const container = document.getElementById('mcq-container');
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      container.innerHTML = mcqData.map((item, qIdx) => {
+        const optsHtml = item.opts.map((optText, oIdx) => `
+          <button class="mcq-opt" id="opt-${qIdx}-${oIdx}" onclick="selectMcq(${qIdx}, ${oIdx})">
+            <strong>${letters[oIdx]}.</strong> <span>${optText}</span>
+          </button>
+        `).join('');
+
+        return `
+          <div class="mcq-item" id="mcq-card-${qIdx}">
+            <div class="mcq-meta">Soal ${qIdx + 1} • ${item.level}</div>
+            <div class="mcq-q">${item.q}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-exp" id="exp-${qIdx}">
+              <strong>Kunci Jawaban: ${letters[item.ans]}.</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectMcq(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = oIdx;
+      const item = mcqData[qIdx];
+
+      item.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+        btn.disabled = true;
+        if (idx === item.ans) {
+          btn.classList.add(idx === oIdx ? 'selected-correct' : 'reveal-correct');
+        } else if (idx === oIdx) {
+          btn.classList.add('selected-wrong');
+        }
+      });
+
+      document.getElementById(`exp-${qIdx}`).classList.add('show');
+      updateQuizLiveScore();
+      updateProgressUI();
+    }
+
+    function updateQuizLiveScore() {
+      const answered = Object.keys(userAnswers).length;
+      let correct = 0;
+      Object.entries(userAnswers).forEach(([qIdx, oIdx]) => {
+        if (mcqData[qIdx].ans === oIdx) correct++;
+      });
+      document.getElementById('quiz-live-score').textContent = `Terjawab: ${answered}/20 | Benar: ${correct}`;
+    }
+
+    function revealAllExplanations() {
+      mcqData.forEach((item, qIdx) => {
+        item.opts.forEach((_, idx) => {
+          const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+          if (idx === item.ans && !btn.classList.contains('selected-correct')) {
+            btn.classList.add('reveal-correct');
+          }
+        });
+        document.getElementById(`exp-${qIdx}`).classList.add('show');
+      });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      renderQuiz();
+      updateQuizLiveScore();
+      updateProgressUI();
+    }
+
+    // Instant Keyword Search with Section Match Badges
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      for (let i = 1; i <= 7; i++) {
+        const b = document.getElementById(`badge-${i}`);
+        b.textContent = '0';
+        b.classList.remove('has-hits');
+      }
+    }
+
+    function highlightInElement(root, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentNode.nodeName;
+          if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(tag)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        const text = textNode.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(text)) return;
+
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          count++;
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? 'block' : 'none';
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      for (let i = 1; i <= 7; i++) {
+        const secEl = document.getElementById(`sec-${i}`);
+        const hits = highlightInElement(secEl, regex);
+        const badge = document.getElementById(`badge-${i}`);
+        if (hits > 0) {
+          badge.textContent = hits;
+          badge.classList.add('has-hits');
+        }
+      }
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      clearHighlights();
+    });
+
+    // Initialize
+    renderFlashcard();
+    renderQuiz();
+    updateProgressUI();
+  </script>
+</body>
+</html>

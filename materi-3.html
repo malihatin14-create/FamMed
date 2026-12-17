@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Praktik Kedokteran Berpusat pada Pasien &amp; Keluarga (PFCC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Oatmeal Parchment Canvas & Clean Surfaces */
+      --bg-canvas: #F5F3EE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDEAE2;
+      --text-primary: #1E262C;
+      --text-secondary: #47525C;
+      --text-muted: #64717D;
+      --border-neutral: #DFDBD0;
+
+      /* Distinct Nordic Coastal & Terracotta Mineral 7-Section Palette */
+      --hero-bg: #1B2A30;
+      --hero-bg-end: #243840;
+
+      /* Section 01: Nordic Eucalyptus Pine */
+      --s1-solid: #2E6659;
+      --s1-solid-dark: #224E44;
+      --s1-soft: #EAF4F1;
+      --s1-border: #B5D6CD;
+
+      /* Section 02: Deep Prussian Steel */
+      --s2-solid: #2C5478;
+      --s2-solid-dark: #203F5B;
+      --s2-soft: #EBF1F7;
+      --s2-border: #B5CBE0;
+
+      /* Section 03: Burnt Ochre Bronze */
+      --s3-solid: #A46320;
+      --s3-solid-dark: #804C17;
+      --s3-soft: #FBF3EA;
+      --s3-border: #E8CCA8;
+
+      /* Section 04: Dusty Rosewood Garnet */
+      --s4-solid: #8B3E52;
+      --s4-solid-dark: #6B2E3E;
+      --s4-soft: #F8ECEF;
+      --s4-border: #E2BAC4;
+
+      /* Section 05: Deep Slate Iris */
+      --s5-solid: #53487A;
+      --s5-solid-dark: #3E355E;
+      --s5-soft: #F0EEF7;
+      --s5-border: #C7C1DF;
+
+      /* Section 06: Deep Petrol Lagoon */
+      --s6-solid: #20636D;
+      --s6-solid-dark: #174B53;
+      --s6-soft: #E9F4F6;
+      --s6-border: #B1D6DC;
+
+      /* Section 07: Warm Chestnut Espresso */
+      --s7-solid: #7A4B32;
+      --s7-solid-dark: #5E3824;
+      --s7-soft: #F6EFEA;
+      --s7-border: #DCC3B5;
+
+      /* Typography & Layout */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 4px 20px rgba(27, 42, 48, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif-mode {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-small {
+      --base-font-size: 14.5px;
+    }
+
+    body.size-normal {
+      --base-font-size: 16px;
+    }
+
+    body.size-large {
+      --base-font-size: 18px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-end) 100%);
+      color: #FAF8F5;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E6ECEF;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.26;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: #CBD6DC;
+      max-width: 74ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .progress-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F4F7F8;
+    }
+
+    .progress-bar-track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #5EB09D, #6499C9, #D9954E, #C96E86, #9386C2, #54A6B3, #B57B5C);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-Color Spectrum Bar */
+    .hero-spectrum {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .hero-spectrum span:nth-child(1) { background: var(--s1-solid); }
+    .hero-spectrum span:nth-child(2) { background: var(--s2-solid); }
+    .hero-spectrum span:nth-child(3) { background: var(--s3-solid); }
+    .hero-spectrum span:nth-child(4) { background: var(--s4-solid); }
+    .hero-spectrum span:nth-child(5) { background: var(--s5-solid); }
+    .hero-spectrum span:nth-child(6) { background: var(--s6-solid); }
+    .hero-spectrum span:nth-child(7) { background: var(--s7-solid); }
+
+    /* Sticky Toolbar */
+    .toolbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 243, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-neutral);
+      padding: 0.85rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 0.44rem 0.78rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--btn-color);
+      background: #FFFFFF;
+      color: var(--btn-color);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .nav-btn.completed .check-mark {
+      display: inline;
+    }
+
+    .search-badge {
+      display: none;
+      background: #B91C1C;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      margin-left: 0.15rem;
+    }
+
+    .search-badge.visible {
+      display: inline-block;
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1px solid var(--border-neutral);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--s2-solid);
+      box-shadow: 0 0 0 3px rgba(44, 84, 120, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-neutral);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .ctrl-btn.is-on {
+      background: #1B2A30;
+      color: #FFFFFF;
+      border-color: #1B2A30;
+    }
+
+    .size-btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border-neutral);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .size-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.55rem;
+      border: none;
+      border-right: 1px solid var(--border-neutral);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .size-btn:last-child {
+      border-right: none;
+    }
+
+    .size-btn.active {
+      background: #1B2A30;
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Section Card */
+    .module-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .module-section.active-section,
+    body.show-all-sections .module-section {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Theme Mappings */
+    .theme-s1 { --sec-solid: var(--s1-solid); --sec-dark: var(--s1-solid-dark); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .theme-s2 { --sec-solid: var(--s2-solid); --sec-dark: var(--s2-solid-dark); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .theme-s3 { --sec-solid: var(--s3-solid); --sec-dark: var(--s3-solid-dark); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .theme-s4 { --sec-solid: var(--s4-solid); --sec-dark: var(--s4-solid-dark); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .theme-s5 { --sec-solid: var(--s5-solid); --sec-dark: var(--s5-solid-dark); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .theme-s6 { --sec-solid: var(--s6-solid); --sec-dark: var(--s6-solid-dark); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .theme-s7 { --sec-solid: var(--s7-solid); --sec-dark: var(--s7-solid-dark); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    /* Solid Section Header */
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-desc {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      opacity: 0.93;
+      margin-top: 0.35rem;
+      max-width: 72ch;
+    }
+
+    /* Section Body */
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--sec-dark);
+      margin: 1.6rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    h3.sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callout & Source Note */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--sec-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .callout p:last-child, .callout ul:last-child, .callout ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .source-note {
+      background: #F8F7F4;
+      border: 1px dashed #C7C2B6;
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      max-width: 74ch;
+    }
+
+    ul.clean-list, ol.clean-list {
+      margin: 0.5rem 0 1.1rem 1.35rem;
+      max-width: 72ch;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Active Recall Terms */
+    .recall-term {
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+      font-weight: 700;
+      padding: 0.08rem 0.38rem;
+      border-radius: 5px;
+      border-bottom: 1.5px solid var(--sec-solid);
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term {
+      background: var(--sec-solid);
+      color: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+
+    body.recall-mode .recall-term::after {
+      content: "klik istilah";
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-left: -4.2em;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+      user-select: auto;
+    }
+
+    body.recall-mode .recall-term.revealed::after {
+      content: none;
+    }
+
+    mark.search-hl {
+      background: #FDE047;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Styled Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.1rem 0 1.4rem;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    table.styled-table thead {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+    }
+
+    table.styled-table th {
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+    }
+
+    table.styled-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-neutral);
+      vertical-align: top;
+    }
+
+    table.styled-table tbody tr:nth-child(even) {
+      background: #FAF9F6;
+    }
+
+    table.styled-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mind Map Tree */
+    .mindmap-box {
+      background: #FAF8F4;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .mindmap-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sec-dark);
+    }
+
+    .action-btn.outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      border: 1.5px solid var(--sec-solid);
+    }
+
+    .action-btn.outline:hover {
+      background: var(--sec-soft);
+    }
+
+    .tree-root {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .tree-node {
+      margin: 0.45rem 0;
+    }
+
+    .tree-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-left: 4px solid var(--sec-solid);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 100%;
+      text-align: left;
+    }
+
+    .tree-toggle:hover {
+      background: var(--sec-soft);
+    }
+
+    .tree-children {
+      margin-left: 1.35rem;
+      padding-left: 0.9rem;
+      border-left: 2px dashed var(--sec-border);
+      margin-top: 0.35rem;
+    }
+
+    .tree-children.collapsed {
+      display: none;
+    }
+
+    .tree-leaf {
+      background: #FFFFFF;
+      border: 1px solid var(--border-neutral);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      margin: 0.3rem 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .tab-pill {
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border-color: var(--sec-solid);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Grid Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-top: 3.5px solid var(--sec-solid);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .mini-card-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--sec-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* Interactive Step Cards (SPIKES / Pillars) */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-card:hover {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.12rem 0.52rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+    }
+
+    .step-detail {
+      display: none;
+      margin-top: 0.6rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--sec-border);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .step-card.open .step-detail {
+      display: block;
+    }
+
+    /* Case Study Box */
+    .case-box {
+      border: 1.5px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 1.15rem 0;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      background: var(--sec-soft);
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--sec-border);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: var(--sec-dark);
+    }
+
+    .case-content {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .case-steps-hidden {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--sec-border);
+    }
+
+    .case-steps-hidden.revealed {
+      display: block;
+    }
+
+    /* 3D Flashcards (Section 06) */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .fc-counter {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-dark);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 275px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--sec-border);
+      box-shadow: 0 8px 24px rgba(23, 75, 83, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .fc-back {
+      background: var(--sec-soft);
+      color: var(--text-primary);
+      transform: rotateY(180deg);
+      border-color: var(--sec-solid);
+    }
+
+    .fc-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sec-solid);
+    }
+
+    .fc-main-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin: auto 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .fc-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    /* Quiz Section (Section 07) */
+    .quiz-dashboard {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .quiz-stat {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--sec-dark);
+    }
+
+    .quiz-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-item.hidden-quiz {
+      display: none;
+    }
+
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .quiz-q-num {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--sec-solid);
+    }
+
+    .quiz-level {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+    }
+
+    .quiz-stem {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      max-width: 72ch;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      font-family: var(--active-font);
+      font-size: 0.93rem;
+      text-align: left;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-neutral);
+      background: #FAF9F6;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--sec-solid);
+      background: var(--sec-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: #2E7D32;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #C62828;
+      background: #FFEBEE;
+      color: #B71C1C;
+    }
+
+    .quiz-explanation {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      font-size: 0.9rem;
+    }
+
+    .quiz-explanation.visible {
+      display: block;
+    }
+
+    /* Bottom Section Navigation Footer */
+    .section-footer {
+      background: #FAF8F4;
+      border-top: 1px solid var(--sec-border);
+      padding: 1rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    body.show-all-sections .section-footer {
+      display: none;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-solid);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .footer-nav-btn.primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .section-body, .section-header, .section-footer {
+        padding: 1.2rem;
+      }
+      .fc-card {
+        min-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body class="size-normal">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge-row">
+        <span class="hero-pill">Kedokteran Keluarga &amp; Persiapan Rotasi Klinis (Co-ass)</span>
+        <span class="hero-pill">Dr. dr. Anika Candrasari, M.Kes, Sp.KKLP, FISPH, FISCM • FK UMS</span>
+        <span class="hero-pill">Sintesis 7 Bagian Terintegrasi</span>
+      </div>
+      <h1>Praktik Kedokteran Berpusat pada Pasien &amp; Keluarga (PFCC)</h1>
+      <p class="hero-subtitle">Mengintegrasikan ketajaman ilmu biomedis dengan kepekaan realitas manusiawi—mencakup evolusi paradigma biopsikososial, 4 pilar PFCC, asesmen keluarga (Genogram, Family APGAR, Ecomap), protokol komunikasi (I.F.E., SPIKES, SDM), evaluasi mutu (PROMs/PREMs), studi kasus klinis, 15 flashcard 3D, dan 20 soal evaluasi MCQ.</p>
+      <div class="hero-progress-wrap">
+        <span class="progress-label" id="progressText">Progres Belajar: Bagian 01 dari 07 (14% dikunjungi)</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hero-spectrum">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- STICKY NAVIGATION & LEARNING TOOLBAR -->
+  <div class="toolbar-wrapper">
+    <div class="toolbar-inner">
+      <nav class="section-nav" id="sectionNav" aria-label="Navigasi Bagian Modul">
+        <button class="nav-btn active" data-target="sec-1" style="--btn-color: #2E6659; --btn-soft: #EAF4F1;">
+          <span class="check-mark">✓</span> 01. Overview &amp; Mind Map <span class="search-badge" data-badge="sec-1">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-2" style="--btn-color: #2C5478; --btn-soft: #EBF1F7;">
+          <span class="check-mark">✓</span> 02. Paradigma, Etika &amp; 4 Pilar <span class="search-badge" data-badge="sec-2">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-3" style="--btn-color: #A46320; --btn-soft: #FBF3EA;">
+          <span class="check-mark">✓</span> 03. Asesmen Keluarga &amp; SPIKES <span class="search-badge" data-badge="sec-3">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-4" style="--btn-color: #8B3E52; --btn-soft: #F8ECEF;">
+          <span class="check-mark">✓</span> 04. Spektrum Keluarga, Mutu &amp; Stase <span class="search-badge" data-badge="sec-4">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-5" style="--btn-color: #53487A; --btn-soft: #F0EEF7;">
+          <span class="check-mark">✓</span> 05. Studi Kasus &amp; High-Yield <span class="search-badge" data-badge="sec-5">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-6" style="--btn-color: #20636D; --btn-soft: #E9F4F6;">
+          <span class="check-mark">✓</span> 06. Flashcard 3D (15) <span class="search-badge" data-badge="sec-6">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-7" style="--btn-color: #7A4B32; --btn-soft: #F6EFEA;">
+          <span class="check-mark">✓</span> 07. Kuis Evaluasi (20 MCQ) <span class="search-badge" data-badge="sec-7">0</span>
+        </button>
+      </nav>
+
+      <div class="utility-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Cari kata kunci (mis. APGAR, SPIKES, PROMs, Adherence)..." />
+          <button class="search-clear" id="searchClear" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="control-group">
+          <button class="ctrl-btn" id="toggleViewMode">Mode: Per Bagian</button>
+          <button class="ctrl-btn" id="toggleRecallMode">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="toggleFontFamily">Font: Sans</button>
+          <div class="size-btn-group" role="group" aria-label="Ukuran Huruf">
+            <button class="size-btn" data-size="size-small">Kecil</button>
+            <button class="size-btn active" data-size="size-normal">Normal</button>
+            <button class="size-btn" data-size="size-large">Besar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- =========================================================
+         BAGIAN 01: OVERVIEW AWAL & MIND MAP MATERI PPT
+         ========================================================= -->
+    <section id="sec-1" class="module-section theme-s1 active-section">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 01 dari 07 • Sintesis Kerangka Kuliah</div>
+        <h2 class="section-title">🧭 Overview Awal &amp; Peta Konsep (Mind Map)</h2>
+        <p class="section-desc">Gambaran menyeluruh materi pembekalan mahasiswa kedokteran semester 7 menuju rotasi klinis (Co-ass) mengenai Patient- and Family-Centered Care (PFCC).</p>
+      </div>
+
+      <div class="section-body">
+        <div class="source-note">
+          <strong>Catatan Sumber Materi:</strong> Sintesis paket belajar ini disusun secara menyeluruh dari 23 slide presentasi perkuliahan <em>Praktik Kedokteran Berpusat pada Pasien &amp; Keluarga (PFCC)</em> oleh Dr. dr. Anika Candrasari, M.Kes, Sp.KKLP, FISPH, FISCM (FK UMS). Apabila rekaman audio atau transkrip lisan kuliah tersedia menyusul, penekanan lisan dosen dapat langsung diintegrasikan.
+        </div>
+
+        <h3 class="sub-heading">1. Overview Awal Seluruh Materi PPT</h3>
+        <div class="prose-block">
+          <p>
+            Materi ini membekali mahasiswa kedokteran tahap pre-klinik akhir (Semester 7) menjelang rotasi klinis (<em>co-ass</em>) dengan paradigma <span class="recall-term">Patient- and Family-Centered Care (PFCC)</span>. Alur pembelajaran diawali dengan memperlebar lensa pemikiran medis dari sekadar patologi organ (<span class="recall-term">disease</span>) menuju pengalaman subjektif pasien (<span class="recall-term">illness</span>) serta konteks keluarga dan masyarakat (<span class="recall-term">model biopsikososial Engel, 1977</span>) yang ditopang oleh landasan etika kedokteran maupun regulasi hukum nasional (UU No. 29/2004, UU No. 36/2009, PP No. 47/2016, dan standar akreditasi <span class="recall-term">SNARS/KARS</span>).
+          </p>
+          <p>
+            Selanjutnya, pembahasan membedah pergeseran matriks praktik klinis harian—mulai dari teknik anamnesis berdimensi <span class="recall-term">I.F.E. (Ideas, Fears, Expectations)</span>, negosiasi <span class="recall-term">adherence</span> alih-alih sekadar menuntut <span class="recall-term">compliance</span>, empat pilar inti PFCC, instrumen asesmen keluarga (<span class="recall-term">Genogram</span>, <span class="recall-term">Family APGAR</span>, dan <span class="recall-term">Ecomap</span>), keterampilan komunikasi klinis (<span class="recall-term">protokol SPIKES</span> dan <span class="recall-term">Shared Decision-Making</span>), hingga spektrum peran keluarga, mitigasi hambatan lapangan, evaluasi mutu terukur (<span class="recall-term">PROMs</span> &amp; <span class="recall-term">PREMs</span>), serta penerapannya di berbagai stase klinis sebagai jantung <span class="recall-term">Kedokteran Keluarga</span>.
+          </p>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Tiga Fokus Utama yang Ditekankan dalam Perkuliahan</div>
+          <ol class="clean-list">
+            <li><strong>PFCC Bukan Dikotomi dengan Ilmu Biomedis:</strong> Pendekatan berpusat pada pasien dan keluarga tidak meniadakan ketajaman diagnosis maupun tata laksana biomedis (seperti pemeriksaan EKG dan Troponin pada nyeri dada), melainkan mengintegrasikannya ke dalam realitas manusiawi agar rencana terapi dijalankan sepenuh hati oleh pasien.</li>
+            <li><strong>Operasionalisasi Keterampilan Klinis &amp; Keluarga:</strong> Mahasiswa harus terampil memindahkan relasi paternalistik (<em>"doctor knows best"</em>) menuju kemitraan deliberatif menggunakan eksplorasi <strong>I.F.E.</strong>, pemetaan 3 generasi via <strong>Genogram</strong>, skor <strong>Family APGAR</strong>, <strong>Ecomap</strong>, <strong>SPIKES</strong>, dan <strong>Shared Decision-Making (SDM)</strong>.</li>
+            <li><strong>Mutu Layanan Terukur &amp; Jantung Kedokteran Keluarga:</strong> Keberhasilan layanan klinis tidak hanya diukur lewat parameter laboratorium (HbA1c, tekanan darah, mortalitas), tetapi juga lewat <strong>PROMs</strong> dan <strong>PREMs</strong> serta empat prinsip Kedokteran Keluarga (<em>Kontinuitas, Komprehensif, Holistik, serta Koordinasi &amp; Kolaborasi</em>).</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">2. Mind Map Hierarkis Materi Kuliah</h3>
+        <div class="mindmap-box">
+          <div class="mindmap-controls">
+            <button class="action-btn" id="expandAllTree">Buka Semua Cabang</button>
+            <button class="action-btn outline" id="collapseAllTree">Tutup Cabang</button>
+            <button class="action-btn outline" id="copyMermaidBtn">Salin Kode Mermaid Mindmap</button>
+          </div>
+
+          <div class="tree-root" id="mindmapTree">
+            <div class="tree-node">
+              <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ <strong>PUSAT: Praktik Kedokteran Berpusat pada Pasien &amp; Keluarga (PFCC)</strong></button>
+              <div class="tree-children">
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 1: Fondasi Konseptual, Etika &amp; Hukum</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Lensa Melebar (Biopsikososial Engel 1977):</strong> Disease (Organ) → Illness (Pengalaman subjektif &amp; psikospiritual) → Konteks (Keluarga, sosial, budaya, komunitas).</div>
+                    <div class="tree-leaf"><strong>Landasan Etika:</strong> Autonomy (hak menolak/memilih), Beneficence &amp; Non-maleficence, Justice.</div>
+                    <div class="tree-leaf"><strong>Landasan Hukum &amp; Standar:</strong> UU No. 29/2004 (Persetujuan tindakan), UU No. 36/2009, PP No. 47/2016, Standar SNARS/KARS (keterlibatan keluarga).</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 2: Pergeseran Paradigma &amp; 4 Pilar Inti PFCC</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Matriks Paradigma:</strong> Disease → Illness+Disease | Cure → Cure+Care+Comfort | Compliance (pasif) → Adherence (negosiasi &amp; pemberdayaan).</div>
+                    <div class="tree-leaf"><strong>4 Pilar PFCC:</strong> 1) Dignity &amp; Respect, 2) Information Sharing (teach-back), 3) Participation (mitra sejajar), 4) Collaboration (care plan bersama) — direkatkan oleh Empati &amp; Komunikasi Terapeutik.</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 3: Asesmen Holistik Keluarga &amp; Komunikasi Klinis</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Dekonstruksi Relasi Kuasa &amp; I.F.E.:</strong> Model Partnership/Deliberative (Expert by science + Expert by experience) + eksplorasi Ideas, Fears, Expectations.</div>
+                    <div class="tree-leaf"><strong>Family Assessment Tools:</strong> Genogram (peta genetika &amp; riwayat 3 generasi), Family APGAR (5 parameter: Adaptation, Partnership, Growth, Affection, Resolve), Ecomap (dukungan luar rumah tangga).</div>
+                    <div class="tree-leaf"><strong>Komunikasi Lanjut:</strong> Protokol SPIKES (6 langkah breaking bad news) &amp; Shared Decision-Making (irisan EBM + Nilai Pasien + Konteks/Opsi Medis, termasuk Informed Refusal).</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 4: Dinamika Keluarga, Hambatan &amp; Mutu Layanan</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Spektrum Keterlibatan Keluarga:</strong> Pendamping (Companionship) → Caregiver Utama (Mitra) → Pengambil Keputusan (Surrogate saat pasien tidak kompeten) + kerahasiaan medis.</div>
+                    <div class="tree-leaf"><strong>4 Roadblocks &amp; Solusi:</strong> Konflik nilai (Family conference &amp; mediasi etik), Caregiver burnout (skrining depresi &amp; respite care), Keterbatasan sistem (delegasi lintas profesi), Hambatan komunikasi/bias (cultural competence &amp; alat visual).</div>
+                    <div class="tree-leaf"><strong>Evaluasi Mutu PFCC:</strong> PROMs (kualitas hidup/fungsi fisik) &amp; PREMs (pengalaman didengarkan/kejelasan instruksi) + Siklus PDSA.</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 5: Penerapan Stase Klinis &amp; Sintesis Kedokteran Keluarga</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>4 Konteks Stase:</strong> Layanan Primer/Puskesmas (home-visit), Pediatri (Family-Centered Rounds &amp; Rooming-in), Kronis &amp; Geriatri (care plan tertulis), Paliatif (Advance Care Planning &amp; bereavement).</div>
+                    <div class="tree-leaf"><strong>Jantung Kedokteran Keluarga:</strong> Kontinuitas, Komprehensif, Holistik, Koordinasi &amp; Kolaborasi — integrasi Sains Biomedis + Kemanusiaan PFCC.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" disabled>← Bagian Sebelumnya</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-2')">Lanjut ke Bagian 02: Paradigma, Etika &amp; 4 Pilar →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 02: EVOLUSI PARADIGMA, ETIKA-HUKUM & 4 PILAR PFCC
+         ========================================================= -->
+    <section id="sec-2" class="module-section theme-s2">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 02 dari 07 • Konsep Dasar, Etika &amp; Pilar Utama</div>
+        <h2 class="section-title">⚖️ Evolusi Pemikiran Medis, Dasar Etika-Hukum &amp; 4 Pilar PFCC</h2>
+        <p class="section-desc">Pergeseran lensa biopsikososial, landasan regulasi nasional, matriks perbandingan biomedis konvensional versus PFCC, serta empat prinsip inti PFCC.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Evolusi Pemikiran Medis: Lensa yang Melebar &amp; Dasar Etika-Hukum</h3>
+        <div class="prose-block">
+          <p>
+            Dalam model <span class="recall-term">Biopsikososial (Engel, 1977)</span>, pemahaman klinis tidak berhenti pada lapisan terdalam berupa <span class="recall-term">Disease (Organ)</span>—yang memandang tubuh sekadar mesin biologis yang mengalami disfungsi patologis—melainkan melebar mencakup <span class="recall-term">Illness (Pasien &amp; Pikiran)</span> sebagai pengalaman subjektif atas rasa sakit (dimensi psikologis dan spiritual) serta lapisan terluar berupa <span class="recall-term">Konteks (Keluarga &amp; Masyarakat)</span> yang meliputi lingkungan sosial, budaya, dan dukungan komunitas.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">Landasan Etika Klinis PFCC</div>
+            <p>
+              1. <span class="recall-term">Otonomi (Autonomy)</span>: Menghormati hak pasien yang kompeten untuk memilih atau menolak tindakan medis.<br/>
+              2. <span class="recall-term">Beneficence &amp; Non-maleficence</span>: Bertindak demi kebaikan terbaik pasien serta mencegah bahaya/kerugian.<br/>
+              3. <span class="recall-term">Justice</span>: Keadilan akses, perlakuan setara tanpa diskriminasi budaya maupun status sosial.
+            </p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Landasan Hukum &amp; Standar Akreditasi</div>
+            <p>
+              1. <span class="recall-term">UU No. 29/2004</span> tentang Praktik Kedokteran (mengatur persetujuan tindakan kedokteran / <em>informed consent</em>).<br/>
+              2. <span class="recall-term">UU No. 36/2009 &amp; PP No. 47/2016</span> tentang kesehatan dan fasilitas pelayanan kesehatan.<br/>
+              3. <span class="recall-term">Standar SNARS / KARS</span>: Mewajibkan edukasi serta keterlibatan aktif pasien dan keluarga dalam proses asuhan.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Matriks Pergeseran Paradigma: Biomedis Konvensional vs. PFCC</h3>
+        <div class="prose-block">
+          <p>
+            Tabel perbandingan berikut merangkum perbedaan operasional antara pendekatan <strong>Biomedis Konvensional</strong> dan <strong>Berpusat pada Pasien (PFCC)</strong> di seluruh tahapan pelayanan klinis (Slide 3–8):
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Dimensi Praktik Klinis</th>
+                <th>Biomedis Konvensional</th>
+                <th>Berpusat pada Pasien &amp; Keluarga (PFCC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fokus Analisis</strong></td>
+                <td><span class="recall-term">Disease</span> (diagnosis, patofisiologi, kelainan organ semata).</td>
+                <td><span class="recall-term">Illness + Disease</span> (manusia utuh, pengalaman sakit, makna hidup).</td>
+              </tr>
+              <tr>
+                <td><strong>Tujuan Akhir</strong></td>
+                <td>Menyembuhkan penyakit (<span class="recall-term">Cure</span>).</td>
+                <td><span class="recall-term">Cure + Care + Comfort</span> serta peningkatan kualitas hidup.</td>
+              </tr>
+              <tr>
+                <td><strong>Proses Anamnesis</strong></td>
+                <td>Terstruktur berfokus pada gejala dan penunjang; didominasi <strong>pertanyaan tertutup</strong> (<em>"Nyerinya seperti ditusuk?"</em>); konteks psikososial dicatat seadanya.</td>
+                <td>Anamnesis holistik menggali agenda pasien, dimensi <strong>IDEAS, FEARS, EXPECTATIONS</strong>, serta dampak pada kehidupan melalui <strong>pertanyaan terbuka</strong> dan mendengar aktif.</td>
+              </tr>
+              <tr>
+                <td><strong>Manajemen Terapi &amp; Kepatuhan</strong></td>
+                <td><span class="recall-term">Compliance</span> (kepatuhan sebagai kewajiban mutlak; <strong>pasien pasif</strong>). Ketidakpatuhan dilabeli <em>"pasien sulit"</em>. Contoh TB: hanya diberitahu <em>"harus minum teratur"</em>.</td>
+                <td><span class="recall-term">Adherence</span> (ketaatan yang <strong>dinegosiasikan</strong> sesuai konteks hidup; <strong>pasien berdaya / empowerment</strong>). Contoh TB: menggali alasan (mual, stigma, jarak), menyesuaikan regimen, dan melibatkan keluarga sebagai <strong>PMO</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Dokumentasi &amp; Evaluasi Mutu</strong></td>
+                <td>Rekam medis berfokus diagnosis, terapi, dan lab. Indikator mutu: <strong>angka kesembuhan &amp; mortalitas</strong> (mis. HbA1c turun).</td>
+                <td>Mencakup preferensi, nilai, dan keputusan bersama. Indikator mutu: <span class="recall-term">PROMs</span> (kualitas hidup), <span class="recall-term">PREMs</span> (pengalaman pasien), dan kepuasan keluarga.</td>
+              </tr>
+              <tr>
+                <td><strong>Keterbatasan Utama</strong></td>
+                <td>Sangat efisien untuk <strong>akut/emergensi</strong>, namun mengabaikan konteks psikososial, menurunkan kepatuhan, memicu konflik, dan kurang efektif pada <strong>penyakit kronis</strong>.</td>
+                <td>Meningkatkan kepuasan &amp; luaran kronis, tetapi membutuhkan waktu lebih panjang, keterampilan komunikasi tinggi, sistem pendukung, dan tidak menggantikan ketajaman biomedis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">3. Empat Pilar Utama PFCC (The Core Principles)</h3>
+        <div class="callout">
+          <div class="callout-title">Perekat Implementasi: Empati &amp; Komunikasi Terapeutik</div>
+          <p>Keempat pilar PFCC di bawah ini tidak berdiri sendiri, melainkan disatukan oleh <strong>Empati dan Komunikasi Terapeutik</strong> sebagai fondasi interaksi klinis. Klik tab di bawah untuk meninjau definisi dan contoh praktiknya:</p>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-pill active" onclick="switchTab(this, 'pilar-1')">1. Dignity &amp; Respect</button>
+          <button class="tab-pill" onclick="switchTab(this, 'pilar-2')">2. Information Sharing</button>
+          <button class="tab-pill" onclick="switchTab(this, 'pilar-3')">3. Participation</button>
+          <button class="tab-pill" onclick="switchTab(this, 'pilar-4')">4. Collaboration</button>
+        </div>
+
+        <div id="pilar-1" class="tab-panel active">
+          <p><strong>1. Dignity &amp; Respect (Martabat &amp; Penghormatan):</strong> Menghargai nilai, otonomi, latar belakang budaya, keyakinan, dan pilihan pasien maupun keluarga.</p>
+          <p style="margin-top:0.5rem;"><strong>Praktik Klinis:</strong> Mendengarkan keluhan dan alasan pasien tanpa menghakimi (<em>non-judgmental</em>), serta tidak memaksakan kehendak medis secara sepihak.</p>
+        </div>
+
+        <div id="pilar-2" class="tab-panel">
+          <p><strong>2. Information Sharing (Berbagi Informasi):</strong> Informasi medis harus disampaikan secara lengkap, akurat, objektif, dan terbuka agar pasien dapat mengambil keputusan yang tepat.</p>
+          <p style="margin-top:0.5rem;"><strong>Praktik Klinis:</strong> Menghindari jargon medis yang rumit, menggunakan teknik <span class="recall-term">teach-back</span> (meminta pasien mengulang kembali pemahaman instruksi dengan bahasanya sendiri), serta memberikan akses informasi rekam medis secara transparan.</p>
+        </div>
+
+        <div id="pilar-3" class="tab-panel">
+          <p><strong>3. Participation (Partisipasi):</strong> Pasien dan keluarga didorong serta didukung untuk terlibat aktif dalam perawatan dan pengambilan keputusan sesuai tingkat kenyamanan yang mereka pilih.</p>
+          <p style="margin-top:0.5rem;"><strong>Praktik Klinis:</strong> Mengubah posisi pasien dari sekadar <em>'objek' penerima terapi</em> yang pasif menjadi <em>'mitra' sejajar</em> yang berdaya.</p>
+        </div>
+
+        <div id="pilar-4" class="tab-panel">
+          <p><strong>4. Collaboration (Kolaborasi):</strong> Tenaga kesehatan, pasien, dan keluarga bermitra sepenuhnya tidak hanya dalam perawatan individual, tetapi juga dalam pengembangan sistem dan kebijakan klinik.</p>
+          <p style="margin-top:0.5rem;"><strong>Praktik Klinis:</strong> Melibatkan pasien dan keluarga dalam penyusunan rencana perawatan tertulis (<span class="recall-term">care plan</span>), evaluasi mutu layanan, dan pendidikan tenaga kesehatan.</p>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-1')">← Bagian 01: Overview &amp; Mind Map</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-3')">Lanjut ke Bagian 03: Asesmen Keluarga &amp; SPIKES →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 03: DEKONSTRUKSI RELASI KUASA, ASESMEN KELUARGA & KOMUNIKASI
+         ========================================================= -->
+    <section id="sec-3" class="module-section theme-s3">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 03 dari 07 • Keterampilan Klinis &amp; Komunikasi</div>
+        <h2 class="section-title">🩺 Dekonstruksi Relasi Kuasa, Asesmen Keluarga &amp; Komunikasi Klinis</h2>
+        <p class="section-desc">Transformasi model paternalistik menuju deliberatif, penggalian dimensi I.F.E., tiga instrumen asesmen keluarga, protokol SPIKES, serta Shared Decision-Making.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Dekonstruksi Relasi Kuasa &amp; Dimensi Anamnesis I.F.E.</h3>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Aspek Interaksi</th>
+                <th>Model Paternalistik Lama</th>
+                <th>Model Partnership / Deliberative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Distribusi Otoritas</strong></td>
+                <td><em>"Doctor knows best"</em> (otoritas mutlak berada pada dokter).</td>
+                <td>Kemitraan setara: Dokter sebagai <strong>Ahli Penyakit</strong> (<em>Expert by science</em>) + Pasien sebagai <strong>Ahli atas Pengalaman Hidupnya</strong> (<em>Expert by experience</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Arah Komunikasi</strong></td>
+                <td>Komunikasi satu arah berupa instruksi dan larangan.</td>
+                <td>Dialog dua arah, negosiasi terapeutik, dan pengambilan keputusan bersama.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertanyaan Anamnesis</strong></td>
+                <td>Hanya bertanya gejala tertutup: <em>"Sejak kapan nyeri dada? Menjalar ke mana?"</em></td>
+                <td>Menggali tiga dimensi <span class="recall-term">I.F.E.</span>:<br/>
+                • <strong>IDEAS:</strong> <em>"Menurut Bapak/Ibu, ini sakit apa?"</em><br/>
+                • <strong>FEARS:</strong> <em>"Apa yang paling dikhawatirkan dari sakit ini?"</em><br/>
+                • <strong>EXPECTATIONS:</strong> <em>"Bagaimana gejala ini mengganggu pekerjaan/hidup?"</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">2. Dasbor Asesmen Holistik: Tiga Alat Pemetaan Peran Keluarga</h3>
+        <div class="prose-block">
+          <p>
+            Asesmen berbasis pasien dan keluarga dilakukan secara holistik meliputi dimensi <strong>biopsikososial-spiritual</strong> dengan bantuan tiga instrumen pemetaan keluarga (<span class="recall-term">Family Assessment Tools</span>):
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">1. Genogram (Peta 3 Generasi)</div>
+            <p>Diagram visual peta genetika, struktur keluarga, dan riwayat medis minimal <span class="recall-term">3 generasi</span>. <strong>Fungsi:</strong> Menilai risiko penyakit herediter, pola transmisi penyakit dalam keluarga (mis. hipertensi, stroke, DM), serta dinamika hubungan antaranggota keluarga.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">2. Family APGAR (5 Parameter Fungsi)</div>
+            <p>Kuesioner singkat untuk menilai tingkat fungsi atau disfungsi dukungan emosional keluarga berdasarkan <span class="recall-term">5 parameter</span>: <strong>A</strong>daptation (adaptasi), <strong>P</strong>artnership (kemitraan), <strong>G</strong>rowth (pertumbuhan), <strong>A</strong>ffection (kasih sayang), dan <strong>R</strong>esolve (kebersamaan/waktu). Skor rendah (mis. skor 4) menandakan disfungsi keluarga.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">3. Ecomap (Jejaring Eksternal)</div>
+            <p>Diagram yang memetakan interaksi sosial, beban ekonomi, sumber stres eksternal, serta ketersediaan dukungan komunitas (tetangga, tempat kerja, fasilitas kesehatan, kelompok sosial) <strong>di luar batas rumah tangga</strong>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">3. Seni Menyampaikan Kabar Buruk: Protokol SPIKES (6 Langkah)</h3>
+        <p class="prose-block">
+          Dalam menyampaikan kabar buruk (<em>breaking bad news</em>)—seperti diagnosis Adenokarsinoma Kolon Stadium III pada Tn. Rudi—dokter tidak boleh menyampaikannya sebagai vonis sepihak di lorong bangsal. Klik tiap kartu <span class="recall-term">Protokol SPIKES</span> berikut untuk melihat panduan pelaksanaannya:
+        </p>
+
+        <div class="step-grid">
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">S</span> <strong>Setting (Persiapan Lingkungan)</strong></div>
+            <div class="step-detail">Siapkan ruang konsultasi privat, duduk sejajar tanpa penghalang meja yang kaku, libatkan orang terdekat bila pasien mengizinkan, dan matikan gangguan (ponsel/pager).</div>
+          </div>
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">P</span> <strong>Perception (Gali Persepsi Awal)</strong></div>
+            <div class="step-detail">Tanyakan pemahaman pasien sebelum memberi informasi baru: <em>"Apa yang Bapak ketahui sejauh ini tentang penyakit atau pemeriksaan Bapak?"</em></div>
+          </div>
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">I</span> <strong>Invitation (Minta Izin Informasi)</strong></div>
+            <div class="step-detail">Hormati kesiapan psikologis pasien dengan meminta izin: <em>"Apakah Bapak siap mendengar hasil biopsi hari ini, atau ingin didampingi istri?"</em></div>
+          </div>
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">K</span> <strong>Knowledge (Sampaikan Fakta Jelas)</strong></div>
+            <div class="step-detail">Berikan peringatan awal lembut (<em>warning shot</em>), lalu sampaikan fakta medis secara bertahap dengan bahasa sederhana tanpa jargon rumit, disertai jeda untuk asimilasi emosi.</div>
+          </div>
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">E</span> <strong>Empathy (Validasi Emosi)</strong></div>
+            <div class="step-detail">Amati reaksi emosional pasien/keluarga (kaget, menangis, diam) dan validasi secara eksplisit: <em>"Saya mengerti hasil ini sangat berat dan mengejutkan bagi Bapak."</em></div>
+          </div>
+          <div class="step-card" onclick="this.classList.toggle('open')">
+            <div><span class="step-badge">S</span> <strong>Strategy / Summary (Rencana Bersama)</strong></div>
+            <div class="step-detail">Rangkum poin penting dan susun langkah tindak lanjut bersama (<em>shared decision-making</em>) agar pasien memiliki pegangan dan tidak merasa ditinggalkan.</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">4. Shared Decision-Making (SDM) &amp; Penghormatan Informed Refusal</h3>
+        <div class="callout">
+          <div class="callout-title">Tiga Lingkaran Kalibrasi Keputusan Klinis (Shared Decision-Making)</div>
+          <p>
+            <span class="recall-term">Shared Decision-Making (SDM)</span> berada pada titik irisan antara: (1) <strong>Evidence-Based Medicine (EBM)</strong> berupa bukti ilmiah terbaik dan panduan klinis, (2) <strong>Nilai &amp; Preferensi Pasien</strong> berupa kualitas hidup, ketakutan, dan prioritas personal, serta (3) <strong>Konteks &amp; Opsi Medis</strong> meliputi perbandingan risiko vs. manfaat dan ketersediaan fasilitas.
+          </p>
+          <p style="margin-top:0.55rem;">
+            <strong>Contoh Aplikasi (Kanker Prostat Lokal):</strong> Dokter tidak langsung berkata <em>"Kita jadwalkan operasi minggu depan"</em>, melainkan membedah secara objektif tiga opsi EBM—<strong>operasi radikal, radioterapi, atau <em>active surveillance</em></strong>—dan menimbang prioritas pasien (eradikasi total kanker vs. mempertahankan fungsi seksual pasca-tindakan). SDM juga mencakup penghormatan terhadap <span class="recall-term">Informed Refusal</span>, yakni hak pasien kompeten untuk menolak tindakan setelah memperoleh informasi yang akurat.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-2')">← Bagian 02: Paradigma, Etika &amp; 4 Pilar</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-4')">Lanjut ke Bagian 04: Spektrum Keluarga, Mutu &amp; Stase →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 04: SPEKTRUM KELUARGA, ROADBLOCKS, MUTU & STASE KLINIS
+         ========================================================= -->
+    <section id="sec-4" class="module-section theme-s4">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 04 dari 07 • Implementasi Sistem &amp; Kedokteran Keluarga</div>
+        <h2 class="section-title">🏥 Spektrum Keterlibatan Keluarga, Roadblocks, Mutu &amp; Stase Klinis</h2>
+        <p class="section-desc">Tiga peran keluarga berdasarkan kompetensi pasien, mitigasi empat hambatan dunia nyata, pengukuran mutu PROMs/PREMs, dan sintesis Kedokteran Keluarga.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Dinamika Keterlibatan Keluarga: Spektrum Perawatan</h3>
+        <div class="callout">
+          <div class="callout-title">Peringatan Kerahasiaan Medis (Medical Confidentiality)</div>
+          <p>Informasi klinis pasien yang kompeten secara kognitif <strong>hanya boleh dibagikan kepada anggota keluarga atas izin eksplisit dari pasien</strong>. Keterlibatan keluarga bergerak dalam spektrum tiga peran berikut:</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">1. Pendamping (Companionship)</div>
+            <p><strong>Konteks:</strong> Pasien kompeten penuh secara kognitif.<br/>
+            <strong>Peran Keluarga:</strong> Hadir semata-mata sebagai pendukung emosional, pencatat informasi, dan teman diskusi atas izin pasien.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">2. Caregiver Utama (Mitra Asuhan)</div>
+            <p><strong>Konteks:</strong> Penyakit kronis atau paliatif yang memerlukan perawatan berkelanjutan.<br/>
+            <strong>Peran Keluarga:</strong> Menjalankan asuhan harian di rumah, misalnya menjadi <strong>PMO Tuberkulosis</strong> atau melatih rentang gerak (<em>Range of Motion / ROM</em>) pasca-stroke.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">3. Pengambil Keputusan (Surrogate)</div>
+            <p><strong>Konteks:</strong> Pasien <strong>tidak kompeten</strong> (lansia demensia berat, pasien koma di ICU, stroke afasia berat, atau pasien anak).<br/>
+            <strong>Peran Keluarga:</strong> Mengambil keputusan medis berbasis kesaksian nilai-nilai yang diyakini pasien sebelumnya (seperti kasus Tn. Hadi, 78 th, stroke afasia).</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Tantangan di Dunia Nyata (Real-World Roadblocks) &amp; Solusi Mitigasi</h3>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Hambatan Lapangan (Roadblock)</th>
+                <th>Gambaran Masalah Klinis</th>
+                <th>Strategi Mitigasi Praktis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Konflik Nilai Medis vs. Keluarga</strong></td>
+                <td>Keluarga mendesak tindakan invasif (mis. hemodialisa), sementara pasien lansia yang kompeten menolak dan memilih perawatan paliatif.</td>
+                <td>Gelar <span class="recall-term">Family Conference</span> multidisiplin, lakukan mediasi etik, libatkan rohaniwan bila perlu, dan tegakkan penghormatan terhadap otonomi pasien.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Family / Caregiver Burnout</strong></td>
+                <td>Kelelahan fisik dan emosional berat pada anggota keluarga yang merawat pasien kronis terus-menerus tanpa jeda.</td>
+                <td>Lakukan <strong>skrining depresi berkala</strong> pada <em>caregiver</em> utama, hubungkan dengan dukungan sosial, dan manfaatkan layanan <span class="recall-term">respite care</span> (perawatan pengganti sementara).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Keterbatasan Sistem Pelayanan</strong></td>
+                <td>Durasi konsultasi jaminan kesehatan (BPJS) sangat singkat disertai beban administrasi dokter yang tinggi.</td>
+                <td>Terapkan <strong>delegasi edukasi lintas profesi</strong> secara terstruktur kepada perawat poli, apoteker klinik, dan ahli gizi.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Hambatan Komunikasi &amp; Bias</strong></td>
+                <td>Literasi kesehatan rendah, tabu budaya setempat, disabilitas sensorik, atau kendala bahasa daerah.</td>
+                <td>Tingkatkan <span class="recall-term">cultural competence</span> dokter, gunakan alat bantu visual sederhana (leaflet bergambar), dan libatkan juru bahasa medis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">3. Mengukur Mutu Layanan PFCC: PROMs, PREMs &amp; Siklus PDSA</h3>
+        <div class="prose-block">
+          <p>
+            PFCC bukan sekadar filosofi empati abstrak, melainkan <strong>standar mutu klinis yang terukur</strong>. Selain indikator klasik biomedis (angka kesembuhan lab, mortalitas, penurunan HbA1c, dan tekanan darah), evaluasi layanan PFCC menggunakan dua instrumen utama:
+          </p>
+          <ul class="clean-list">
+            <li><span class="recall-term">PROMs (Patient-Reported Outcome Measures)</span>: Mengukur luaran klinis dari perspektif pasien, meliputi status fungsi fisik, skala nyeri, dan kualitas hidup subjektif (<em>quality of life</em>).</li>
+            <li><span class="recall-term">PREMs (Patient-Reported Experience Measures)</span>: Mengukur pengalaman proses pelayanan pasien, meliputi kualitas komunikasi, rasa didengarkan, dan kejelasan instruksi dokter.</li>
+          </ul>
+          <p>
+            <strong>Contoh Siklus PDSA (Puskesmas X):</strong> Skor PREM ditemukan rendah (3,1 dari skala 5) pada dimensi <em>"informasi tentang efek samping obat"</em>. Tim menjalankan siklus <span class="recall-term">PDSA (Plan–Do–Study–Act)</span>: <strong>Plan</strong> (membuat leaflet bergambar &amp; skrip <em>teach-back</em>) → <strong>Do</strong> (menerapkan selama 1 bulan) → <strong>Study</strong> (audit 50 kunjungan menunjukkan skor naik dari <strong>3,1 menjadi 4,2</strong>) → <strong>Act</strong> (menjadikannya SOP resmi dan memperluas ke poli lain).
+          </p>
+        </div>
+
+        <h3 class="sub-heading">4. Penerapan Konteks Stase &amp; Sintesis Jantung Kedokteran Keluarga</h3>
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">Layanan Primer (Puskesmas)</div>
+            <p>Anamnesis holistik di poli, pemberdayaan kader komunitas, dan kunjungan rumah (<span class="recall-term">home-visit</span>) untuk memetakan determinan sosial kesehatan.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Pediatri (Bangsal Anak)</div>
+            <p>Penerapan <span class="recall-term">Family-Centered Rounds</span> (orang tua ikut berdiskusi dalam ronde medis pagi) dan fasilitas <span class="recall-term">Rooming-in</span>, serta melatih orang tua mengenali tanda bahaya infeksi (mis. pada anak leukemia).</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Kronis &amp; Geriatri</div>
+            <p>Penyusunan <span class="recall-term">care plan tertulis</span> bersama keluarga, koordinasi perawatan lintas sektor, serta modifikasi lingkungan rumah untuk mencegah lansia jatuh.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Perawatan Paliatif</div>
+            <p>Pelaksanaan <span class="recall-term">Advance Care Planning</span> selagi pasien masih kompeten, manajemen nyeri komprehensif, dan dukungan duka cita (<span class="recall-term">bereavement</span>) bagi keluarga.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Sintesis Akhir: Empat Prinsip Kedokteran Keluarga &amp; Integrasi Sains-Kemanusiaan</div>
+          <p>
+            PFCC adalah wujud nyata kompetensi Dokter Keluarga yang bertumpu pada empat pilar: <strong>Kontinuitas</strong> (relasi jangka panjang saling percaya), <strong>Komprehensif</strong> (dimensi biopsikososial-spiritual), <strong>Holistik</strong> (manusia utuh dalam siklus hidup dan budayanya), serta <strong>Koordinasi &amp; Kolaborasi</strong> interprofesional. Keduanya <strong>bukanlah sebuah dikotomi</strong>: pada kasus nyeri dada akut, dokter tetap wajib melakukan EKG dan memeriksa Troponin (<em>Ketajaman Biomedis</em>) sembari menggali kecemasan serta dampak terhadap pekerjaan pasien (<em>Kepekaan PFCC</em>).
+          </p>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-3')">← Bagian 03: Asesmen Keluarga &amp; SPIKES</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-5')">Lanjut ke Bagian 05: Studi Kasus &amp; High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 05: CONTOH KASUS KLINIS & HIGH-YIELD REVIEW
+         ========================================================= -->
+    <section id="sec-5" class="module-section theme-s5">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 05 dari 07 • Penalaran Klinis &amp; Intisari Ujian</div>
+        <h2 class="section-title">💡 Contoh Kasus Klinis Terpadu &amp; High-Yield Review</h2>
+        <p class="section-desc">Dua studi kasus aplikatif lengkap dengan langkah analisis bertahap, ringkasan parameter esensial, serta daftar jebakan umum ujian (common pitfalls).</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Contoh Kasus Aplikatif dan Penyelesaian Bertahap</h3>
+
+        <!-- KASUS 1 -->
+        <div class="case-box">
+          <div class="case-header">Kasus 1: Asesmen Holistik Keluarga pada Hipertensi Tak Terkontrol (Ny. Lestari, 52 Tahun)</div>
+          <div class="case-content">
+            <p><strong>Skenario Kasus:</strong> Ny. Lestari, perempuan berusia 52 tahun, datang kontrol ke poli Puskesmas dengan tekanan darah yang terus tidak terkontrol (164/98 mmHg) meskipun telah diresepkan obat antihipertensi kombinasi selama 4 bulan. Bila hanya dilihat dari lensa biomedis konvensional, dokter mungkin sekadar menaikkan dosis obat dan melabelinya tidak patuh.</p>
+            <button class="action-btn" style="margin-top:0.65rem;" onclick="toggleCaseSteps('case1-steps', this)">Tampilkan Langkah Analisis &amp; Penyelesaian</button>
+
+            <div id="case1-steps" class="case-steps-hidden">
+              <p><strong>1. Identifikasi Data Kunci (Hasil Anamnesis Holistik &amp; Alat Asesmen Keluarga):</strong></p>
+              <ul class="clean-list">
+                <li><strong>Konteks Psikososial:</strong> Suami meninggal 2 tahun lalu, anak satu-satunya merantau, dan Ny. Lestari merawat ibunya yang menderita demensia seorang diri sehingga mengalami stres kronis dan gejala depresi ringan.</li>
+                <li><strong>Genogram (3 Generasi):</strong> Ayah dan kakak kandung juga menderita hipertensi dan riwayat stroke (risiko herediter dan pola gaya hidup keluarga tinggi).</li>
+                <li><strong>Family APGAR:</strong> Skor <strong>4</strong> (menunjukkan <em>disfungsi dukungan emosional keluarga</em> yang nyata).</li>
+                <li><strong>Ecomap:</strong> Jejaring dukungan eksternal sangat minim, hanya bertumpu pada bantuan sesekali dari tetangga.</li>
+              </ul>
+              <p><strong>2. Langkah Analisis &amp; Rencana Intervensi PFCC:</strong></p>
+              <ul class="clean-list">
+                <li><strong>Mengapa Terapi Biomedis Tunggal Gagal:</strong> Beban pengasuhan (<em>caregiver burnout</em>) dan depresi memicu aktivasi stres kronis serta menghambat kemampuan pasien mengatur pola makan maupun jadwal minum obat.</li>
+                <li><strong>Intervensi Klinis Terpadu:</strong> (a) Optimasi regimen antihipertensi yang sederhana, (b) Lakukan skrining depresi terstandar (<span class="recall-term">PHQ-9</span>) dan rujuk psikolog untuk manajemen stres, (c) Libatkan anak yang merantau melalui komunikasi telepon terjadwal guna memulihkan dukungan emosional keluarga, dan (d) Edukasi modifikasi diet rendah garam yang praktis disesuaikan dengan kebiasaan masak keluarga.</li>
+              </ul>
+              <p><strong>3. Kesimpulan Praktis:</strong> Pemetaan <em>Genogram</em>, <em>Family APGAR</em>, dan <em>Ecomap</em> mengubah diagnosis sempit "hipertensi tidak terkontrol" menjadi rencana asuhan komprehensif yang menyentuh akar hambatan biologis, psikologis, maupun sosial pasien.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-box">
+          <div class="case-header">Kasus 2: Dilema Penolakan Rawat Inap pada Preeklamsia Berat (Ny. Sari, 32 Minggu)</div>
+          <div class="case-content">
+            <p><strong>Skenario Kasus:</strong> Ny. Sari, ibu hamil usia gestasi 32 minggu, terdiagnosis Preeklamsia Berat di layanan primer/IGD dan memiliki indikasi medis kuat untuk segera dirawat inap demi mencegah kejang eklamsia. Namun, Ny. Sari bersikeras menolak rawat inap dan meminta pulang karena tidak ada yang menjaga anak balitanya di rumah.</p>
+            <button class="action-btn" style="margin-top:0.65rem;" onclick="toggleCaseSteps('case2-steps', this)">Tampilkan Langkah Analisis &amp; Penyelesaian</button>
+
+            <div id="case2-steps" class="case-steps-hidden">
+              <p><strong>1. Identifikasi Data Kunci:</strong></p>
+              <ul class="clean-list">
+                <li><strong>Status Klinis &amp; Kompetensi:</strong> Pasien berada dalam kondisi risiko tinggi obstetri (preeklamsia berat 32 minggu), namun masih sadar dan kompeten secara kognitif.</li>
+                <li><strong>Akar Penolakan:</strong> Bukan karena mengabaikan kesehatan, melainkan konflik peran pengasuhan anak balita di rumah (konteks keluarga).</li>
+              </ul>
+              <p><strong>2. Langkah Analisis &amp; Implementasi 4 Pilar PFCC:</strong></p>
+              <ul class="clean-list">
+                <li><strong>Pilar 1 (Dignity &amp; Respect):</strong> Dokter menghormati otonomi dan kekhawatiran Ny. Sari sebagai seorang ibu tanpa memarahinya atau melabelinya "pasien keras kepala".</li>
+                <li><strong>Pilar 2 (Information Sharing):</strong> Dokter menjelaskan secara jernih dan objektif tanpa jargon rumit mengenai risiko fatal eklamsia bagi keselamatan ibu dan janin jika tidak diawasi di rumah sakit, lalu memverifikasi pemahaman dengan <em>teach-back</em>.</li>
+                <li><strong>Pilar 3 &amp; 4 (Participation &amp; Collaboration):</strong> Atas izin Ny. Sari, dokter mengajak suami dan keluarga besar berdiskusi bersama untuk mencari jalan tengah. Keluarga bersepakat nenek akan menjaga anak balita di rumah sehingga Ny. Sari bersedia menjalani rawat inap dengan tenang.</li>
+              </ul>
+              <p><strong>3. Kesimpulan Praktis:</strong> Pendekatan kolaboratif PFCC menyelesaikan hambatan sosial-keluarga di balik penolakan medis sehingga keselamatan klinis ibu dan janin tercapai tanpa melanggar otonomi pasien.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Ringkasan Akhir PPT (High-Yield Review &amp; Common Pitfalls)</h3>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Konsep / Instrumen</th>
+                <th>Intisari Kunci (High-Yield)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Model Biopsikososial</strong></td>
+                <td>Diperkenalkan oleh <strong>Engel (1977)</strong>: memperluas fokus dari <em>Disease</em> (organ) → <em>Illness</em> (pengalaman subjektif pasien) → <em>Konteks</em> (keluarga, budaya, komunitas).</td>
+              </tr>
+              <tr>
+                <td><strong>Landasan Hukum &amp; Standar</strong></td>
+                <td><strong>UU No. 29/2004</strong> (persetujuan tindakan kedokteran), <strong>UU No. 36/2009</strong>, <strong>PP No. 47/2016</strong>, serta standar akreditasi <strong>SNARS/KARS</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>4 Pilar PFCC + Perekat</strong></td>
+                <td><strong>Dignity &amp; Respect</strong>, <strong>Information Sharing</strong> (<em>teach-back</em>), <strong>Participation</strong>, dan <strong>Collaboration</strong> — direkatkan oleh <strong>Empati &amp; Komunikasi Terapeutik</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Dimensi Anamnesis I.F.E.</strong></td>
+                <td><strong>I</strong>deas (keyakinan pasien tentang penyakitnya), <strong>F</strong>ears (ketakutan terbesar), dan <strong>E</strong>xpectations (harapan serta dampak pada kehidupan/pekerjaan).</td>
+              </tr>
+              <tr>
+                <td><strong>3 Alat Asesmen Keluarga</strong></td>
+                <td><strong>Genogram</strong> (riwayat genetika &amp; medis <strong>3 generasi</strong>); <strong>Family APGAR</strong> (5 parameter: <em>Adaptation, Partnership, Growth, Affection, Resolve</em>); <strong>Ecomap</strong> (jejaring dukungan luar rumah tangga).</td>
+              </tr>
+              <tr>
+                <td><strong>Protokol SPIKES &amp; SDM</strong></td>
+                <td><strong>SPIKES</strong> (<em>Setting, Perception, Invitation, Knowledge, Empathy, Strategy/Summary</em>); <strong>SDM</strong> (irisan <em>EBM + Nilai Pasien + Konteks/Opsi Medis</em>, mencakup <em>Informed Refusal</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Evaluasi Mutu Layanan</strong></td>
+                <td><strong>PROMs</strong> (luaran subjektif pasien: fungsi fisik, nyeri, kualitas hidup) vs. <strong>PREMs</strong> (pengalaman pelayanan: rasa didengarkan, kejelasan instruksi).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Daftar Jebakan Umum Ujian (Common Pitfalls)</div>
+          <ul class="clean-list">
+            <li><strong>Jebakan #1 — Tertukar PROMs dan PREMs:</strong> <strong>PROMs</strong> (<em>Outcome</em>) mengukur hasil kesehatan yang dirasakan pasien seperti <em>skala nyeri, fungsi fisik, dan kualitas hidup</em>; sedangkan <strong>PREMs</strong> (<em>Experience</em>) mengukur proses interaksi layanan seperti <em>rasa didengarkan dan kejelasan informasi efek samping obat</em>.</li>
+            <li><strong>Jebakan #2 — Tertukar Genogram dan Ecomap:</strong> <strong>Genogram</strong> memetakan hubungan darah/genetika dan riwayat penyakit lintas <strong>3 generasi</strong> di dalam silsilah keluarga; sedangkan <strong>Ecomap</strong> memetakan hubungan keluarga dengan sistem <strong>di luar rumah tangga</strong> (tetangga, tempat kerja, Puskesmas, ekonomi).</li>
+            <li><strong>Jebakan #3 — Kerahasiaan Medis pada Pasien Kompeten:</strong> Meskipun judul materi berpusat pada pasien dan keluarga, dokter <strong>tidak boleh</strong> membocorkan informasi medis pasien yang kompeten secara kognitif kepada keluarganya tanpa <strong>izin eksplisit dari pasien</strong>.</li>
+            <li><strong>Jebakan #4 — Menganggap PFCC Menggantikan Pemeriksaan Biomedis:</strong> PFCC <em>bukan dikotomi</em> dengan ilmu biomedis. Pada nyeri dada akut, pemeriksaan EKG dan Troponin tetap mutlak dilakukan berdampingan dengan penggalian kecemasan (<em>fears</em>) pasien.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-4')">← Bagian 04: Spektrum Keluarga, Mutu &amp; Stase</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-6')">Lanjut ke Bagian 06: Flashcard 3D (15 Kartu) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 06: FLASHCARD ACTIVE RECALL (15 KARTU 3D)
+         ========================================================= -->
+    <section id="sec-6" class="module-section theme-s6">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 06 dari 07 • Latihan Ingatan Aktif</div>
+        <h2 class="section-title">🗂️ Flashcard Active Recall (15 Kartu Bolak-Balik 3D)</h2>
+        <p class="section-desc">Uji penguasaan konsep inti, perbandingan paradigma, instrumen asesmen keluarga, protokol komunikasi, dan metrik mutu PFCC. Klik kartu untuk membalik sisi.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-toolbar">
+          <span class="fc-counter" id="fcCounter">Kartu 1 dari 15 • Dikuasai: 0 / 15</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="fcShuffleBtn">Acak Urutan Kartu</button>
+            <button class="action-btn outline" id="fcResetBtn">Reset Progres</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" onclick="flipFlashcard()">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fcCategory">KATEGORI</div>
+              <div class="fc-main-text" id="fcFrontText">Memuat pertanyaan...</div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban ↻</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-label">JAWABAN &amp; KATA KUNCI</div>
+              <div class="fc-main-text" id="fcBackText">Memuat jawaban...</div>
+              <div class="fc-hint">Klik kartu untuk kembali ke pertanyaan ↺</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav-row">
+          <button class="action-btn outline" id="fcPrevBtn">← Sebelumnya</button>
+          <button class="action-btn" id="fcMasterBtn">Tandai Sudah Hafal ✓</button>
+          <button class="action-btn outline" id="fcNextBtn">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-5')">← Bagian 05: Studi Kasus &amp; High-Yield</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-7')">Lanjut ke Bagian 07: Kuis Evaluasi (20 Soal MCQ) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 07: KUIS EVALUASI KOMPREHENSIF (20 SOAL MCQ)
+         ========================================================= -->
+    <section id="sec-7" class="module-section theme-s7">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Pemahaman Terpadu</div>
+        <h2 class="section-title">🎯 Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p class="section-desc">Terdiri atas 20 soal pilihan ganda (30% pemahaman konsep dasar, 40% aplikasi konsep, dan 30% analisis kasus klinis) lengkap dengan koreksi dan pembahasan.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <div class="quiz-stat" id="quizScoreText">Terjawab: 0 / 20 • Skor Benar: 0 (0%)</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">Pilih salah satu opsi A–E pada setiap soal untuk langsung melihat validasi dan pembahasannya.</div>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="filterWrongBtn">Tampilkan yang Salah Saja</button>
+            <button class="action-btn" id="resetQuizBtn">Ulangi Semua Soal</button>
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-6')">← Bagian 06: Flashcard 3D (15 Kartu)</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-1')">Kembali ke Bagian 01: Overview ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. DATA FLASHCARD (15 KARTU ACTIVE RECALL)
+       ===================================================================== */
+    const flashcardsData = [
+      {
+        cat: "Evolusi Pemikiran Medis",
+        q: "Apa perbedaan mendasar antara konsep 'Disease', 'Illness', dan 'Konteks' dalam model Biopsikososial Engel (1977)?",
+        a: "Disease adalah disfungsi biologis atau patologi organ secara biomedis; Illness adalah pengalaman subjektif pasien atas rasa sakit (dimensi psikologis & spiritual); sedangkan Konteks mencakup pengaruh keluarga, lingkungan sosial, budaya, dan dukungan komunitas."
+      },
+      {
+        cat: "Dasar Etika & Hukum PFCC",
+        q: "Sebutkan 3 prinsip etika dan regulasi hukum/standar nasional yang menjadi landasan penerapan PFCC di Indonesia!",
+        a: "Etika: Autonomy (hak memilih/menolak), Beneficence & Non-maleficence, serta Justice. Hukum & Standar: UU No. 29/2004 (Praktik Kedokteran/persetujuan tindakan), UU No. 36/2009 & PP No. 47/2016, serta standar akreditasi SNARS/KARS yang mewajibkan keterlibatan keluarga."
+      },
+      {
+        cat: "Pergeseran Paradigma Klinis",
+        q: "Mengapa pendekatan PFCC menggunakan istilah 'Adherence' alih-alih 'Compliance' dalam manajemen terapi?",
+        a: "Compliance memandang kepatuhan sebagai kewajiban mutlak pasien yang pasif (ketidakpatuhan dilabeli 'pasien sulit'), sedangkan Adherence berarti ketaatan yang dinegosiasikan sesuai konteks hidup pasien (biaya, efek samping, dukungan keluarga) sehingga pasien berdaya (empowerment)."
+      },
+      {
+        cat: "4 Pilar Utama PFCC",
+        q: "Sebutkan 4 pilar inti PFCC beserta satu elemen perekat yang menyatukan implementasinya!",
+        a: "1) Dignity & Respect (menghargai otonomi & budaya tanpa menghakimi), 2) Information Sharing (informasi terbuka & teknik teach-back), 3) Participation (pasien sebagai mitra sejajar), dan 4) Collaboration (penyusunan care plan bersama). Perekat utamanya adalah Empati & Komunikasi Terapeutik."
+      },
+      {
+        cat: "Dekonstruksi Relasi Kuasa",
+        q: "Bagaimana pembagian peran keahlian antara dokter dan pasien dalam 'Model Partnership / Deliberative' dibandingkan model paternalistik?",
+        a: "Model paternalistik menganut 'doctor knows best' (otoritas mutlak satu arah). Dalam model partnership/deliberative, dokter berperan sebagai fasilitator dan Ahli Penyakit (Expert by science), sedangkan pasien diakui sebagai Ahli atas Pengalaman Hidupnya (Expert by experience)."
+      },
+      {
+        cat: "Anamnesis Holistik (I.F.E.)",
+        q: "Apa kepanjangan dan contoh pertanyaan klinis dari tiga dimensi I.F.E. dalam anamnesis berpusat pada pasien?",
+        a: "I = Ideas ('Menurut Bapak/Ibu, ini sakit apa?'), F = Fears ('Apa yang paling Bapak/Ibu khawatirkan dari sakit ini?'), dan E = Expectations ('Bagaimana gejala ini mengganggu pekerjaan/hidup dan apa harapan Bapak/Ibu?')."
+      },
+      {
+        cat: "Alat Asesmen Keluarga",
+        q: "Jelaskan perbedaan fungsi utama antara Genogram, Family APGAR, dan Ecomap!",
+        a: "Genogram memetakan genetika dan riwayat penyakit lintas 3 generasi; Family APGAR menilai fungsi/disfungsi dukungan emosional internal keluarga berdasarkan 5 parameter; Ecomap memetakan interaksi sosial, beban ekonomi, dan dukungan komunitas di luar rumah tangga."
+      },
+      {
+        cat: "Komponen Family APGAR",
+        q: "Sebutkan 5 parameter penilaian yang membentuk akronim Family APGAR!",
+        a: "A = Adaptation (adaptasi menghadapi masalah), P = Partnership (kemitraan/berbagi tanggung jawab), G = Growth (pertumbuhan/dukungan perkembangan), A = Affection (kasih sayang/ekspresi emosi), dan R = Resolve (kebersamaan meluangkan waktu/sumber daya)."
+      },
+      {
+        cat: "Komunikasi Kabar Buruk (SPIKES)",
+        q: "Uraikan 6 tahapan protokol SPIKES saat menyampaikan diagnosis serius kepada pasien!",
+        a: "S = Setting (ruang privat, sejajar, tanpa gangguan), P = Perception (gali pemahaman awal pasien), I = Invitation (minta izin menyampaikan informasi), K = Knowledge (sampaikan fakta tanpa jargon + jeda), E = Empathy (validasi emosi secara eksplisit), S = Strategy/Summary (susun rencana bersama)."
+      },
+      {
+        cat: "Shared Decision-Making (SDM)",
+        q: "Apa 3 komponen utama yang beririsan membentuk Shared Decision-Making (SDM) dan bagaimana kaitannya dengan Informed Refusal?",
+        a: "SDM merupakan irisan dari: 1) Evidence-Based Medicine (EBM), 2) Nilai & Preferensi Pasien, serta 3) Konteks & Opsi Medis (risiko vs. manfaat). SDM juga menghormati Informed Refusal, yaitu hak pasien kompeten untuk menolak tindakan setelah mendapat informasi yang akurat."
+      },
+      {
+        cat: "Spektrum Peran Keluarga",
+        q: "Bagaimana perbedaan peran keluarga sebagai Pendamping (Companionship), Caregiver Utama (Mitra), dan Pengambil Keputusan (Surrogate)?",
+        a: "Pendamping: pasien kompeten penuh, keluarga hanya mendukung emosional atas izin pasien. Caregiver Utama: pasien kronis/paliatif, keluarga menjalankan asuhan harian (mis. PMO TB, ROM pasca-stroke). Surrogate: pasien tidak kompeten (demensia berat, koma ICU, anak), keluarga memutuskan berbasis nilai hidup pasien sebelumnya."
+      },
+      {
+        cat: "Kerahasiaan Medis",
+        q: "Apa syarat mutlak sebelum dokter membagikan informasi klinis pasien kepada anggota keluarganya?",
+        a: "Apabila pasien kompeten secara kognitif, informasi klinis hanya boleh dibagikan kepada keluarga atas izin eksplisit dari pasien tersebut."
+      },
+      {
+        cat: "Tantangan Dunia Nyata (Roadblocks)",
+        q: "Bagaimana solusi mitigasi klinis untuk menghadapi 'Konflik Nilai Medis vs. Keluarga' dan 'Family/Caregiver Burnout'?",
+        a: "Konflik nilai dimitigasi dengan menggelar Family Conference multidisiplin, mediasi etik, melibatkan rohaniwan, dan menghormati otonomi pasien. Caregiver burnout dimitigasi dengan skrining depresi berkala pada caregiver utama, dukungan sosial, serta layanan respite care."
+      },
+      {
+        cat: "Evaluasi Mutu (PROMs vs PREMs)",
+        q: "Apa perbedaan mendasar antara indikator mutu PROMs dan PREMs dalam evaluasi layanan PFCC?",
+        a: "PROMs (Patient-Reported Outcome Measures) mengukur hasil kesehatan subjektif pasien seperti fungsi fisik, skala nyeri, dan kualitas hidup; sedangkan PREMs (Patient-Reported Experience Measures) mengukur pengalaman proses pelayanan seperti rasa didengarkan dan kejelasan instruksi dokter."
+      },
+      {
+        cat: "Jantung Kedokteran Keluarga",
+        q: "Sebutkan 4 prinsip inti Kedokteran Keluarga yang tercermin dalam praktik PFCC!",
+        a: "1) Kontinuitas (relasi jangka panjang saling percaya), 2) Komprehensif (mencakup aspek biopsikososial-spiritual), 3) Holistik (merawat manusia utuh dalam siklus hidup & budayanya), serta 4) Koordinasi & Kolaborasi interprofesional."
+      }
+    ];
+
+    /* =====================================================================
+       2. DATA KUIS EVALUASI (20 SOAL MCQ: 6 DASAR, 8 APLIKASI, 6 KASUS)
+       ===================================================================== */
+    const quizData = [
+      // --- 6 SOAL PEMAHAMAN KONSEP DASAR (30%) ---
+      {
+        level: "Konsep Dasar",
+        stem: "1. Dalam konsep evolusi pemikiran medis menurut Model Biopsikososial Engel (1977), lapisan tengah yang menggambarkan pengalaman subjektif pasien atas rasa sakit serta dimensi psikologis dan spiritual disebut sebagai...",
+        options: [
+          "A. Disease",
+          "B. Illness",
+          "C. Sickness",
+          "D. Impairment",
+          "E. Comorbidity"
+        ],
+        answer: 1,
+        explanation: "Dalam model biopsikososial Engel (1977), Disease merujuk pada disfungsi biologis/patologi organ, Illness merujuk pada pengalaman subjektif pasien atas rasa sakit (dimensi psikologis & spiritual), sedangkan Konteks merujuk pada keluarga dan masyarakat."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "2. Regulasi nasional yang menjadi landasan hukum praktik kedokteran khususnya terkait kewajiban persetujuan tindakan kedokteran (informed consent) dalam penerapan PFCC adalah...",
+        options: [
+          "A. UU No. 29 Tahun 2004",
+          "B. UU No. 11 Tahun 2008",
+          "C. UU No. 20 Tahun 2003",
+          "D. PP No. 19 Tahun 2005",
+          "E. Permenkes No. 11 Tahun 2017"
+        ],
+        answer: 0,
+        explanation: "Landasan hukum PFCC dalam materi perkuliahan mencakup UU No. 29/2004 tentang Praktik Kedokteran (persetujuan tindakan), UU No. 36/2009, PP No. 47/2016, serta standar akreditasi SNARS/KARS."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "3. Manakah dari pasangan berikut yang merupakan keempat pilar utama (The Core Principles) dari Patient- and Family-Centered Care (PFCC)?",
+        options: [
+          "A. Diagnosis, Terapi, Rehabilitasi, dan Paliatif",
+          "B. Dignity & Respect, Information Sharing, Participation, dan Collaboration",
+          "C. Autonomy, Beneficence, Non-maleficence, dan Justice",
+          "D. Continuity, Comprehensiveness, Coordination, dan Community-orientation",
+          "E. Setting, Perception, Invitation, dan Knowledge"
+        ],
+        answer: 1,
+        explanation: "Keempat pilar utama PFCC adalah Dignity & Respect, Information Sharing, Participation, dan Collaboration, yang disatukan oleh Empati dan Komunikasi Terapeutik sebagai perekat implementasi."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "4. Instrumen asesmen keluarga yang berbentuk diagram visual untuk memetakan riwayat genetika serta pola transmisi penyakit minimal lintas tiga generasi adalah...",
+        options: [
+          "A. Ecomap",
+          "B. Family APGAR",
+          "C. Genogram",
+          "D. SCREEM",
+          "E. PHQ-9"
+        ],
+        answer: 2,
+        explanation: "Genogram memetakan genetika dan riwayat medis 3 generasi untuk menilai risiko penyakit herediter, sedangkan Family APGAR menilai fungsi dukungan internal keluarga dan Ecomap memetakan dukungan komunitas di luar rumah tangga."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "5. Huruf 'I' pada urutan ketiga protokol penyampaian kabar buruk SPIKES (S-P-I-K-E-S) merujuk pada langkah...",
+        options: [
+          "A. Information — memberikan seluruh data laboratorium secara rinci",
+          "B. Invitation — meminta izin dan menanyakan kesiapan pasien sebelum menyampaikan informasi",
+          "C. Intervention — langsung menjadwalkan operasi darurat",
+          "D. Identification — mencatat nomor rekam medis keluarga",
+          "E. Isolation — memisahkan pasien dari anggota keluarganya"
+        ],
+        answer: 1,
+        explanation: "Dalam protokol SPIKES, S = Setting, P = Perception, I = Invitation (meminta izin sebelum menyampaikan informasi medis), K = Knowledge, E = Empathy, dan S = Strategy/Summary."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "6. Indikator mutu pelayanan kesehatan berbasis PFCC yang secara khusus mengukur pengalaman proses interaksi pasien, seperti rasa didengarkan dan kejelasan instruksi dokter, disebut...",
+        options: [
+          "A. PROMs (Patient-Reported Outcome Measures)",
+          "B. PREMs (Patient-Reported Experience Measures)",
+          "C. DALYs (Disability-Adjusted Life Years)",
+          "D. Case Fatality Rate (CFR)",
+          "E. Bed Occupancy Rate (BOR)"
+        ],
+        answer: 1,
+        explanation: "PREMs (Patient-Reported Experience Measures) mengukur pengalaman pelayanan seperti komunikasi, rasa didengarkan, dan kejelasan instruksi, sedangkan PROMs mengukur luaran subjektif seperti fungsi fisik, skala nyeri, dan kualitas hidup."
+      },
+
+      // --- 8 SOAL APLIKASI KONSEP (40%) ---
+      {
+        level: "Aplikasi Konsep",
+        stem: "7. Seorang pasien laki-laki usia 48 tahun datang dengan keluhan nyeri dada. Setelah menanyakan karakteristik nyeri secara biomedis, dokter bertanya: 'Menurut Bapak ini sakit apa? Apa yang paling Bapak takutkan dari keluhan ini, dan bagaimana hal ini mengganggu pekerjaan Bapak?' Pertanyaan tersebut merupakan aplikasi langsung dari...",
+        options: [
+          "A. Penilaian skor Family APGAR",
+          "B. Teknik teach-back pasca edukasi resep",
+          "C. Penggalian dimensi I.F.E. (Ideas, Fears, Expectations)",
+          "D. Siklus peningkatan mutu PDSA",
+          "E. Penunjukan pengambil keputusan pengganti (Surrogate)"
+        ],
+        answer: 2,
+        explanation: "Ketiga pertanyaan tersebut secara berurutan menggali Ideas ('menurut Bapak ini sakit apa?'), Fears ('apa yang paling ditakutkan?'), dan Expectations/dampak ('bagaimana mengganggu pekerjaan?')."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "8. Seorang pasien Tuberkulosis paru menghentikan konsumsi OAT pada bulan kedua. Jika dokter menerapkan paradigma PFCC (Adherence) dibandingkan biomedis konvensional, tindakan pertama yang paling tepat adalah...",
+        options: [
+          "A. Mencatat pasien di rekam medis sebagai 'pasien sulit dan tidak patuh'",
+          "B. Menggali hambatan pasien (mual, stigma, jarak fasilitas), menyesuaikan regimen bila perlu, serta melibatkan keluarga sebagai PMO",
+          "C. Memarahi pasien karena berisiko menularkan penyakit ke lingkungan",
+          "D. Menghentikan seluruh pengobatan dan menyerahkan keputusan sepenuhnya tanpa edukasi",
+          "E. Hanya mengulang kalimat instruksi 'Anda wajib minum obat secara teratur'"
+        ],
+        answer: 1,
+        explanation: "Pendekatan Adherence menegosiasikan terapi sesuai konteks hidup pasien dengan mengidentifikasi hambatan nyata (efek samping mual, stigma, jarak) dan memberdayakan keluarga sebagai Pengawas Minum Obat (PMO)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "9. Setelah menjelaskan cara penggunaan inhaler dan jadwal minum obat hipertensi kepada pasien lansia, dokter meminta pasien mengulangi instruksi tersebut menggunakan kata-katanya sendiri untuk memastikan tidak ada salah paham. Teknik komunikasi ini dikenal sebagai...",
+        options: [
+          "A. Warning shot",
+          "B. Teach-back",
+          "C. Surrogate consent",
+          "D. Advance Care Planning",
+          "E. Respite care"
+        ],
+        answer: 1,
+        explanation: "Teach-back adalah bagian dari pilar Information Sharing di mana tenaga kesehatan meminta pasien mengulang kembali instruksi dengan bahasanya sendiri untuk memverifikasi pemahaman."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "10. Seorang pasien pria usia 62 tahun yang sadar penuh dan kompeten secara kognitif didiagnosis sirosis hepatis. Anak sulung pasien menelepon dokter secara diam-diam dan meminta dokter menjelaskan seluruh hasil pemeriksaan ayahnya tanpa sepengetahuan sang ayah. Sikap dokter yang sesuai dengan prinsip PFCC dan etika medis adalah...",
+        options: [
+          "A. Langsung membacakan seluruh hasil lab melalui telepon karena penelpon adalah anak kandung",
+          "B. Menjelaskan bahwa informasi klinis pasien yang kompeten hanya dapat dibagikan kepada keluarga atas izin eksplisit dari pasien",
+          "C. Menyerahkan salinan rekam medis lengkap kepada anak tanpa memberi tahu pasien",
+          "D. Menolak berkomunikasi dengan pasien dan hanya berdiskusi dengan anak sulungnya",
+          "E. Menganggap pasien otomatis tidak kompeten karena berusia di atas 60 tahun"
+        ],
+        answer: 1,
+        explanation: "Sesuai peringatan kerahasiaan medis pada spektrum keterlibatan keluarga, informasi klinis pasien yang kompeten hanya boleh dibagikan kepada keluarga atas izin eksplisit dari pasien."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "11. Dalam kasus kanker prostat lokal, terdapat tiga opsi medis berbasis bukti (operasi radikal, radioterapi, dan active surveillance). Dokter menjelaskan risiko serta manfaat masing-masing opsi secara objektif, lalu menanyakan prioritas pasien antara eradikasi total kanker versus mempertahankan fungsi seksual pasca-tindakan. Proses ini mencerminkan...",
+        options: [
+          "A. Model paternalistik klasik ('doctor knows best')",
+          "B. Shared Decision-Making (SDM)",
+          "C. Pemetaan Ecomap komunitas",
+          "D. Delegasi edukasi lintas profesi",
+          "E. Family-Centered Rounds pediatri"
+        ],
+        answer: 1,
+        explanation: "Shared Decision-Making (SDM) mengkalibrasi Evidence-Based Medicine (opsi terapi), Nilai & Preferensi Pasien (prioritas kualitas hidup/fungsi seksual), dan Konteks/Risiko-Manfaat."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "12. Pada kasus seorang pasien kompeten yang memilih menolak tindakan hemodialisa setelah menerima penjelasan medis yang lengkap, akurat, dan objektif mengenai konsekuensinya, keputusan pasien tersebut dalam kerangka SDM disebut sebagai...",
+        options: [
+          "A. Malpraktik medis",
+          "B. Informed Refusal",
+          "C. Surrogate decision",
+          "D. Caregiver burnout",
+          "E. Therapeutic privilege"
+        ],
+        answer: 1,
+        explanation: "Shared Decision-Making (SDM) mencakup penghormatan terhadap Informed Refusal, yakni hak otonomi pasien kompeten untuk menolak tindakan medis berdasarkan informasi yang akurat."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "13. Sebuah Puskesmas mendapati skor PREM rendah pada dimensi 'kejelasan informasi efek samping obat'. Tim membuat leaflet bergambar dan skrip teach-back (Plan), menerapkannya selama 1 bulan (Do), mengaudit 50 kunjungan dengan hasil skor naik dari 3,1 menjadi 4,2 (Study), lalu mengesahkannya sebagai SOP resmi (Act). Rangkaian ini merupakan penerapan dari...",
+        options: [
+          "A. Protokol SPIKES",
+          "B. Siklus peningkatan mutu PDSA",
+          "C. Skor Family APGAR",
+          "D. Genogram 3 generasi",
+          "E. Advance Care Planning"
+        ],
+        answer: 1,
+        explanation: "Rangkaian Plan–Do–Study–Act (PDSA) digunakan Puskesmas X untuk meningkatkan skor PREM secara terukur sebelum dijadikan SOP klinis."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "14. Dalam konteks stase Pediatri (Bangsal Anak), implementasi nyata prinsip PFCC yang melibatkan orang tua secara aktif selama visite pagi tim dokter serta memfasilitasi ibu untuk terus mendampingi anak di ruang rawat disebut...",
+        options: [
+          "A. Advance Care Planning dan Bereavement",
+          "B. Family-Centered Rounds dan Rooming-in",
+          "C. Respite Care dan Home-visit geriatri",
+          "D. Surrogate Decision dan Mediasi Etik",
+          "E. Screening PHQ-9 dan Ecomap"
+        ],
+        answer: 1,
+        explanation: "Pada stase Pediatri, penerapan klinis PFCC meliputi Family-Centered Rounds (orang tua ikut serta dalam ronde medis pagi) dan fasilitas Rooming-in, disertai edukasi tanda bahaya (mis. tanda infeksi pada pasien leukemia)."
+      },
+
+      // --- 6 SOAL ANALISIS KASUS / SKENARIO TERINTEGRASI (30%) ---
+      {
+        level: "Analisis Kasus",
+        stem: "15. Ny. Lestari (52 tahun) mengalami hipertensi tak terkontrol meskipun sudah mendapat terapi kombinasi. Anamnesis holistik mengungkap suaminya meninggal 2 tahun lalu, anak merantau, dan ia merawat ibunya yang demensia sendirian. Hasil asesmen menunjukkan skor Family APGAR 4, Genogram menunjukkan ayah dan kakak menderita hipertensi-stroke, serta Ecomap menunjukkan dukungan hanya berasal dari tetangga. Rencana intervensi PFCC yang paling komprehensif adalah...",
+        options: [
+          "A. Hanya mengganti merek obat antihipertensi dengan dosis maksimal tanpa melibatkan pihak lain",
+          "B. Optimasi antihipertensi + skrining depresi (PHQ-9) & rujuk psikolog + libatkan anak via telepon untuk dukungan emosional + edukasi diet rendah garam sesuai kebiasaan masak keluarga",
+          "C. Meminta Ny. Lestari menitipkan ibunya ke panti sosial tanpa mendiskusikan nilai keluarga",
+          "D. Menghentikan obat antihipertensi karena penyebab utamanya murni stres psikologis",
+          "E. Menunggu hingga anak Ny. Lestari pulang merantau sebelum memulai pengobatan"
+        ],
+        answer: 1,
+        explanation: "Pada kasus Ny. Lestari, pengobatan biomedis saja akan gagal akibat disfungsi dukungan keluarga (APGAR 4), minimnya jejaring luar (Ecomap), dan caregiver burnout. Diperlukan optimasi obat, skrining PHQ-9/psikolog, aktivasi dukungan anak jarak jauh, dan modifikasi diet keluarga."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "16. Ny. Sari, ibu hamil 32 minggu dengan Preeklamsia Berat, menolak anjuran rawat inap karena tidak ada yang menjaga anak balitanya di rumah. Dokter mendengarkan kekhawatirannya tanpa menghakimi, menjelaskan risiko kejang eklamsia secara objektif, lalu berdiskusi bersama suami dan keluarga hingga disepakati nenek akan menjaga balita di rumah sehingga Ny. Sari bersedia dirawat inap. Urutan pilar PFCC yang tampak pada skenario ini adalah...",
+        options: [
+          "A. Paternalisme → Instruksi sepihak → Isolasi pasien",
+          "B. Dignity & Respect → Information Sharing → Collaboration",
+          "C. Compliance → Surrogate decision → Informed refusal",
+          "D. Setting → Perception → Bereavement",
+          "E. PROMs → PREMs → Audit SOP"
+        ],
+        answer: 1,
+        explanation: "Dokter menghormati otonomi dan alasan ibu (Dignity & Respect), menjelaskan risiko eklamsia secara objektif (Information Sharing), dan mencari solusi bersama suami/keluarga (Collaboration)."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "17. Tn. Hadi (78 tahun) dirawat di bangsal saraf akibat stroke berat dengan afasia global sehingga sama sekali tidak mampu berkomunikasi maupun mengambil keputusan medis. Dalam spektrum keterlibatan keluarga, posisi istri dan anak-anak Tn. Hadi saat dokter meminta persetujuan rencana rawat inap dan perawatan lanjutan adalah sebagai...",
+        options: [
+          "A. Pendamping pasif (Companionship) yang tidak berhak memberi masukan klinis",
+          "B. Sekadar penjamin administrasi BPJS rumah sakit",
+          "C. Pengambil Keputusan (Surrogate) yang memutuskan berdasarkan kesaksian atas nilai-nilai hidup yang diyakini Tn. Hadi sebelumnya",
+          "D. Objek penelitian evaluasi PREMs",
+          "E. Mediator konflik nilai antara dokter dan perawat"
+        ],
+        answer: 2,
+        explanation: "Ketika pasien tidak kompeten (seperti stroke afasia berat, demensia berat, koma ICU, atau anak), keluarga berperan sebagai Surrogate decision-maker yang memutuskan berdasarkan nilai-nilai hidup pasien sebelumnya, sembari dilatih sebagai mitra perawatan (fisioterapi dasar/ROM)."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "18. Seorang pria usia 65 tahun dengan kanker paru stadium lanjut dan masih sadar penuh serta kompeten menolak tindakan kemoterapi agresif dan meminta fokus pada kenyamanan gejala di rumah. Namun, anak-anaknya mendesak dokter untuk tetap memberikan kemoterapi penuh. Menghadapi konflik nilai medis dan keluarga ini, langkah mitigasi paling tepat bagi dokter adalah...",
+        options: [
+          "A. Mengikuti kemauan anak-anak pasien secara diam-diam karena mereka yang membiayai perawatan",
+          "B. Menggelar Family Conference multidisiplin, melakukan mediasi etik, melibatkan rohaniwan bila diperlukan, serta menegakkan penghormatan terhadap otonomi pasien",
+          "C. Memulangkan paksa pasien tanpa menyusun rencana perawatan paliatif",
+          "D. Mengalihkan seluruh keputusan kepada perawat poli untuk menghemat waktu",
+          "E. Menilai skor Family APGAR sebagai satu-satunya dasar penentuan kemoterapi"
+        ],
+        answer: 1,
+        explanation: "Solusi mitigasi untuk Konflik Nilai Medis vs. Keluarga adalah menggelar Family Conference multidisiplin, melakukan mediasi etik, melibatkan rohaniwan, dan menghormati otonomi pasien yang kompeten."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "19. Seorang ibu berusia 49 tahun telah merawat suaminya yang mengalami kelumpuhan total pasca-stroke selama 3 tahun tanpa bantuan anggota keluarga lain. Saat mengantar suaminya kontrol, ia tampak sangat lelah, mudah menangis, dan mengeluh sulit tidur. Risiko yang sedang dialami ibu tersebut dan intervensi PFCC yang paling sesuai adalah...",
+        options: [
+          "A. Informed Refusal; berikan formulir penolakan tindakan medis",
+          "B. Family / Caregiver Burnout; lakukan skrining depresi berkala pada caregiver utama, hubungkan dengan dukungan sosial, dan tawarkan layanan respite care",
+          "C. Disfungsi Ecomap; wajibkan pasien membeli alat fisioterapi mahal",
+          "D. Hambatan bahasa; sediakan penerjemah bahasa daerah",
+          "E. Malpraktik biomedis; hentikan seluruh program rehabilitasi medik suami"
+        ],
+        answer: 1,
+        explanation: "Gejala kelelahan fisik dan emosional akibat merawat pasien kronis terus-menerus tanpa jeda merupakan Family / Caregiver Burnout yang memerlukan skrining depresi berkala, dukungan sosial, dan layanan respite care."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "20. Seorang pasien DM Tipe 2 lansia yang tinggal berdua dengan cucunya yang masih sekolah memiliki nilai HbA1c 9,2%. Dokter keluarga di Puskesmas mengeksplorasi rutinitas harian cucunya yang membantu menyiapkan makanan dan mengingatkan obat, lalu menyesuaikan jadwal pemberian obat agar selaras dengan jam pulang sekolah sang cucu. Tiga bulan kemudian HbA1c turun menjadi 7,1%. Kasus ini membuktikan integrasi dua prinsip utama Kedokteran Keluarga, yaitu...",
+        options: [
+          "A. Paternalisme dan Efisiensi Birokrasi",
+          "B. Kontinuitas dan Pendekatan Holistik",
+          "C. Isolasi Terapeutik dan Standarisasi Kaku",
+          "D. Surrogate Consent dan Perawatan Intensif",
+          "E. Warning Shot dan Active Surveillance"
+        ],
+        answer: 1,
+        explanation: "Sesuai sintesis Jantung Kedokteran Keluarga pada Slide 22, penurunan HbA1c yang signifikan pada pasien lansia yang tinggal bersama cucu tercapai berkat Kontinuitas (relasi jangka panjang saling percaya) dan Pendekatan Holistik (menyesuaikan terapi dengan konteks rutinitas hidup dan keluarga)."
+      }
+    ];
+
+    /* =====================================================================
+       3. STATE & NAVIGATION LOGIC
+       ===================================================================== */
+    const sectionIds = ['sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5', 'sec-6', 'sec-7'];
+    let currentSectionId = 'sec-1';
+    const visitedSections = new Set(['sec-1']);
+
+    function updateProgressUI() {
+      const idx = sectionIds.indexOf(currentSectionId);
+      const pct = Math.round((visitedSections.size / sectionIds.length) * 100);
+      document.getElementById('progressText').textContent =
+        `Progres Belajar: Bagian 0${idx + 1} dari 07 (${pct}% dikunjungi)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-target');
+        btn.classList.toggle('active', target === currentSectionId);
+        if (visitedSections.has(target)) {
+          btn.classList.add('completed');
+        }
+      });
+    }
+
+    function goToSection(targetId) {
+      currentSectionId = targetId;
+      visitedSections.add(targetId);
+
+      document.querySelectorAll('.module-section').forEach(sec => {
+        sec.classList.toggle('active-section', sec.id === targetId);
+      });
+
+      updateProgressUI();
+
+      if (!document.body.classList.contains('show-all-sections')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        goToSection(btn.getAttribute('data-target'));
+      });
+    });
+
+    /* View Mode Toggle (Per Bagian vs Semua Bagian) */
+    const toggleViewBtn = document.getElementById('toggleViewMode');
+    toggleViewBtn.addEventListener('click', () => {
+      const isAll = document.body.classList.toggle('show-all-sections');
+      toggleViewBtn.textContent = isAll ? 'Mode: Semua Bagian' : 'Mode: Per Bagian';
+      toggleViewBtn.classList.toggle('is-on', isAll);
+    });
+
+    /* Active Recall Mode Toggle */
+    const toggleRecallBtn = document.getElementById('toggleRecallMode');
+    toggleRecallBtn.addEventListener('click', () => {
+      const isRecall = document.body.classList.toggle('recall-mode');
+      toggleRecallBtn.textContent = isRecall ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      toggleRecallBtn.classList.toggle('is-on', isRecall);
+      if (!isRecall) {
+        document.querySelectorAll('.recall-term.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('recall-term') && document.body.classList.contains('recall-mode')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    /* Font Family Toggle (Sans vs Serif) */
+    const toggleFontBtn = document.getElementById('toggleFontFamily');
+    toggleFontBtn.addEventListener('click', () => {
+      const isSerif = document.body.classList.toggle('font-serif-mode');
+      toggleFontBtn.textContent = isSerif ? 'Font: Serif' : 'Font: Sans';
+      toggleFontBtn.classList.toggle('is-on', isSerif);
+    });
+
+    /* Font Size Controls */
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('size-small', 'size-normal', 'size-large');
+        document.body.classList.add(btn.getAttribute('data-size'));
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    /* =====================================================================
+       4. INSTANT KEYWORD SEARCH WITH SECTION MATCH BADGES
+       ===================================================================== */
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    function removeHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function highlightTextInElement(el, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && ['SCRIPT', 'STYLE', 'INPUT', 'BUTTON'].includes(node.parentNode.tagName)) continue;
+        if (regex.test(node.nodeValue)) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach(textNode => {
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        const str = textNode.nodeValue;
+        str.replace(regex, (match, offset) => {
+          count++;
+          if (offset > lastIdx) {
+            frag.appendChild(document.createTextNode(str.slice(lastIdx, offset)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match;
+          frag.appendChild(mark);
+          lastIdx = offset + match.length;
+        });
+        if (lastIdx < str.length) {
+          frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? 'block' : 'none';
+      removeHighlights();
+
+      if (q.length < 2) {
+        document.querySelectorAll('.search-badge').forEach(b => {
+          b.classList.remove('visible');
+          b.textContent = '0';
+        });
+        return;
+      }
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      sectionIds.forEach(secId => {
+        const secEl = document.getElementById(secId);
+        const matches = highlightTextInElement(secEl, regex);
+        const badge = document.querySelector(`.search-badge[data-badge="${secId}"]`);
+        if (badge) {
+          badge.textContent = matches;
+          badge.classList.toggle('visible', matches > 0);
+        }
+      });
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.focus();
+    });
+
+    /* =====================================================================
+       5. INTERACTIVE MIND MAP, TABS & CASES
+       ===================================================================== */
+    function toggleTreeNode(btn) {
+      const children = btn.nextElementSibling;
+      if (!children) return;
+      const isCollapsed = children.classList.toggle('collapsed');
+      btn.innerHTML = btn.innerHTML.replace(isCollapsed ? '▼' : '▶', isCollapsed ? '▶' : '▼');
+    }
+
+    document.getElementById('expandAllTree').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree .tree-children').forEach(c => c.classList.remove('collapsed'));
+      document.querySelectorAll('#mindmapTree .tree-toggle').forEach(b => {
+        b.innerHTML = b.innerHTML.replace('▶', '▼');
+      });
+    });
+
+    document.getElementById('collapseAllTree').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree .tree-children').forEach((c, idx) => {
+        if (idx > 0) c.classList.add('collapsed');
+      });
+      document.querySelectorAll('#mindmapTree .tree-toggle').forEach((b, idx) => {
+        if (idx > 0) b.innerHTML = b.innerHTML.replace('▼', '▶');
+      });
+    });
+
+    document.getElementById('copyMermaidBtn').addEventListener('click', function () {
+      const mermaidCode = `mindmap
+  root((Praktik Kedokteran Berpusat pada Pasien & Keluarga - PFCC))
+    Fondasi Etika & Hukum
+      Model Biopsikososial Engel 1977 (Disease -> Illness -> Konteks)
+      Etika (Autonomy, Beneficence, Non-maleficence, Justice)
+      Regulasi (UU 29/2004, UU 36/2009, PP 47/2016, SNARS/KARS)
+    Pergeseran Paradigma & 4 Pilar
+      Cure -> Cure + Care + Comfort
+      Compliance (pasif) -> Adherence (negosiasi & empowerment)
+      4 Pilar (Dignity & Respect, Information Sharing, Participation, Collaboration)
+    Asesmen Keluarga & Komunikasi
+      Model Partnership & Dimensi I.F.E. (Ideas, Fears, Expectations)
+      Genogram (3 Generasi), Family APGAR (5 Parameter), Ecomap
+      Protokol SPIKES & Shared Decision-Making (EBM + Nilai Pasien + Konteks)
+    Dinamika Keluarga & Mutu Layanan
+      Spektrum Keluarga (Pendamping -> Caregiver Utama -> Surrogate)
+      4 Roadblocks (Konflik Nilai, Caregiver Burnout, Sistem, Bias)
+      Evaluasi Mutu (PROMs & PREMs + Siklus PDSA)
+    Penerapan Stase & Kedokteran Keluarga
+      Primer/Puskesmas, Pediatri, Kronis/Geriatri, Paliatif
+      Kontinuitas, Komprehensif, Holistik, Koordinasi & Kolaborasi`;
+      navigator.clipboard.writeText(mermaidCode).then(() => {
+        const orig = this.textContent;
+        this.textContent = 'Tersalin ke Clipboard ✓';
+        setTimeout(() => { this.textContent = orig; }, 2000);
+      });
+    });
+
+    function switchTab(btn, panelId) {
+      const parent = btn.closest('.section-body');
+      parent.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function toggleCaseSteps(stepsId, btn) {
+      const el = document.getElementById(stepsId);
+      const shown = el.classList.toggle('revealed');
+      btn.textContent = shown ? 'Sembunyikan Langkah Analisis' : 'Tampilkan Langkah Analisis & Penyelesaian';
+    }
+
+    /* =====================================================================
+       6. FLASHCARD 3D ENGINE
+       ===================================================================== */
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let fcIndex = 0;
+    const masteredCards = new Set();
+
+    function renderFlashcard() {
+      const realIdx = fcOrder[fcIndex];
+      const item = flashcardsData[realIdx];
+      const cardEl = document.getElementById('fcCard');
+      cardEl.classList.remove('flipped');
+
+      document.getElementById('fcCategory').textContent = `KARTU ${fcIndex + 1} • ${item.cat.toUpperCase()}`;
+      document.getElementById('fcFrontText').textContent = item.q;
+      document.getElementById('fcBackText').textContent = item.a;
+      document.getElementById('fcCounter').textContent =
+        `Kartu ${fcIndex + 1} dari ${fcOrder.length} • Dikuasai: ${masteredCards.size} / ${fcOrder.length}`;
+
+      const masterBtn = document.getElementById('fcMasterBtn');
+      if (masteredCards.has(realIdx)) {
+        masterBtn.textContent = 'Sudah Hafal ✓ (Batalkan)';
+        masterBtn.classList.add('outline');
+      } else {
+        masterBtn.textContent = 'Tandai Sudah Hafal ✓';
+        masterBtn.classList.remove('outline');
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fcCard').classList.toggle('flipped');
+    }
+
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex + 1) % fcOrder.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcMasterBtn').addEventListener('click', () => {
+      const realIdx = fcOrder[fcIndex];
+      if (masteredCards.has(realIdx)) {
+        masteredCards.delete(realIdx);
+      } else {
+        masteredCards.add(realIdx);
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcResetBtn').addEventListener('click', () => {
+      fcOrder = flashcardsData.map((_, i) => i);
+      fcIndex = 0;
+      masteredCards.clear();
+      renderFlashcard();
+    });
+
+    /* =====================================================================
+       7. QUIZ MCQ ENGINE (20 SOAL)
+       ===================================================================== */
+    const userQuizAnswers = new Array(quizData.length).fill(null);
+    let showOnlyWrong = false;
+
+    function updateQuizStats() {
+      let answered = 0;
+      let correct = 0;
+      userQuizAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === quizData[idx].answer) correct++;
+        }
+      });
+      const pct = answered > 0 ? Math.round((correct / quizData.length) * 100) : 0;
+      document.getElementById('quizScoreText').textContent =
+        `Terjawab: ${answered} / ${quizData.length} • Skor Benar: ${correct} (${pct}%)`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const qBox = document.createElement('div');
+        qBox.className = 'quiz-item';
+        qBox.id = `quiz-item-${qIdx}`;
+
+        const userChoice = userQuizAnswers[qIdx];
+        if (showOnlyWrong && (userChoice === null || userChoice === item.answer)) {
+          qBox.classList.add('hidden-quiz');
+        }
+
+        const header = document.createElement('div');
+        header.className = 'quiz-q-header';
+        header.innerHTML = `<span class="quiz-q-num">Soal ${qIdx + 1} dari ${quizData.length}</span><span class="quiz-level">${item.level}</span>`;
+
+        const stem = document.createElement('div');
+        stem.className = 'quiz-stem';
+        stem.textContent = item.stem;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = optText;
+
+          if (userChoice !== null) {
+            btn.disabled = true;
+            if (optIdx === item.answer) {
+              btn.classList.add('correct');
+            } else if (optIdx === userChoice) {
+              btn.classList.add('wrong');
+            }
+          }
+
+          btn.addEventListener('click', () => {
+            userQuizAnswers[qIdx] = optIdx;
+            updateQuizStats();
+            renderQuiz();
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        const exp = document.createElement('div');
+        exp.className = 'quiz-explanation' + (userChoice !== null ? ' visible' : '');
+        if (userChoice !== null) {
+          const isRight = userChoice === item.answer;
+          exp.innerHTML = `<strong>${isRight ? '✓ Jawaban Tepat!' : '✕ Kurang Tepat.'}</strong> ${item.explanation}`;
+        }
+
+        qBox.appendChild(header);
+        qBox.appendChild(stem);
+        qBox.appendChild(optsWrap);
+        qBox.appendChild(exp);
+        container.appendChild(qBox);
+      });
+
+      updateQuizStats();
+    }
+
+    document.getElementById('filterWrongBtn').addEventListener('click', function () {
+      showOnlyWrong = !showOnlyWrong;
+      this.textContent = showOnlyWrong ? 'Tampilkan Semua Soal' : 'Tampilkan yang Salah Saja';
+      this.classList.toggle('outline', !showOnlyWrong);
+      renderQuiz();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      userQuizAnswers.fill(null);
+      showOnlyWrong = false;
+      const fBtn = document.getElementById('filterWrongBtn');
+      fBtn.textContent = 'Tampilkan yang Salah Saja';
+      fBtn.classList.add('outline');
+      renderQuiz();
+    });
+
+    /* Initialize Components */
+    updateProgressUI();
+    renderFlashcard();
+    renderQuiz();
+  </script>
+</body>
+</html>

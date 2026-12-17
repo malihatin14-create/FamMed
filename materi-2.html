@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Lingkup & Definisi Kedokteran Keluarga (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Alabaster Paper Canvas & Crisp Card Surface */
+      --bg-canvas: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-toolbar: rgba(255, 255, 255, 0.96);
+      --text-main: #1F2421;
+      --text-muted: #525B56;
+      --border-subtle: #E2DFD7;
+
+      /* Custom 7-Section Solid Header Palette (Distinct Botanical-Mineral-Jewel Tones) */
+      /* Bagian 01: Deep Prussian Indigo */
+      --s1-solid: #26466D;
+      --s1-dark: #1C3554;
+      --s1-soft: #EDF2F8;
+      --s1-border: #B8CAE0;
+
+      /* Bagian 02: Rich Olive Moss */
+      --s2-solid: #4E6B32;
+      --s2-dark: #3B5225;
+      --s2-soft: #F1F6EC;
+      --s2-border: #C5D9B2;
+
+      /* Bagian 03: Deep Aubergine Wine */
+      --s3-solid: #6E355B;
+      --s3-dark: #542745;
+      --s3-soft: #F7EEF4;
+      --s3-border: #DFBDD4;
+
+      /* Bagian 04: Burnished Copper Ochre */
+      --s4-solid: #9E5A24;
+      --s4-dark: #7D461B;
+      --s4-soft: #FBF3EB;
+      --s4-border: #E8C9AE;
+
+      /* Bagian 05: Deep Cerulean Cobalt */
+      --s5-solid: #1E607A;
+      --s5-dark: #16495E;
+      --s5-soft: #EAF4F8;
+      --s5-border: #B2D6E4;
+
+      /* Bagian 06: Velvet Mulberry Violet */
+      --s6-solid: #534B8A;
+      --s6-dark: #3F386B;
+      --s6-soft: #F0EFF8;
+      --s6-border: #C7C2E3;
+
+      /* Bagian 07: Deep Chestnut Mahogany */
+      --s7-solid: #7D3838;
+      --s7-dark: #612A2A;
+      --s7-soft: #F8EFEF;
+      --s7-border: #E0BCBC;
+
+      /* Typography controls */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-sm { --base-size: 14.5px; }
+    body.size-md { --base-size: 16px; }
+    body.size-lg { --base-size: 18px; }
+
+    /* HERO HEADER - Deep Espresso Umber Palette */
+    .hero {
+      background: linear-gradient(135deg, #24201E 0%, #171413 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F3EFEA;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: #D7D0C8;
+      font-size: 0.96rem;
+      max-width: 72ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: #E5DFD7;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #74A8E8, #A4CC7A, #E89B64);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-Color Spectrum Bar at Bottom of Hero */
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .sp-1 { background: var(--s1-solid); }
+    .sp-2 { background: var(--s2-solid); }
+    .sp-3 { background: var(--s3-solid); }
+    .sp-4 { background: var(--s4-solid); }
+    .sp-5 { background: var(--s5-solid); }
+    .sp-6 { background: var(--s6-solid); }
+    .sp-7 { background: var(--s7-solid); }
+
+    /* STICKY NAVIGATION & LEARNING TOOLBAR */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 18px rgba(31, 36, 33, 0.05);
+    }
+
+    .toolbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--btn-color, #26466D);
+      background: #FFFFFF;
+      color: var(--btn-color, #26466D);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft, #EDF2F8);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color, #26466D);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.75rem;
+    }
+
+    .nav-btn.visited .check-mark {
+      display: inline;
+    }
+
+    .match-badge {
+      display: none;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .match-badge.has-match {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 230px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      background: #FAF9F6;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #26466D;
+      background: #FFFFFF;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #F1EFEA;
+    }
+
+    .ctrl-btn.is-on {
+      background: #24201E;
+      color: #FFFFFF;
+      border-color: #24201E;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #FAF9F6;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.36rem 0.58rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .segmented button.active {
+      background: #24201E;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER & SECTION CARDS */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1.5px solid var(--sec-border, var(--border-subtle));
+      box-shadow: 0 8px 28px rgba(31, 36, 33, 0.05);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-card.active,
+    body.show-all .section-card {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL SOLID HEADER PER SECTION */
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-desc {
+      margin-top: 0.45rem;
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 72ch;
+    }
+
+    /* Section Color Themes */
+    .theme-s1 { --sec-solid: var(--s1-solid); --sec-dark: var(--s1-dark); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .theme-s2 { --sec-solid: var(--s2-solid); --sec-dark: var(--s2-dark); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .theme-s3 { --sec-solid: var(--s3-solid); --sec-dark: var(--s3-dark); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .theme-s4 { --sec-solid: var(--s4-solid); --sec-dark: var(--s4-dark); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .theme-s5 { --sec-solid: var(--s5-solid); --sec-dark: var(--s5-dark); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .theme-s6 { --sec-solid: var(--s6-solid); --sec-dark: var(--s6-dark); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .theme-s7 { --sec-solid: var(--s7-solid); --sec-dark: var(--s7-dark); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    /* CONTENT BODY & READABILITY (MAX 74CH) */
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1.05rem;
+    }
+
+    .sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    .sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callout Boxes matching Section Color */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .tag-note {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      padding: 0.12rem 0.52rem;
+      border-radius: 5px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Lists */
+    .styled-list {
+      margin: 0.6rem 0 1.2rem 1.25rem;
+      max-width: 72ch;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.55rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Tables with Solid Section Header */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--sec-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+    }
+
+    tbody td {
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--sec-soft);
+    }
+
+    .badge-good {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .badge-poor {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* ACTIVE RECALL TERM MASKING */
+    .recall-term {
+      font-weight: 600;
+      color: var(--sec-solid);
+      border-bottom: 1.5px dashed var(--sec-solid);
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-on .recall-term:not(.revealed) {
+      background-color: var(--sec-solid);
+      color: transparent;
+      border-bottom: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.05rem 0.45rem;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    }
+
+    body.recall-on .recall-term:not(.revealed)::after {
+      content: "?";
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-left: -0.35rem;
+    }
+
+    body.recall-on .recall-term.revealed {
+      background-color: var(--sec-soft);
+      color: var(--sec-solid);
+      padding: 0.05rem 0.35rem;
+    }
+
+    /* INTERACTIVE MIND MAP TREE (SECTION 02) */
+    .mindmap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-solid);
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sec-dark);
+    }
+
+    .action-btn.outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+    }
+
+    .action-btn.outline:hover {
+      background: var(--sec-soft);
+    }
+
+    .mindmap-root {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .mm-center {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .mm-branch {
+      margin-bottom: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mm-branch summary {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      color: var(--sec-solid);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mm-branch summary::-webkit-details-marker { display: none; }
+
+    .mm-branch[open] summary {
+      background: var(--sec-soft);
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .mm-children {
+      padding: 0.85rem 1.25rem 0.95rem 2rem;
+      font-size: 0.92rem;
+    }
+
+    .mm-children li {
+      margin-bottom: 0.4rem;
+    }
+
+    .mermaid-box {
+      display: none;
+      margin-top: 1rem;
+      background: #1F2421;
+      color: #E7ECE8;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .mermaid-box.visible { display: block; }
+
+    /* INTERACTIVE TABS EXPLORER (SECTION 03) */
+    .explorer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.85rem;
+    }
+
+    .exp-tab {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .exp-tab.active {
+      background: var(--sec-solid);
+      border-color: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .exp-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .exp-panel.active {
+      display: block;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .pillar-item {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pillar-item h4 {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.88rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* STEPWISE CLINICAL CASES (SECTION 04) */
+    .case-card {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1.4rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .case-badge {
+      background: var(--sec-soft);
+      color: var(--sec-solid);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .case-step {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 9px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      display: none;
+    }
+
+    .case-step.revealed {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .case-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    /* HIGH-YIELD METRICS GRID (SECTION 05) */
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .hy-stat {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.95rem;
+      text-align: center;
+    }
+
+    .hy-num {
+      font-family: var(--font-sans);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      line-height: 1.2;
+    }
+
+    .hy-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* 3D FLIP FLASHCARDS (SECTION 06) */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .fc-stage {
+      perspective: 1100px;
+      max-width: 680px;
+      margin: 0 auto 1.1rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(31, 36, 33, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      border: 2px solid var(--sec-solid);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.82;
+    }
+
+    .fc-content {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.65;
+      my: auto;
+      padding: 0.75rem 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* 20-QUESTION MCQ QUIZ (SECTION 07) */
+    .quiz-dashboard {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .q-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.15rem;
+      background: #FFFFFF;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered-correct { border-color: #16A34A; }
+    .q-card.answered-wrong { border-color: #DC2626; }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sec-solid);
+      margin-bottom: 0.45rem;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 74ch;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      font-family: var(--active-font);
+      font-size: 0.93rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: #FAF9F6;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-opt.selected {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+      font-weight: 600;
+    }
+
+    .q-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 700;
+    }
+
+    .q-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .opt-letter {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      min-width: 1.4rem;
+    }
+
+    .q-rationale {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      font-size: 0.9rem;
+    }
+
+    .q-rationale.visible {
+      display: block;
+    }
+
+    /* BOTTOM SECTION NAVIGATION */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.75rem;
+      background: #FAF9F6;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    body.show-all .section-footer {
+      display: none;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--sec-solid);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .footer-nav-btn.primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    mark.search-hl {
+      background: #FDE047;
+      color: #1F2421;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .section-header, .section-body, .section-footer {
+        padding: 1.2rem;
+      }
+      .fc-card {
+        min-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hero-badge">Kedokteran Keluarga &amp; Layanan Primer (Sp.KKLP)</span>
+        <span class="hero-badge">FK Universitas Muhammadiyah Surakarta</span>
+        <span class="hero-badge">Sintesis 7 Bagian Terintegrasi</span>
+      </div>
+      <h1>Lingkup dan Definisi Ilmu dan Praktik Kedokteran Keluarga</h1>
+      <p class="hero-subtitle">
+        Modul belajar interaktif hasil sintesis komprehensif materi kuliah Dr. dr. Yusuf Alam Romadhon, M.Kes, Sp.KKLP, FISQua, FISPH, FISCM — dirancang untuk pemahaman konseptual, analisis kasus klinis-komunitas, dan latihan ujian.
+      </p>
+      <div class="hero-meta-row">
+        <div>Sumber: Slide PPT Kuliah 2026 (47 Slide) &bull; Palet Warna Mineral-Botanical 7 Bagian</div>
+        <div class="progress-pill">
+          <span id="progress-label">Progres Baca: 1 / 7 Bagian</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="spectrum-bar" aria-hidden="true">
+    <div class="sp-1"></div>
+    <div class="sp-2"></div>
+    <div class="sp-3"></div>
+    <div class="sp-4"></div>
+    <div class="sp-5"></div>
+    <div class="sp-6"></div>
+    <div class="sp-7"></div>
+  </div>
+
+  <!-- STICKY NAVIGATION & LEARNING TOOLBAR -->
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <nav class="nav-pills" aria-label="Navigasi Bagian Modul">
+        <button class="nav-btn active visited" data-target="sec-1" style="--btn-color: var(--s1-solid); --btn-soft: var(--s1-soft);">
+          <span class="check-mark">&#10003;</span> 01. Overview <span class="match-badge" id="badge-sec-1">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-2" style="--btn-color: var(--s2-solid); --btn-soft: var(--s2-soft);">
+          <span class="check-mark">&#10003;</span> 02. Mind Map <span class="match-badge" id="badge-sec-2">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-3" style="--btn-color: var(--s3-solid); --btn-soft: var(--s3-soft);">
+          <span class="check-mark">&#10003;</span> 03. Penjelasan PPT <span class="match-badge" id="badge-sec-3">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-4" style="--btn-color: var(--s4-solid); --btn-soft: var(--s4-soft);">
+          <span class="check-mark">&#10003;</span> 04. Contoh Kasus <span class="match-badge" id="badge-sec-4">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-5" style="--btn-color: var(--s5-solid); --btn-soft: var(--s5-soft);">
+          <span class="check-mark">&#10003;</span> 05. High-Yield <span class="match-badge" id="badge-sec-5">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-6" style="--btn-color: var(--s6-solid); --btn-soft: var(--s6-soft);">
+          <span class="check-mark">&#10003;</span> 06. Flashcard (12) <span class="match-badge" id="badge-sec-6">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-7" style="--btn-color: var(--s7-solid); --btn-soft: var(--s7-soft);">
+          <span class="check-mark">&#10003;</span> 07. Kuis MCQ (20) <span class="match-badge" id="badge-sec-7">0</span>
+        </button>
+      </nav>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah (mis. gatekeeper, PCATool, Wonca)..." aria-label="Cari kata kunci materi" />
+          <button class="search-clear" id="search-clear" title="Hapus pencarian">&#10005;</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="ctrl-btn" id="toggle-recall" title="Sembunyikan istilah kunci untuk melatih ingatan aktif">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="reveal-all-terms" style="display:none;">Buka Semua Istilah</button>
+          <button class="ctrl-btn" id="toggle-mode">Mode: Per Bagian</button>
+
+          <div class="segmented" aria-label="Ukuran Huruf">
+            <button type="button" data-size="size-sm">Kecil</button>
+            <button type="button" data-size="size-md" class="active">Normal</button>
+            <button type="button" data-size="size-lg">Besar</button>
+          </div>
+
+          <div class="segmented" aria-label="Jenis Huruf">
+            <button type="button" data-font="sans" class="active">Sans</button>
+            <button type="button" data-font="serif">Serif</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 01: OVERVIEW AWAL SELURUH PPT                                  -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s1 active" id="sec-1">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 01 dari 07 &bull; Deep Prussian Indigo</span>
+        <h2><span>🎯</span> Overview Awal Seluruh Materi PPT</h2>
+        <p class="section-desc">Gambaran ruang lingkup disiplin ilmu kedokteran keluarga, alur logika perkuliahan, dan tiga fokus utama yang ditekankan dosen.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+          <div class="callout">
+            <span class="callout-title">Catatan Sumber Materi</span>
+            Sintesis modul ini disusun secara menyeluruh dari 47 slide presentasi kuliah <strong>"Lingkup dan Definisi Ilmu dan Praktik Kedokteran Keluarga"</strong> oleh <strong>Dr. dr. Yusuf Alam Romadhon, M.Kes, Sp.KKLP, FISQua, FISPH, FISCM</strong> (FK UMS). Apabila rekaman suara atau transkrip lisan kuliah tersedia di kemudian hari, catatan penekanan lisan dapat langsung diintegrasikan ke dalam struktur ini.
+          </div>
+
+          <h3 class="sub-heading">Ruang Lingkup dan Alur Logika Materi</h3>
+          <p>
+            Materi ini membahas fondasi konseptual dan operasional disiplin <span class="recall-term">Kedokteran Keluarga</span> sebagai pilar utama dalam sistem <span class="recall-term">Layanan Primer (Primary Health Care / PHC)</span>. Alur pembahasan bergerak secara sistematis dari tataran filosofis-global menuju implementasi praktis di tingkat lokal Indonesia: dimulai dari tantangan merumuskan definisi global tanpa kehilangan fleksibilitas lokal, dilanjutkan dengan analisis elemen pemersatu dan <span class="recall-term">adaptabilitas kontekstual</span>, posisi strategis dokter keluarga sebagai <span class="recall-term">gatekeeper</span> beserta indikator pengukuran kinerjanya, evolusi kompetensi inti menuju model empat dimensi, hingga nilai dan preferensi pasien sebagai penentu mutu akhir pelayanan.
+          </p>
+          <p>
+            Dalam konteks pendidikan kedokteran dan sistem kesehatan nasional, pemahaman ruang lingkup ini krusial untuk menjembatani kesenjangan antara standar kompetensi internasional (seperti Wonca Europe dan Besrour Papers) dengan realitas layanan kesehatan di Indonesia—mulai dari ketimpangan distribusi tenaga medis, beban ganda penyakit menular dan kronis (<span class="recall-term">multimorbiditas</span>), hingga transformasi <span class="recall-term">Integrasi Layanan Primer (ILP)</span> dan pengembangan program spesialis <span class="recall-term">Sp.KKLP</span>.
+          </p>
+
+          <h3 class="sub-heading">Tiga Fokus Utama yang Paling Ditekankan</h3>
+          <ol class="styled-list">
+            <li>
+              <strong>Keseimbangan Standar Global dan Adaptabilitas Kontekstual:</strong> Dokter keluarga tidak boleh terjebak dalam definisi kaku yang mengabaikan realitas lapangan, tetapi juga tidak boleh terlalu longgar hingga kehilangan identitas disiplinnya. <span class="recall-term">Adaptabilitas</span> dipandang sebagai kekuatan inti untuk mengisi kesenjangan (<em>gap</em>) layanan primer sesuai prioritas komunitas setempat.
+            </li>
+            <li>
+              <strong>Fungsi Gatekeeper dan Evaluasi Kinerja Layanan Primer Berbasis Bukti:</strong> Dokter keluarga berperan sebagai kontak medis pertama yang menyaring kasus, menjaga pemerataan akses, dan menekan rujukan yang tidak perlu (seperti model <em>Sistema Nacional de Salud</em> di Spanyol), sambil mengevaluasi mutu layanan menggunakan kerangka <span class="recall-term">Donabedian (Struktur &rarr; Proses &rarr; Outcome)</span> dan instrumen <span class="recall-term">PCATool</span>.
+            </li>
+            <li>
+              <strong>Pergeseran ke Model Empat Dimensi &amp; Kemitraan Berbasis Nilai Pasien:</strong> Kompetensi klinis semata tidak cukup menghasilkan kepatuhan terapi. Praktik kedokteran keluarga modern memadukan <span class="recall-term">dimensi klinis, terkait orang, berorientasi komunitas, dan manajemen</span> dengan empati, kebajikan dokter (<em>virtue</em>), serta pengambilan keputusan bersama (<span class="recall-term">shared decision making</span>).
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" disabled>&larr; Bagian Sebelumnya</button>
+        <button class="footer-nav-btn primary" data-goto="sec-2">Bagian Selanjutnya: Mind Map &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 02: MIND MAP MATERI PPT                                        -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s2" id="sec-2">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 02 dari 07 &bull; Rich Olive Moss</span>
+        <h2><span>🗺️</span> Mind Map Materi PPT (Peta Konsep Hierarkis)</h2>
+        <p class="section-desc">Peta alur konseptual dari definisi global hingga implementasi klinis dan preferensi pasien. Klik tiap cabang untuk membuka atau menutup detail.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="mindmap-actions">
+          <button class="action-btn" id="mm-expand-all">Buka Semua Cabang</button>
+          <button class="action-btn outline" id="mm-collapse-all">Tutup Semua Cabang</button>
+          <button class="action-btn outline" id="mm-toggle-mermaid">Lihat Sintaks Mermaid Mindmap</button>
+        </div>
+
+        <div class="mindmap-root">
+          <div class="mm-center">Lingkup &amp; Definisi Ilmu dan Praktik Kedokteran Keluarga</div>
+
+          <details class="mm-branch" open>
+            <summary>1. Definisi Global &amp; Dilema Standardisasi <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Urgensi Definisi:</strong> Adaptabilitas tinggi menyulitkan agregasi data lintas negara; perlu titik temu antara <em>definisi kaku</em> (abaikan konteks lokal) vs <em>terlalu longgar</em> (hilang identitas disiplin).</li>
+              <li><strong>Definisi Layanan Tingkat Pertama:</strong> Perawatan komprehensif, berkelanjutan, berpusat pada pasien &amp; keluarga tanpa memandang usia maupun jenis kelamin.</li>
+              <li><strong>Tiga Perspektif Utama:</strong>
+                <ul>
+                  <li><em>Besrour Papers:</em> Adaptabilitas &amp; akuntabilitas sosial, <em>comprehensive care</em>, penyakit umum komunitas, relasi perawatan.</li>
+                  <li><em>Wonca Europe:</em> Evolusi dari 6 kompetensi inti menjadi <strong>Model 4 Dimensi</strong> (Klinis, Terkait Orang, Komunitas, Manajemen).</li>
+                  <li><em>COPC (Community-Oriented Primary Care):</em> Epidemiologi, promosi kesehatan, <em>community engagement</em>, pengetahuan lokal, kemitraan.</li>
+                </ul>
+              </li>
+            </ul>
+          </details>
+
+          <details class="mm-branch" open>
+            <summary>2. Elemen Pemersatu &amp; Adaptabilitas Kontekstual <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>7 Elemen Pemersatu Global:</strong> (1) Perawatan komprehensif sepanjang hayat, (2) Penanganan penyakit umum komunitas, (3) Kompetensi &amp; akuntabilitas sosial, (4) Responsivitas kebutuhan lokal, (5) Adaptasi infrastruktur kesehatan, (6) Pengembangan keterampilan berkelanjutan, (7) Relasi perawatan sebagai fondasi.</li>
+              <li><strong>3 Implikasi Adaptabilitas:</strong>
+                <ul>
+                  <li><em>Pendidikan:</em> Kurikulum kontekstual sesuai masalah lokal, bukan sekadar meniru negara lain.</li>
+                  <li><em>Praktik:</em> Kreatif menyesuaikan sumber daya &amp; fasilitas yang ada.</li>
+                  <li><em>Kebijakan:</em> Standar global fleksibel dengan ruang adaptasi daerah.</li>
+                </ul>
+              </li>
+              <li><strong>Contoh Kontekstualisasi Wilayah:</strong> Rural/remote (prosedur &amp; kemandirian klinis) vs Perkotaan (koordinasi tim &amp; penyakit kronis) vs Populasi migran (<em>cultural humility</em> &amp; <em>structural competency</em>).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>3. Pilar Layanan Primer, Gatekeeper &amp; Pengukuran Kinerja <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Peran Gatekeeper:</strong> Kontak medis pertama, penyaring kasus umum, pengatur rujukan efisien ke spesialis/RS (kecuali gawat darurat). Studi kasus sukses: <em>Sistema Nacional de Salud (SNS)</em> Spanyol.</li>
+              <li><strong>4 Tantangan Gatekeeper:</strong> Kekurangan spesialis tertentu, sulitnya penempatan dokter di pedesaan, kesenjangan cakupan (gigi &amp; optik), serta antrean (<em>waiting list</em>) panjang.</li>
+              <li><strong>Evaluasi PCATool (Prates et al., 2017):</strong> Kuat pada <em>kompetensi budaya, pemanfaatan kontak pertama, longitudinalitas</em>; Lemah pada <em>aksesibilitas kontak pertama, orientasi keluarga, orientasi komunitas, komprehensivitas</em>.</li>
+              <li><strong>Kerangka Kinerja PHC Eropa (Model Donabedian):</strong> Struktur &rarr; Proses &rarr; Outcome (6 Domain, 26 Subdomain, 63 Fitur, 12 Kondisi Tracer, 139 Indikator).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>4. Kompetensi Inti, Model 4 Dimensi &amp; Konteks Indonesia <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>6 Kompetensi Inti Wonca Europe:</strong> Manajemen layanan primer, berorientasi pasien, keterampilan klinis spesifik, berorientasi komunitas, model holistik, sikap &amp; keterampilan profesional.</li>
+              <li><strong>Model 4 Dimensi Riset Eropa:</strong> Dimensi klinis, dimensi terkait orang, dimensi berorientasi komunitas, dimensi manajemen.</li>
+              <li><strong>6 Kompetensi Konteks Indonesia:</strong> Klinis (tuntas di FKTP), komunikasi &amp; <em>Shared Decision Making</em>, kultural (integrasi aman herbal/tradisional), kolaborasi interprofesional (ILP), kepemimpinan &amp; advokasi (<em>health equity</em>), pendidikan &amp; riset.</li>
+              <li><strong>Tantangan &amp; Peluang Indonesia:</strong> Keragaman budaya, maldistribusi dokter, rujukan belum optimal, beban penyakit kronis/multimorbiditas, kesenjangan akses &rarr; dijawab lewat <strong>Sp.KKLP</strong>, digitalisasi (<strong>SATUSEHAT</strong> &amp; telemedisin), dan <strong>Integrasi Layanan Primer (ILP)</strong>.</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>5. Nilai dan Preferensi Pasien terhadap Dokter Keluarga <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>4 Tema Nilai Pasien:</strong> (1) Privasi &amp; otonomi, (2) Karakteristik dokter (pengetahuan, kompetensi, &amp; kebajikan/<em>virtue</em>), (3) Interaksi pasien-dokter (<em>shared decision-making</em> &amp; pemberdayaan diri), (4) Nilai inti sistem (aksesibilitas, kontinuitas, alur rujukan lancar).</li>
+              <li><strong>Implikasi Praktik:</strong> Kepintaran klinis tanpa empati gagal menciptakan kepatuhan; dokter keluarga wajib membangun <em>trust</em> dan kemitraan jangka panjang.</li>
+            </ul>
+          </details>
+        </div>
+
+        <pre class="mermaid-box" id="mermaid-code">mindmap
+  root((Kedokteran Keluarga))
+    Definisi Global
+      Dilema Kaku vs Longgar
+      Besrour Papers: Akuntabilitas Sosial
+      Wonca Europe: 6 Kompetensi -> 4 Dimensi
+      COPC: Epidemiologi &amp; Promosi Kesehatan
+    Elemen Pemersatu &amp; Adaptabilitas
+      7 Elemen Pemersatu Global
+      Implikasi: Pendidikan, Praktik, Kebijakan
+      Konteks: Rural vs Urban vs Migran
+    Gatekeeper &amp; Kinerja PHC
+      Fungsi Penyaring &amp; Rujukan Efisien
+      Studi Kasus Spanyol (SNS)
+      PCATool: 3 Baik vs 4 Buruk
+      Donabedian Eropa: 6 Domain &amp; 139 Indikator
+    Kompetensi &amp; Konteks Indonesia
+      Model 4 Dimensi (Klinis, Orang, Komunitas, Manajemen)
+      6 Kompetensi Indonesia &amp; ILP
+      Peluang: Sp.KKLP, SATUSEHAT, Kolaborasi Tim
+    Nilai &amp; Preferensi Pasien
+      Privasi &amp; Otonomi
+      Virtue Dokter (Empati &amp; Kejujuran)
+      Shared Decision Making &amp; Kontinuitas</pre>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-1">&larr; Bagian 01: Overview</button>
+        <button class="footer-nav-btn primary" data-goto="sec-3">Bagian Selanjutnya: Penjelasan PPT &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 03: PENJELASAN PPT KOMPREHENSIF                                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s3" id="sec-3">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 03 dari 07 &bull; Deep Aubergine Wine</span>
+        <h2><span>📚</span> Penjelasan Komprehensif Materi PPT</h2>
+        <p class="section-desc">Uraian sistematis seluruh sub-topik slide dilengkapi tabel perbandingan anti-tertukar dan eksplorer tab kompetensi.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+
+          <!-- SUB-TOPIK 1 -->
+          <h3 class="sub-heading">3.1 Definisi Kedokteran Keluarga dari Berbagai Perspektif Global</h3>
+          <p>
+            Mendefinisikan dokter keluarga secara global memiliki tantangan tersendiri karena atribut utamanya adalah <span class="recall-term">adaptabilitas terhadap konteks lokal</span>. Fleksibilitas praktik antarnegara menyebabkan agregasi data dan perbandingan lintas negara menjadi sulit, sehingga muncul pertanyaan apakah kedokteran keluarga merupakan satu disiplin yang sama di seluruh dunia. Para pakar menghadapi dua ekstrem risiko: <span class="recall-term">definisi yang terlalu kaku</span> berisiko mengabaikan kebutuhan lokal, sedangkan <span class="recall-term">definisi yang terlalu longgar</span> berisiko menghilangkan identitas inti disiplin ilmu tersebut.
+          </p>
+          <p>
+            Secara operasional di layanan tingkat pertama, kedokteran keluarga didefinisikan sebagai <strong>pelayanan kesehatan tingkat pertama yang memberikan perawatan komprehensif, berkelanjutan, dan berpusat pada pasien serta keluarganya tanpa memandang usia atau jenis kelamin</strong>. Dalam perspektif <span class="recall-term">Besrour Papers</span>, elemen pemersatunya adalah responsivitas yang bertanggung jawab secara sosial terhadap kebutuhan lokal, adaptasi terhadap infrastruktur kesehatan yang ada, serta pengembangan keterampilan berkelanjutan yang berpijak pada <span class="recall-term">relasi perawatan</span>.
+          </p>
+
+          <div class="callout">
+            <span class="callout-title"><span class="tag-note">Poin Kritis</span> Pergeseran Definisi Wonca Europe (van Royen et al., 2010)</span>
+            Semula <strong>Wonca Europe</strong> merumuskan definisi Eropa berdasarkan <strong>enam kompetensi inti</strong>. Namun, agenda riset Eropa mengusulkan pergeseran menuju <strong>model empat dimensi</strong> (dimensi klinis, terkait orang, berorientasi komunitas, dan manajemen) karena enam kompetensi inti dinilai cenderung <em>terfragmentasi dan kurang integratif</em>, sedangkan model empat dimensi lebih mencerminkan kompleksitas praktik nyata, keterlibatan aktif pasien, serta translasi teknologi ke praktik rutin.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sumber Perspektif</th>
+                  <th>Penekanan Utama</th>
+                  <th>Komponen Kunci</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Besrour Papers</strong></td>
+                  <td><span class="recall-term">Adaptabilitas dan akuntabilitas sosial</span></td>
+                  <td><em>Comprehensive care</em> sepanjang hayat, penanganan penyakit umum komunitas, relasi perawatan sebagai fondasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Wonca Europe</strong></td>
+                  <td><span class="recall-term">Kompetensi inti dan model dimensi</span></td>
+                  <td>4 Dimensi: klinis, terkait orang, berorientasi komunitas, dan manajemen.</td>
+                </tr>
+                <tr>
+                  <td><strong>COPC</strong> (<em>Community-Oriented Primary Care</em>)</td>
+                  <td><span class="recall-term">Epidemiologi dan promosi kesehatan</span></td>
+                  <td><em>Community engagement</em>, pengetahuan lokal (<em>local knowledge</em>), dan kemitraan lintas sektor.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUB-TOPIK 2 -->
+          <h3 class="sub-heading">3.2 Elemen Pemersatu dan Adaptabilitas Kontekstual</h3>
+          <p>
+            Meskipun bentuk praktiknya beragam di berbagai negara, terdapat <strong>tujuh elemen pemersatu</strong> yang diakui secara global: (1) perawatan komprehensif pada seluruh tahapan kehidupan, (2) penanganan penyakit umum dalam komunitas tertentu, (3) kompetensi dan <span class="recall-term">akuntabilitas sosial</span>, (4) responsivitas terhadap kebutuhan lokal, (5) adaptasi terhadap infrastruktur kesehatan yang ada, (6) pengembangan keterampilan berkelanjutan, dan (7) relasi perawatan sebagai fondasi.
+          </p>
+          <p>
+            Dalam kerangka ini, <span class="recall-term">adaptabilitas adalah kekuatan, bukan kelemahan</span>. Dokter keluarga mengisi celah (<em>gap</em>) layanan primer dan menyesuaikan strategi klinisnya sesuai karakteristik wilayah:
+          </p>
+          <ul class="styled-list">
+            <li><strong>Daerah Rural / Remote:</strong> Penekanan pada keterampilan prosedur medis dan <span class="recall-term">kemandirian klinis</span> karena jauh dari fasilitas rujukan.</li>
+            <li><strong>Daerah Perkotaan (Urban):</strong> Penekanan pada <span class="recall-term">koordinasi tim</span> multidisiplin dan manajemen penyakit kronis jangka panjang.</li>
+            <li><strong>Daerah dengan Populasi Migran:</strong> Penekanan pada kerendahan hati budaya (<span class="recall-term">cultural humility</span>) dan kompetensi struktural (<span class="recall-term">structural competency</span>).</li>
+          </ul>
+          <p>
+            Adaptabilitas ini membawa <strong>tiga implikasi utama</strong>: (1) <em>Pendidikan</em> — kurikulum wajib kontekstual, bukan sekadar adopsi mentah model negara lain; (2) <em>Praktik</em> — dokter mampu berkreasi menyesuaikan infrastruktur dan sumber daya setempat; dan (3) <em>Kebijakan</em> — standar global harus fleksibel dan memberi ruang adaptasi lokal.
+          </p>
+
+          <!-- SUB-TOPIK 3 -->
+          <h3 class="sub-heading">3.3 Dokter Keluarga sebagai Pilar Layanan Primer, Gatekeeper &amp; Pengukuran Kinerja</h3>
+          <p>
+            Peran <span class="recall-term">Gatekeeper (Penjaga Gerbang)</span> adalah fungsi dokter layanan primer sebagai kontak medis pertama yang menyaring keluhan, menuntaskan kasus umum, dan mengatur rujukan ke dokter spesialis atau rumah sakit agar sistem kesehatan efisien dan tepat sasaran. Pasien wajib memeriksakan diri ke dokter keluarga terlebih dahulu sebelum ke spesialis (kecuali kondisi <span class="recall-term">gawat darurat</span>), sehingga rumah sakit tidak menumpuk oleh kasus ringan.
+          </p>
+          <p>
+            Contoh keberhasilan sistem ini terlihat pada studi kasus <strong>Spanyol (SNS / <em>Sistema Nacional de Salud</em>)</strong>, di mana dokter keluarga (<span class="recall-term">médico de familia</span>) bertugas sebagai gatekeeper utama di pusat kesehatan (<span class="recall-term">centro de salud</span>). Model ini terbukti menjaga pemerataan akses dan menekan biaya kesehatan, sementara Kementerian Kesehatan mengoordinasikan standar, regulasi, dan pembiayaan antarwilayah. Namun, peran gatekeeper juga menghadapi <strong>empat tantangan</strong>: (1) kekurangan dokter spesialis tertentu yang menghambat rujukan lanjutan, (2) sulitnya penempatan dokter di daerah pedesaan, (3) kesenjangan cakupan layanan publik (seperti perawatan gigi dan kacamata/optik yang sering dibayar mandiri), serta (4) daftar tunggu (<span class="recall-term">waiting list</span>) yang panjang.
+          </p>
+
+          <p>
+            Evaluasi kinerja layanan primer menggunakan instrumen <span class="recall-term">PCATool</span> (tinjauan sistematis oleh <strong>Prates et al., 2017</strong>) menunjukkan profil kekuatan dan kelemahan yang kontras: layanan primer kuat dalam hubungan jangka panjang dan sensitivitas budaya, tetapi lemah dalam akses awal, pelibatan keluarga, dan kelengkapan cakupan layanan.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Atribut Layanan Primer (PCATool — Prates et al., 2017)</th>
+                  <th>Status Kinerja</th>
+                  <th>Makna &amp; Implikasi Praktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kompetensi budaya (<em>Cultural competence</em>)</td>
+                  <td><span class="badge-good">Baik</span></td>
+                  <td>Dokter peka terhadap latar belakang nilai &amp; budaya pasien.</td>
+                </tr>
+                <tr>
+                  <td>Pemanfaatan kontak pertama (<em>First contact utilization</em>)</td>
+                  <td><span class="badge-good">Baik</span></td>
+                  <td>Masyarakat menjadikan layanan primer sebagai tujuan berobat awal.</td>
+                </tr>
+                <tr>
+                  <td>Longitudinalitas (<em>Longitudinality</em>)</td>
+                  <td><span class="badge-good">Baik</span></td>
+                  <td>Terbangun relasi perawatan berkesinambungan antara dokter &amp; pasien.</td>
+                </tr>
+                <tr>
+                  <td>Aksesibilitas kontak pertama (<em>First contact accessibility</em>)</td>
+                  <td><span class="badge-poor">Buruk</span></td>
+                  <td>Hambatan jam buka, jarak, atau antrean saat pasien membutuhkan akses cepat.</td>
+                </tr>
+                <tr>
+                  <td>Orientasi keluarga (<em>Family orientation</em>)</td>
+                  <td><span class="badge-poor">Buruk</span></td>
+                  <td>Keterlibatan konteks &amp; dinamika keluarga dalam tatalaksana masih minim.</td>
+                </tr>
+                <tr>
+                  <td>Orientasi komunitas (<em>Community orientation</em>)</td>
+                  <td><span class="badge-poor">Buruk</span></td>
+                  <td>Pendekatan kesehatan berbasis populasi wilayah belum optimal.</td>
+                </tr>
+                <tr>
+                  <td>Komprehensivitas (<em>Comprehensiveness</em>)</td>
+                  <td><span class="badge-poor">Buruk</span></td>
+                  <td>Kelengkapan paket layanan promotif, preventif, kuratif, rehabilitatif terbatas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Sementara itu, <strong>Kerangka Pengukuran Kinerja Layanan Primer (PHC) di Eropa</strong> mengadopsi model klasik <span class="recall-term">Donabedian (Struktur &rarr; Proses &rarr; Outcome)</span> yang dirinci menjadi <strong>6 domain utama, 26 subdomain, 63 fitur, 12 kondisi tracer</strong> (penyakit penanda seperti diabetes, hipertensi, atau asma), dan <strong>139 indikator terukur</strong>:
+          </p>
+          <ol class="styled-list">
+            <li><strong>Struktur layanan primer:</strong> Ketersediaan fasilitas, tenaga kesehatan, peralatan medis, dan pendanaan.</li>
+            <li><strong>Model layanan primer:</strong> Pengorganisasian layanan (fungsi gatekeeper, koordinasi tim, dan kesinambungan perawatan).</li>
+            <li><strong>Kontak perawatan:</strong> Kemudahan akses dan keterjangkauan pasien saat pertama kali menghubungi fasilitas.</li>
+            <li><strong>Output layanan primer:</strong> Layanan nyata yang diterima pasien (skrining, imunisasi, manajemen penyakit kronis, peresepan rasional).</li>
+            <li><strong>Outcome sistem kesehatan:</strong> Efisiensi biaya, pemerataan akses, dan berkurangnya rujukan atau rawat inap yang sebenarnya dapat dicegah.</li>
+            <li><strong>Outcome kesehatan:</strong> Dampak akhir berupa peningkatan status kesehatan dan angka harapan hidup populasi.</li>
+          </ol>
+          <p>
+            Di <strong>negara berkembang</strong>, penerapan kerangka Eropa menghadapi tantangan karena alat ukur yang ada masih terbatas pada program vertikal tertentu (seperti KIA atau penyakit menular), sering melewatkan aspek <span class="recall-term">continuity of care</span> serta pemberdayaan komunitas, sehingga dibutuhkan <strong>instrumen evaluasi yang lebih ringkas, praktis, namun tetap valid</strong> agar tidak membebani administrasi petugas lapangan.
+          </p>
+
+          <!-- SUB-TOPIK 4: INTERACTIVE COMPETENCY EXPLORER -->
+          <h3 class="sub-heading">3.4 Eksplorer Kompetensi Inti, Model 4 Dimensi &amp; Konteks Indonesia</h3>
+          <p>Klik tab di bawah ini untuk membandingkan kerangka kompetensi Wonca Europe, Model Empat Dimensi Riset Eropa, dan Kompetensi Kedokteran Keluarga dalam Konteks Indonesia:</p>
+
+          <div class="explorer-tabs" role="tablist">
+            <button class="exp-tab active" data-tab="tab-wonca">6 Kompetensi Wonca Europe</button>
+            <button class="exp-tab" data-tab="tab-4dim">Model 4 Dimensi (Baru)</button>
+            <button class="exp-tab" data-tab="tab-indo">6 Kompetensi Konteks Indonesia</button>
+            <button class="exp-tab" data-tab="tab-indo-ctx">Tantangan, Peluang &amp; 3 Langkah</button>
+          </div>
+
+          <div class="exp-panel active" id="tab-wonca">
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Manajemen Layanan Primer</h4>
+                <p>Menjadi kontak pertama untuk segala keluhan, menangani multimorbiditas secara bersamaan, mengelola sumber daya fasilitas, dan mengoordinasikan rujukan secara tepat guna.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Berorientasi pada Pasien</h4>
+                <p>Melayani pasien sebagai individu utuh (bukan sekadar kasus penyakit), memahami nilai, konteks keluarga, kekhawatiran, dan membangun hubungan jangka panjang.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Keterampilan Klinis Spesifik</h4>
+                <p>Mengambil keputusan klinis di tengah ketidakpastian gejala tahap awal—membedakan keluhan ringan dari kondisi serius/gawat darurat dengan pemeriksaan efisien.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>4. Berorientasi Komunitas</h4>
+                <p>Menyelaraskan kebutuhan kesehatan pasien individu dengan pola penyakit, kondisi lingkungan, dan sumber daya masyarakat serta kerja sama lintas sektor.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>5. Model Holistik</h4>
+                <p>Memadukan dimensi biologis (fisik), psikologis, sosial, budaya, dan eksistensial/spiritual pasien dalam setiap diagnosis dan rencana terapi.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>6. Sikap &amp; Keterampilan Profesional</h4>
+                <p>Mengelola masalah akut maupun kronis secara komprehensif, menerapkan promosi kesehatan &amp; pencegahan penyakit, serta menjaga etika dan pembelajaran seumur hidup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-4dim">
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Dimensi Klinis (Clinical)</h4>
+                <p>Kemampuan medis inti menegakkan diagnosis dari gejala awal yang belum spesifik, memberi terapi berbasis bukti, serta mengelola masalah akut dan kronis secara komprehensif.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Dimensi Terkait Orang (Person-related)</h4>
+                <p>Interaksi humanis melalui komunikasi empatik, mendengarkan aktif, memahami latar belakang keluarga, dan melibatkan pasien dalam <span class="recall-term">shared decision making</span>.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Dimensi Berorientasi Komunitas</h4>
+                <p>Melihat masalah pasien dalam konteks lingkungan masyarakatnya, bermitra dengan kader atau tokoh warga, serta bertanggung jawab secara sosial (<span class="recall-term">social accountability</span>).</p>
+              </div>
+              <div class="pillar-item">
+                <h4>4. Dimensi Manajemen (Management)</h4>
+                <p>Kepemimpinan manajerial fasilitas tingkat pertama, koordinasi tim multidisiplin (perawat, bidan, apoteker), pengelolaan sistem rujukan, serta advokasi kebijakan kesehatan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-indo">
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Kompetensi Klinis</h4>
+                <p>Mendiagnosis dan menuntaskan penyakit terbanyak di Indonesia (infeksi menular seperti TBC/DBD maupun PTM seperti hipertensi/diabetes) secara mandiri di FKTP.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Komunikasi &amp; Shared Decision Making</h4>
+                <p>Berkomunikasi luwes dan berdiskusi mengambil keputusan medis dengan menyesuaikan keragaman pendidikan, bahasa daerah, dan literasi kesehatan pasien.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Kompetensi Kultural</h4>
+                <p>Memahami kepercayaan, nilai keluarga, serta praktik pengobatan tradisional/herbal tanpa menghakimi dan mengintegrasikannya secara aman dengan terapi medis.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>4. Kolaborasi Interprofesional</h4>
+                <p>Bekerja dalam tim solid bersama perawat, bidan, apoteker, ahli gizi, fisioterapis, dan kader posyandu dalam <span class="recall-term">Integrasi Layanan Primer (ILP)</span>.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>5. Kepemimpinan &amp; Advokasi</h4>
+                <p>Memimpin Puskesmas/klinik serta memperjuangkan keadilan kesehatan (<span class="recall-term">health equity</span>), terutama bagi kelompok rentan dan wilayah terpencil/kepulauan.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>6. Pendidikan &amp; Riset</h4>
+                <p>Mendidik dokter muda/nakes lain serta melakukan riset berbasis layanan primer dan komunitas untuk menghasilkan bukti ilmiah lokal yang memperkuat kebijakan nasional.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="tab-indo-ctx">
+            <p><strong>5 Tantangan Kontekstual Indonesia:</strong> (1) Keragaman budaya &amp; bahasa daerah, (2) Distribusi dokter tidak merata (menumpuk di kota besar/Pulau Jawa), (3) Sistem rujukan belum optimal sehingga kasus ringan mengalir ke RS, (4) Peningkatan beban penyakit kronis &amp; <span class="recall-term">multimorbiditas</span>, dan (5) Kesenjangan akses geografis dan ekonomi.</p>
+            <p><strong>3 Peluang Pengembangan:</strong> (1) Pengembangan program spesialis <span class="recall-term">Sp.KKLP</span> yang kontekstual, (2) Digitalisasi layanan primer via rekam medis elektronik (<span class="recall-term">SATUSEHAT</span>), telemedisin, dan aplikasi pemantauan kronis, serta (3) Penguatan kolaborasi tim lewat transformasi <strong>Integrasi Layanan Primer (ILP)</strong>.</p>
+            <p style="margin-bottom:0;"><strong>3 Langkah Kontekstualisasi:</strong> (1) <em>Pendidikan</em> (acuan standar internasional dengan studi kasus lokal Indonesia), (2) <em>Praktik</em> (kreatif &amp; adaptif sesuai fasilitas/obat/SDM setempat), dan (3) <em>Kebijakan</em> (standar pelatihan &amp; regulasi fleksibel memberi ruang penyesuaian daerah).</p>
+          </div>
+
+          <!-- SUB-TOPIK 5 -->
+          <h3 class="sub-heading">3.5 Nilai dan Preferensi Pasien terhadap Dokter Keluarga</h3>
+          <p>
+            Mutu layanan primer tidak dapat dinilai hanya dari tercapainya target biomedis, melainkan wajib mengintegrasikan nilai dan kenyamanan pasien. Terdapat <strong>empat tema nilai pasien</strong> yang paling diharapkan saat berobat ke layanan primer:
+          </p>
+          <ol class="styled-list">
+            <li><strong>Privasi dan otonomi:</strong> Kerahasiaan data medis terjaga serta penghormatan atas hak pasien menentukan pilihan atas tubuh dan pengobatannya sendiri.</li>
+            <li><strong>Karakteristik dokter:</strong> Pasien tidak hanya menilai kepintaran (pengetahuan) dan keahlian teknis (kompetensi), tetapi juga ketulusan, empati, dan kejujuran (<span class="recall-term">kebajikan / virtue</span>).</li>
+            <li><strong>Interaksi pasien-dokter:</strong> Komunikasi dua arah yang setara melalui <span class="recall-term">shared decision-making</span> dan pemberdayaan pasien untuk merawat dirinya sendiri (<em>self-care</em>).</li>
+            <li><strong>Nilai inti sistem:</strong> Layanan mudah dijangkau (<span class="recall-term">aksesibilitas</span>), ditangani oleh dokter yang sama secara berkelanjutan (<span class="recall-term">kontinuitas</span>), serta alur rujukan ke spesialis jelas dan lancar bila dibutuhkan.</li>
+          </ol>
+          <div class="callout">
+            <span class="callout-title">Implikasi Utama bagi Dokter Keluarga</span>
+            <strong>Kompetensi klinis saja tidak cukup.</strong> Dokter yang cerdas secara teori tetap berisiko gagal membuat pasien patuh berobat jika sikapnya dingin atau terburu-buru. Tugas inti dokter keluarga adalah membangun rasa percaya (<span class="recall-term">trust</span>), mendengarkan secara empatik, dan memosisikan pasien sebagai mitra kerja sama jangka panjang.
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-2">&larr; Bagian 02: Mind Map</button>
+        <button class="footer-nav-btn primary" data-goto="sec-4">Bagian Selanjutnya: Contoh Kasus &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 04: CONTOH KASUS DAN PENYELESAIANNYA (BERTAHAP)                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s4" id="sec-4">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 04 dari 07 &bull; Burnished Copper Ochre</span>
+        <h2><span>🩺</span> Contoh Kasus dan Penyelesaian Bertahap</h2>
+        <p class="section-desc">Latih penerapan konsep kedokteran keluarga pada 3 skenario klinis-komunitas nyata. Buka langkah analisis secara bertahap untuk menguji alur berpikir Anda.</p>
+      </div>
+
+      <div class="section-body">
+
+        <!-- KASUS 1 -->
+        <article class="case-card" id="case-1">
+          <div class="case-header">
+            <strong>Kasus 1: Dilema Rujukan, Multimorbiditas &amp; Obat Herbal di Puskesmas Perkotaan</strong>
+            <span class="case-badge">Fokus: Gatekeeper, Model 4 Dimensi &amp; Kompetensi Kultural</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Ny. S, 58 tahun, datang ke Puskesmas perkotaan dengan keluhan tengkuk terasa berat dan gula darah puasa 168 mg/dL. Ia memiliki riwayat hipertensi dan diabetes melitus tipe 2 selama 4 tahun tanpa komplikasi akut (tekanan darah saat ini 150/90 mmHg). Ny. S meminta surat rujukan langsung ke dokter spesialis penyakit dalam di RSUD karena merasa "obat Puskesmas kurang manjur", sekaligus mengaku rutin meminum rebusan daun sambiloto dan mahkota dewa tanpa memberi tahu dokter sebelumnya karena takut dimarahi.
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-1">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-1">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li>Kondisi klinis: Hipertensi grade 1 &amp; DM tipe 2 terkontrol parsial (kasus kronis kompetensi tuntas FKTP, tanpa tanda kegawatdaruratan/komplikasi organ target akut).</li>
+              <li>Permintaan rujukan non-indikasi medis (<em>self-referral demand</em>) yang berisiko membebani RS dan melemahkan fungsi <em>gatekeeper</em>.</li>
+              <li>Hambatan komunikasi &amp; kultural: Pasien menggunakan herbal (sambiloto/mahkota dewa) secara diam-diam karena khawatir dihakimi, berisiko menimbulkan interaksi/hipoglikemia jika dikombinasikan sembarangan dengan OAD.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyelesaian Berbasis Model 4 Dimensi &amp; Konteks Indonesia:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Dimensi Klinis &amp; Gatekeeper:</strong> Menjelaskan secara lugas bahwa hipertensi dan DM tanpa komplikasi merupakan kompetensi inti yang dapat dituntaskan optimal di FKTP (mendukung peran <em>gatekeeper</em> dan mencegah antrean panjang di RS), disertai penyesuaian regimen terapi berbasis bukti dan skrining komplikasi berkala.</li>
+              <li><strong>Dimensi Terkait Orang &amp; Nilai Pasien:</strong> Menerapkan <em>virtue</em> dokter (empati, ketulusan, tidak menghakimi) dan <em>shared decision making</em> untuk menggali alasan ketidakpuasan pasien terhadap pengobatan sebelumnya serta menyepakati target tekanan darah dan gula darah bersama.</li>
+              <li><strong>Kompetensi Kultural:</strong> Mengapresiasi inisiatif pasien menjaga kesehatan, mengedukasi potensi efek aditif hipoglikemia dari herbal penurun gula darah bila digabung obat medis, serta mengintegrasikan pemantauan secara aman.</li>
+              <li><strong>Dimensi Komunitas &amp; Manajemen (ILP &amp; Digital):</strong> Mendaftarkan pasien ke program Prolanis/klaster dewasa-lansia ILP bersama perawat, apoteker (edukasi obat), ahli gizi, serta mencatat pemantauan kronis dalam rekam medis elektronik terintegrasi (<strong>SATUSEHAT</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Penolakan rujukan tanpa empati hanya akan merusak <em>trust</em> dan membuat pasien mencari cara lain ke RS. Dengan memadukan ketuntasan klinis FKTP, komunikasi empatik tanpa menghakimi praktik kultural, serta kolaborasi tim ILP, fungsi <em>gatekeeper</em> berjalan efektif sekaligus meningkatkan kepatuhan jangka panjang pasien.
+          </div>
+        </article>
+
+        <!-- KASUS 2 -->
+        <article class="case-card" id="case-2">
+          <div class="case-header">
+            <strong>Kasus 2: Praktik Dokter Keluarga di Puskesmas Kepulauan Terpencil (Rural/Remote)</strong>
+            <span class="case-badge">Fokus: Adaptabilitas Kontekstual, Kemandirian Klinis &amp; Health Equity</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> dr. R, lulusan Sp.KKLP, bertugas memimpin sebuah Puskesmas di wilayah kepulauan dengan akses transportasi laut menuju RS kabupaten yang hanya tersedia 2 kali seminggu. Angka kejadian infeksi saluran napas akut, tuberkulosis, dan komplikasi hipertensi cukup tinggi, sementara jumlah dokter hanya 1 orang dibantu perawat, bidan, dan kader desa.
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-2">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-2">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li>Setting geografis: Wilayah <em>rural/remote</em> kepulauan dengan hambatan transportasi rujukan yang ekstrem (tantangan maldistribusi &amp; kesenjangan akses).</li>
+              <li>Keterbatasan SDM medis: Dokter tunggal, tetapi memiliki tim interprofesional lokal (perawat, bidan, kader).</li>
+              <li>Beban penyakit komunitas: Kombinasi penyakit menular (TBC, ISPA) dan penyakit tidak menular kronis (hipertensi).</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyelesaian Berbasis Adaptabilitas Kontekstual:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Kemandirian Klinis &amp; Prosedural:</strong> Sesuai prinsip adaptabilitas kontekstual untuk daerah <em>rural/remote</em>, dokter mengoptimalkan keterampilan prosedural esensial dan diagnostik cepat di lapangan untuk menstabilkan pasien gawat darurat sebelum jadwal kapal rujukan tersedia.</li>
+              <li><strong>Kolaborasi Interprofesional &amp; Pemberdayaan Kader (COPC):</strong> Mengatasi keterbatasan jumlah dokter dengan melatih bidan, perawat, dan kader posyandu dalam deteksi dini suspek TBC (investigasi kontak serumah) serta pemantauan tekanan darah rutin berbasis komunitas.</li>
+              <li><strong>Pemanfaatan Telemedisin &amp; Advokasi Kebijakan:</strong> Menggunakan konsultasi telemedisin dengan dokter spesialis di RS kabupaten untuk kasus kompleks yang belum bisa dirujuk segera, serta menjalankan kompetensi kepemimpinan &amp; advokasi kepada pemerintah daerah terkait ketersediaan obat esensial dan transportasi rujukan laut demi <em>health equity</em>.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Adaptabilitas adalah kekuatan utama dokter keluarga. Di wilayah terpencil, kualitas layanan tidak menunggu kelengkapan fasilitas setara kota besar, melainkan dibangun melalui kemandirian klinis, kolaborasi interprofesional yang solid, dukungan telemedisin, dan advokasi kebijakan lokal.
+          </div>
+        </article>
+
+        <!-- KASUS 3 -->
+        <article class="case-card" id="case-3" style="margin-bottom:0;">
+          <div class="case-header">
+            <strong>Kasus 3: Audit Mutu Klinik Pratama Menggunakan Instrumen PCATool &amp; Kerangka Donabedian</strong>
+            <span class="case-badge">Fokus: Pengukuran Kinerja PHC &amp; Perbaikan Struktur-Proses</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Sebuah klinik layanan primer melakukan survei evaluasi kinerja menggunakan instrumen <strong>PCATool</strong>. Hasilnya menunjukkan skor tinggi pada <em>longitudinalitas</em>, <em>kompetensi budaya</em>, dan <em>pemanfaatan kontak pertama</em>. Namun, skor rendah ditemukan pada <em>aksesibilitas kontak pertama</em>, <em>orientasi keluarga</em>, <em>orientasi komunitas</em>, dan <em>komprehensivitas</em>.
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-3">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-3">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li>Hasil survei klinik ini mencerminkan temuan tinjauan sistematis <strong>Prates et al. (2017)</strong> tentang pola umum kinerja layanan primer global.</li>
+              <li>Kekuatan relasional (<em>longitudinalitas</em> &amp; <em>kompetensi budaya</em>) sudah baik, namun aspek <strong>struktur dan proses</strong> akses serta cakupan pelayanan masih lemah.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyelesaian dengan Kontinum Donabedian (Struktur &rarr; Proses &rarr; Outcome):</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Perbaikan Aksesibilitas Kontak Pertama (Domain Struktur &amp; Kontak):</strong> Memperluas jam layanan (misalnya klinik sore/akhir pekan), membuka pendaftaran daring/telekonsultasi untuk triase cepat, dan mengurangi waktu tunggu.</li>
+              <li><strong>Penguatan Orientasi Keluarga (Domain Proses):</strong> Mewajibkan pencatatan <em>genogram</em> dan kajian risiko keluarga pada rekam medis pasien kronis serta melibatkan anggota keluarga dalam edukasi pengobatan.</li>
+              <li><strong>Penguatan Orientasi Komunitas &amp; Komprehensivitas (Domain Output):</strong> Memetakan penyakit terbanyak di wilayah kerja (<em>community diagnosis</em>), menyelenggarakan skrining aktif, imunisasi, dan edukasi promotif terstruktur (tidak hanya kuratif saat pasien datang sakit).</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Hubungan dokter-pasien yang hangat tidak cukup jika pasien sulit mengakses klinik pada jam krusial atau layanan hanya berfokus pada pengobatan individu. Penguatan pada <strong>komponen struktur dan proses</strong> akan meningkatkan <em>output</em> layanan serta menurunkan rujukan dan rawat inap yang sebenarnya dapat dicegah (<em>outcome sistem kesehatan</em>).
+          </div>
+        </article>
+
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-3">&larr; Bagian 03: Penjelasan PPT</button>
+        <button class="footer-nav-btn primary" data-goto="sec-5">Bagian Selanjutnya: High-Yield Review &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 05: RINGKASAN AKHIR PPT (HIGH-YIELD REVIEW)                    -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s5" id="sec-5">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 05 dari 07 &bull; Deep Cerulean Cobalt</span>
+        <h2><span>⚡</span> Ringkasan Akhir PPT (High-Yield Review)</h2>
+        <p class="section-desc">Intisari super-padat, angka dan kerangka kunci yang wajib hafal sebelum ujian, serta daftar jebakan umum (common pitfalls).</p>
+      </div>
+
+      <div class="section-body">
+        <div class="hy-grid">
+          <div class="hy-stat">
+            <div class="hy-num">7</div>
+            <div class="hy-label">Elemen Pemersatu Global Kedokteran Keluarga</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">6 &rarr; 4</div>
+            <div class="hy-label">Evolusi Kompetensi Wonca ke Model 4 Dimensi</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">3 vs 4</div>
+            <div class="hy-label">Atribut Baik vs Buruk pada PCATool (Prates 2017)</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">6 &bull; 12 &bull; 139</div>
+            <div class="hy-label">Domain &bull; Kondisi Tracer &bull; Indikator PHC Eropa</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">6 &amp; 4</div>
+            <div class="hy-label">Kompetensi Konteks Indonesia &amp; Tema Nilai Pasien</div>
+          </div>
+        </div>
+
+        <div class="prose-block">
+          <h3 class="sub-heading">Intisari Paling Esensial (Rapid Review)</h3>
+          <ul class="styled-list">
+            <li><strong>Paradoks Definisi Global:</strong> Terlalu kaku = mengabaikan konteks lokal; terlalu longgar = kehilangan identitas disiplin. Solusinya adalah keseimbangan standar global dan <span class="recall-term">adaptabilitas kontekstual</span>.</li>
+            <li><strong>Perbedaan 3 Perspektif:</strong> <em>Besrour Papers</em> (adaptabilitas &amp; akuntabilitas sosial), <em>Wonca Europe</em> (kompetensi inti &rarr; model 4 dimensi: klinis, terkait orang, komunitas, manajemen), <em>COPC</em> (epidemiologi, promosi kesehatan, <em>community engagement</em>, <em>local knowledge</em>).</li>
+            <li><strong>3 Implikasi Adaptabilitas:</strong> (1) <em>Pendidikan</em> (kurikulum kontekstual), (2) <em>Praktik</em> (sesuaikan infrastruktur &amp; sumber daya), (3) <em>Kebijakan</em> (standar global fleksibel).</li>
+            <li><strong>Kontekstualisasi Geografis-Sosial:</strong> <em>Rural/remote</em> &rarr; prosedur &amp; kemandirian klinis; <em>Perkotaan</em> &rarr; koordinasi tim &amp; penyakit kronis; <em>Populasi migran</em> &rarr; <em>cultural humility</em> &amp; <em>structural competency</em>.</li>
+            <li><strong>Gatekeeper &amp; Studi Kasus Spanyol:</strong> Spanyol (<em>Sistema Nacional de Salud / SNS</em>) menempatkan <em>médico de familia</em> di <em>centro de salud</em> sebagai penyaring utama &rarr; menjaga pemerataan akses &amp; efisiensi biaya. Tantangannya: kekurangan spesialis tertentu, penempatan pedesaan, kesenjangan cakupan (gigi &amp; optik), dan <em>waiting list</em> panjang.</li>
+            <li><strong>Kerangka Evaluasi PHC Eropa (Donabedian):</strong> Struktur &rarr; Proses &rarr; Outcome, terdiri dari <strong>6 domain</strong> (Struktur, Model layanan, Kontak perawatan, Output, Outcome sistem kesehatan, Outcome kesehatan), <strong>26 subdomain, 63 fitur, 12 kondisi tracer</strong> (DM, hipertensi, asma), dan <strong>139 indikator</strong>.</li>
+            <li><strong>Pilar Penguatan Indonesia:</strong> Pendidikan spesialis <strong>Sp.KKLP</strong>, integrasi digital (<strong>SATUSEHAT</strong> &amp; telemedisin), dan kolaborasi interprofesional dalam <strong>Integrasi Layanan Primer (ILP)</strong>.</li>
+          </ul>
+
+          <h3 class="sub-heading">Daftar Jebakan Umum Ujian (Common Pitfalls)</h3>
+          <div class="callout">
+            <span class="callout-title">Waspadai 5 Pengecoh yang Sering Muncul di Soal!</span>
+            <ol class="styled-list" style="margin-bottom:0;">
+              <li><strong>Tertukar Hasil PCATool (Prates et al., 2017):</strong> Jangan tertukar! <em>Kompetensi budaya, pemanfaatan kontak pertama, dan longitudinalitas</em> berkinerja <strong>BAIK</strong>. Sebaliknya, <em>aksesibilitas kontak pertama, orientasi keluarga, orientasi komunitas, dan komprehensivitas</em> berkinerja <strong>BURUK</strong>. (Perhatikan bedanya antara <em>pemanfaatan</em> [Baik] vs <em>aksesibilitas</em> [Buruk]!).</li>
+              <li><strong>Alasan Pergeseran Wonca Europe:</strong> Bukan karena 6 kompetensi inti salah secara medis, melainkan karena dinilai <em>terfragmentasi dan kurang integratif</em>, serta kurang menonjolkan keterlibatan pasien dan translasi teknologi.</li>
+              <li><strong>Status Adaptabilitas:</strong> Soal pengecoh sering menyebut adaptabilitas membuat kedokteran keluarga "tidak punya standar/lemah". Dalam materi kuliah, ditegaskan bahwa <strong>adaptabilitas adalah kekuatan, bukan kelemahan</strong>.</li>
+              <li><strong>Cakupan Gatekeeper:</strong> Peran gatekeeper berlaku untuk seluruh rujukan ke spesialis/RS <strong>KECUALI kondisi gawat darurat</strong>. Selain itu, perawatan gigi dan kacamata/optik sering menjadi contoh <em>kesenjangan cakupan</em> di layanan primer publik.</li>
+              <li><strong>Makna "Virtue" pada Karakteristik Dokter:</strong> Pasien menilai karakteristik dokter dari 3 hal: pengetahuan, kompetensi teknis, dan <strong>kebajikan (<em>virtue</em>)</strong> yang mencakup ketulusan, empati, dan kejujuran.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-4">&larr; Bagian 04: Contoh Kasus</button>
+        <button class="footer-nav-btn primary" data-goto="sec-6">Bagian Selanjutnya: Flashcard 3D &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 06: FLASHCARD 3D ACTIVE RECALL (12 KARTU)                      -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s6" id="sec-6">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 06 dari 07 &bull; Velvet Mulberry Violet</span>
+        <h2><span>🗂️</span> Flashcard 3D (Active Recall — 12 Kartu)</h2>
+        <p class="section-desc">Klik kartu untuk membalik dan melihat jawaban kunci. Gunakan tombol navigasi, acak kartu, dan penanda penguasaan.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-toolbar">
+          <div id="fc-counter" style="font-family: var(--font-sans); font-weight: 700; color: var(--sec-solid);">
+            Kartu 1 dari 12 &bull; Dikuasai: 0 / 12
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="fc-shuffle">Acak Urutan</button>
+            <button class="action-btn" id="fc-mark-mastered">Tandai Dikuasai &#10003;</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Klik untuk membalik flashcard">
+            <div class="fc-face fc-front">
+              <div class="fc-top-meta">
+                <span id="fc-topic">Topik: Definisi Global</span>
+                <span>DEPAN (PERTANYAAN)</span>
+              </div>
+              <div class="fc-content" id="fc-front-text"></div>
+              <div class="fc-hint">Klik kartu atau tekan Spasi untuk melihat jawaban &rarr;</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-top-meta">
+                <span id="fc-topic-back">Topik: Definisi Global</span>
+                <span>BELAKANG (JAWABAN KUNCI)</span>
+              </div>
+              <div class="fc-content" id="fc-back-text"></div>
+              <div class="fc-hint">&larr; Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="action-btn outline" id="fc-prev">&larr; Kartu Sebelumnya</button>
+          <button class="action-btn outline" id="fc-flip-btn">Balik Kartu</button>
+          <button class="action-btn" id="fc-next">Kartu Selanjutnya &rarr;</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-5">&larr; Bagian 05: High-Yield Review</button>
+        <button class="footer-nav-btn primary" data-goto="sec-7">Bagian Selanjutnya: Kuis MCQ (20 Soal) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)                     -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s7" id="sec-7">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 07 dari 07 &bull; Deep Chestnut Mahogany</span>
+        <h2><span>📝</span> Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p class="section-desc">Distribusi proporsional: 30% Pemahaman Konsep Dasar (No. 1–6), 40% Aplikasi Konsep (No. 7–14), dan 30% Analisis Kasus Terintegrasi (No. 15–20).</p>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <strong style="font-family: var(--font-sans); color: var(--sec-solid); font-size: 1.05rem;" id="quiz-score-text">
+              Skor Sementara: 0 / 20 Terjawab (0 Benar)
+            </strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="quiz-breakdown-text">
+              Pilih opsi A–E pada tiap soal untuk koreksi instan dan melihat pembahasan lengkap.
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="quiz-show-all-keys">Buka Semua Kunci &amp; Pembahasan</button>
+            <button class="action-btn" id="quiz-reset">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-6">&larr; Bagian 06: Flashcard 3D</button>
+        <button class="footer-nav-btn primary" data-goto="sec-1">Kembali ke Bagian 01 &uarr;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA FLASHCARD (12 KARTU ACTIVE RECALL)
+       ===================================================================== */
+    const flashcardsData = [
+      {
+        topic: "Definisi Global",
+        front: "Mengapa merumuskan satu definisi global yang kaku maupun terlalu longgar sama-sama berisiko bagi disiplin kedokteran keluarga?",
+        back: "Definisi yang terlalu kaku berisiko mengabaikan kebutuhan & konteks lokal, sedangkan definisi yang terlalu longgar berisiko menghilangkan identitas inti disiplin. Diperlukan keseimbangan antara standar global dan adaptabilitas lokal."
+      },
+      {
+        topic: "Evolusi Wonca Europe",
+        front: "Mengapa agenda riset Eropa mengusulkan pergeseran dari 6 Kompetensi Inti Wonca Europe ke Model Empat Dimensi (van Royen et al., 2010)?",
+        back: "Karena 6 kompetensi inti dinilai terfragmentasi dan kurang integratif. Model 4 Dimensi (Klinis, Terkait Orang, Berorientasi Komunitas, Manajemen) lebih mencerminkan kompleksitas praktik nyata, keterlibatan pasien, serta translasi teknologi."
+      },
+      {
+        topic: "Perbandingan Definisi",
+        front: "Apa perbedaan penekanan utama antara Besrour Papers, Wonca Europe, dan COPC?",
+        back: "• Besrour Papers: Adaptabilitas & akuntabilitas sosial (relasi perawatan).\n• Wonca Europe: Kompetensi inti & 4 dimensi praktik.\n• COPC: Epidemiologi, promosi kesehatan, community engagement, & local knowledge."
+      },
+      {
+        topic: "Adaptabilitas Kontekstual",
+        front: "Bagaimana perbedaan penekanan praktik dokter keluarga di wilayah rural/remote, perkotaan, dan daerah dengan populasi migran?",
+        back: "• Rural/remote: Prosedur medis & kemandirian klinis.\n• Perkotaan: Koordinasi tim multidisiplin & manajemen penyakit kronis.\n• Populasi migran: Cultural humility & structural competency."
+      },
+      {
+        topic: "Implikasi Adaptabilitas",
+        front: "Sebutkan tiga implikasi utama dari prinsip adaptabilitas kontekstual kedokteran keluarga!",
+        back: "1. Pendidikan: Kurikulum kontekstual (bukan adopsi mentah negara lain).\n2. Praktik: Kreatif menyesuaikan infrastruktur & sumber daya lokal.\n3. Kebijakan: Standar global fleksibel dengan ruang adaptasi lokal."
+      },
+      {
+        topic: "Peran Gatekeeper",
+        front: "Apa fungsi utama dokter keluarga sebagai Gatekeeper dan kapan pasien diperbolehkan melewati jalur ini?",
+        back: "Sebagai kontak medis pertama yang menyaring kasus umum, menuntaskan masalah sesuai kompetensi, dan mengatur rujukan efisien ke spesialis/RS agar RS tidak menumpuk kasus ringan. Pengecualian berlaku pada kondisi gawat darurat."
+      },
+      {
+        topic: "Studi Kasus Internasional",
+        front: "Bagaimana sistem gatekeeper dijalankan di Spanyol (SNS) dan apa dampaknya?",
+        back: "Dalam Sistema Nacional de Salud (SNS), médico de familia bertugas sebagai gatekeeper utama di pusat kesehatan (centro de salud), terbukti menjaga pemerataan akses dan menekan biaya kesehatan."
+      },
+      {
+        topic: "Evaluasi PCATool",
+        front: "Menurut tinjauan sistematis Prates et al. (2017) menggunakan PCATool, atribut layanan primer mana yang berkinerja BAIK dan mana yang BURUK?",
+        back: "• BAIK (3): Kompetensi budaya, pemanfaatan kontak pertama, longitudinalitas.\n• BURUK (4): Aksesibilitas kontak pertama, orientasi keluarga, orientasi komunitas, komprehensivitas."
+      },
+      {
+        topic: "Kerangka Kinerja Eropa",
+        front: "Sebutkan kontinum evaluasi dan struktur kuantitatif Kerangka Pengukuran Kinerja Layanan Primer (PHC) di Eropa!",
+        back: "Menggunakan model Donabedian (Struktur → Proses → Outcome) yang dirinci menjadi 6 domain utama, 26 subdomain, 63 fitur, 12 kondisi tracer (DM, hipertensi, asma), dan 139 indikator terukur."
+      },
+      {
+        topic: "Kompetensi Konteks Indonesia",
+        front: "Sebutkan 6 kompetensi dokter keluarga dalam konteks Indonesia beserta contoh pilar transformasinya!",
+        back: "1. Klinis (tuntas di FKTP), 2. Komunikasi & Shared Decision Making, 3. Kultural (integrasi aman herbal), 4. Kolaborasi interprofesional (ILP), 5. Kepemimpinan & advokasi (health equity), 6. Pendidikan & riset lokal."
+      },
+      {
+        topic: "Peluang di Indonesia",
+        front: "Apa tiga peluang strategis pengembangan kedokteran keluarga di Indonesia saat ini?",
+        back: "1. Program pendidikan spesialis Sp.KKLP yang kontekstual.\n2. Digitalisasi layanan primer (RME SATUSEHAT, telemedisin, aplikasi pemantauan kronis).\n3. Penguatan kolaborasi interprofesional sejalan Integrasi Layanan Primer (ILP)."
+      },
+      {
+        topic: "Nilai & Preferensi Pasien",
+        front: "Sebutkan 4 tema nilai pasien terhadap dokter keluarga dan apa makna 'virtue' pada karakteristik dokter!",
+        back: "4 Tema: (1) Privasi & otonomi, (2) Karakteristik dokter, (3) Interaksi pasien-dokter (shared decision-making), (4) Nilai inti sistem (aksesibilitas, kontinuitas, rujukan lancar). 'Virtue' (kebajikan) mencakup ketulusan, empati, dan kejujuran dokter."
+      }
+    ];
+
+    /* =====================================================================
+       DATA 20 SOAL MCQ (30% KONSEP DASAR, 40% APLIKASI, 30% ANALISIS KASUS)
+       ===================================================================== */
+    const quizData = [
+      // --- 30% PEMAHAMAN KONSEP DASAR (NO. 1 - 6) ---
+      {
+        num: 1,
+        level: "Konsep Dasar",
+        stem: "Dalam upaya merumuskan definisi kedokteran keluarga secara global, dilema utama yang dihadapi para pakar apabila menyusun definisi yang terlalu kaku adalah...",
+        options: [
+          "Menghilangkan identitas inti disiplin kedokteran keluarga",
+          "Mengabaikan keragaman kebutuhan dan konteks lokal tiap negara",
+          "Menyebabkan tumpang tindih kewenangan dengan dokter subspesialis bedah",
+          "Menghambat standarisasi kurikulum berbasis rumah sakit tersier",
+          "Menurunkan minat mahasiswa kedokteran memilih layanan primer"
+        ],
+        answer: 1,
+        rationale: "Definisi yang terlalu kaku berisiko mengabaikan konteks dan kebutuhan lokal, sedangkan definisi yang terlalu longgar berisiko menghilangkan identitas inti disiplin ilmu tersebut."
+      },
+      {
+        num: 2,
+        level: "Konsep Dasar",
+        stem: "Perspektif global manakah yang secara spesifik menekankan pendekatan epidemiologi, promosi kesehatan, community engagement, pengetahuan lokal (local knowledge), dan kemitraan lintas sektor?",
+        options: [
+          "Besrour Papers",
+          "Wonca Europe Original Six",
+          "COPC (Community-Oriented Primary Care)",
+          "Model Donabedian Klasik",
+          "Sistema Nacional de Salud (SNS)"
+        ],
+        answer: 2,
+        rationale: "Berdasarkan tabel perbandingan definisi dalam PPT, COPC menekankan epidemiologi dan promosi kesehatan dengan komponen kunci community engagement, local knowledge, dan kemitraan."
+      },
+      {
+        num: 3,
+        level: "Konsep Dasar",
+        stem: "Agenda riset Eropa (dikutip dalam van Royen et al., 2010) mengusulkan penggantian enam kompetensi inti Wonca Europe menjadi model empat dimensi dengan alasan utama bahwa enam kompetensi inti tersebut...",
+        options: [
+          "Terlalu berfokus pada teknologi digital dan mengabaikan pemeriksaan fisik",
+          "Hanya dapat diterapkan pada sistem asuransi kesehatan swasta",
+          "Cenderung terfragmentasi dan kurang integratif terhadap praktik nyata",
+          "Tidak mencakup penanganan penyakit akut di fasilitas tingkat pertama",
+          "Mengharuskan dokter keluarga bekerja secara individual tanpa tim"
+        ],
+        answer: 2,
+        rationale: "Model empat dimensi (klinis, terkait orang, berorientasi komunitas, dan manajemen) diusulkan karena enam kompetensi inti sebelumnya cenderung terfragmentasi dan kurang integratif."
+      },
+      {
+        num: 4,
+        level: "Konsep Dasar",
+        stem: "Kerangka Pengukuran Kinerja Layanan Primer (PHC) di Eropa disusun mengikuti kontinum klasik Donabedian yang terdiri atas...",
+        options: [
+          "Input → Output → Dampak",
+          "Struktur → Proses → Outcome",
+          "Skrining → Diagnosis → Rehabilitasi",
+          "Aksesibilitas → Longitudinalitas → Komprehensivitas",
+          "Pendidikan → Praktik → Kebijakan"
+        ],
+        answer: 1,
+        rationale: "Kerangka pengukuran kinerja PHC di Eropa menggunakan kontinum model Donabedian klasik (Struktur → Proses → Outcome) yang dijabarkan ke dalam 6 domain dan 139 indikator."
+      },
+      {
+        num: 5,
+        level: "Konsep Dasar",
+        stem: "Dalam tema nilai dan preferensi pasien terhadap dokter keluarga, komponen karakteristik dokter yang dinilai pasien selain pengetahuan dan kompetensi teknis adalah kebajikan (virtue), yang meliputi...",
+        options: [
+          "Kecepatan pemeriksaan, kelengkapan alat canggih, dan gelar akademik",
+          "Ketulusan, empati, dan kejujuran dokter",
+          "Kemampuan memberikan surat rujukan sesuai permintaan pasien",
+          "Kepatuhan mutlak pasien terhadap instruksi satu arah dari dokter",
+          "Ketersediaan layanan rawat inap VIP di klinik primer"
+        ],
+        answer: 1,
+        rationale: "Pasien menilai karakteristik dokter dari pengetahuan, kompetensi teknis, serta kebajikan (virtue) berupa ketulusan, empati, dan kejujuran."
+      },
+      {
+        num: 6,
+        level: "Konsep Dasar",
+        stem: "Berapa jumlah domain utama, kondisi tracer, dan indikator terukur dalam struktur evaluasi detail Kerangka Pengukuran Kinerja Layanan Primer di Eropa?",
+        options: [
+          "4 domain, 10 kondisi tracer, dan 63 indikator",
+          "5 domain, 15 kondisi tracer, dan 100 indikator",
+          "6 domain, 12 kondisi tracer, dan 139 indikator",
+          "6 domain, 26 kondisi tracer, dan 63 indikator",
+          "7 domain, 12 kondisi tracer, dan 120 indikator"
+        ],
+        answer: 2,
+        rationale: "Struktur evaluasi Eropa terdiri atas 6 domain utama, 26 subdomain, 63 fitur, 12 kondisi tracer (seperti DM, hipertensi, asma), dan 139 indikator terukur."
+      },
+
+      // --- 40% APLIKASI KONSEP (NO. 7 - 14) ---
+      {
+        num: 7,
+        level: "Aplikasi Konsep",
+        stem: "Seorang dokter keluarga ditugaskan di klinik layanan primer yang melayani kawasan permukiman pekerja migran lintas negara dengan hambatan bahasa dan perbedaan persepsi sakit. Berdasarkan konsep adaptabilitas kontekstual, penekanan kompetensi yang paling tepat diprioritaskan adalah...",
+        options: [
+          "Kemandirian prosedur bedah minor darurat",
+          "Cultural humility dan structural competency",
+          "Subspesialisasi farmakologi penyakit degeneratif",
+          "Pengurangan jam konsultasi untuk mempercepat antrean",
+          "Standarisasi protokol tunggal tanpa penyesuaian budaya"
+        ],
+        answer: 1,
+        rationale: "PPT mencontohkan secara spesifik bahwa pada daerah dengan populasi migran, kontekstualisasi praktik menekankan pada cultural humility dan structural competency."
+      },
+      {
+        num: 8,
+        level: "Aplikasi Konsep",
+        stem: "Dalam sistem kesehatan Spanyol (Sistema Nacional de Salud / SNS), penempatan médico de familia di centro de salud sebagai gatekeeper utama terbukti memberikan dampak sistemik berupa...",
+        options: [
+          "Meningkatnya jumlah kunjungan langsung pasien ke instalasi gawat darurat RS",
+          "Menjaga pemerataan akses layanan dan menekan biaya kesehatan nasional",
+          "Menghapus kebutuhan akan dokter spesialis di rumah sakit rujukan",
+          "Membebankan seluruh biaya perawatan penyakit kronis kepada pasien mandiri",
+          "Membatasi layanan primer hanya untuk program kesehatan ibu dan anak"
+        ],
+        answer: 1,
+        rationale: "Studi kasus Spanyol (SNS) menunjukkan bahwa dokter keluarga sebagai gatekeeper utama di centro de salud terbukti menjaga pemerataan akses dan menekan biaya kesehatan."
+      },
+      {
+        num: 9,
+        level: "Aplikasi Konsep",
+        stem: "Sebuah institusi pendidikan kedokteran di Indonesia menyusun kurikulum baru program Sp.KKLP dengan mengacu pada standar kompetensi internasional, namun seluruh skenario kasus, pelatihan klinis, dan rotasi komunitasnya disesuaikan dengan beban penyakit lokal seperti TBC, DBD, dan hipertensi. Langkah ini mencerminkan implikasi adaptabilitas pada aspek...",
+        options: [
+          "Kebijakan pembiayaan",
+          "Pendidikan",
+          "Evaluasi tracer",
+          "Gatekeeping sekunder",
+          "Infrastruktur digital"
+        ],
+        answer: 1,
+        rationale: "Salah satu dari tiga langkah/implikasi kontekstualisasi adalah Pendidikan: kurikulum tetap mengacu pada standar internasional, tetapi bahan ajar, studi kasus, dan praktik klinis menggunakan masalah kesehatan serta konteks lokal Indonesia."
+      },
+      {
+        num: 10,
+        level: "Aplikasi Konsep",
+        stem: "Dalam hasil tinjauan sistematis kinerja layanan primer menggunakan instrumen PCATool (Prates et al., 2017), ditemukan kontras antara dua atribut kontak pertama. Kombinasi penilaian yang tepat untuk kedua atribut tersebut adalah...",
+        options: [
+          "Pemanfaatan kontak pertama: Baik; Aksesibilitas kontak pertama: Buruk",
+          "Pemanfaatan kontak pertama: Buruk; Aksesibilitas kontak pertama: Baik",
+          "Pemanfaatan kontak pertama: Baik; Aksesibilitas kontak pertama: Baik",
+          "Pemanfaatan kontak pertama: Buruk; Aksesibilitas kontak pertama: Buruk",
+          "Kedua atribut tersebut tidak diukur dalam instrumen PCATool"
+        ],
+        answer: 0,
+        rationale: "Menurut Prates et al. (2017), pemanfaatan kontak pertama dinilai Baik (pasien datang ke layanan primer sebagai tujuan awal), tetapi aksesibilitas kontak pertama dinilai Buruk."
+      },
+      {
+        num: 11,
+        level: "Aplikasi Konsep",
+        stem: "Seorang kepala Puskesmas mengoordinasikan perawat, bidan, apoteker, ahli gizi, dan kader posyandu untuk menjalankan skrining siklus hidup terpadu serta memantau kepatuhan minum obat pasien hipertensi di wilayah kerjanya. Dalam model empat dimensi Riset Eropa, aktivitas ini paling kuat merepresentasikan dimensi...",
+        options: [
+          "Dimensi klinis murni",
+          "Dimensi manajemen dan berorientasi komunitas",
+          "Dimensi laboratorium diagnostik",
+          "Dimensi kuratif individual",
+          "Dimensi pembiayaan tersier"
+        ],
+        answer: 1,
+        rationale: "Memimpin fasilitas tingkat pertama, mengoordinasikan tim multidisiplin (dimensi manajemen), serta bermitra dengan kader untuk kesehatan populasi wilayah (dimensi berorientasi komunitas) merupakan perpaduan kedua dimensi tersebut."
+      },
+      {
+        num: 12,
+        level: "Aplikasi Konsep",
+        stem: "Dalam Kerangka Pengukuran Kinerja Layanan Primer Eropa, penurunan angka rawat inap akibat komplikasi diabetes atau asma yang seharusnya dapat dicegah di tingkat primer (avoidable hospitalization) dikategorikan ke dalam domain...",
+        options: [
+          "Struktur layanan primer",
+          "Kontak perawatan",
+          "Output layanan primer",
+          "Outcome sistem kesehatan",
+          "Model layanan primer"
+        ],
+        answer: 3,
+        rationale: "Domain ke-5 (Outcome sistem kesehatan) mencakup efisiensi biaya, pemerataan akses, dan berkurangnya rujukan atau rawat inap yang sebenarnya bisa dicegah."
+      },
+      {
+        num: 13,
+        level: "Aplikasi Konsep",
+        stem: "Dinas Kesehatan di sebuah negara berkembang ingin mengadopsi kerangka evaluasi kinerja PHC dari Eropa yang memiliki 139 indikator, tetapi petugas Puskesmas kewalahan mengisi laporan dan sistem informasi masih terbatas. Solusi paling tepat yang disarankan dalam materi kuliah adalah...",
+        options: [
+          "Menghentikan seluruh evaluasi layanan primer hingga sistem digital 100% merata",
+          "Hanya mengukur cakupan imunisasi dan mengabaikan penyakit kronis",
+          "Mengembangkan instrumen evaluasi yang lebih ringkas, praktis, namun tetap valid",
+          "Mewajibkan pengisian 139 indikator secara manual setiap minggu",
+          "Mengalihkan seluruh fungsi evaluasi kinerja kepada rumah sakit rujukan"
+        ],
+        answer: 2,
+        rationale: "Negara berkembang dengan keterbatasan sistem informasi kesehatan membutuhkan instrumen evaluasi yang lebih ringkas, praktis, namun tetap valid agar tidak membebani administrasi petugas lapangan."
+      },
+      {
+        num: 14,
+        level: "Aplikasi Konsep",
+        stem: "Dalam transformasi kesehatan di Indonesia, pemanfaatan platform rekam medis elektronik nasional dan telemedisin menjadi peluang strategis bagi dokter keluarga terutama untuk...",
+        options: [
+          "Menggantikan sepenuhnya pemeriksaan fisik dan komunikasi empatik dokter",
+          "Menjembatani jarak geografis dan mempermudah pemantauan penyakit kronis",
+          "Menghapus peran kader posyandu dalam pemberdayaan masyarakat",
+          "Membatasi akses pasien BPJS ke fasilitas kesehatan tingkat pertama",
+          "Menyeragamkan tarif konsultasi swasta di seluruh kabupaten"
+        ],
+        answer: 1,
+        rationale: "Integrasi layanan primer dengan teknologi digital (seperti SATUSEHAT, telemedisin, dan aplikasi pemantauan pasien) bermanfaat menjembatani jarak geografis dan mempermudah pemantauan penyakit kronis."
+      },
+
+      // --- 30% ANALISIS KASUS TERINTEGRASI (NO. 15 - 20) ---
+      {
+        num: 15,
+        level: "Analisis Kasus",
+        stem: "Tn. B, 62 tahun, penderita hipertensi dan osteoartritis lutut, sering berpindah-pindah klinik karena merasa dokter sebelumnya terburu-buru, tidak pernah menjelaskan pilihan obat, dan mengabaikan kekhawatirannya tentang efek samping obat pada ginjal. Meskipun resep dokter tersebut sudah sesuai pedoman klinis, Tn. B tidak patuh minum obat. Analisis yang paling tepat berdasarkan materi kuliah adalah...",
+        options: [
+          "Kegagalan terapi disebabkan oleh kurangnya kecerdasan teoretis dokter dalam memilih obat",
+          "Kompetensi klinis saja tidak cukup; dokter gagal membangun trust dan shared decision-making",
+          "Pasien memiliki gangguan kepribadian sehingga harus segera dirujuk ke psikiater RS",
+          "Sistem gatekeeper tidak boleh diterapkan pada pasien usia lanjut dengan multimorbiditas",
+          "Klinik tersebut perlu mengganti seluruh obat generik dengan obat paten impor"
+        ],
+        answer: 1,
+        rationale: "Implikasi nilai dan preferensi pasien menegaskan bahwa kompetensi klinis saja tidak cukup—dokter yang cerdas secara teori tetap gagal membuat pasien patuh jika sikapnya dingin/terburu-buru serta tidak membangun trust dan shared decision-making."
+      },
+      {
+        num: 16,
+        level: "Analisis Kasus",
+        stem: "Sebuah negara menerapkan sistem gatekeeper ketat di layanan primer, namun evaluasi 2 tahun menunjukkan daftar tunggu (waiting list) konsultasi spesialis di rumah sakit tetap sangat panjang dan masyarakat banyak mengeluarkan biaya pribadi (out-of-pocket) untuk kacamata serta perawatan gigi. Faktor penyebab yang paling sesuai dengan tantangan gatekeeper dalam materi adalah...",
+        options: [
+          "Terlalu banyaknya dokter spesialis di daerah pedesaan sehingga rujukan menumpuk",
+          "Keterbatasan kapasitas spesialis di RS disertai kesenjangan cakupan layanan dasar publik",
+          "Penghapusan seluruh syarat rujukan berjenjang untuk kasus infeksi ringan",
+          "Berlebihannya anggaran pendanaan layanan optik dan dental di Puskesmas",
+          "Tingginya angka longitudinalitas dan kompetensi budaya dokter keluarga"
+        ],
+        answer: 1,
+        rationale: "Dua dari empat tantangan peran gatekeeper yang dijelaskan di PPT adalah: (1) daftar tunggu panjang akibat tingginya volume rujukan bertemu keterbatasan kapasitas spesialis, dan (2) kesenjangan cakupan layanan publik seperti perawatan gigi dan kacamata/optik."
+      },
+      {
+        num: 17,
+        level: "Analisis Kasus",
+        stem: "dr. A bertugas di daerah kepulauan terpencil dengan satu kapal rujukan setiap 4 hari, sedangkan rekan sejawatnya dr. B bertugas di klinik pratama pusat kota metropolitan dengan populasi lansia multimorbiditas tinggi. Perbedaan fokus adaptasi praktik klinis yang paling tepat antara dr. A dan dr. B adalah...",
+        options: [
+          "dr. A fokus pada koordinasi tim subspesialis; dr. B fokus pada kemandirian bedah darurat",
+          "dr. A fokus pada prosedur dan kemandirian klinis; dr. B fokus pada koordinasi tim dan manajemen penyakit kronis",
+          "dr. A fokus pada riset epidemiologi perkotaan; dr. B fokus pada cultural humility populasi migran",
+          "Keduanya wajib menerapkan pola kerja dan alokasi waktu yang identik tanpa penyesuaian",
+          "dr. A merujuk seluruh kasus ke RS; dr. B menangani seluruh kasus tanpa rujukan"
+        ],
+        answer: 1,
+        rationale: "Kontekstualisasi praktik menetapkan bahwa daerah rural/remote menekankan prosedur dan kemandirian klinis, sedangkan perkotaan menekankan koordinasi tim dan manajemen penyakit kronis."
+      },
+      {
+        num: 18,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter keluarga di Puskesmas menangani pasien Ny. K, 54 tahun, dengan DM tipe 2 yang rutin mengonsumsi rebusan herbal pahit setiap pagi karena anjuran keluarga besarnya. Pasien tampak ragu saat ditanya mengenai kepatuhan obat metformin. Pendekatan yang paling mencerminkan perpaduan kompetensi kultural dan dimensi terkait orang adalah...",
+        options: [
+          "Melarang keras konsumsi herbal secara tegas dan mengancam tidak akan memberikan rujukan BPJS",
+          "Mengabaikan informasi herbal karena tidak termasuk dalam pedoman farmakoterapi standar",
+          "Menggali keyakinan pasien tanpa menghakimi, menjelaskan potensi interaksi/hipoglikemia secara empatik, dan menyepakati rencana terapi bersama",
+          "Langsung mengganti metformin dengan insulin dosis tinggi tanpa berdiskusi dengan pasien",
+          "Meminta kader posyandu menyita seluruh ramuan herbal yang disimpan di rumah pasien"
+        ],
+        answer: 2,
+        rationale: "Kompetensi kultural menuntut dokter memahami kepercayaan, nilai keluarga, dan praktik herbal masyarakat tanpa menghakimi, serta mengintegrasikannya secara aman melalui komunikasi empatik dan shared decision making."
+      },
+      {
+        num: 19,
+        level: "Analisis Kasus",
+        stem: "Hasil audit mutu layanan primer di Kabupaten X menunjukkan skor PCATool rendah pada aspek orientasi keluarga dan orientasi komunitas, meskipun dokter-dokternya dikenal ramah dan dipercaya pasien. Intervensi manajerial yang paling tepat untuk memperbaiki kelemahan tersebut dalam kerangka Integrasi Layanan Primer (ILP) adalah...",
+        options: [
+          "Menambah jumlah tempat tidur rawat inap VIP dan peralatan CT-Scan di klinik pratama",
+          "Mengintegrasikan pengkajian risiko keluarga dalam rekam medis dan mengaktifkan kunjungan rumah bersama kader posyandu",
+          "Memperpendek durasi konsultasi pasien menjadi 3 menit agar kapasitas harian meningkat",
+          "Memindahkan seluruh pelayanan promotif dan preventif ke rumah sakit umum daerah",
+          "Mewajibkan pasien mengisi survei kepuasan sebelum mendapatkan resep obat"
+        ],
+        answer: 1,
+        rationale: "Kelemahan pada orientasi keluarga dan orientasi komunitas diperbaiki melalui penguatan proses & struktur berbasis keluarga/populasi, seperti pengkajian konteks keluarga dalam rekam medis dan kolaborasi tim ILP bersama kader posyandu."
+      },
+      {
+        num: 20,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter spesialis kedokteran keluarga layanan primer (Sp.KKLP) menemukan tingginya angka rujukan kasus hipertensi tidak terkontrol dari puskesmas-puskesmas di wilayah kepulauan ke RS kabupaten. Ia kemudian menyusun studi berbasis layanan primer untuk memetakan hambatan kepatuhan obat dan mengusulkan kebijakan fleksibilitas distribusi obat kronis multi-bulan ke dinas kesehatan setempat. Peran tersebut menunjukkan sinergi antara...",
+        options: [
+          "Keterampilan klinis spesifik dan dimensi laboratorium",
+          "Kompetensi pendidikan-riset lokal dan kompetensi kepemimpinan-advokasi kebijakan",
+          "Pemanfaatan kontak pertama dan kesenjangan cakupan optik",
+          "Definisi kaku global dan penghapusan fungsi gatekeeper",
+          "Privasi data medis dan otonomi individual"
+        ],
+        answer: 1,
+        rationale: "Melakukan riset berbasis layanan primer/komunitas untuk menghasilkan bukti ilmiah lokal yang memperkuat kebijakan serta memperjuangkan pemerataan akses/health equity merupakan sinergi kompetensi pendidikan-riset dan kepemimpinan-advokasi."
+      }
+    ];
+
+    /* =====================================================================
+       STATE & SECTION NAVIGATION LOGIC
+       ===================================================================== */
+    const sectionOrder = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6", "sec-7"];
+    const visitedSections = new Set(["sec-1"]);
+    let showAllMode = false;
+
+    function updateProgress() {
+      const count = visitedSections.size;
+      const pct = (count / sectionOrder.length) * 100;
+      document.getElementById("progress-label").textContent = `Progres Baca: ${count} / ${sectionOrder.length} Bagian`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function activateSection(secId, shouldScroll = true) {
+      visitedSections.add(secId);
+      updateProgress();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const target = btn.dataset.target;
+        btn.classList.toggle("active", target === secId && !showAllMode);
+        if (visitedSections.has(target)) {
+          btn.classList.add("visited");
+        }
+      });
+
+      document.querySelectorAll(".section-card").forEach((card) => {
+        card.classList.toggle("active", card.id === secId);
+      });
+
+      if (shouldScroll) {
+        const targetEl = document.getElementById(secId);
+        if (targetEl) {
+          const yOffset = -115;
+          const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.target, true);
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.goto, true);
+      });
+    });
+
+    // Toggle Mode: Per Bagian vs Semua Bagian
+    const toggleModeBtn = document.getElementById("toggle-mode");
+    toggleModeBtn.addEventListener("click", () => {
+      showAllMode = !showAllMode;
+      document.body.classList.toggle("show-all", showAllMode);
+      toggleModeBtn.textContent = showAllMode ? "Mode: Semua Bagian" : "Mode: Per Bagian";
+      toggleModeBtn.classList.toggle("is-on", showAllMode);
+
+      if (showAllMode) {
+        sectionOrder.forEach((id) => visitedSections.add(id));
+        updateProgress();
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.add("visited"));
+      } else {
+        const activeBtn = document.querySelector(".nav-btn.active") || document.querySelector(".nav-btn");
+        activateSection(activeBtn.dataset.target, false);
+      }
+    });
+
+    /* =====================================================================
+       TYPOGRAPHY CONTROLS (SIZE & FONT FAMILY)
+       ===================================================================== */
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.remove("size-sm", "size-md", "size-lg");
+        document.body.classList.add(btn.dataset.size);
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-font]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.toggle("font-serif", btn.dataset.font === "serif");
+        document.querySelectorAll("[data-font]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       ACTIVE RECALL MODE (UJI INGATAN)
+       ===================================================================== */
+    const toggleRecallBtn = document.getElementById("toggle-recall");
+    const revealAllTermsBtn = document.getElementById("reveal-all-terms");
+    let recallOn = false;
+
+    toggleRecallBtn.addEventListener("click", () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle("recall-on", recallOn);
+      toggleRecallBtn.textContent = recallOn ? "Uji Ingatan: On" : "Uji Ingatan: Off";
+      toggleRecallBtn.classList.toggle("is-on", recallOn);
+      revealAllTermsBtn.style.display = recallOn ? "inline-block" : "none";
+
+      if (recallOn) {
+        document.querySelectorAll(".recall-term").forEach((el) => el.classList.remove("revealed"));
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (recallOn && e.target.classList.contains("recall-term")) {
+        e.target.classList.toggle("revealed");
+      }
+    });
+
+    revealAllTermsBtn.addEventListener("click", () => {
+      document.querySelectorAll(".recall-term").forEach((el) => el.classList.add("revealed"));
+    });
+
+    /* =====================================================================
+       INSTANT KEYWORD SEARCH WITH SECTION MATCH BADGES
+       ===================================================================== */
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.search-hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      document.querySelectorAll(".match-badge").forEach((b) => {
+        b.textContent = "0";
+        b.classList.remove("has-match");
+      });
+    }
+
+    function highlightTextNodes(root, regex) {
+      let matches = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !["SCRIPT", "STYLE", "MARK", "INPUT", "BUTTON"].includes(node.parentElement.tagName)) {
+          if (regex.test(node.nodeValue)) {
+            nodes.push(node);
+          }
+        }
+      }
+      nodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        textNode.nodeValue.replace(regex, (match, offset) => {
+          matches++;
+          frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx, offset)));
+          const mark = document.createElement("mark");
+          mark.className = "search-hl";
+          mark.textContent = match;
+          frag.appendChild(mark);
+          lastIdx = offset + match.length;
+        });
+        frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx)));
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return matches;
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? "block" : "none";
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+
+      sectionOrder.forEach((secId) => {
+        const secEl = document.getElementById(secId);
+        const count = highlightTextNodes(secEl, regex);
+        const badge = document.getElementById(`badge-${secId}`);
+        if (badge && count > 0) {
+          badge.textContent = count;
+          badge.classList.add("has-match");
+        }
+      });
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.style.display = "none";
+      clearHighlights();
+    });
+
+    /* =====================================================================
+       MIND MAP CONTROLS (SECTION 02)
+       ===================================================================== */
+    document.getElementById("mm-expand-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = true));
+    });
+    document.getElementById("mm-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = false));
+    });
+    document.getElementById("mm-toggle-mermaid").addEventListener("click", (e) => {
+      const box = document.getElementById("mermaid-code");
+      box.classList.toggle("visible");
+      e.target.textContent = box.classList.contains("visible")
+        ? "Sembunyikan Sintaks Mermaid"
+        : "Lihat Sintaks Mermaid Mindmap";
+    });
+
+    /* =====================================================================
+       COMPETENCY TABS EXPLORER (SECTION 03)
+       ===================================================================== */
+    document.querySelectorAll(".exp-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.tab;
+        document.querySelectorAll(".exp-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".exp-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       STEPWISE CLINICAL CASES (SECTION 04)
+       ===================================================================== */
+    document.querySelectorAll(".step-next-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        const hiddenSteps = caseEl.querySelectorAll(".case-step:not(.revealed)");
+        if (hiddenSteps.length > 0) {
+          hiddenSteps[0].classList.add("revealed");
+          const remaining = hiddenSteps.length - 1;
+          const total = caseEl.querySelectorAll(".case-step").length;
+          const shown = total - remaining;
+          btn.textContent = remaining > 0
+            ? `Tampilkan Langkah Berikutnya (${shown + 1}/${total})`
+            : "Semua Langkah Terbuka ✓";
+          if (remaining === 0) btn.disabled = true;
+        }
+      });
+    });
+
+    document.querySelectorAll(".step-all-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        caseEl.querySelectorAll(".case-step").forEach((s) => s.classList.add("revealed"));
+        const nextBtn = caseEl.querySelector(".step-next-btn");
+        if (nextBtn) {
+          nextBtn.textContent = "Semua Langkah Terbuka ✓";
+          nextBtn.disabled = true;
+        }
+      });
+    });
+
+    /* =====================================================================
+       3D FLIP FLASHCARD ENGINE (SECTION 06)
+       ===================================================================== */
+    let fcDeck = flashcardsData.map((item, idx) => ({ ...item, id: idx }));
+    let fcIndex = 0;
+    const masteredIds = new Set();
+
+    const fcCardEl = document.getElementById("fc-card");
+    const fcCounterEl = document.getElementById("fc-counter");
+    const fcTopicEl = document.getElementById("fc-topic");
+    const fcTopicBackEl = document.getElementById("fc-topic-back");
+    const fcFrontTextEl = document.getElementById("fc-front-text");
+    const fcBackTextEl = document.getElementById("fc-back-text");
+    const fcMasterBtn = document.getElementById("fc-mark-mastered");
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      fcCardEl.classList.remove("flipped");
+      fcTopicEl.textContent = `Topik: ${card.topic}`;
+      fcTopicBackEl.textContent = `Topik: ${card.topic}`;
+      fcFrontTextEl.textContent = card.front;
+      fcBackTextEl.innerHTML = card.back.replace(/\n/g, "<br>");
+      fcCounterEl.textContent = `Kartu ${fcIndex + 1} dari ${fcDeck.length} • Dikuasai: ${masteredIds.size} / ${fcDeck.length}`;
+
+      const isMastered = masteredIds.has(card.id);
+      fcMasterBtn.textContent = isMastered ? "Sudah Dikuasai ✓" : "Tandai Dikuasai ✓";
+      fcMasterBtn.classList.toggle("outline", isMastered);
+    }
+
+    fcCardEl.addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-flip-btn").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    fcMasterBtn.addEventListener("click", () => {
+      const card = fcDeck[fcIndex];
+      if (masteredIds.has(card.id)) {
+        masteredIds.delete(card.id);
+      } else {
+        masteredIds.add(card.id);
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+
+    /* =====================================================================
+       20-QUESTION INTERACTIVE MCQ QUIZ ENGINE (SECTION 07)
+       ===================================================================== */
+    const quizContainer = document.getElementById("quiz-container");
+    const letters = ["A", "B", "C", "D", "E"];
+    const userAnswers = {};
+
+    function updateQuizScore() {
+      const answeredCount = Object.keys(userAnswers).length;
+      let correctCount = 0;
+      quizData.forEach((q) => {
+        if (userAnswers[q.num] === q.answer) correctCount++;
+      });
+      const pct = answeredCount > 0 ? Math.round((correctCount / quizData.length) * 100) : 0;
+      document.getElementById("quiz-score-text").textContent =
+        `Skor: ${correctCount} / ${quizData.length} Benar (${pct}%) — ${answeredCount} dari ${quizData.length} Terjawab`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      quizData.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${q.num}`;
+
+        const optsHtml = q.options
+          .map(
+            (opt, idx) => `
+            <button type="button" class="q-opt" data-q="${q.num}" data-idx="${idx}">
+              <span class="opt-letter">${letters[idx]}.</span>
+              <span>${opt}</span>
+            </button>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>Soal ${q.num} dari 20</span>
+            <span>Kategori: ${q.level}</span>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-rationale" id="rat-${q.num}">
+            <strong>Kunci Jawaban: ${letters[q.answer]}</strong> — ${q.rationale}
+          </div>
+        `;
+        quizContainer.appendChild(card);
+      });
+
+      document.querySelectorAll(".q-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.q);
+          const chosenIdx = Number(btn.dataset.idx);
+          const qObj = quizData.find((item) => item.num === qNum);
+          userAnswers[qNum] = chosenIdx;
+
+          const cardEl = document.getElementById(`q-card-${qNum}`);
+          const allOpts = cardEl.querySelectorAll(".q-opt");
+          allOpts.forEach((o, i) => {
+            o.disabled = true;
+            if (i === qObj.answer) o.classList.add("correct");
+            if (i === chosenIdx && chosenIdx !== qObj.answer) o.classList.add("wrong");
+          });
+
+          cardEl.classList.toggle("answered-correct", chosenIdx === qObj.answer);
+          cardEl.classList.toggle("answered-wrong", chosenIdx !== qObj.answer);
+          document.getElementById(`rat-${qNum}`).classList.add("visible");
+          updateQuizScore();
+        });
+      });
+    }
+
+    document.getElementById("quiz-show-all-keys").addEventListener("click", () => {
+      quizData.forEach((q) => {
+        const cardEl = document.getElementById(`q-card-${q.num}`);
+        cardEl.querySelectorAll(".q-opt").forEach((o, i) => {
+          if (i === q.answer) o.classList.add("correct");
+        });
+        document.getElementById(`rat-${q.num}`).classList.add("visible");
+      });
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", () => {
+      for (const key in userAnswers) delete userAnswers[key];
+      renderQuiz();
+      updateQuizScore();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>

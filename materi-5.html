@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Prinsip Pendidikan Kesehatan pada Individu dan Kelompok di Layanan Primer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --text-primary: #182032;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-subtle: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, Cambria, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+
+      /* PALET WARNA BARU: 7 RONA SOLID KONTRAS TINGGI (BERBEDA DARI MODUL SEBELUMNYA) */
+      /* 01: Deep Cobalt Sapphire */
+      --c1-solid-1: #234E8C; --c1-solid-2: #1A3B6B; --c1-soft: #EDF2FA; --c1-border: #B6C9E8;
+      /* 02: Warm Amber Ochre */
+      --c2-solid-1: #9E6319; --c2-solid-2: #7C4D12; --c2-soft: #FBF5EB; --c2-border: #E8D1A9;
+      /* 03: Rich Olive Moss */
+      --c3-solid-1: #4A6B2C; --c3-solid-2: #385220; --c3-soft: #F0F5EB; --c3-border: #C3D6B0;
+      /* 04: Deep Mulberry Aubergine */
+      --c4-solid-1: #783363; --c4-solid-2: #5C254B; --c4-soft: #F8EEF5; --c4-border: #DFBBD4;
+      /* 05: Steel Petrol Cyan */
+      --c5-solid-1: #1D637A; --c5-solid-2: #154B5D; --c5-soft: #EAF4F8; --c5-border: #B0D5E2;
+      /* 06: Spiced Rust Sienna */
+      --c6-solid-1: #9E3E2A; --c6-solid-2: #7A2E1F; --c6-soft: #FBF0EE; --c6-border: #E6BCB3;
+      /* 07: Deep Emerald Pine */
+      --c7-solid-1: #1E6B52; --c7-solid-2: #15523E; --c7-soft: #EAF6F2; --c7-border: #B0DEC9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--active-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO HEADER - MIDNIGHT INDIGO */
+    .hero {
+      background: linear-gradient(135deg, #161E31 0%, #222D48 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F8FAFC;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 0.6rem;
+      color: #FFFFFF;
+    }
+
+    .hero-meta {
+      color: #CBD5E1;
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-desc {
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      max-width: 74ch;
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-box {
+      background: rgba(11, 16, 29, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      max-width: 560px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #60A5FA, #FBBF24, #34D399);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-spectrum {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        #234E8C 0%,
+        #9E6319 16.6%,
+        #4A6B2C 33.3%,
+        #783363 50%,
+        #1D637A 66.6%,
+        #9E3E2A 83.3%,
+        #1E6B52 100%);
+    }
+
+    /* STICKY TOOLBAR */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 0.75rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: all 0.2s ease;
+      border: 1.5px solid #CBD5E1;
+      color: var(--text-primary);
+    }
+
+    .nav-btn[data-theme="1"] { border-color: var(--c1-solid-1); color: var(--c1-solid-1); }
+    .nav-btn[data-theme="1"].active { background: linear-gradient(135deg, var(--c1-solid-1), var(--c1-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="2"] { border-color: var(--c2-solid-1); color: var(--c2-solid-1); }
+    .nav-btn[data-theme="2"].active { background: linear-gradient(135deg, var(--c2-solid-1), var(--c2-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="3"] { border-color: var(--c3-solid-1); color: var(--c3-solid-1); }
+    .nav-btn[data-theme="3"].active { background: linear-gradient(135deg, var(--c3-solid-1), var(--c3-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="4"] { border-color: var(--c4-solid-1); color: var(--c4-solid-1); }
+    .nav-btn[data-theme="4"].active { background: linear-gradient(135deg, var(--c4-solid-1), var(--c4-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="5"] { border-color: var(--c5-solid-1); color: var(--c5-solid-1); }
+    .nav-btn[data-theme="5"].active { background: linear-gradient(135deg, var(--c5-solid-1), var(--c5-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="6"] { border-color: var(--c6-solid-1); color: var(--c6-solid-1); }
+    .nav-btn[data-theme="6"].active { background: linear-gradient(135deg, var(--c6-solid-1), var(--c6-solid-2)); color: #FFFFFF; }
+
+    .nav-btn[data-theme="7"] { border-color: var(--c7-solid-1); color: var(--c7-solid-1); }
+    .nav-btn[data-theme="7"].active { background: linear-gradient(135deg, var(--c7-solid-1), var(--c7-solid-2)); color: #FFFFFF; }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .check-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .nav-btn.visited .check-badge {
+      display: inline;
+    }
+
+    .match-badge {
+      background: #FEF08A;
+      color: #854D0E;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .match-badge.visible {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.68rem;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .ctrl-btn.active-ctrl {
+      background: #161E31;
+      color: #FFFFFF;
+      border-color: #161E31;
+    }
+
+    .ctrl-btn.recall-active {
+      background: #9E6319;
+      color: #FFFFFF;
+      border-color: #9E6319;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 0.38rem 2rem 0.38rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      width: 220px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #234E8C;
+      box-shadow: 0 0 0 3px rgba(35, 78, 140, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    /* MAIN CONTAINER */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    /* SECTION CARD */
+    .module-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .module-section.active-section,
+    body.show-all-mode .module-section {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SOLID SECTION HEADERS (7 DISTINCT COLORS) */
+    .section-header {
+      padding: 1.5rem 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .theme-1 .section-header { background: linear-gradient(135deg, var(--c1-solid-1), var(--c1-solid-2)); }
+    .theme-2 .section-header { background: linear-gradient(135deg, var(--c2-solid-1), var(--c2-solid-2)); }
+    .theme-3 .section-header { background: linear-gradient(135deg, var(--c3-solid-1), var(--c3-solid-2)); }
+    .theme-4 .section-header { background: linear-gradient(135deg, var(--c4-solid-1), var(--c4-solid-2)); }
+    .theme-5 .section-header { background: linear-gradient(135deg, var(--c5-solid-1), var(--c5-solid-2)); }
+    .theme-6 .section-header { background: linear-gradient(135deg, var(--c6-solid-1), var(--c6-solid-2)); }
+    .theme-7 .section-header { background: linear-gradient(135deg, var(--c7-solid-1), var(--c7-solid-2)); }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 0.3rem;
+    }
+
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.7rem;
+      color: var(--text-primary);
+    }
+
+    .theme-1 h3.sub-heading { color: var(--c1-solid-1); }
+    .theme-2 h3.sub-heading { color: var(--c2-solid-1); }
+    .theme-3 h3.sub-heading { color: var(--c3-solid-1); }
+    .theme-4 h3.sub-heading { color: var(--c4-solid-1); }
+    .theme-5 h3.sub-heading { color: var(--c5-solid-1); }
+    .theme-6 h3.sub-heading { color: var(--c6-solid-1); }
+    .theme-7 h3.sub-heading { color: var(--c7-solid-1); }
+
+    ul.clean-list, ol.clean-list {
+      max-width: 74ch;
+      padding-left: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0;
+      max-width: 74ch;
+      border-left: 4px solid;
+    }
+
+    .theme-1 .callout { background: var(--c1-soft); border-color: var(--c1-solid-1); }
+    .theme-2 .callout { background: var(--c2-soft); border-color: var(--c2-solid-1); }
+    .theme-3 .callout { background: var(--c3-soft); border-color: var(--c3-solid-1); }
+    .theme-4 .callout { background: var(--c4-soft); border-color: var(--c4-solid-1); }
+    .theme-5 .callout { background: var(--c5-soft); border-color: var(--c5-solid-1); }
+    .theme-6 .callout { background: var(--c6-soft); border-color: var(--c6-solid-1); }
+    .theme-7 .callout { background: var(--c7-soft); border-color: var(--c7-solid-1); }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ACTIVE RECALL TERMS */
+    .recall-term {
+      font-weight: 700;
+      border-bottom: 1.5px dashed rgba(24, 32, 50, 0.35);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term:not(.revealed) {
+      background-color: #CBD5E1;
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border-bottom: none;
+      box-shadow: inset 0 0 0 1px #94A3B8;
+    }
+
+    body.recall-mode .recall-term:not(.revealed):hover {
+      background-color: #94A3B8;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 1.5px solid #D97706;
+      cursor: pointer;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.2rem 0 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.78rem 0.95rem;
+    }
+
+    .theme-1 th { background: var(--c1-solid-1); }
+    .theme-2 th { background: var(--c2-solid-1); }
+    .theme-3 th { background: var(--c3-solid-1); }
+    .theme-4 th { background: var(--c4-solid-1); }
+    .theme-5 th { background: var(--c5-solid-1); }
+    .theme-6 th { background: var(--c6-solid-1); }
+    .theme-7 th { background: var(--c7-solid-1); }
+
+    td {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* MIND MAP INTERACTIVE TREE */
+    .mindmap-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .theme-1 .action-btn { background: var(--c1-solid-1); }
+    .theme-2 .action-btn { background: var(--c2-solid-1); }
+    .theme-3 .action-btn { background: var(--c3-solid-1); }
+    .theme-4 .action-btn { background: var(--c4-solid-1); }
+    .theme-5 .action-btn { background: var(--c5-solid-1); }
+    .theme-6 .action-btn { background: var(--c6-solid-1); }
+    .theme-7 .action-btn { background: var(--c7-solid-1); }
+
+    .outline-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .outline-btn:hover { background: #F1F5F9; }
+
+    .mm-root {
+      background: var(--c2-soft);
+      border: 1.5px solid var(--c2-border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .mm-root-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--c2-solid-2);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--c2-border);
+    }
+
+    .mm-branch {
+      background: #FFFFFF;
+      border: 1px solid var(--c2-border);
+      border-radius: 9px;
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+
+    .mm-branch-header {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: none;
+      padding: 0.72rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--c2-solid-1);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mm-branch-header:hover {
+      background: #F8FAFC;
+    }
+
+    .mm-branch-content {
+      padding: 0.25rem 1.1rem 0.85rem 2rem;
+      border-top: 1px dashed var(--c2-border);
+      font-size: 0.9rem;
+    }
+
+    .mm-branch.collapsed .mm-branch-content {
+      display: none;
+    }
+
+    .mm-branch-content ul {
+      list-style: disc;
+      margin-top: 0.4rem;
+    }
+
+    .mm-branch-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* PILLAR TABS (SECTION 3) */
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pillar-tab {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--c3-border);
+      background: var(--c3-soft);
+      color: var(--c3-solid-2);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-tab.active {
+      background: var(--c3-solid-1);
+      color: #FFFFFF;
+      border-color: var(--c3-solid-1);
+    }
+
+    .pillar-pane {
+      display: none;
+    }
+
+    .pillar-pane.active,
+    .pillars-all .pillar-pane {
+      display: block;
+    }
+
+    /* CASE STUDY STEPPER (SECTION 4) */
+    .case-card {
+      border: 1.5px solid var(--c4-border);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .case-head {
+      background: var(--c4-soft);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--c4-border);
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: var(--c4-solid-1);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .case-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: var(--c4-solid-2);
+    }
+
+    .case-body {
+      padding: 1.2rem 1.25rem;
+    }
+
+    .step-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+
+    .step-trigger {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: none;
+      padding: 0.72rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--c4-solid-1);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-trigger:hover {
+      background: var(--c4-soft);
+    }
+
+    .step-panel {
+      display: none;
+      padding: 0.9rem 1.1rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .step-item.open .step-panel {
+      display: block;
+    }
+
+    /* HIGH-YIELD GRID (SECTION 5) */
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .hy-stat {
+      background: var(--c5-soft);
+      border: 1px solid var(--c5-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .hy-num {
+      font-family: var(--font-sans);
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--c5-solid-1);
+      margin-bottom: 0.25rem;
+    }
+
+    .hy-label {
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.48;
+    }
+
+    .pitfall-item {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.7rem;
+      max-width: 74ch;
+    }
+
+    /* 3D FLASHCARD (SECTION 6) */
+    .fc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .fc-front {
+      background: var(--c6-soft);
+      border: 2px solid var(--c6-border);
+      color: var(--text-primary);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--c6-solid-1), var(--c6-solid-2));
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-side-tag {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+      opacity: 0.82;
+    }
+
+    .fc-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      max-width: 54ch;
+      white-space: pre-line;
+    }
+
+    .fc-hint {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    /* QUIZ SECTION (SECTION 7) */
+    .quiz-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--c7-soft);
+      border: 1px solid var(--c7-border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.1rem;
+      background: #FFFFFF;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .q-num {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--c7-solid-1);
+    }
+
+    .q-level {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      max-width: 74ch;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.92rem;
+    }
+
+    .q-opt:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .q-opt.selected {
+      background: var(--c7-soft);
+      border-color: var(--c7-solid-1);
+    }
+
+    .q-opt.correct-opt {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .q-opt.wrong-opt {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #7F1D1D;
+    }
+
+    .q-explanation {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--c7-solid-1);
+      font-size: 0.88rem;
+    }
+
+    .q-explanation.visible {
+      display: block;
+    }
+
+    .quiz-result-box {
+      display: none;
+      background: var(--c7-soft);
+      border: 2px solid var(--c7-solid-1);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-top: 1.25rem;
+    }
+
+    .quiz-result-box.visible {
+      display: block;
+    }
+
+    /* SECTION FOOTER NAVIGATION */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.75rem;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    body.show-all-mode .section-footer {
+      display: none;
+    }
+
+    .nav-step-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+
+    .nav-step-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-step-btn.next-primary {
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .theme-1 .nav-step-btn.next-primary { background: var(--c1-solid-1); }
+    .theme-2 .nav-step-btn.next-primary { background: var(--c2-solid-1); }
+    .theme-3 .nav-step-btn.next-primary { background: var(--c3-solid-1); }
+    .theme-4 .nav-step-btn.next-primary { background: var(--c4-solid-1); }
+    .theme-5 .nav-step-btn.next-primary { background: var(--c5-solid-1); }
+    .theme-6 .nav-step-btn.next-primary { background: var(--c6-solid-1); }
+    .theme-7 .nav-step-btn.next-primary { background: var(--c7-solid-1); }
+
+    mark.search-hl {
+      background-color: #FEF08A;
+      color: #182032;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .section-header, .section-body, .section-footer { padding: 1.15rem; }
+      .search-input { width: 170px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hero-badge">ILMU KESEHATAN MASYARAKAT &amp; KEDOKTERAN KELUARGA</span>
+        <span class="hero-badge">SINTESIS 7 BAGIAN TERINTEGRASI</span>
+        <span class="hero-badge">EDISI PALET 7 RONA SOLID</span>
+      </div>
+      <h1>Prinsip Pendidikan Kesehatan pada Individu dan Kelompok dalam Setting Pelayanan Kesehatan Primer</h1>
+      <p class="hero-meta">Sumber Materi: <strong>Burhannudin Ichsan (FK UMS)</strong> — 29 Slide Perkuliahan</p>
+      <p class="hero-desc">Modul belajar interaktif satu file yang menyintesis seluruh materi slide kuliah ke dalam 7 bagian terstruktur: mulai dari konsep sehat (WHO &amp; Piagam Ottawa) dan definisi pendidikan kesehatan (Lawrence Green), peran Puskesmas (UKM &amp; UKP), 12 prinsip pendidikan kesehatan (Joshi &amp; Nimbalkar), arsitektur Pelayanan Kesehatan Primer (Deklarasi Alma-Ata 1978 &amp; 4 Pilar Reformasi PHC 2008), studi kasus terapan, hingga Flashcard 3D dan 20 soal latihan MCQ.</p>
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Progres Eksplorasi Modul</span>
+          <span id="progress-text">1 / 7 Bagian (14%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hero-spectrum"></div>
+
+  <!-- STICKY TOOLBAR -->
+  <nav class="toolbar" aria-label="Navigasi dan Pengaturan Belajar">
+    <div class="toolbar-inner">
+      <div class="nav-pills" id="nav-pills">
+        <button class="nav-btn active visited" data-target="sec-1" data-theme="1">01 Overview <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-1">0</span></button>
+        <button class="nav-btn" data-target="sec-2" data-theme="2">02 Mind Map <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-2">0</span></button>
+        <button class="nav-btn" data-target="sec-3" data-theme="3">03 Penjelasan <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-3">0</span></button>
+        <button class="nav-btn" data-target="sec-4" data-theme="4">04 Contoh Kasus <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-4">0</span></button>
+        <button class="nav-btn" data-target="sec-5" data-theme="5">05 High-Yield <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-5">0</span></button>
+        <button class="nav-btn" data-target="sec-6" data-theme="6">06 Flashcard <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-6">0</span></button>
+        <button class="nav-btn" data-target="sec-7" data-theme="7">07 Kuis 20 MCQ <span class="check-badge">✓</span><span class="match-badge" id="badge-sec-7">0</span></button>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <button class="ctrl-btn active-ctrl" id="btn-mode-single" title="Tampilkan satu bagian per layar">Mode: Per Bagian</button>
+          <button class="ctrl-btn" id="btn-mode-all" title="Tampilkan seluruh 7 bagian sekaligus">Mode: Semua Bagian</button>
+          <button class="ctrl-btn" id="btn-recall" title="Samarkan istilah kunci untuk uji ingatan aktif">Uji Ingatan: Off</button>
+        </div>
+
+        <div class="control-group">
+          <button class="ctrl-btn" id="btn-font-sm" title="Ukuran Huruf Kecil">A-</button>
+          <button class="ctrl-btn active-ctrl" id="btn-font-md" title="Ukuran Huruf Normal">A</button>
+          <button class="ctrl-btn" id="btn-font-lg" title="Ukuran Huruf Besar">A+</button>
+          <button class="ctrl-btn" id="btn-font-family" title="Ubah jenis huruf Sans atau Serif">Font: Sans</button>
+          <div class="search-wrap">
+            <input type="text" class="search-input" id="search-input" placeholder="Cari kata kunci..." aria-label="Cari kata kunci" />
+            <button class="search-clear" id="search-clear" title="Hapus pencarian">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container" id="main-content">
+
+    <!-- ==================== BAGIAN 01: OVERVIEW AWAL ==================== -->
+    <section class="module-section theme-1 active-section" id="sec-1">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 01 dari 07 • Rangkuman Kuliah Terintegrasi</div>
+        <h2 class="section-title">🧭 Overview Awal Seluruh Materi PPT</h2>
+        <p class="section-subtitle">Ruang lingkup pendidikan kesehatan, upaya Puskesmas (UKM &amp; UKP), 12 prinsip edukasi, dan arsitektur Primary Health Care</p>
+      </div>
+      <div class="section-body">
+        <div class="prose-block">
+          <p>Materi kuliah ini mengupas landasan konseptual dan operasional penyelenggaraan <span class="recall-term">pendidikan kesehatan (health education)</span> bagi individu maupun kelompok di fasilitas <span class="recall-term">pelayanan kesehatan primer</span>. Pembahasan dimulai dengan mendefinisikan konsep sehat secara utuh berdasarkan Konstitusi WHO 1948 dan <span class="recall-term">Piagam Ottawa (Ottawa Declaration)</span>, diikuti definisi pendidikan kesehatan menurut <span class="recall-term">Lawrence Green</span> sebagai kombinasi pengalaman belajar untuk memfasilitasi tindakan sukarela yang kondusif bagi kesehatan, serta penjabaran peran strategis <span class="recall-term">Puskesmas</span> melalui <span class="recall-term">UKM (Upaya Kesehatan Masyarakat)</span> dan <span class="recall-term">UKP (Upaya Kesehatan Perorangan)</span> tingkat pertama.</p>
+
+          <p>Bagian inti perkuliahan membedah <span class="recall-term">12 prinsip pendidikan kesehatan</span> (Joshi &amp; Nimbalkar, 2019)—mulai dari kredibilitas, minat berbasis <em>felt needs</em>, partisipasi aktif, motivasi primer/sekunder, hingga pelibatan tokoh masyarakat (<em>leaders</em>). Materi kemudian mengaitkan praktik edukasi kesehatan tersebut dengan kerangka makro <span class="recall-term">Primary Health Care (PHC)</span> yang berakar pada <span class="recall-term">Deklarasi Alma-Ata 1978</span> (kesehatan sebagai hak asasi manusia mendasar, kontak pertama masyarakat dengan sistem kesehatan, dan keterlibatan lintas sektor) serta <span class="recall-term">4 Pilar Reformasi PHC 2008</span> di Indonesia.</p>
+
+          <div class="callout">
+            <div class="callout-title">Catatan Integrasi Sumber Pembelajaran</div>
+            <p style="margin-bottom:0;">Seluruh 7 bagian modul ini disusun berdasarkan kerangka lengkap 29 slide presentasi PDF dosen. Apabila tersedia transkrip rekaman penjelasan lisan kuliah, penekanan verbal dan analogi dosen dapat ditambahkan menggunakan penanda <code>[Catatan Dosen]</code>.</p>
+          </div>
+
+          <h3 class="sub-heading">Tiga Fokus Utama &amp; Tujuan Pembelajaran</h3>
+          <ol class="clean-list">
+            <li><strong>Konsep Sehat, Pendidikan Kesehatan &amp; Peran Puskesmas:</strong> Memahami kesehatan sebagai sumber daya kehidupan sehari-hari (<em>resource for everyday life</em>), tujuan edukasi kesehatan dalam membentuk pengetahuan, sikap positif, serta kepercayaan diri mengambil keputusan, dan pembagian tugas Puskesmas (6 UKM esensial dan 5 bentuk UKP tingkat pertama).</li>
+            <li><strong>Penguasaan 12 Prinsip Pendidikan Kesehatan:</strong> Mampu menerapkan prinsip-prinsip pedagogis dan psikologis dalam komunikasi kesehatan—seperti membedakan <em>felt needs</em> vs <em>unfelt needs</em>, motivasi primer vs sekunder, <em>learning by doing</em>, urutan <em>known to unknown</em>, keteladanan, umpan balik, serta pelibatan <em>local leaders</em>.</li>
+            <li><strong>Integrasi dalam Sistem Pelayanan Kesehatan Primer (PHC):</strong> Memahami posisi layanan primer sebagai <em>gate keeper</em> dan kontak pertama (UKP–UKM–UKW), amanat Deklarasi Alma-Ata 1978 menuju <em>Health for All</em>, serta 4 pilar reformasi dan 5 prinsip dasar PHC 2008.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" disabled>← Bagian Sebelumnya</button>
+        <button class="nav-step-btn next-primary" data-go="sec-2">Lanjut ke Bagian 02: Mind Map →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 02: MIND MAP MATERI ==================== -->
+    <section class="module-section theme-2" id="sec-2">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 02 dari 07 • Peta Konsep Hierarkis</div>
+        <h2 class="section-title">🗺️ Mind Map Materi PPT</h2>
+        <p class="section-subtitle">Pohon konsep bertingkat dari definisi sehat &amp; Puskesmas, 12 prinsip pendidikan kesehatan, hingga sistem PHC Alma-Ata</p>
+      </div>
+      <div class="section-body">
+        <div class="mindmap-toolbar">
+          <button class="action-btn" id="mm-expand-all">Buka Semua Cabang</button>
+          <button class="outline-btn" id="mm-collapse-all">Tutup Semua Cabang</button>
+          <button class="outline-btn" id="mm-copy-mermaid">Salin Sintaks Mermaid Mindmap</button>
+        </div>
+
+        <div class="mm-root" id="mindmap-tree">
+          <div class="mm-root-title">PRINSIP PENDIDIKAN KESEHATAN DI PELAYANAN KESEHATAN PRIMER</div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>1. Konsep Sehat &amp; Pendidikan Kesehatan</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Definisi Sehat (WHO 1948 &amp; Piagam Ottawa):</strong> Kesejahteraan fisik, mental, dan sosial yang utuh; kesehatan adalah <em>resource for everyday life</em> (bukan sekadar tujuan hidup) dan konsep positif yang menekankan sumber daya sosial, personal, dan kapasitas fisik.</li>
+                <li><strong>Definisi Pendidikan Kesehatan (Lawrence Green):</strong> Kombinasi pengalaman belajar yang dirancang untuk memfasilitasi tindakan sukarela yang kondusif bagi kesehatan (<em>voluntary actions conducive to health</em>).</li>
+                <li><strong>Tujuan Pendidikan Kesehatan (EPHTI, 2004):</strong> (1) Memotivasi adopsi perilaku sehat melalui pengetahuan tepat &amp; sikap positif; (2) Membantu pengambilan keputusan kesehatan disertai kepercayaan diri dan keterampilan mempraktikkannya.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>2. Peran Puskesmas: UKM &amp; UKP Tingkat Pertama (Putri et al., 2017)</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Kedudukan Puskesmas:</strong> Unit Pelaksana Teknis (UPT) menjalankan kebijakan pembangunan kesehatan wilayah kerja untuk mewujudkan kecamatan sehat.</li>
+                <li><strong>6 UKM Esensial:</strong> (1) Promosi kesehatan, (2) Kesehatan lingkungan, (3) Kesehatan ibu dan anak (KIA), (4) Gizi, (5) Pencegahan &amp; pengendalian penyakit (P2P), (6) Surveilans dan sentinel SKDR.</li>
+                <li><strong>5 UKP Tingkat Pertama:</strong> (a) Rawat jalan, (b) Pelayanan gawat darurat, (c) Pelayanan satu hari (<em>one day care</em>), (d) <em>Home care</em>, (e) Rawat inap sesuai pertimbangan kebutuhan pelayanan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>3. Dua Belas Prinsip Pendidikan Kesehatan (Joshi &amp; Nimbalkar, 2019)</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Prinsip 1–4 (Landasan Psikologis &amp; Sosial):</strong> (1) <em>Credibility</em> (kepercayaan &amp; kesesuaian ilmiah-budaya), (2) <em>Interest</em> (berbasis <em>felt needs</em> &amp; menggali <em>real needs</em>), (3) <em>Participation</em> (<em>active learning</em> &amp; hak-kewajiban Alma-Ata), (4) <em>Motivation</em> (motif primer bawaan vs motif sekunder eksternal; menular).</li>
+                <li><strong>Prinsip 5–8 (Strategi Penyampaian &amp; Pembelajaran):</strong> (5) <em>Comprehension</em> (bahasa sederhana sesuai literasi), (6) <em>Reinforcement</em> (pengulangan berkala cegah regresi ke <em>pre-awareness</em>), (7) <em>Learning by Doing</em> (pepatah Tiongkok: mendengar lupa, melihat ingat, melakukan paham), (8) <em>Known to Unknown</em> (konkret→abstrak, mudah→sulit, proses panjang tanpa hasil instan).</li>
+                <li><strong>Prinsip 9–12 (Relasi, Sistem &amp; Komunitas):</strong> (9) <em>Setting an Example</em> (keteladanan perilaku pendidik), (10) <em>Good Human Relations</em> (hubungan interpersonal &amp; komunikasi), (11) <em>Feedback</em> (pendekatan sistem untuk modifikasi pesan/saluran), (12) <em>Leaders</em> (tokoh desa, guru, pemimpin sebagai <em>agents of change</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>4. Batasan Layanan Primer &amp; Arsitektur UKP–UKM–UKW</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Batasan Layanan Primer (Yuliyanti):</strong> Masalah kesehatan luas, fungsi <em>gate keeper</em>, fasilitasi keputusan bersama pasien/keluarga/komunitas, pelayanan promotif &amp; preventif, tim profesi dengan kompetensi biomedik + sosial, serta dukungan sumber daya &amp; investasi.</li>
+                <li><strong>3 Lingkup Upaya di Sekitar Individu &amp; Keluarga:</strong> <strong>UKP</strong> (kontak pertama sistem kedokteran: Primer ↔ Sekunder Spesialistis ↔ Tersier Sub-Sp), <strong>UKM</strong> (Public Health: sanitasi, gizi, pendidikan kesehatan, surveilans), dan <strong>UKW</strong> (Multi sectors: pembangunan berwawasan kesehatan &amp; tata ruang).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <button class="mm-branch-header" type="button"><span>5. Deklarasi Alma-Ata 1978 &amp; Prinsip PHC 2008</span><span>▾</span></button>
+            <div class="mm-branch-content">
+              <ul>
+                <li><strong>Deklarasi Alma-Ata 1978 (WHO &amp; UNICEF):</strong> Kesehatan adalah hak asasi manusia mendasar; menentang ketimpangan status kesehatan; menetapkan <em>Primary Health Care</em> sebagai kunci mencapai <em>Health for All</em>; berbasis teknologi ilmiah yang diterima sosial, terjangkau, partisipatif, dan bersemangat kemandirian (<em>self-reliance</em>).</li>
+                <li><strong>4 Pilar Reformasi PHC (2008):</strong> Pilar I Reformasi Cakupan Semesta (JKN), Pilar II Reformasi Pelayanan Kesehatan (PHC), Pilar III Reformasi Kebijakan Publik, Pilar IV Reformasi Kepemimpinan.</li>
+                <li><strong>5 Prinsip Dasar PHC:</strong> Pemerataan upaya kesehatan, penekanan upaya preventif, teknologi tepat guna, peran serta masyarakat, dan kerjasama lintas sektor (LS).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-1">← Bagian 01: Overview</button>
+        <button class="nav-step-btn next-primary" data-go="sec-3">Lanjut ke Bagian 03: Penjelasan →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 03: PENJELASAN KOMPREHENSIF ==================== -->
+    <section class="module-section theme-3" id="sec-3">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 03 dari 07 • Uraian Sistematis &amp; Tabel Perbandingan</div>
+        <h2 class="section-title">📚 Penjelasan PPT Komprehensif</h2>
+        <p class="section-subtitle">Uraian terstruktur per sub-topik kuliah beserta tabel perbandingan konsep kunci agar tidak tertukar saat ujian</p>
+      </div>
+      <div class="section-body">
+        <div class="pillar-tabs" id="pillar-tabs">
+          <button class="pillar-tab active" data-pillar="p-1">3.1 Konsep Sehat, Edukasi &amp; Puskesmas</button>
+          <button class="pillar-tab" data-pillar="p-2">3.2 12 Prinsip Pendidikan Kesehatan (1–6)</button>
+          <button class="pillar-tab" data-pillar="p-3">3.3 12 Prinsip Pendidikan Kesehatan (7–12)</button>
+          <button class="pillar-tab" data-pillar="p-4">3.4 Layanan Primer &amp; Deklarasi Alma-Ata</button>
+          <button class="pillar-tab" data-pillar="p-5">3.5 4 Pilar &amp; 5 Prinsip PHC 2008</button>
+          <button class="outline-btn" id="btn-show-all-pillars" style="margin-left:auto;">Tampilkan Semua Sub-Topik</button>
+        </div>
+
+        <div id="pillars-container">
+          <!-- PILAR 3.1 -->
+          <div class="pillar-pane active" id="p-1">
+            <h3 class="sub-heading">A. Konsep Sehat &amp; Definisi Pendidikan Kesehatan</h3>
+            <div class="prose-block">
+              <p>Menurut Konstitusi WHO (1948), <span class="recall-term">sehat (health)</span> adalah keadaan sejahtera secara fisik, mental, dan sosial yang utuh, bukan sekadar bebas dari penyakit atau kelemahan. <span class="recall-term">Piagam Ottawa (Ottawa Declaration)</span> memperkaya makna tersebut dengan menegaskan bahwa individu atau kelompok harus mampu mengidentifikasi dan mewujudkan aspirasi, memenuhi kebutuhan, serta mengubah atau beradaptasi dengan lingkungannya. Oleh karena itu, kesehatan dipandang sebagai <span class="recall-term">sumber daya bagi kehidupan sehari-hari (a resource for everyday life)</span>, bukan semata-mata tujuan hidup.</p>
+              <p><span class="recall-term">Lawrence Green</span> mendefinisikan pendidikan kesehatan sebagai <em>"a combination of learning experiences designed to facilitate voluntary actions conducive to health"</em>—yakni kombinasi pengalaman belajar yang dirancang untuk memfasilitasi <span class="recall-term">tindakan sukarela</span> yang kondusif bagi kesehatan (EPHTI, 2004). Pendidikan kesehatan bertujuan: (1) memotivasi masyarakat mengadopsi perilaku hidup sehat melalui pengetahuan yang tepat dan pembentukan sikap positif, serta (2) membantu masyarakat membuat keputusan tentang kesehatannya sekaligus memperoleh kepercayaan diri dan keterampilan untuk mempraktikkan keputusan tersebut.</p>
+            </div>
+
+            <h3 class="sub-heading">B. Peran Puskesmas: UKM vs UKP Tingkat Pertama (Putri et al., 2017)</h3>
+            <div class="prose-block">
+              <p>Sebagai Unit Pelaksana Teknis (UPT), Puskesmas menjalankan kebijakan pembangunan kesehatan di wilayah kerjanya untuk mewujudkan kecamatan sehat melalui dua pilar upaya kesehatan tingkat pertama:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Aspek Pembeda</th>
+                    <th style="width:38%;">Upaya Kesehatan Masyarakat (UKM) Tingkat Pertama</th>
+                    <th style="width:38%;">Upaya Kesehatan Perorangan (UKP) Tingkat Pertama</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sasaran &amp; Fokus</strong></td>
+                    <td>Memelihara dan meningkatkan kesehatan serta mencegah dan menanggulangi timbulnya masalah kesehatan pada <strong>kelompok dan masyarakat</strong> di wilayah kerja.</td>
+                    <td>Menyembuhkan penyakit, memulihkan kesehatan, dan mencegah kecacatan pada <strong>individu/perorangan dan keluarga</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Komponen / Ruang Lingkup Wajib</strong></td>
+                    <td>Meliputi UKM esensial dan pengembangan. <strong>6 UKM Esensial:</strong><br/>1. Pelayanan promosi kesehatan<br/>2. Pelayanan kesehatan lingkungan<br/>3. Pelayanan kesehatan ibu dan anak (KIA)<br/>4. Pelayanan gizi<br/>5. Pelayanan pencegahan dan pengendalian penyakit (P2P)<br/>6. Surveilans dan sentinel SKDR</td>
+                    <td>Meliputi <strong>5 bentuk pelayanan:</strong><br/>a. Rawat jalan<br/>b. Pelayanan gawat darurat<br/>c. Pelayanan satu hari (<em>one day care</em>)<br/>d. <em>Home care</em><br/>e. Rawat inap (berdasarkan pertimbangan kebutuhan pelayanan kesehatan)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.2 -->
+          <div class="pillar-pane" id="p-2">
+            <h3 class="sub-heading">Dua Belas Prinsip Pendidikan Kesehatan — Bagian Pertama (Prinsip 1 s.d. 6)</h3>
+            <div class="prose-block">
+              <p>Menurut Joshi &amp; Nimbalkar (2019), keberhasilan pendidikan kesehatan pada individu maupun kelompok sangat bergantung pada penerapan 12 prinsip dasar berikut:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:6%;">No</th>
+                    <th style="width:22%;">Prinsip</th>
+                    <th style="width:72%;">Penjelasan Operasional &amp; Contoh Penerapan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1</strong></td>
+                    <td><span class="recall-term">Credibility</span><br/>(Kredibilitas)</td>
+                    <td>Tingkat kepercayaan masyarakat terhadap pesan yang disampaikan. Pendidikan kesehatan yang baik harus konsisten dan kompatibel dengan <strong>ilmu pengetahuan ilmiah</strong>, <strong>budaya lokal</strong>, sistem pendidikan, dan tujuan sosial. Tanpa rasa percaya terhadap komunikator, tindakan yang diharapkan tidak akan terjadi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2</strong></td>
+                    <td><span class="recall-term">Interest</span><br/>(Minat &amp; Kebutuhan)</td>
+                    <td>Pengajaran kesehatan harus bertaut dengan minat dan kebutuhan nyata masyarakat (<span class="recall-term">felt needs</span>). Program akan sia-sia jika hanya menyuruh masyarakat "hiduplah sehat" atau "makanlah makanan bergizi". Jika suatu kelompok belum menyadari kebutuhan kesehatannya (<em>unfelt needs</em>), pendidik harus menumbuhkan kesadaran akan kebutuhan tersebut terlebih dahulu sebelum menanganinya.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3</strong></td>
+                    <td><span class="recall-term">Participation</span><br/>(Partisipasi Aktif)</td>
+                    <td>Berlandaskan prinsip psikologis <span class="recall-term">active learning</span>. Mendorong masyarakat bekerja aktif bersama petugas kesehatan dalam mengidentifikasi masalah kesehatan mereka sendiri serta menyusun solusi dan rencana tindak lanjutnya. Sesuai Deklarasi Alma-Ata, masyarakat memiliki hak dan kewajiban berpartisipasi secara individu maupun kolektif.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4</strong></td>
+                    <td><span class="recall-term">Motivation</span><br/>(Motivasi)</td>
+                    <td>Membangkitkan hasrat mendasar untuk belajar dan mengubah perilaku. Terdiri atas dua jenis:<br/>• <strong>Primary motives (motif primer):</strong> Dorongan bawaan sejak lahir (<em>inborn desires</em>), seperti seks, rasa lapar (<em>hunger</em>), dan bertahan hidup (<em>survival</em>).<br/>• <strong>Secondary motives (motif sekunder):</strong> Dorongan yang dibentuk oleh faktor luar/insentif, seperti pujian (<em>praise</em>), kasih sayang (<em>love</em>), persaingan (<em>rivalry</em>), hadiah (<em>reward</em>), hukuman (<em>punishment</em>), dan pengakuan (<em>recognition</em>).<br/>Motivasi bersifat <strong>menular (contagious)</strong> dari satu orang termotivasi ke anggota kelompok lainnya.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5</strong></td>
+                    <td><span class="recall-term">Comprehension</span><br/>(Pemahaman)</td>
+                    <td>Pendidik wajib mengetahui tingkat pemahaman, pendidikan, dan literasi sasaran. Komunikasi harus menggunakan bahasa yang dipahami masyarakat, menghindari istilah asing/baru yang membingungkan, dan disesuaikan dengan kapasitas mental audiens.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6</strong></td>
+                    <td><span class="recall-term">Reinforcement</span><br/>(Penguatan)</td>
+                    <td>Tanpa penguatan, individu sangat berisiko kembali ke tahap pra-kesadaran (<span class="recall-term">pre-awareness stage</span>). Pesan kesehatan perlu diulang dengan cara yang bervariasi dan pada interval waktu berkala (<em>repetition at interval</em>) agar melekat dalam ingatan.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.3 -->
+          <div class="pillar-pane" id="p-3">
+            <h3 class="sub-heading">Dua Belas Prinsip Pendidikan Kesehatan — Bagian Kedua (Prinsip 7 s.d. 12)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:6%;">No</th>
+                    <th style="width:22%;">Prinsip</th>
+                    <th style="width:72%;">Penjelasan Operasional &amp; Contoh Penerapan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>7</strong></td>
+                    <td><span class="recall-term">Learning by Doing</span><br/>(Belajar dengan Melakukan)</td>
+                    <td>Belajar adalah proses tindakan aktif, bukan sekadar menghafal dalam arti sempit. Diilustrasikan oleh pepatah Tiongkok: <em>"If I hear I forget; if I see I remember; if I do I know"</em> (jika saya mendengar saya lupa; jika saya melihat saya ingat; jika saya melakukan saya paham).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>8</strong></td>
+                    <td><span class="recall-term">Known to Unknown</span><br/>(Diketahui ke Belum Diketahui)</td>
+                    <td>Kaidah pengajaran bertahap: berangkat dari konkret ke abstrak (<em>concrete to abstract</em>), khusus ke umum (<em>particular to general</em>), sederhana ke rumit (<em>simple to complicated</em>), mudah ke sulit (<em>easy to difficult</em>), serta dari apa yang sudah diketahui masyarakat menuju pengetahuan baru. Proses ini panjang, penuh hambatan dan resistensi sehingga <strong>tidak boleh mengharapkan hasil instan</strong> (<em>not expect quick results</em>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>9</strong></td>
+                    <td><span class="recall-term">Setting an Example</span><br/>(Memberi Teladan)</td>
+                    <td>Pendidik kesehatan wajib memberi teladan nyata atas apa yang diajarkannya. Sebagai contoh, petugas kesehatan yang menyuluh bahaya merokok tidak akan berhasil apabila ia sendiri masih merokok.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>10</strong></td>
+                    <td><span class="recall-term">Good Human Relations</span><br/>(Hubungan Antarmanusia)</td>
+                    <td>Berbagi informasi, gagasan, dan perasaan berlangsung paling mudah di antara orang-orang yang memiliki hubungan baik. Membangun relasi hangat berjalan beriringan dengan keterampilan komunikasi interpersonal.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>11</strong></td>
+                    <td><span class="recall-term">Feedback</span><br/>(Umpan Balik)</td>
+                    <td>Konsep kunci dalam pendekatan sistem (<em>system approach</em>). Pendidik kesehatan memodifikasi elemen sistem (isi pesan, media, maupun saluran komunikasi) berdasarkan umpan balik dari audiens demi tercapainya komunikasi yang efektif.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>12</strong></td>
+                    <td><span class="recall-term">Leaders</span><br/>(Pemimpin Lokal)</td>
+                    <td>Secara psikologis, manusia belajar paling baik dari sosok yang mereka hormati dan segani. Pendidik kesehatan masuk ke komunitas melalui tokoh lokal—seperti kepala desa/lurah, guru sekolah, atau tokoh masyarakat/politik—sebagai <strong>agen perubahan (agents of change)</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PILAR 3.4 -->
+          <div class="pillar-pane" id="p-4">
+            <h3 class="sub-heading">A. Batasan Definisi &amp; Arsitektur Layanan Primer (Yuliyanti, FK Unissula)</h3>
+            <div class="prose-block">
+              <p>Pelayanan kesehatan primer merupakan fondasi sistem kesehatan dengan karakteristik utama:</p>
+              <ul class="clean-list">
+                <li>Menangani pasien dengan spektrum masalah kesehatan yang luas dan mampu mengatasi sebagian besar kebutuhan kesehatan individu dan keluarga.</li>
+                <li>Berfungsi sebagai <span class="recall-term">gate keeper</span> (penapis awal) sekaligus <span class="recall-term">kontak pertama (first level of contact)</span> ketika individu/keluarga memasuki sistem pelayanan kedokteran sebelum dirujuk secara berjenjang ke pelayanan sekunder (spesialistis) maupun tersier (sub-spesialis).</li>
+                <li>Memfasilitasi hubungan kemitraan antara klinisi dan pasien/keluarga/komunitas sehingga mendorong keterlibatan dalam pengambilan keputusan klinis.</li>
+                <li>Menitikberatkan pelayanan <strong>promotif dan preventif</strong>, didukung tim profesi kesehatan (dokter, perawat, asisten) yang menguasai <strong>kemampuan biomedik sekaligus kompetensi sosial</strong>, serta didukung sumber daya dan investasi yang memadai.</li>
+              </ul>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Lingkup Upaya</th>
+                    <th style="width:24%;">Domain Sistem</th>
+                    <th style="width:52%;">Fokus Kegiatan Utama (Diagram Alma-Ata 1978)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>UKP</strong><br/>(Upaya Kesehatan Perseorangan)</td>
+                    <td><em>Medical Care</em></td>
+                    <td>Kontak pertama ke sistem pelayanan kedokteran: Layanan Primer ↔ Sekunder (Yankes Spesialistis) ↔ Tersier (Sub-Spesialis).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>UKM</strong><br/>(Upaya Kesehatan Masyarakat)</td>
+                    <td><em>Public Health</em></td>
+                    <td>Air bersih &amp; sanitasi, gizi masyarakat, pendidikan kesehatan, surveilans penyakit, serta pencegahan primer dan sekunder.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>UKW</strong><br/>(Upaya Kesehatan Wilayah)</td>
+                    <td><em>Multi Sectors</em></td>
+                    <td>Pembangunan nasional berwawasan kesehatan (pertanian, transportasi, industri, pangan, dll.), tata ruang alam–manusia dan kegiatannya, serta pencegahan primer lintas sektor.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-heading">B. Butir-Butir Utama Deklarasi Alma-Ata 1978 (WHO &amp; UNICEF)</h3>
+            <ul class="clean-list">
+              <li><strong>Kesehatan sebagai Hak Asasi Manusia:</strong> Kesehatan adalah hak fundamental setiap manusia dan pencapaian derajat kesehatan tertinggi merupakan tujuan sosial global yang membutuhkan peran sektor sosial-ekonomi di luar sektor kesehatan.</li>
+              <li><strong>Keadilan Sosial (Health Equity):</strong> Ketimpangan derajat kesehatan antarnegara maju dan berkembang maupun di dalam suatu negara tidak dapat diterima secara politik, sosial, dan ekonomi.</li>
+              <li><strong>Partisipasi &amp; Kemandirian Masyarakat:</strong> Masyarakat berhak dan berkewajiban berpartisipasi secara individual dan kolektif dalam perencanaan serta pelaksanaan perawatan kesehatannya dengan semangat kemandirian (<span class="recall-term">self-reliance</span>) dan penentuan nasib sendiri (<span class="recall-term">self-determination</span>).</li>
+              <li><strong>Pelayanan Esensial Terjangkau:</strong> PHC menggunakan metode dan teknologi praktis, sahih secara ilmiah (<em>scientifically sound</em>), diterima secara sosial (<em>socially acceptable</em>), dapat diakses secara universal sedekat mungkin dengan tempat tinggal dan tempat kerja masyarakat, serta menjadi elemen awal proses perawatan kesehatan yang berkelanjutan (<em>continuing health care process</em>).</li>
+              <li><strong>Realokasi Sumber Daya Global:</strong> Mengalihkan pemborosan anggaran konflik bersenjata/militer menuju perdamaian, pembangunan sosial-ekonomi, dan penguatan PHC untuk mewujudkan <em>Health for All</em>.</li>
+            </ul>
+          </div>
+
+          <!-- PILAR 3.5 -->
+          <div class="pillar-pane" id="p-5">
+            <h3 class="sub-heading">Prinsip Pelayanan Kesehatan Primer (Primary Health Care) 2008 di Indonesia</h3>
+            <div class="prose-block">
+              <p>Dalam kerangka pembaruan pelayanan kesehatan primer (WHO, 2008), penyelenggaraan pelayanan kesehatan primer di Indonesia memadukan <strong>UKP, UKM, dan UKW</strong> yang ditopang oleh <strong>4 Pilar Reformasi PHC</strong> dan <strong>5 Prinsip Dasar PHC</strong>:</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:48%;">Empat Pilar Reformasi PHC (2008)</th>
+                    <th style="width:52%;">Lima Prinsip Dasar Pelayanan Kesehatan Primer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Pilar I:</strong> Reformasi Cakupan Semesta – JKN (<em>Universal Health Coverage</em>)<br/><br/>
+                      <strong>Pilar II:</strong> Reformasi Pelayanan Kesehatan – PHC (<em>Service Delivery Reforms</em>)<br/><br/>
+                      <strong>Pilar III:</strong> Reformasi Kebijakan Publik (<em>Public Policy Reforms</em>)<br/><br/>
+                      <strong>Pilar IV:</strong> Reformasi Kepemimpinan (<em>Leadership Reforms</em>)
+                    </td>
+                    <td>
+                      <strong>1. Pemerataan upaya kesehatan</strong> (akses berkeadilan bagi seluruh lapisan masyarakat)<br/><br/>
+                      <strong>2. Penekanan pada upaya preventif</strong> (promosi dan pencegahan sebelum sakit)<br/><br/>
+                      <strong>3. Menggunakan teknologi tepat guna</strong> (praktis, ilmiah, diterima sosial, dan terjangkau)<br/><br/>
+                      <strong>4. Melibatkan peran serta masyarakat</strong> (pemberdayaan aktif individu &amp; kelompok)<br/><br/>
+                      <strong>5. Melibatkan kerjasama lintas sektor (LS)</strong> (kolaborasi dengan sektor non-kesehatan)
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-2">← Bagian 02: Mind Map</button>
+        <button class="nav-step-btn next-primary" data-go="sec-4">Lanjut ke Bagian 04: Contoh Kasus →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 04: CONTOH KASUS & PENYELESAIAN ==================== -->
+    <section class="module-section theme-4" id="sec-4">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 04 dari 07 • Penalaran Klinis &amp; Komunitas</div>
+        <h2 class="section-title">🩺 Contoh Kasus dan Penyelesaiannya</h2>
+        <p class="section-subtitle">Penerapan 12 prinsip pendidikan kesehatan, UKM/UKP Puskesmas, dan prinsip PHC pada kasus individu dan kelompok</p>
+      </div>
+      <div class="section-body">
+        <div style="margin-bottom:1rem;">
+          <button class="action-btn" id="btn-toggle-all-steps">Buka / Tutup Semua Langkah Pembahasan</button>
+        </div>
+
+        <!-- KASUS 1 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-tag">KASUS 01 • PENDIDIKAN KESEHATAN KELOMPOK (UKM PUSKESMAS)</span>
+            <div class="case-title">Program Edukasi Pencegahan Stunting dan Gizi Balita pada Kelompok Ibu di Desa Binaan</div>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Tim dokter dan petugas gizi Puskesmas mendapati angka balita dengan berat badan kurang (*underweight*) meningkat di sebuah desa. Sebelumnya, penyuluhan dengan ceramah satu arah bertema "Berikan Makanan Bergizi untuk Anak" sepi peminat dan tidak mengubah pola pemberian MP-ASI. Di desa tersebut, sebagian ibu menganggap tubuh anak yang kecil adalah faktor keturunan biasa (*unfelt need*), namun para ibu sangat antusias jika diajak berdiskusi tentang cara membuat camilan murah agar anak tidak rewel dan cepat cerdas. Kader Posyandu dan istri Kepala Desa sangat disegani warga.</p>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 1: Identifikasi Data Kunci &amp; Ranah Upaya Puskesmas</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ul class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Ranah Upaya:</strong> Termasuk <strong>UKM Esensial tingkat pertama</strong> Puskesmas (khususnya pelayanan promosi kesehatan, pelayanan KIA, dan pelayanan gizi).</li>
+                  <li><strong>Akar Masalah Edukasi:</strong> Penyuluhan sebelumnya gagal karena mengabaikan prinsip <em>Interest</em> (hanya slogan umum "makan bergizi"), belum menggali <em>felt needs</em> ibu, bersifat pasif (hanya ceramah), dan belum melibatkan tokoh lokal.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 2: Penerapan Prinsip Pendidikan Kesehatan (Joshi &amp; Nimbalkar)</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ol class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Prinsip Interest &amp; Known to Unknown:</strong> Mengawali kegiatan dari kebutuhan yang dirasakan ibu (<em>felt needs</em>: resep camilan murah disukai anak) dan bahan pangan lokal yang sudah dikenal sehari-hari, lalu bertahap mengenalkan konsep gizi seimbang dan pencegahan stunting.</li>
+                  <li><strong>Prinsip Leaders &amp; Credibility:</strong> Menggandeng istri Kepala Desa dan kader Posyandu (<em>local leaders</em>) sebagai <em>agents of change</em> agar pesan dipercaya dan selaras dengan budaya setempat.</li>
+                  <li><strong>Prinsip Participation &amp; Learning by Doing:</strong> Mengganti ceramah satu arah dengan <strong>kelas memasak MP-ASI bersama</strong> (<em>active learning</em> — ibu mempraktikkan langsung pembuatan menu gizi seimbang).</li>
+                  <li><strong>Prinsip Motivation, Reinforcement &amp; Feedback:</strong> Memberikan pujian/penghargaan (<em>secondary motives</em>) bagi ibu yang rutin menimbang balita, melakukan pengulangan pesan berkala setiap jadwal Posyandu, serta menampung umpan balik (<em>feedback</em>) kendala ibu di rumah.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 3: Kesimpulan Praktis &amp; Keterkaitan Prinsip PHC</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <p style="margin-bottom:0;"><strong>Kesimpulan Praktis:</strong> Intervensi edukasi kelompok yang memadukan <em>felt needs</em>, praktik langsung (<em>learning by doing</em>), teknologi tepat guna (pangan lokal), peran serta masyarakat, serta kerjasama lintas sektor (perangkat desa) mencerminkan penerapan utuh <strong>Prinsip Pelayanan Kesehatan Primer (PHC)</strong> dan <strong>Deklarasi Alma-Ata</strong> dalam memberdayakan kemandirian keluarga.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-card">
+          <div class="case-head">
+            <span class="case-tag">KASUS 02 • PENDIDIKAN KESEHATAN INDIVIDU (UKP RAWAT JALAN / GATE KEEPER)</span>
+            <div class="case-title">Konseling Berhenti Merokok dan Kendali Hipertensi pada Pasien Rawat Jalan di Klinik Pratama</div>
+          </div>
+          <div class="case-body">
+            <p><strong>Skenario Kasus:</strong> Tn. R, usia 48 tahun, seorang sopir angkutan dengan pendidikan tamat SD, datang ke poliklinik umum Puskesmas (UKP rawat jalan) dengan tekanan darah 156/94 mmHg. Ia merokok 1 bungkus/hari dan menyatakan, "Dok, saya cuma pegal-pegal biasa, kalau tensi tinggi saya masih kuat kerja kok." Dokter keluarga yang memeriksa memiliki hubungan komunikasi yang hangat dengan keluarga Tn. R dan tidak merokok.</p>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 1: Identifikasi Data Kunci &amp; Peran Layanan Primer</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ul class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Ranah Upaya:</strong> <strong>UKP tingkat pertama (rawat jalan)</strong> di mana dokter keluarga berperan sebagai <em>gate keeper</em> dan kontak pertama sistem kesehatan yang memfasilitasi keputusan bersama pasien.</li>
+                  <li><strong>Profil Sasaran:</strong> Tingkat literasi kesehatan dasar (tamat SD), belum menyadari risiko jangka panjang hipertensi dan rokok (<em>unfelt need</em>), namun memiliki motif bertahan hidup dan menafkahi keluarga (<em>primary &amp; secondary motives</em>).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 2: Penerapan Prinsip Pendidikan Kesehatan Individu</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <ol class="clean-list" style="margin-bottom:0;">
+                  <li><strong>Prinsip Setting an Example &amp; Good Human Relations:</strong> Dokter memanfaatkan relasi interpersonal yang baik dan posisi dirinya yang bebas rokok sebagai teladan nyata untuk membangun kepercayaan (<em>credibility</em>).</li>
+                  <li><strong>Prinsip Comprehension &amp; Known to Unknown:</strong> Menghindari istilah medis rumit (seperti <em>aterosklerosis</em> atau <em>remodeling ventrikel</em>); menggunakan analogi sederhana pipa air bertekanan tinggi dan menyempit akibat asap rokok agar mudah dipahami.</li>
+                  <li><strong>Prinsip Motivation &amp; Participation:</strong> Menghubungkan berhenti merokok dengan tujuan pribadi Tn. R agar tetap sehat bekerja menafkahi anak-istrinya, lalu mengajak Tn. R memilih sendiri target pengurangan batang rokok bertahap (<em>shared decision making</em>).</li>
+                  <li><strong>Prinsip Reinforcement &amp; Feedback:</strong> Menjadwalkan kontrol ulang 2 minggu kemudian untuk mengevaluasi tekanan darah, memberi penguatan agar tidak kembali ke tahap <em>pre-awareness</em>, dan menyesuaikan strategi sesuai hambatan pasien.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <button class="step-trigger" type="button"><span>Langkah 3: Kesimpulan Praktis</span><span>Klik untuk buka ▾</span></button>
+              <div class="step-panel">
+                <p style="margin-bottom:0;"><strong>Kesimpulan Praktis:</strong> Pendidikan kesehatan pada tingkat individu sesuai definisi <strong>Lawrence Green</strong> dan <strong>Piagam Ottawa</strong> bukan berupa pemaksaan instruksi dokter, melainkan fasilitasi pengalaman belajar dan kepercayaan diri agar pasien secara sukarela mengambil keputusan sehat dan mampu melaksanakannya dalam kehidupan sehari-hari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-3">← Bagian 03: Penjelasan</button>
+        <button class="nav-step-btn next-primary" data-go="sec-5">Lanjut ke Bagian 05: High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 05: RINGKASAN HIGH-YIELD ==================== -->
+    <section class="module-section theme-5" id="sec-5">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 05 dari 07 • Rapid Review Pra-Ujian</div>
+        <h2 class="section-title">⚡ Ringkasan Akhir PPT (High-Yield Review)</h2>
+        <p class="section-subtitle">Intisari konsep wajib hafal, angka kunci, dan daftar jebakan umum (common pitfalls) saat ujian</p>
+      </div>
+      <div class="section-body">
+        <h3 class="sub-heading">A. Kartu Intisari &amp; Angka Kunci (Wajib Hafal Ujian)</h3>
+        <div class="hy-grid">
+          <div class="hy-stat">
+            <div class="hy-num">Sehat (Piagam Ottawa)</div>
+            <div class="hy-label"><em>"A resource for everyday life, not the objective of living"</em> — konsep positif fisik, mental, sosial.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Lawrence Green</div>
+            <div class="hy-label">Pendidikan kesehatan = kombinasi pengalaman belajar untuk memfasilitasi <strong>tindakan sukarela</strong> kondusif kesehatan.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">6 UKM Esensial</div>
+            <div class="hy-label">1. Promkes, 2. Kesling, 3. KIA, 4. Gizi, 5. P2P, 6. Surveilans &amp; sentinel SKDR.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">5 Bentuk UKP Primer</div>
+            <div class="hy-label">Rawat jalan, gawat darurat, <em>one day care</em>, <em>home care</em>, dan rawat inap sesuai kebutuhan.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">12 Prinsip Edukasi</div>
+            <div class="hy-label">Credibility, Interest, Participation, Motivation, Comprehension, Reinforcement, Learning by Doing, Known→Unknown, Example, Human Relations, Feedback, Leaders.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Motif Primer vs Sekunder</div>
+            <div class="hy-label"><strong>Primer:</strong> bawaan (lapar, seks, survival). <strong>Sekunder:</strong> insentif luar (pujian, hadiah, hukuman, pengakuan).</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">Deklarasi Alma-Ata 1978</div>
+            <div class="hy-label">WHO &amp; UNICEF; kesehatan = HAM mendasar; <strong>PHC</strong> = kunci <em>Health for All</em> &amp; kontak pertama sistem kesehatan.</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">4 Pilar &amp; 5 Prinsip PHC</div>
+            <div class="hy-label"><strong>4 Pilar (2008):</strong> JKN, Pelayanan PHC, Kebijakan Publik, Kepemimpinan. <strong>5 Prinsip:</strong> Pemerataan, Preventif, Teknologi tepat guna, Peran masyarakat, Lintas sektor.</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">B. Daftar Jebakan Umum (Common Pitfalls) Saat Ujian</h3>
+        <div class="pitfall-item">
+          <strong>Jebakan 1 — Mengira kesehatan menurut Piagam Ottawa adalah tujuan akhir hidup manusia:</strong><br/>
+          <em>Fakta Benar:</em> Piagam Ottawa menegaskan bahwa kesehatan adalah <strong>sumber daya untuk kehidupan sehari-hari (a resource for everyday life, not the objective of living)</strong>.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 2 — Tertukar antara UKM Esensial dan UKP Tingkat Pertama di Puskesmas:</strong><br/>
+          <em>Fakta Benar:</em> <strong>Surveilans dan sentinel SKDR</strong> serta <strong>kesehatan lingkungan</strong> masuk ke dalam <strong>6 UKM Esensial</strong>, sedangkan <strong>home care</strong> dan <strong>one day care</strong> merupakan bagian dari <strong>5 UKP tingkat pertama</strong>.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 3 — Tertukar contoh Motif Primer dan Motif Sekunder pada prinsip Motivation:</strong><br/>
+          <em>Fakta Benar:</em> Rasa lapar (<em>hunger</em>), dorongan seksual, dan bertahan hidup (<em>survival</em>) adalah <strong>motif primer (bawaan)</strong>; sedangkan pujian (<em>praise</em>), hadiah (<em>reward</em>), hukuman (<em>punishment</em>), persaingan (<em>rivalry</em>), dan pengakuan adalah <strong>motif sekunder (eksternal)</strong>.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 4 — Mengharapkan perubahan perilaku instan pada prinsip Known to Unknown:</strong><br/>
+          <em>Fakta Benar:</em> Joshi &amp; Nimbalkar (2019) mengingatkan bahwa membangun pengetahuan dari hal yang diketahui ke yang belum diketahui adalah proses panjang penuh hambatan dan resistensi sehingga pendidik <strong>tidak boleh mengharapkan hasil cepat/instan (must not expect quick results)</strong>.
+        </div>
+        <div class="pitfall-item">
+          <strong>Jebakan 5 — Tertukar lingkup UKP, UKM, dan UKW pada diagram Alma-Ata 1978:</strong><br/>
+          <em>Fakta Benar:</em> <strong>UKP</strong> berada pada domain <em>Medical Care</em> (kontak pertama layanan kedokteran primer–sekunder–tersier), <strong>UKM</strong> pada domain <em>Public Health</em> (sanitasi, gizi, pendidikan kesehatan, surveilans), dan <strong>UKW</strong> pada domain <em>Multi Sectors</em> (pembangunan nasional berwawasan kesehatan &amp; tata ruang).
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-4">← Bagian 04: Contoh Kasus</button>
+        <button class="nav-step-btn next-primary" data-go="sec-6">Lanjut ke Bagian 06: Flashcard →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 06: FLASHCARD 3D ==================== -->
+    <section class="module-section theme-6" id="sec-6">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 06 dari 07 • Active Recall Bolak-Balik</div>
+        <h2 class="section-title">🗂️ Flashcard 3D Pemahaman Konsep</h2>
+        <p class="section-subtitle">12 kartu pemicu konsep sehat, UKM/UKP, 12 prinsip pendidikan kesehatan, dan Deklarasi Alma-Ata—klik kartu untuk membalik</p>
+      </div>
+      <div class="section-body">
+        <div class="fc-meta">
+          <span id="fc-counter" style="font-weight:700; color:var(--c6-solid-1);">Kartu 1 dari 12</span>
+          <span id="fc-mastered-count" style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Dikuasai: 0 / 12 kartu</span>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Klik untuk membalik kartu flashcard">
+            <div class="fc-face fc-front">
+              <div class="fc-side-tag">PERTANYAAN / PEMICU KONSEP</div>
+              <div class="fc-text" id="fc-front-text">Memuat kartu...</div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-side-tag">JAWABAN RINGKAS &amp; KATA KUNCI</div>
+              <div class="fc-text" id="fc-back-text">Memuat jawaban...</div>
+              <div class="fc-hint">Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="outline-btn" id="fc-prev">← Sebelumnya</button>
+          <button class="action-btn" id="fc-flip">Balik Kartu</button>
+          <button class="outline-btn" id="fc-master">Tandai Sudah Paham ✓</button>
+          <button class="outline-btn" id="fc-shuffle">Acak Urutan</button>
+          <button class="outline-btn" id="fc-next">Selanjutnya →</button>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-5">← Bagian 05: High-Yield</button>
+        <button class="nav-step-btn next-primary" data-go="sec-7">Lanjut ke Bagian 07: Kuis 20 MCQ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN 07: KUIS EVALUASI 20 MCQ ==================== -->
+    <section class="module-section theme-7" id="sec-7">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Komprehensif Mandiri</div>
+        <h2 class="section-title">🎯 Kuis Evaluasi (20 Soal Pilihan Ganda)</h2>
+        <p class="section-subtitle">Distribusi: 30% Konsep Dasar (No. 1–6) • 40% Aplikasi Konsep (No. 7–14) • 30% Analisis Kasus (No. 15–20)</p>
+      </div>
+      <div class="section-body">
+        <div class="quiz-intro">
+          <div>
+            <strong>Petunjuk Latihan Mandiri:</strong> Pilih satu jawaban (A–E) pada setiap soal. Kunci jawaban dan pembahasan lengkap tetap tersembunyi selama Anda mengerjakan, dan akan muncul setelah Anda menekan tombol <em>Periksa Semua Jawaban</em> di bawah.
+          </div>
+          <span id="quiz-answered-status" style="font-weight:800; color:var(--c7-solid-1); white-space:nowrap;">Terjawab: 0 / 20</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
+          <button class="action-btn" id="btn-submit-quiz" style="font-size:0.95rem; padding:0.7rem 1.35rem;">Periksa Semua Jawaban &amp; Lihat Pembahasan</button>
+          <button class="outline-btn" id="btn-reset-quiz" style="font-size:0.9rem; padding:0.65rem 1.1rem;">Reset Jawaban Kuis</button>
+        </div>
+
+        <div class="quiz-result-box" id="quiz-result-box"></div>
+      </div>
+      <div class="section-footer">
+        <button class="nav-step-btn" data-go="sec-6">← Bagian 06: Flashcard</button>
+        <button class="nav-step-btn next-primary" data-go="sec-1">Kembali ke Bagian 01: Overview ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== 1. DATA FLASHCARD (12 KARTU) ====================
+    const flashcardsData = [
+      {
+        q: "Bagaimana definisi Sehat menurut Konstitusi WHO 1948 dan Piagam Ottawa (Ottawa Declaration)?",
+        a: "• WHO 1948: Keadaan sejahtera fisik, mental, dan sosial yang utuh, bukan sekadar bebas dari penyakit/kelemahan.\n• Piagam Ottawa: Kesehatan adalah 'a resource for everyday life, not the objective of living' — konsep positif yang menekankan sumber daya sosial, personal, dan kapasitas fisik."
+      },
+      {
+        q: "Apa definisi Pendidikan Kesehatan menurut Lawrence Green dan dua tujuan utamanya menurut EPHTI (2004)?",
+        a: "• Definisi: Kombinasi pengalaman belajar yang dirancang untuk memfasilitasi tindakan sukarela yang kondusif bagi kesehatan.\n• Tujuan: (1) Memotivasi adopsi perilaku sehat melalui pengetahuan tepat & sikap positif; (2) Membantu pengambilan keputusan kesehatan dengan kepercayaan diri dan keterampilan praktik."
+      },
+      {
+        q: "Sebutkan 6 jenis pelayanan dalam Upaya Kesehatan Masyarakat (UKM) Esensial tingkat pertama di Puskesmas!",
+        a: "1) Pelayanan promosi kesehatan;\n2) Pelayanan kesehatan lingkungan;\n3) Pelayanan kesehatan ibu dan anak (KIA);\n4) Pelayanan gizi;\n5) Pelayanan pencegahan dan pengendalian penyakit (P2P);\n6) Surveilans dan sentinel SKDR."
+      },
+      {
+        q: "Sebutkan 5 bentuk pelayanan dalam Upaya Kesehatan Perseorangan (UKP) tingkat pertama di Puskesmas!",
+        a: "1) Rawat jalan;\n2) Pelayanan gawat darurat;\n3) Pelayanan satu hari (one day care);\n4) Home care; dan/atau\n5) Rawat inap berdasarkan pertimbangan kebutuhan pelayanan kesehatan."
+      },
+      {
+        q: "Apa makna prinsip 'Credibility' dan 'Interest (Felt Needs)' dalam pendidikan kesehatan menurut Joshi & Nimbalkar (2019)?",
+        a: "• Credibility: Tingkat kepercayaan pesan; harus konsisten dengan ilmu pengetahuan ilmiah, budaya lokal, sistem pendidikan, dan tujuan sosial.\n• Interest: Program harus berbasis kebutuhan nyata yang dirasakan masyarakat (felt needs); jika masyarakat belum sadar (unfelt needs), pendidik harus menumbuhkan kesadaran itu terlebih dahulu."
+      },
+      {
+        q: "Jelaskan perbedaan antara Primary Motives dan Secondary Motives dalam prinsip Motivation!",
+        a: "• Primary motives: Dorongan bawaan sejak lahir (inborn desires), contohnya seks, rasa lapar (hunger), dan bertahan hidup (survival).\n• Secondary motives: Dorongan dari faktor luar/insentif, contohnya pujian (praise), cinta (love), persaingan (rivalry), hadiah (reward), hukuman (punishment), dan pengakuan (recognition)."
+      },
+      {
+        q: "Mengapa prinsip 'Reinforcement' dan 'Learning by Doing' sangat krusial dalam perubahan perilaku kesehatan?",
+        a: "• Reinforcement: Tanpa penguatan/pengulangan berkala dengan cara bervariasi, individu berisiko kembali ke tahap pra-kesadaran (pre-awareness stage).\n• Learning by Doing: Belajar adalah proses tindakan ('If I hear I forget; if I see I remember; if I do I know')."
+      },
+      {
+        q: "Sebutkan 5 kaidah arah pengajaran pada prinsip 'Known to Unknown' beserta catatan pentingnya!",
+        a: "1) Konkret ke abstrak; 2) Khusus ke umum; 3) Sederhana ke rumit; 4) Mudah ke sulit; 5) Diketahui ke belum diketahui.\nCatatan: Proses ini panjang, penuh hambatan dan resistensi sehingga pendidik tidak boleh mengharapkan hasil instan."
+      },
+      {
+        q: "Jelaskan peran prinsip 'Setting an Example', 'Feedback', dan 'Leaders' dalam edukasi kesehatan komunitas!",
+        a: "• Setting an Example: Pendidik memberi teladan nyata (penyuluh bahaya rokok tidak boleh merokok).\n• Feedback: Pendekatan sistem untuk memodifikasi pesan/saluran berdasar umpan balik audiens.\n• Leaders: Mendekati masyarakat lewat tokoh disegani (kepala desa, guru, tokoh politik) sebagai agents of change."
+      },
+      {
+        q: "Bedakan cakupan UKP, UKM, dan UKW dalam diagram Deklarasi Alma-Ata 1978!",
+        a: "• UKP (Medical Care): Kontak pertama sistem kedokteran (Primer ↔ Sekunder Spesialistis ↔ Tersier Sub-Sp).\n• UKM (Public Health): Air bersih & sanitasi, gizi masyarakat, pendidikan kesehatan, surveilans, pencegahan primer & sekunder.\n• UKW (Multi Sectors): Pembangunan berwawasan kesehatan (pertanian, transportasi, industri, pangan) & tata ruang."
+      },
+      {
+        q: "Sebutkan 3 pesan pokok Deklarasi Alma-Ata 1978 (WHO & UNICEF) terkait Primary Health Care!",
+        a: "1) Kesehatan adalah hak asasi manusia mendasar & PHC adalah kunci mencapai Health for All;\n2) Masyarakat berhak dan berkewajiban berpartisipasi secara individu dan kolektif dalam perencanaan & pelaksanaan layanan kesehatan;\n3) PHC adalah kontak pertama berbasis metode ilmiah, diterima sosial, terjangkau, dan bersemangat kemandirian (self-reliance)."
+      },
+      {
+        q: "Sebutkan 4 Pilar Reformasi PHC (2008) dan 5 Prinsip Dasar Pelayanan Kesehatan Primer!",
+        a: "• 4 Pilar: (I) Cakupan Semesta–JKN, (II) Pelayanan Kesehatan–PHC, (III) Kebijakan Publik, (IV) Kepemimpinan.\n• 5 Prinsip: (1) Pemerataan upaya kesehatan, (2) Penekanan upaya preventif, (3) Teknologi tepat guna, (4) Peran serta masyarakat, (5) Kerjasama lintas sektor (LS)."
+      }
+    ];
+
+    // ==================== 2. DATA KUIS 20 SOAL MCQ ====================
+    const quizData = [
+      // KONSEP DASAR (1-6)
+      {
+        level: "Konsep Dasar",
+        stem: "1. Menurut Piagam Ottawa (Ottawa Declaration) yang dikutip dalam dokumen WHO (2012), kesehatan dipandang sebagai...",
+        options: [
+          "Tujuan akhir kehidupan manusia yang dicapai semata-mata melalui obat-obatan",
+          "Sumber daya bagi kehidupan sehari-hari (a resource for everyday life), bukan tujuan hidup itu sendiri",
+          "Kondisi bebas dari keluhan fisik tanpa memerlukan dukungan sosial maupun mental",
+          "Tanggung jawab eksklusif rumah sakit rujukan tersier dan dokter subspesialis",
+          "Program pengobatan kuratif jangka pendek di unit gawat darurat"
+        ],
+        ans: 1,
+        exp: "Piagam Ottawa menyatakan: 'Health is, therefore, seen as a resource for everyday life, not the objective of living. Health is a positive concept emphasizing social and personal resources, as well as physical capacities.'"
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "2. Lawrence Green mendefinisikan pendidikan kesehatan (health education) sebagai...",
+        options: [
+          "Kewajiban hukum yang memaksa masyarakat mematuhi aturan medis melalui sanksi pidana",
+          "Kombinasi pengalaman belajar yang dirancang untuk memfasilitasi tindakan sukarela yang kondusif bagi kesehatan",
+          "Penyebaran brosur medis berisi istilah kedokteran tingkat lanjut kepada masyarakat umum",
+          "Pelayanan rawat inap intensif bagi pasien dengan penyakit kronis stadium lanjut",
+          "Pengawasan ketat petugas keamanan terhadap perilaku makan warga desa"
+        ],
+        ans: 1,
+        exp: "Lawrence Green mendefinisikan health education sebagai 'a combination of learning experiences designed to facilitate voluntary actions conducive to health' (EPHTI, 2004)."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "3. Manakah dari kegiatan berikut yang termasuk dalam enam pelayanan Upaya Kesehatan Masyarakat (UKM) Esensial tingkat pertama di Puskesmas menurut Putri et al. (2017)?",
+        options: [
+          "Pelayanan rawat inap dan pelayanan satu hari (one day care)",
+          "Pelayanan gawat darurat dan kunjungan rumah (home care)",
+          "Pelayanan promosi kesehatan, kesehatan lingkungan, KIA, gizi, P2P, serta surveilans dan sentinel SKDR",
+          "Bedah sub-spesialistik dan rehabilitasi medik tersier",
+          "Asuransi komersial dan pembiayaan industri farmasi"
+        ],
+        ans: 2,
+        exp: "Enam UKM esensial tingkat pertama Puskesmas meliputi: (1) promosi kesehatan, (2) kesehatan lingkungan, (3) KIA, (4) gizi, (5) pencegahan dan pengendalian penyakit (P2P), serta (6) surveilans dan sentinel SKDR."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "4. Dalam prinsip motivasi (Motivation) menurut Joshi & Nimbalkar (2019), manakah pasangan yang seluruhnya termasuk ke dalam kategori 'secondary motives'?",
+        options: [
+          "Rasa lapar (hunger), dorongan seksual, dan bertahan hidup (survival)",
+          "Pujian (praise), hadiah (reward), hukuman (punishment), persaingan (rivalry), dan pengakuan (recognition)",
+          "Kebutuhan oksigen, rasa haus, dan tidur",
+          "Refleks fisiologis bayi baru lahir dan insting bertahan hidup",
+          "Kadar glukosa darah dan tekanan osmotik plasma"
+        ],
+        ans: 1,
+        exp: "Primary motives adalah dorongan bawaan (sex, hunger, survival), sedangkan secondary motives dibentuk oleh faktor luar/insentif seperti praise, love, rivalry, reward, punishment, dan recognition."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "5. Deklarasi Alma-Ata tahun 1978 yang diselenggarakan oleh WHO dan UNICEF menegaskan bahwa kunci utama untuk mencapai tujuan global 'Health for All' adalah...",
+        options: [
+          "Pembangunan rumah sakit sub-spesialis di setiap ibu kota negara",
+          "Primary Health Care (Pelayanan Kesehatan Primer) sebagai kontak pertama individu, keluarga, dan komunitas dengan sistem kesehatan nasional",
+          "Privatisasi seluruh layanan kesehatan dasar agar dikelola oleh perusahaan swasta",
+          "Peningkatan anggaran pertahanan dan persenjataan negara",
+          "Pembatasan partisipasi masyarakat dalam perencanaan program kesehatan"
+        ],
+        ans: 1,
+        exp: "Deklarasi Alma-Ata 1978 menetapkan Primary Health Care (PHC) sebagai kunci pencapaian Health for All dan tingkat kontak pertama (first level of contact) masyarakat dengan sistem kesehatan nasional."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "6. Empat Pilar Reformasi Pelayanan Kesehatan Primer (Primary Health Care) tahun 2008 yang tercantum dalam materi perkuliahan adalah...",
+        options: [
+          "Reformasi kuratif, reformasi laboratorium, reformasi farmasi, dan reformasi keperawatan",
+          "Reformasi Cakupan Semesta (JKN), Reformasi Pelayanan Kesehatan (PHC), Reformasi Kebijakan Publik, dan Reformasi Kepemimpinan",
+          "Reformasi rumah sakit rujukan, reformasi pendidikan dokter spesialis, reformasi alat kesehatan, dan reformasi pariwisata",
+          "Reformasi anggaran daerah, reformasi transportasi, reformasi industri, dan reformasi pertanian",
+          "Reformasi surveilans, reformasi karantina, reformasi imigrasi, dan reformasi perdagangan"
+        ],
+        ans: 1,
+        exp: "Keempat pilar reformasi PHC 2008 adalah: Pilar I Reformasi Cakupan Semesta – JKN, Pilar II Reformasi Pelayanan Kesehatan – PHC, Pilar III Reformasi Kebijakan Publik, dan Pilar IV Reformasi Kepemimpinan."
+      },
+
+      // APLIKASI KONSEP (7-14)
+      {
+        level: "Aplikasi Konsep",
+        stem: "7. Seorang penyuluh kesehatan merancang program gizi masyarakat. Daripada sekadar memberikan ceramah umum 'Makanlah makanan yang bergizi', ia menelusuri terlebih dahulu kebutuhan kesehatan nyata yang benar-benar dirasakan dan diminati warga setempat (felt needs). Prinsip pendidikan kesehatan yang diterapkan adalah...",
+        options: [
+          "Principle 1 — Credibility",
+          "Principle 2 — Interest",
+          "Principle 6 — Reinforcement",
+          "Principle 9 — Setting an Example",
+          "Principle 11 — Feedback"
+        ],
+        ans: 1,
+        exp: "Prinsip Interest (Joshi & Nimbalkar, 2019) menekankan bahwa pengajaran kesehatan harus bertaut dengan minat dan 'felt needs' masyarakat, bukan sekadar slogan umum seperti 'eat good food'."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "8. Dalam sebuah sesi pelatihan kader Posyandu mengenai deteksi dini tumbuh kembang balita, fasilitator tidak hanya memberikan ceramah dan tayangan slide, tetapi meminta setiap kader mempraktikkan langsung cara mengukur panjang badan dan memplot kurva KMS pada balita. Prinsip yang diilustrasikan oleh pepatah Tiongkok 'If I hear I forget; if I see I remember; if I do I know' ini adalah...",
+        options: [
+          "Principle 5 — Comprehension",
+          "Principle 7 — Learning by Doing",
+          "Principle 10 — Good Human Relations",
+          "Principle 12 — Leaders",
+          "Principle 1 — Credibility"
+        ],
+        ans: 1,
+        exp: "Principle 7 (Learning by Doing) menegaskan bahwa belajar adalah proses tindakan aktif, bukan sekadar menghafal, sebagaimana diilustrasikan oleh pepatah Tiongkok tersebut."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "9. Seorang dokter Puskesmas memberikan edukasi kepada pasien lansia dengan tingkat pendidikan dasar menggunakan bahasa daerah yang sederhana, menghindari istilah medis asing yang rumit, dan menyesuaikan penjelasan dengan daya tangkap pasien. Tindakan ini menerapkan prinsip...",
+        options: [
+          "Principle 4 — Motivation",
+          "Principle 5 — Comprehension",
+          "Principle 8 — Known to Unknown",
+          "Principle 9 — Setting an Example",
+          "Principle 12 — Leaders"
+        ],
+        ans: 1,
+        exp: "Principle 5 (Comprehension) mewajibkan pendidik mengetahui tingkat pemahaman, pendidikan, dan literasi sasaran serta berkomunikasi dalam bahasa yang dipahami masyarakat."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "10. Setelah mendapatkan satu kali penyuluhan tentang pencegahan demam berdarah (3M Plus), warga sebuah RT mulai membersihkan bak mandi selama dua minggu, namun pada bulan berikutnya kembali abai karena tidak ada tindak lanjut. Menurut Joshi & Nimbalkar (2019), fenomena kembalinya individu ke tahap pra-kesadaran (pre-awareness stage) terjadi akibat kurangnya...",
+        options: [
+          "Principle 6 — Reinforcement (penguatan dan pengulangan berkala dengan cara bervariasi)",
+          "Principle 1 — Credibility",
+          "Principle 3 — Participation",
+          "Principle 9 — Setting an Example",
+          "Principle 12 — Leaders"
+        ],
+        ans: 0,
+        exp: "Principle 6 (Reinforcement) menyatakan bahwa tanpa penguatan dan pengulangan berkala (repetition at interval) dengan cara yang berbeda, individu sangat mungkin kembali ke pre-awareness stage."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "11. Dalam menyusun materi edukasi kesehatan, seorang pendidik memulai penjelasan dari hal yang konkret menuju abstrak, dari kasus khusus menuju prinsip umum, dan dari konsep sederhana yang sudah dipahami warga menuju pengetahuan baru. Prinsip yang diterapkan adalah...",
+        options: [
+          "Principle 2 — Interest",
+          "Principle 7 — Learning by Doing",
+          "Principle 8 — Known to Unknown",
+          "Principle 10 — Good Human Relations",
+          "Principle 11 — Feedback"
+        ],
+        ans: 2,
+        exp: "Principle 8 (Known to Unknown) mengatur alur pengajaran dari konkret ke abstrak, khusus ke umum, sederhana ke rumit, mudah ke sulit, dan dari yang sudah diketahui ke yang belum diketahui."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "12. Berdasarkan diagram Deklarasi Alma-Ata 1978 (Yuliyanti, FK Unissula), program pembangunan nasional berwawasan kesehatan di sektor pertanian, transportasi, industri pangan, serta tata ruang lingkungan diklasifikasikan ke dalam...",
+        options: [
+          "UKP (Upaya Kesehatan Perseorangan) — Medical Care",
+          "UKM (Upaya Kesehatan Masyarakat) — Public Health",
+          "UKW (Upaya Kesehatan Wilayah) — Multi Sectors",
+          "Yankes Tersier (Sub-Spesialis)",
+          "Pelayanan Satu Hari (One Day Care)"
+        ],
+        ans: 2,
+        exp: "Pada diagram Alma-Ata 1978, pendekatan lintas sektor (Multi sectors) seperti pertanian, transportasi, industri, makanan, dan tata ruang masuk dalam lingkaran UKW (Upaya Kesehatan Wilayah)."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "13. Berdasarkan batasan definisi layanan primer (Yuliyanti, FK Unissula), fungsi fasilitas pelayanan kesehatan primer sebagai penapis awal saat pasien pertama kali memasuki sistem pelayanan kesehatan disebut peran...",
+        options: [
+          "Gate keeper",
+          "Sub-specialist referral center",
+          "Palliative hospice unit",
+          "Pharmaceutical manufacturer",
+          "Medical insurance auditor"
+        ],
+        ans: 0,
+        exp: "Layanan primer berfungsi sebagai gate keeper bagi pasien ketika memasuki sistem kesehatan, menangani masalah kesehatan yang luas, dan memfasilitasi keputusan bersama."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "14. Dalam pendekatan sistem (system approach) pada pendidikan kesehatan, seorang penyuluh melakukan evaluasi setelah sesi penyuluhan dan menemukan bahwa media poster terlalu kecil tulisannya sehingga ia menggantinya dengan video pendek pada pertemuan berikutnya. Prinsip yang diterapkan adalah...",
+        options: [
+          "Principle 1 — Credibility",
+          "Principle 4 — Motivation",
+          "Principle 9 — Setting an Example",
+          "Principle 11 — Feedback",
+          "Principle 12 — Leaders"
+        ],
+        ans: 3,
+        exp: "Principle 11 (Feedback) adalah konsep kunci pendekatan sistem di mana pendidik kesehatan memodifikasi pesan maupun saluran/media komunikasi berdasarkan umpan balik dari audiens."
+      },
+
+      // ANALISIS KASUS (15-20)
+      {
+        level: "Analisis Kasus",
+        stem: "15. Seorang dokter Puskesmas memberikan penyuluhan mengenai bahaya rokok dan pentingnya perilaku hidup bersih dan sehat di balai desa. Namun, sesaat setelah acara selesai, warga melihat dokter tersebut merokok di halaman balai desa sehingga warga mengabaikan seluruh anjurannya. Prinsip pendidikan kesehatan yang dilanggar pada kasus ini adalah...",
+        options: [
+          "Principle 5 — Comprehension",
+          "Principle 6 — Reinforcement",
+          "Principle 8 — Known to Unknown",
+          "Principle 9 — Setting an Example",
+          "Principle 11 — Feedback"
+        ],
+        ans: 3,
+        exp: "Principle 9 (Setting an Example) menegaskan bahwa pendidik kesehatan harus memberi contoh nyata atas apa yang diajarkannya; penyuluh bahaya merokok tidak akan berhasil jika ia sendiri merokok."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "16. Sebuah tim promosi kesehatan kesulitan mengajak warga di daerah terpencil untuk mengikuti program jamban sehat karena warga lebih mempercayai figur panutan setempat dibandingkan pendatang baru. Tim kemudian mendekati Kepala Desa, guru sekolah dasar, dan tokoh masyarakat setempat agar turut menggerakkan warga. Strategi ini menerapkan...",
+        options: [
+          "Principle 12 — Leaders (memanfaatkan pemimpin lokal yang dihormati sebagai agents of change)",
+          "Principle 4 — Primary Motives",
+          "Principle 7 — Learning by Doing",
+          "Prinsip UKP Rawat Inap",
+          "Reformasi Cakupan Semesta JKN"
+        ],
+        ans: 0,
+        exp: "Principle 12 (Leaders) menjelaskan bahwa manusia belajar paling baik dari sosok yang dihormati dan disegani, sehingga pendidik kesehatan masuk melalui tokoh lokal (kepala desa, guru, tokoh masyarakat) sebagai agents of change."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "17. Di sebuah desa binaan, warga belum menyadari bahwa kebiasaan membakar sampah plastik berbahaya bagi saluran napas (unfelt need), tetapi mereka sangat mengeluhkan banyaknya nyamuk dan bau tidak sedap di selokan (felt need). Berdasarkan Principle 2 (Interest), langkah pertama yang paling tepat dilakukan petugas kesehatan adalah...",
+        options: [
+          "Menghukum warga yang membakar sampah tanpa memberikan penjelasan apa pun",
+          "Mengabaikan keluhan selokan dan langsung memaksa warga menghafal dampak dioksin",
+          "Berangkat dari kebutuhan yang dirasakan warga (kebersihan lingkungan/selokan) sambil menumbuhkan kesadaran akan bahaya pembakaran sampah",
+          "Membatalkan seluruh program kesehatan lingkungan di desa tersebut",
+          "Menyerahkan penanganan masalah sampah sepenuhnya kepada rumah sakit tersier"
+        ],
+        ans: 2,
+        exp: "Principle 2 (Interest) menjelaskan bahwa apabila terdapat kelompok yang memiliki kebutuhan kesehatan tetapi belum menyadarinya (unfelt needs), pendidik harus bertaut dengan felt needs mereka dan menumbuhkan kesadaran akan kebutuhan tersebut terlebih dahulu."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "18. Seorang mahasiswa kedokteran baru bertugas menyuluh perilaku diet rendah gula pada kelompok lansia dengan diabetes melitus. Ia mengharapkan seluruh peserta langsung mengubah pola makan secara permanen dalam waktu 3 hari setelah satu kali ceramah. Menurut Principle 8 (Known to Unknown) dari Joshi & Nimbalkar (2019), kekeliruan ekspektasi mahasiswa tersebut adalah...",
+        options: [
+          "Menggunakan bahasa Indonesia yang terlalu mudah dipahami lansia",
+          "Mengharapkan hasil instan (quick results) pada proses belajar bertahap yang sebenarnya panjang dan penuh hambatan serta resistensi",
+          "Melibatkan keluarga pasien dalam mendukung pola makan di rumah",
+          "Menggunakan contoh makanan lokal yang sudah dikenal pasien",
+          "Memberikan kesempatan tanya jawab kepada peserta"
+        ],
+        ans: 1,
+        exp: "Joshi & Nimbalkar (2019) pada Principle 8 menegaskan bahwa pembangunan pengetahuan baru merupakan proses panjang yang penuh hambatan dan resistensi, sehingga pendidik tidak boleh mengharapkan hasil cepat/instan (must not expect quick results)."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "19. Seorang pasien pasca-stroke ringan yang tinggal bersama keluarganya membutuhkan pemantauan tekanan darah rutin, latihan mobilisasi dasar, dan edukasi keluarga di rumah karena kesulitan datang ke poliklinik Puskesmas. Dalam klasifikasi Upaya Kesehatan Perseorangan (UKP) tingkat pertama (Putri et al., 2017), bentuk layanan yang paling sesuai diberikan Puskesmas adalah...",
+        options: [
+          "Surveilans sentinel SKDR",
+          "Pelayanan kesehatan lingkungan",
+          "Home care",
+          "Pelayanan gawat darurat",
+          "Upaya Kesehatan Wilayah (UKW)"
+        ],
+        ans: 2,
+        exp: "Home care merupakan salah satu dari lima bentuk Upaya Kesehatan Perseorangan (UKP) tingkat pertama di Puskesmas (bersama rawat jalan, gawat darurat, one day care, dan rawat inap)."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "20. Dalam rangka menurunkan angka kejadian demam tifoid di suatu kecamatan, Puskesmas tidak hanya mengobati pasien di poliklinik (UKP) dan memberi penyuluhan cuci tangan (UKM), tetapi juga bekerja sama dengan Dinas Pekerjaan Umum untuk perbaikan sarana air bersih serta Dinas Pendidikan untuk program UKS di sekolah. Kolaborasi ini mencerminkan prinsip Pelayanan Kesehatan Primer (PHC) berupa...",
+        options: [
+          "Sentralisasi pelayanan kuratif di rumah sakit subspesialis",
+          "Kerjasama lintas sektor (LS) dan pendekatan multi-sektor sesuai Deklarasi Alma-Ata",
+          "Pengurangan peran serta masyarakat dalam menjaga sanitasi",
+          "Penghapusan upaya promotif dan preventif di layanan primer",
+          "Pembatasan akses pelayanan kesehatan hanya bagi peserta asuransi swasta"
+        ],
+        ans: 1,
+        exp: "Melibatkan kerjasama lintas sektor (LS) dengan sektor non-kesehatan (pekerjaan umum, pendidikan, dll.) merupakan salah satu dari 5 prinsip dasar PHC dan amanat Deklarasi Alma-Ata 1978."
+      }
+    ];
+
+    // ==================== 3. NAVIGASI BAGIAN & PROGRES ====================
+    const sections = Array.from(document.querySelectorAll('.module-section'));
+    const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+    const visitedSet = new Set(['sec-1']);
+    let currentSectionId = 'sec-1';
+
+    function updateProgress() {
+      const count = visitedSet.size;
+      const total = sections.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progress-text').textContent = `${count} / ${total} Bagian (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function activateSection(targetId, scrollToTop = true) {
+      currentSectionId = targetId;
+      visitedSet.add(targetId);
+
+      sections.forEach(sec => {
+        sec.classList.toggle('active-section', sec.id === targetId);
+      });
+
+      navBtns.forEach(btn => {
+        const isTarget = btn.dataset.target === targetId;
+        btn.classList.toggle('active', isTarget);
+        if (visitedSet.has(btn.dataset.target)) {
+          btn.classList.add('visited');
+        }
+      });
+
+      updateProgress();
+
+      if (scrollToTop) {
+        const toolbar = document.querySelector('.toolbar');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl && toolbar) {
+          const y = targetEl.getBoundingClientRect().top + window.scrollY - toolbar.offsetHeight - 14;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateSection(btn.dataset.target, true));
+    });
+
+    document.querySelectorAll('[data-go]').forEach(btn => {
+      btn.addEventListener('click', () => activateSection(btn.dataset.go, true));
+    });
+
+    // Mode Per Bagian vs Semua Bagian
+    const btnModeSingle = document.getElementById('btn-mode-single');
+    const btnModeAll = document.getElementById('btn-mode-all');
+
+    btnModeSingle.addEventListener('click', () => {
+      document.body.classList.remove('show-all-mode');
+      btnModeSingle.classList.add('active-ctrl');
+      btnModeAll.classList.remove('active-ctrl');
+      activateSection(currentSectionId, false);
+    });
+
+    btnModeAll.addEventListener('click', () => {
+      document.body.classList.add('show-all-mode');
+      btnModeAll.classList.add('active-ctrl');
+      btnModeSingle.classList.remove('active-ctrl');
+      sections.forEach(s => visitedSet.add(s.id));
+      navBtns.forEach(b => b.classList.add('visited'));
+      updateProgress();
+    });
+
+    // ==================== 4. ACTIVE RECALL (UJI INGATAN) ====================
+    const btnRecall = document.getElementById('btn-recall');
+    let recallOn = false;
+
+    btnRecall.addEventListener('click', () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle('recall-mode', recallOn);
+      btnRecall.classList.toggle('recall-active', recallOn);
+      btnRecall.textContent = recallOn ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      if (recallOn) {
+        document.querySelectorAll('.recall-term').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (recallOn && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // ==================== 5. TYPOGRAPHY CONTROLS ====================
+    const btnFontSm = document.getElementById('btn-font-sm');
+    const btnFontMd = document.getElementById('btn-font-md');
+    const btnFontLg = document.getElementById('btn-font-lg');
+    const btnFontFamily = document.getElementById('btn-font-family');
+    let isSerif = false;
+
+    function setFontSize(sizePx, activeBtn) {
+      document.documentElement.style.setProperty('--base-font-size', sizePx);
+      [btnFontSm, btnFontMd, btnFontLg].forEach(b => b.classList.remove('active-ctrl'));
+      activeBtn.classList.add('active-ctrl');
+    }
+
+    btnFontSm.addEventListener('click', () => setFontSize('14.5px', btnFontSm));
+    btnFontMd.addEventListener('click', () => setFontSize('16px', btnFontMd));
+    btnFontLg.addEventListener('click', () => setFontSize('18px', btnFontLg));
+
+    btnFontFamily.addEventListener('click', () => {
+      isSerif = !isSerif;
+      document.documentElement.style.setProperty('--active-font', isSerif ? 'var(--font-serif)' : 'var(--font-sans)');
+      btnFontFamily.textContent = isSerif ? 'Font: Serif' : 'Font: Sans';
+      btnFontFamily.classList.toggle('active-ctrl', isSerif);
+    });
+
+    // ==================== 6. INSTANT KEYWORD SEARCH ====================
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      document.querySelectorAll('.match-badge').forEach(b => {
+        b.classList.remove('visible');
+        b.textContent = '0';
+      });
+    }
+
+    function highlightInElement(rootEl, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentNode && node.parentNode.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'MARK') return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) textNodes.push(current);
+
+      textNodes.forEach(node => {
+        const text = node.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(text)) return;
+
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          count++;
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        node.parentNode.replaceChild(frag, node);
+      });
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = term ? 'block' : 'none';
+      if (term.length < 2) return;
+
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      sections.forEach(sec => {
+        const bodyEl = sec.querySelector('.section-body');
+        const matches = highlightInElement(bodyEl, regex);
+        const badge = document.getElementById(`badge-${sec.id}`);
+        if (badge && matches > 0) {
+          badge.textContent = matches;
+          badge.classList.add('visible');
+        }
+      });
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      clearHighlights();
+      searchClear.style.display = 'none';
+    });
+
+    // ==================== 7. MIND MAP & PILLARS & CASE STEPPER ====================
+    document.querySelectorAll('.mm-branch-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('collapsed');
+      });
+    });
+
+    document.getElementById('mm-expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.mm-branch').forEach(b => b.classList.remove('collapsed'));
+    });
+
+    document.getElementById('mm-collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.mm-branch').forEach(b => b.classList.add('collapsed'));
+    });
+
+    document.getElementById('mm-copy-mermaid').addEventListener('click', function() {
+      const mermaidCode = `mindmap
+  root((Prinsip Pendidikan Kesehatan di Pelayanan Kesehatan Primer))
+    Konsep Sehat & Pendidikan Kesehatan
+      WHO 1948 & Piagam Ottawa (Resource for everyday life)
+      Lawrence Green (Voluntary actions conducive to health)
+      Tujuan EPHTI (Pengetahuan, Sikap, Kepercayaan Diri & Keterampilan)
+    Peran Puskesmas (Putri et al., 2017)
+      6 UKM Esensial (Promkes, Kesling, KIA, Gizi, P2P, Surveilans SKDR)
+      5 UKP Primer (Rawat Jalan, Gawat Darurat, One Day Care, Home Care, Rawat Inap)
+    12 Prinsip Pendidikan Kesehatan (Joshi & Nimbalkar, 2019)
+      1. Credibility
+      2. Interest (Felt Needs)
+      3. Participation (Active Learning)
+      4. Motivation (Primary & Secondary Motives)
+      5. Comprehension
+      6. Reinforcement
+      7. Learning by Doing
+      8. Known to Unknown
+      9. Setting an Example
+      10. Good Human Relations
+      11. Feedback
+      12. Leaders (Agents of Change)
+    Layanan Primer & Deklarasi Alma-Ata 1978
+      Gate Keeper & Kontak Pertama (UKP - UKM - UKW)
+      Kesehatan sebagai HAM & Health for All
+      Self-reliance & Self-determination
+    Prinsip PHC 2008
+      4 Pilar Reformasi (JKN, PHC, Kebijakan Publik, Kepemimpinan)
+      5 Prinsip Dasar (Pemerataan, Preventif, Teknologi Tepat Guna, Peran Masyarakat, Lintas Sektor)`;
+      navigator.clipboard.writeText(mermaidCode).then(() => {
+        const orig = this.textContent;
+        this.textContent = 'Tersalin ke Clipboard ✓';
+        setTimeout(() => { this.textContent = orig; }, 2000);
+      });
+    });
+
+    // Pillar Tabs (Bagian 03)
+    const pillarTabs = Array.from(document.querySelectorAll('.pillar-tab'));
+    const pillarPanes = Array.from(document.querySelectorAll('.pillar-pane'));
+    const pillarsContainer = document.getElementById('pillars-container');
+    const btnShowAllPillars = document.getElementById('btn-show-all-pillars');
+    let allPillarsShown = false;
+
+    pillarTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        allPillarsShown = false;
+        pillarsContainer.classList.remove('pillars-all');
+        btnShowAllPillars.textContent = 'Tampilkan Semua Sub-Topik';
+        pillarTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        pillarPanes.forEach(p => p.classList.toggle('active', p.id === tab.dataset.pillar));
+      });
+    });
+
+    btnShowAllPillars.addEventListener('click', () => {
+      allPillarsShown = !allPillarsShown;
+      pillarsContainer.classList.toggle('pillars-all', allPillarsShown);
+      btnShowAllPillars.textContent = allPillarsShown ? 'Kembali ke Mode Tab' : 'Tampilkan Semua Sub-Topik';
+    });
+
+    // Case Stepper (Bagian 04)
+    document.querySelectorAll('.step-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    let allStepsOpen = false;
+    document.getElementById('btn-toggle-all-steps').addEventListener('click', () => {
+      allStepsOpen = !allStepsOpen;
+      document.querySelectorAll('.step-item').forEach(item => {
+        item.classList.toggle('open', allStepsOpen);
+      });
+    });
+
+    // ==================== 8. FLASHCARD 3D ENGINE ====================
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let fcPos = 0;
+    const masteredCards = new Set();
+    const fcCardEl = document.getElementById('fc-card');
+
+    function renderFlashcard() {
+      const idx = fcOrder[fcPos];
+      const item = flashcardsData[idx];
+      fcCardEl.classList.remove('flipped');
+      document.getElementById('fc-front-text').textContent = item.q;
+      document.getElementById('fc-back-text').textContent = item.a;
+      document.getElementById('fc-counter').textContent = `Kartu ${fcPos + 1} dari ${fcOrder.length}`;
+      document.getElementById('fc-mastered-count').textContent = `Dikuasai: ${masteredCards.size} / ${fcOrder.length} kartu`;
+      const btnMaster = document.getElementById('fc-master');
+      btnMaster.textContent = masteredCards.has(idx) ? 'Sudah Paham ✓ (Batalkan)' : 'Tandai Sudah Paham ✓';
+    }
+
+    fcCardEl.addEventListener('click', () => fcCardEl.classList.toggle('flipped'));
+    document.getElementById('fc-flip').addEventListener('click', () => fcCardEl.classList.toggle('flipped'));
+    document.getElementById('fc-prev').addEventListener('click', () => {
+      fcPos = (fcPos - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-next').addEventListener('click', () => {
+      fcPos = (fcPos + 1) % fcOrder.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-master').addEventListener('click', () => {
+      const idx = fcOrder[fcPos];
+      if (masteredCards.has(idx)) masteredCards.delete(idx);
+      else masteredCards.add(idx);
+      renderFlashcard();
+    });
+    document.getElementById('fc-shuffle').addEventListener('click', () => {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcPos = 0;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+
+    // ==================== 9. QUIZ 20 MCQ ENGINE ====================
+    const quizContainer = document.getElementById('quiz-container');
+    const userAnswers = new Array(quizData.length).fill(null);
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${qIdx}`;
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+        header.innerHTML = `<span class="q-num">Soal ${qIdx + 1} dari 20</span><span class="q-level">${item.level}</span>`;
+
+        const stem = document.createElement('div');
+        stem.className = 'q-stem';
+        stem.textContent = item.stem;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'q-options';
+
+        item.options.forEach((optText, oIdx) => {
+          const optEl = document.createElement('label');
+          optEl.className = 'q-opt';
+          optEl.dataset.q = qIdx;
+          optEl.dataset.o = oIdx;
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `quiz-q-${qIdx}`;
+          radio.value = oIdx;
+          radio.style.marginTop = '4px';
+
+          radio.addEventListener('change', () => {
+            userAnswers[qIdx] = oIdx;
+            optsWrap.querySelectorAll('.q-opt').forEach(el => el.classList.remove('selected'));
+            optEl.classList.add('selected');
+            const answered = userAnswers.filter(v => v !== null).length;
+            document.getElementById('quiz-answered-status').textContent = `Terjawab: ${answered} / 20`;
+          });
+
+          const span = document.createElement('span');
+          span.innerHTML = `<strong>${letters[oIdx]}.</strong> ${optText}`;
+
+          optEl.appendChild(radio);
+          optEl.appendChild(span);
+          optsWrap.appendChild(optEl);
+        });
+
+        const exp = document.createElement('div');
+        exp.className = 'q-explanation';
+        exp.id = `q-exp-${qIdx}`;
+        exp.innerHTML = `<strong>Kunci Jawaban: ${letters[item.ans]}</strong> — ${item.exp}`;
+
+        card.appendChild(header);
+        card.appendChild(stem);
+        card.appendChild(optsWrap);
+        card.appendChild(exp);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    renderQuiz();
+
+    document.getElementById('btn-submit-quiz').addEventListener('click', () => {
+      let score = 0;
+      let basicScore = 0;
+      let appScore = 0;
+      let caseScore = 0;
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const optEls = card.querySelectorAll('.q-opt');
+        const chosen = userAnswers[qIdx];
+
+        optEls.forEach((el, oIdx) => {
+          el.classList.remove('correct-opt', 'wrong-opt');
+          if (oIdx === item.ans) {
+            el.classList.add('correct-opt');
+          } else if (chosen === oIdx && chosen !== item.ans) {
+            el.classList.add('wrong-opt');
+          }
+        });
+
+        if (chosen === item.ans) {
+          score++;
+          if (qIdx < 6) basicScore++;
+          else if (qIdx < 14) appScore++;
+          else caseScore++;
+        }
+
+        document.getElementById(`q-exp-${qIdx}`).classList.add('visible');
+      });
+
+      const pct = Math.round((score / 20) * 100);
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.innerHTML = `
+        <h3 style="margin-bottom:0.4rem; color:var(--c7-solid-2);">Hasil Evaluasi Kuis: ${score} / 20 Benar (${pct}%)</h3>
+        <p style="margin-bottom:0.6rem;">Rincian capaian per tingkat kognitif:</p>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li><strong>Konsep Dasar (No. 1–6):</strong> ${basicScore} / 6 benar</li>
+          <li><strong>Aplikasi Konsep (No. 7–14):</strong> ${appScore} / 8 benar</li>
+          <li><strong>Analisis Kasus (No. 15–20):</strong> ${caseScore} / 6 benar</li>
+        </ul>
+      `;
+      resBox.classList.add('visible');
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      userAnswers.fill(null);
+      document.getElementById('quiz-answered-status').textContent = 'Terjawab: 0 / 20';
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.classList.remove('visible');
+      resBox.innerHTML = '';
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

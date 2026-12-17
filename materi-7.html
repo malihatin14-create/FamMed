@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Pertemuan Keluarga (Family Meeting)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F6F5F1;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-subtle: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+
+      /* Palette 6 Warna Solid + Soft + Border */
+      --sec1-solid: #2C6E58;
+      --sec1-solid-end: #225645;
+      --sec1-soft: #ECF6F2;
+      --sec1-border: #B7DEC9;
+
+      --sec2-solid: #2B5B84;
+      --sec2-solid-end: #214768;
+      --sec2-soft: #EDF3F9;
+      --sec2-border: #B9D1E8;
+
+      --sec3-solid: #9A5628;
+      --sec3-solid-end: #7A431E;
+      --sec3-soft: #FBF2EB;
+      --sec3-border: #E8C7AE;
+
+      --sec4-solid: #5B4682;
+      --sec4-solid-end: #473666;
+      --sec4-soft: #F2EFF9;
+      --sec4-border: #CEC2E6;
+
+      --sec5-solid: #1F6A73;
+      --sec5-solid-end: #175259;
+      --sec5-soft: #EAF5F6;
+      --sec5-border: #B2DCE0;
+
+      --sec6-solid: #8C3B4E;
+      --sec6-solid-end: #6E2D3C;
+      --sec6-soft: #F9EEF1;
+      --sec6-border: #E5BDC7;
+
+      /* Bagian 07 mengulang warna 01 */
+      --sec7-solid: #2C6E58;
+      --sec7-solid-end: #225645;
+      --sec7-soft: #ECF6F2;
+      --sec7-border: #B7DEC9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.font-serif-mode {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-small { --base-font-size: 14.5px; }
+    body.size-normal { --base-font-size: 16px; }
+    body.size-large { --base-font-size: 18px; }
+
+    /* HERO HEADER */
+    .hero {
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      color: #CBD5E1;
+      font-size: 0.98rem;
+      max-width: 72ch;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-progress-bar-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-sans);
+    }
+
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .progress-stats strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, #4ADE80, #38BDF8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-spectrum {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .hero-spectrum span:nth-child(1) { background: var(--sec1-solid); }
+    .hero-spectrum span:nth-child(2) { background: var(--sec2-solid); }
+    .hero-spectrum span:nth-child(3) { background: var(--sec3-solid); }
+    .hero-spectrum span:nth-child(4) { background: var(--sec4-solid); }
+    .hero-spectrum span:nth-child(5) { background: var(--sec5-solid); }
+    .hero-spectrum span:nth-child(6) { background: var(--sec6-solid); }
+
+    /* STICKY TOOLBAR */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 245, 241, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #DCD9D0;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      border: 1.5px solid var(--btn-color, #CBD5E1);
+      color: var(--btn-color, #1E293B);
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft, #F1F5F9);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.78rem;
+    }
+
+    .nav-btn.visited .check-mark {
+      display: inline;
+    }
+
+    .nav-btn .search-badge {
+      display: none;
+      background: #FEF08A;
+      color: #854D0E;
+      font-size: 0.72rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .nav-btn .search-badge.has-hits {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #2B5B84;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tool-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #334155;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .tool-btn.active-toggle {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+
+    .tool-btn.recall-active {
+      background: #9A5628;
+      color: #FFFFFF;
+      border-color: #9A5628;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.36rem 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1040px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    /* SECTION CARD */
+    .section-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(30, 41, 59, 0.05);
+      margin-bottom: 2rem;
+      display: none;
+    }
+
+    .section-card.active-section {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    body.view-all-mode .section-card {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid), var(--sec-solid-end));
+      color: #FFFFFF;
+      padding: 1.4rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .section-emoji {
+      font-size: 1.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-body {
+      padding: 1.85rem 1.75rem;
+    }
+
+    .prose-col {
+      max-width: 74ch;
+    }
+
+    .prose-col p {
+      margin-bottom: 1.1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    h3.sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    h4.mini-heading {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    ul.clean-list, ol.clean-list {
+      max-width: 74ch;
+      padding-left: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* CALLOUT BOXES */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .lecturer-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+      max-width: 74ch;
+      font-size: 0.95rem;
+    }
+
+    .lecturer-tag {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      vertical-align: baseline;
+    }
+
+    /* ACTIVE RECALL TERM */
+    .recall-term {
+      font-weight: 700;
+      color: var(--sec-solid);
+      border-bottom: 1.5px dashed var(--sec-solid);
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term:not(.revealed) {
+      background-color: var(--sec-solid);
+      color: transparent !important;
+      cursor: pointer;
+      user-select: none;
+      padding: 1px 8px;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    }
+
+    body.recall-mode .recall-term:not(.revealed):hover {
+      opacity: 0.88;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background-color: var(--sec-soft);
+      color: var(--sec-solid);
+      cursor: pointer;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--sec-border);
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    table.styled-table thead th {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+    }
+
+    table.styled-table tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--sec-border);
+      vertical-align: top;
+    }
+
+    table.styled-table tbody tr:nth-child(even) {
+      background: var(--sec-soft);
+    }
+
+    /* INTERACTIVE PILLAR / TAB EXPLORER */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0.9rem;
+    }
+
+    .tab-pill {
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border-color: var(--sec-solid);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* GRID CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .mini-card-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      color: var(--sec-solid);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* MIND MAP TREE */
+    .mindmap-tree {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      font-family: var(--font-sans);
+    }
+
+    .mm-root {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .mm-branch {
+      border-left: 2.5px solid var(--sec-solid);
+      margin-left: 0.85rem;
+      padding-left: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .mm-branch-header {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sec-border);
+      border-radius: 9px;
+      padding: 0.55rem 0.9rem;
+      font-weight: 700;
+      color: var(--sec-solid);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .mm-leaves {
+      padding-left: 1rem;
+      border-left: 1.5px dashed var(--sec-border);
+      margin-left: 0.5rem;
+      display: block;
+    }
+
+    .mm-leaves.collapsed {
+      display: none;
+    }
+
+    .mm-leaf {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .code-box {
+      background: #1E293B;
+      color: #E2E8F0;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 0.75rem;
+    }
+
+    /* CASE STUDY STEP-BY-STEP */
+    .case-box {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--sec-soft);
+      margin-bottom: 1rem;
+    }
+
+    .case-step {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .case-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--sec-soft);
+      border: none;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--sec-solid);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .case-step-content {
+      padding: 1rem 1.15rem;
+      background: #FFFFFF;
+      display: none;
+    }
+
+    .case-step.open .case-step-content {
+      display: block;
+    }
+
+    /* FLASHCARDS 3D */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--sec6-border);
+      box-shadow: 0 8px 24px rgba(140, 59, 78, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec6-solid), var(--sec6-solid-end));
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+      border-color: var(--sec6-solid);
+    }
+
+    .fc-label {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .fc-text {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin: auto 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      border: 1.5px solid var(--sec-solid);
+      padding: 0.5rem 1rem;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--sec-soft);
+    }
+
+    /* QUIZ MCQ */
+    .quiz-summary-bar {
+      background: var(--sec7-soft);
+      border: 1.5px solid var(--sec7-border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-family: var(--font-sans);
+    }
+
+    .mcq-item {
+      border: 1.5px solid var(--sec7-border);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.2rem;
+      background: #FFFFFF;
+    }
+
+    .mcq-meta {
+      display: inline-block;
+      background: var(--sec7-soft);
+      color: var(--sec7-solid);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 74ch;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: var(--active-font);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--sec7-solid);
+      background: var(--sec7-soft);
+    }
+
+    .mcq-opt.selected-correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .mcq-opt.selected-wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .mcq-opt.reveal-correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .mcq-exp {
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border-left: 4px solid var(--sec7-solid);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .mcq-exp.show {
+      display: block;
+    }
+
+    /* FOOTER NAV */
+    .section-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.75rem;
+      background: var(--sec-soft);
+      border-top: 1.5px solid var(--sec-border);
+      font-family: var(--font-sans);
+    }
+
+    body.view-all-mode .section-footer-nav {
+      display: none;
+    }
+
+    mark.search-hl {
+      background: #FEF08A;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .section-header { padding: 1.15rem 1.25rem; }
+      .section-body { padding: 1.35rem 1.25rem; }
+      .section-footer-nav { padding: 1rem 1.25rem; }
+    }
+  </style>
+</head>
+<body class="size-normal">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Kedokteran Keluarga &amp; Layanan Primer • Sintesis Terintegrasi</div>
+      <h1>Pertemuan Keluarga (Family Meeting): Konsep, Indikasi &amp; Protokol Klinis</h1>
+      <p class="hero-subtitle">
+        Modul pembelajaran interaktif yang mensintesis materi kuliah dr. Agil Priambodo, M.BioMed, Sp.KKLP (UMS) ke dalam 7 bagian terstruktur: mulai dari konteks pelayanan berpusat keluarga, tingkat keterlibatan Doherty &amp; Baird, indikasi klinis-psikososial, protokol 3 tahap &amp; 6 langkah Univ. of Minnesota, studi kasus bertahap, hingga flashcard 3D dan 20 soal latihan MCQ.
+      </p>
+      <div class="hero-progress-bar-wrap">
+        <div class="progress-stats">
+          <span>Progres Baca: <strong id="progress-read-text">1 / 7 Bagian</strong></span>
+          <span>Flashcard Hafal: <strong id="progress-fc-text">0 / 15 Kartu</strong></span>
+          <span>Skor Kuis: <strong id="progress-quiz-text">0 / 20 Benar</strong></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-spectrum" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- STICKY TOOLBAR -->
+  <nav class="toolbar" aria-label="Navigasi Bagian dan Pengaturan Baca">
+    <div class="toolbar-inner">
+      <div class="section-nav" id="section-nav">
+        <button class="nav-btn active" data-sec="1" style="--btn-color: var(--sec1-solid); --btn-soft: var(--sec1-soft);">
+          <span class="check-mark">✓</span> 01. Overview <span class="search-badge" id="badge-1">0</span>
+        </button>
+        <button class="nav-btn" data-sec="2" style="--btn-color: var(--sec2-solid); --btn-soft: var(--sec2-soft);">
+          <span class="check-mark">✓</span> 02. Mind Map <span class="search-badge" id="badge-2">0</span>
+        </button>
+        <button class="nav-btn" data-sec="3" style="--btn-color: var(--sec3-solid); --btn-soft: var(--sec3-soft);">
+          <span class="check-mark">✓</span> 03. Penjelasan PPT <span class="search-badge" id="badge-3">0</span>
+        </button>
+        <button class="nav-btn" data-sec="4" style="--btn-color: var(--sec4-solid); --btn-soft: var(--sec4-soft);">
+          <span class="check-mark">✓</span> 04. Studi Kasus <span class="search-badge" id="badge-4">0</span>
+        </button>
+        <button class="nav-btn" data-sec="5" style="--btn-color: var(--sec5-solid); --btn-soft: var(--sec5-soft);">
+          <span class="check-mark">✓</span> 05. High-Yield <span class="search-badge" id="badge-5">0</span>
+        </button>
+        <button class="nav-btn" data-sec="6" style="--btn-color: var(--sec6-solid); --btn-soft: var(--sec6-soft);">
+          <span class="check-mark">✓</span> 06. Flashcard 3D <span class="search-badge" id="badge-6">0</span>
+        </button>
+        <button class="nav-btn" data-sec="7" style="--btn-color: var(--sec7-solid); --btn-soft: var(--sec7-soft);">
+          <span class="check-mark">✓</span> 07. Kuis 20 MCQ <span class="search-badge" id="badge-7">0</span>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah (mis. Doherty, Joining, Home Visit, SDM)..." aria-label="Cari kata kunci" />
+          <button class="search-clear" id="search-clear" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="btn-recall" title="Sembunyikan istilah penting untuk menguji ingatan">Uji Ingatan: Off</button>
+          <button class="tool-btn" id="btn-view-mode" title="Ubah tampilan antara satu bagian atau semua bagian">Mode: Per Bagian</button>
+
+          <div class="segmented" aria-label="Ukuran Huruf">
+            <button type="button" data-size="size-small">Kecil</button>
+            <button type="button" data-size="size-normal" class="active">Normal</button>
+            <button type="button" data-size="size-large">Besar</button>
+          </div>
+
+          <div class="segmented" aria-label="Jenis Huruf">
+            <button type="button" data-font="sans" class="active">Sans</button>
+            <button type="button" data-font="serif">Serif</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main-container">
+
+    <!-- =========================================================
+         BAGIAN 01: OVERVIEW AWAL SELURUH PPT
+         ========================================================= -->
+    <section class="section-card active-section" id="sec-1" style="--sec-solid: var(--sec1-solid); --sec-solid-end: var(--sec1-solid-end); --sec-soft: var(--sec1-soft); --sec-border: var(--sec1-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">👨‍👩‍👧‍👦</div>
+          <div>
+            <div class="section-kicker">Bagian 01 dari 07 • Ruang Lingkup &amp; Peta Jalan</div>
+            <h2>Overview Awal Seluruh Materi Kuliah</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <h3 class="sub-heading">Gambaran Umum &amp; Alur Logika Materi</h3>
+          <p>
+            Materi kuliah <strong>"Pertemuan Keluarga (Family Meeting)"</strong> membahas instrumen komunikasi klinis terstruktur yang menghubungkan pasien, seluruh anggota keluarga relevan, dan tim kesehatan dalam mengambil keputusan medis bersama. Alur pembahasan diawali dengan landasan filosofis <span class="recall-term">Family Oriented Primary Care</span> (McDowel et al., 2001) dan <span class="recall-term">Family-Centered Medical Care</span> (Doherty &amp; Baird), yang menempatkan <span class="recall-term">Family Meeting</span> pada kompetensi inti dokter layanan primer/keluarga (<strong>Level 3 dan 4</strong> keterlibatan keluarga).
+          </p>
+          <p>
+            Selanjutnya, perkuliahan memetakan rasionalitas klinis di balik perlunya pertemuan keluarga—mulai dari menyatukan persepsi, mengurangi kecemasan, hingga meningkatkan kepatuhan—diikuti pemetaan komprehensif terhadap <strong>tiga kelompok indikasi</strong> (klinis, psikososial &amp; komunikasi, serta perawatan lanjutan/berduka), peran strategis <span class="recall-term">Kunjungan Rumah (Home Visit)</span>, tujuh peran fasilitasi dokter keluarga, hingga protokol operasional baku berdasarkan <strong>Panduan Family Meeting Dept. Family Medicine University of Minnesota</strong> (3 tahap besar dan 6 langkah pelaksanaan pertemuan).
+          </p>
+
+          <div class="callout">
+            <div class="callout-title">Catatan Sumber Materi</div>
+            Sintesis modul ini disusun secara utuh berdasarkan 28 halaman slide presentasi dosen (dr. Agil Priambodo, M.BioMed, Sp.KKLP). Penanda <strong>[Catatan Dosen]</strong> disisipkan pada poin-poin krusial untuk menyoroti korelasi klinis serta titik rawan ujian/OSCE. Apabila rekaman atau transkrip lisan perkuliahan tersedia kemudian, wawasan tambahan dapat langsung diintegrasikan.
+          </div>
+
+          <h3 class="sub-heading">Tiga Fokus Utama yang Ditekankan Dosen</h3>
+          <div class="grid-3">
+            <div class="mini-card">
+              <div class="mini-card-title">1. Posisi Kompetensi Level 3 &amp; 4</div>
+              Dalam spektrum 5 tingkat keterlibatan keluarga Doherty &amp; Baird, dokter layanan primer/keluarga beroperasi pada <strong>Level 3 (dukungan emosional)</strong> dan <strong>Level 4 (penilaian sistematis &amp; intervensi terencana)</strong>—bukan terapi keluarga psikiatrik mendalam (Level 5).
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">2. Kesiapan Pra-Pertemuan &amp; Setting Aman</div>
+              Keberhasilan <em>Family Meeting</em> ditentukan sebelum pertemuan dimulai: pengumpulan data subjektif-objektif lintas pihak, asesmen pendahuluan, kesepakatan tujuan informal, serta pemilihan ruang yang <strong>Aman, Nyaman, dan Menjamin Kerahasiaan (Privacy)</strong>.
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">3. Alur 6 Langkah &amp; Keputusan Feasible</div>
+              Pertemuan dijalankan berurutan dari <em>Joining</em>, identifikasi peran peserta, eksplorasi (mendahulukan pasien lalu <em>caregiver</em>), edukasi bahasa awam, respons emosional, hingga <span class="recall-term">Shared Decision Making</span> yang <strong>Mampu Laksana (Feasible)</strong> dan terukur delegasi tugasnya.
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Tujuan Pembelajaran Utama</h3>
+          <ol class="clean-list">
+            <li>Membedakan konsep <em>Family Oriented Primary Care</em> dan <em>Family-Centered Medical Care</em> serta posisi <em>Family Meeting</em> pada Level 3–4 Doherty &amp; Baird.</li>
+            <li>Mengidentifikasi indikasi klinis, psikososial/komunikasi, dan perawatan lanjutan yang memerlukan pelaksanaan <em>Family Meeting</em>.</li>
+            <li>Menjelaskan fungsi <em>Home Visit</em> serta tujuh tugas fasilitasi dokter keluarga selama konferensi keluarga berlangsung.</li>
+            <li>Menerapkan protokol terstruktur 3 tahap dan 6 langkah <em>Family Meeting</em> (Panduan Univ. of Minnesota) beserta prinsip <em>Shared Decision Making</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <span></span>
+        <button class="btn-primary" onclick="goToSection(2)">Bagian Selanjutnya: Mind Map Materi →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 02: MIND MAP MATERI PPT
+         ========================================================= -->
+    <section class="section-card" id="sec-2" style="--sec-solid: var(--sec2-solid); --sec-solid-end: var(--sec2-solid-end); --sec-soft: var(--sec2-soft); --sec-border: var(--sec2-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🗺️</div>
+          <div>
+            <div class="section-kicker">Bagian 02 dari 07 • Peta Konsep Hierarkis</div>
+            <h2>Mind Map Materi Pertemuan Keluarga (Family Meeting)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <p class="prose-col" style="margin-bottom: 1rem;">
+          Klik pada setiap cabang utama di bawah ini untuk membuka atau menutup rincian sub-konsep, atau salin sintaks <strong>Mermaid Mindmap</strong> di bagian bawah untuk ditempelkan ke aplikasi catatan Anda.
+        </p>
+
+        <div class="mindmap-tree">
+          <div class="mm-root">PERTEMUAN KELUARGA (FAMILY MEETING)</div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>1. Konteks Layanan &amp; Level Keterlibatan (Doherty &amp; Baird)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Pendekatan:</strong> <em>Family Oriented Primary Care</em> (McDowel, 2001) &amp; <em>Family-Centered Medical Care</em> (Doherty &amp; Baird).</div>
+              <div class="mm-leaf"><strong>5 Level Doherty &amp; Baird:</strong> Lv.1 Biomedis minimal → Lv.2 Informasi/nasihat → <strong>Lv.3 Dukungan emosional</strong> → <strong>Lv.4 Penilaian sistematis &amp; intervensi terencana</strong> → Lv.5 Terapi keluarga.</div>
+              <div class="mm-leaf"><strong>Tujuan Utama:</strong> Menyatukan persepsi, mengurangi kecemasan, dan meningkatkan kepatuhan rencana medis.</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>2. Tiga Kelompok Indikasi &amp; Kunjungan Rumah (Home Visit)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Indikasi Klinis:</strong> Perubahan status medis signifikan, perubahan rencana/<em>Goals of Care</em>, <em>Discharge Planning</em>.</div>
+              <div class="mm-leaf"><strong>Indikasi Psikososial &amp; Komunikasi:</strong> Harapan tak terpenuhi, miskomunikasi/konflik keluarga, pesan berbeda antar tim medis, keluarga pasif, <em>boundary issues</em>.</div>
+              <div class="mm-leaf"><strong>Indikasi Lanjutan:</strong> Perawatan jangka panjang (<em>prolonged hospital stay / long-term care</em>) &amp; dukungan berduka (<em>bereavement support / terminal illness</em>).</div>
+              <div class="mm-leaf"><strong>Home Visit:</strong> Melihat dinamika keluarga di lingkungan asli &amp; menilai sumber daya serta hambatan kepatuhan secara kontekstual.</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>3. Tujuh Tugas Fasilitasi Dokter Keluarga</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Tahap Awal &amp; Alur:</strong> (1) Memulai konferensi &amp; <em>ground rules</em>, (2) <em>Setting tone</em> (tenang, empatik), (3) Mengarahkan informasi medis, (4) Fasilitasi diskusi (dorong pihak yang diam).</div>
+              <div class="mm-leaf"><strong>Tahap Resolusi &amp; Penutup:</strong> (5) Klarifikasi isu samar, (6) Moderasi konflik pendapat, (7) Simpulan &amp; rencana tindak lanjut.</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>4. Protokol Univ. of Minnesota: Tahap 1 (Persiapan) &amp; Tahap 2 (Penjadwalan)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Tahap 1 — Pengumpulan Data &amp; Asesmen Pendahuluan:</strong> Data subjektif (DPJP, <em>Case Manager</em>, pasien, <em>caregiver</em> utama) + Data objektif (resume medis, lab, status fungsional) + kunjungan awal menggali harapan &amp; daftar pertanyaan.</div>
+              <div class="mm-leaf"><strong>Tahap 2 — Penjadwalan:</strong> Kontak awal pihak terkait, kesepakatan tujuan informal, pilih tempat &amp; waktu yang <strong>Aman, Nyaman, dan Menjamin Kerahasiaan (Privacy)</strong>.</div>
+            </div>
+          </div>
+
+          <div class="mm-branch">
+            <div class="mm-branch-header" onclick="toggleBranch(this)">
+              <span>5. Tahap 3: Pelaksanaan Pertemuan Keluarga (Langkah 1–6 &amp; Pendampingan)</span>
+              <span>▾</span>
+            </div>
+            <div class="mm-leaves">
+              <div class="mm-leaf"><strong>Langkah 1 (Sambung Rasa / Joining) &amp; Langkah 2 (Identifikasi Peserta):</strong> Perkenalan, apresiasi kehadiran, suasana tidak mengintimidasi; identifikasi hubungan, latar bio-psiko-sosial-ekonomi-budaya, &amp; peran (<em>decision maker, financial support, caregiver</em> fisik).</div>
+              <div class="mm-leaf"><strong>Langkah 3 (Eksplorasi):</strong> Dahulukan pasien (bila sadar &amp; kompeten), lalu <em>caregiver</em> utama &amp; <em>caregiver</em> teknis (pramurukti); gunakan pertanyaan terbuka, <em>active listening</em>, dan review agenda.</div>
+              <div class="mm-leaf"><strong>Langkah 4 (Pemberian Informasi &amp; Respon Emosional):</strong> Diagnosis, prognosis, risiko RS vs rumah, rencana jangka pendek-panjang memakai <strong>Bahasa Awam</strong>; responsif terhadap emosi (takut, sedih, bersalah, cemas, marah) + info <em>support group</em>/konseling.</div>
+              <div class="mm-leaf"><strong>Langkah 5 (Pengambilan Keputusan / SDM):</strong> Fasilitator konseling (Eksplorasi–Edukasi–Aksi); padukan preferensi pasien, nilai (<em>values</em>), &amp; bukti medis (<em>evidence</em>) menuju rencana yang <strong>Mampu Laksana (Feasible)</strong>.</div>
+              <div class="mm-leaf"><strong>Langkah 6 (Penutup, Rencana Aksi &amp; Pendampingan):</strong> Rangkum kesepakatan, delegasi tugas (<em>who does what and how</em>), akses dukungan, <em>continuity of care</em>, jadwal <em>follow-up</em>, dan edukasi <em>red flags</em>.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Sintaks Kode Mermaid Mindmap (Siap Salin)</h3>
+        <button class="btn-outline" onclick="copyMermaid()">Salin Kode Mermaid</button>
+        <div class="code-box" id="mermaid-code">mindmap
+  root((Family Meeting))
+    Konteks &amp; Level Keterlibatan
+      Family Oriented Primary Care (McDowel, 2001)
+      Family-Centered Medical Care (Doherty &amp; Baird)
+      Level 3 &amp; 4 Doherty &amp; Baird (Kompetensi Layanan Primer)
+      Tujuan: Menyatukan persepsi, kurangi cemas, tingkatkan kepatuhan
+    Indikasi &amp; Home Visit
+      Klinis: Status medis, Goals of Care, Discharge Planning
+      Psikososial: Harapan tak terpenuhi, konflik, pesan berbeda, keluarga pasif, boundary issues
+      Lanjutan: Long-term care &amp; Bereavement support
+      Home Visit: Penilaian dinamika, sumber daya, &amp; hambatan nyata
+    Tugas Dokter Keluarga (7 Peran)
+      Memulai &amp; Ground Rules
+      Setting Tone &amp; Mengarahkan Informasi
+      Fasilitasi Diskusi, Klarifikasi, Moderasi, Simpulan
+    Protokol Univ. of Minnesota
+      Tahap 1: Persiapan (Data Subjektif-Objektif &amp; Asesmen Pendahuluan)
+      Tahap 2: Penjadwalan (Kontak awal, Tujuan informal, Tempat Aman-Nyaman-Privacy)
+      Tahap 3: Pertemuan (6 Langkah)
+        1. Sambung Rasa (Joining)
+        2. Identifikasi Peserta &amp; Peran
+        3. Eksplorasi (Pasien didahulukan, lalu Caregiver)
+        4. Pemberian Informasi (Bahasa Awam) &amp; Respon Emosional
+        5. Pengambilan Keputusan (Shared Decision Making &amp; Feasible)
+        6. Penutup, Delegasi Tugas &amp; Rencana Pendampingan (Red Flags)</div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(1)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(3)">Bagian Selanjutnya: Penjelasan PPT →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 03: PENJELASAN PPT (RINGKAS, KOMPREHENSIF, MUDAH DIPAHAMI)
+         ========================================================= -->
+    <section class="section-card" id="sec-3" style="--sec-solid: var(--sec3-solid); --sec-solid-end: var(--sec3-solid-end); --sec-soft: var(--sec3-soft); --sec-border: var(--sec3-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">📖</div>
+          <div>
+            <div class="section-kicker">Bagian 03 dari 07 • Uraian Sistematis Seluruh Slide</div>
+            <h2>Penjelasan Komprehensif Materi Kuliah</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <!-- SUB-TOPIK 1 -->
+          <h3 class="sub-heading">1. Konteks Layanan, Definisi &amp; Level Keterlibatan Keluarga</h3>
+          <p>
+            Praktik kedokteran keluarga berpijak pada dua konsep yang saling melengkapi dalam memosisikan keluarga sebagai mitra terapeutik:
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <div class="mini-card-title">Family Oriented Primary Care (McDowel et al., 2001)</div>
+              Pendekatan pelayanan kesehatan primer yang berorientasi pada keluarga, yakni memandang pasien tidak semata-mata sebagai individu terisolasi, melainkan sebagai bagian integral dari sebuah sistem keluarga yang saling memengaruhi.
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">Family-Centered Medical Care (Doherty &amp; Baird)</div>
+              Filosofi perawatan klinis yang mengakui peran vital keluarga dalam perjalanan sehat dan sakit pasien, serta secara aktif melibatkan mereka dalam proses pengambilan keputusan medis.
+            </div>
+          </div>
+
+          <h4 class="mini-heading">Lima Tingkat Keterlibatan Keluarga (Level of Involvement — Doherty &amp; Baird)</h4>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">Tingkat</th>
+                  <th style="width: 42%;">Fokus Interaksi Dokter–Keluarga</th>
+                  <th style="width: 40%;">Relevansi Praktik Klinis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Level 1</strong></td>
+                  <td>Keterlibatan minimal (fokus biomedis murni).</td>
+                  <td>Komunikasi dengan keluarga hanya terjadi bila sangat terpaksa secara administratif/hukum.</td>
+                </tr>
+                <tr>
+                  <td><strong>Level 2</strong></td>
+                  <td>Informasi medis dan nasihat medis dasar.</td>
+                  <td>Dokter menyampaikan fakta diagnosis dan instruksi pengobatan secara informatif kepada keluarga.</td>
+                </tr>
+                <tr>
+                  <td><strong>Level 3</strong></td>
+                  <td><span class="recall-term">Perasaan dan dukungan emosional (Medical Support)</span>.</td>
+                  <td><strong>Kompetensi inti dokter layanan primer/keluarga</strong> dalam memvalidasi reaksi psikologis keluarga akibat penyakit pasien.</td>
+                </tr>
+                <tr>
+                  <td><strong>Level 4</strong></td>
+                  <td><span class="recall-term">Penilaian sistematis dan intervensi terencana</span>.</td>
+                  <td><strong>Kompetensi inti dokter layanan primer/keluarga</strong>; di sinilah posisi utama pelaksanaan <em>Family Meeting</em> terstruktur.</td>
+                </tr>
+                <tr>
+                  <td><strong>Level 5</strong></td>
+                  <td>Terapi keluarga (<em>Family Therapy</em>).</td>
+                  <td>Ranah psikoterapis/psikiater keluarga untuk merestrukturisasi disfungsi psikodinamika keluarga yang mendalam.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">Definisi Baku Family Meeting &amp; 3 Manfaat Utamanya</div>
+            <strong>Definisi:</strong> Pertemuan terencana antara pasien, keluarga, dan tim kesehatan untuk memfasilitasi komunikasi serta diskusi mengenai rencana perawatan, rencana pemulangan, atau masalah lain yang diidentifikasi maupun diantisipasi yang dapat berdampak pada kesejahteraan pasien dan keluarga.<br><br>
+            <strong>Mengapa Diperlukan?</strong> Karena dalam asuhan berpusat pada pasien dan keluarga, informasi sering terputus atau ditafsirkan berbeda antaranggota keluarga. <em>Family Meeting</em> berfungsi untuk: (1) <strong>Menyatukan persepsi</strong> (mengurangi kesalahpahaman informasi), (2) <strong>Mengurangi kecemasan</strong> (memberi kejelasan dan dukungan), dan (3) <strong>Meningkatkan kepatuhan</strong> (memastikan semua pihak sepakat dengan rencana medis).
+          </div>
+
+          <!-- SUB-TOPIK 2 -->
+          <h3 class="sub-heading">2. Indikasi Pelaksanaan Family Meeting &amp; Peran Home Visit</h3>
+          <p>
+            Klik tab di bawah ini untuk membedah tiga kelompok indikasi pelaksanaan <em>Family Meeting</em> beserta peran strategis <em>Home Visit</em>:
+          </p>
+
+          <div class="tab-bar" data-group="ind">
+            <button class="tab-pill active" onclick="switchTab('ind', 'klinis', this)">Indikasi Klinis</button>
+            <button class="tab-pill" onclick="switchTab('ind', 'psiko', this)">Psikososial &amp; Komunikasi</button>
+            <button class="tab-pill" onclick="switchTab('ind', 'lanjut', this)">Indikasi Lanjutan</button>
+            <button class="tab-pill" onclick="switchTab('ind', 'home', this)">Kunjungan Rumah (Home Visit)</button>
+          </div>
+
+          <div class="tab-panel active" id="ind-klinis">
+            <strong>Tiga Indikasi Klinis Utama:</strong>
+            <ol class="clean-list" style="margin-top: 0.5rem;">
+              <li><strong>Perubahan Status Medis:</strong> Terjadi perubahan signifikan pada kondisi medis pasien, seperti perburukan klinis mendadak atau penegakan diagnosis baru yang serius.</li>
+              <li><strong>Perubahan Rencana (<span class="recall-term">Goals of Care</span>):</strong> Diperlukan penyesuaian rencana perawatan atau pergeseran tujuan pengobatan (misalnya dari kuratif agresif menuju suportif/paliatif).</li>
+              <li><strong>Perencanaan Pemulangan (<span class="recall-term">Discharge Planning</span>):</strong> Persiapan kepulangan pasien dari rumah sakit yang membutuhkan perawatan lanjutan, alat bantu, atau pengawasan khusus di rumah.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" id="ind-psiko">
+            <strong>Lima Indikasi Psikososial &amp; Komunikasi:</strong>
+            <ol class="clean-list" style="margin-top: 0.5rem;">
+              <li><strong>Harapan yang Tidak Terpenuhi:</strong> Keluarga merasa hasil atau proses perawatan tidak sesuai dengan ekspektasi awal mereka.</li>
+              <li><strong>Miskomunikasi atau Konflik:</strong> Informasi kesehatan simpang siur antaranggota keluarga sehingga memicu perdebatan dalam pengambilan keputusan.</li>
+              <li><strong>Pesan Berbeda:</strong> Anggota keluarga menerima penjelasan yang terkesan bertentangan dari berbagai anggota tim medis/spesialis yang berbeda.</li>
+              <li><strong>Kurangnya Keterlibatan:</strong> Keluarga tampak tidak peduli, menghindar, atau terlalu pasif dalam mendampingi perawatan pasien.</li>
+              <li><strong>Masalah Batasan (<span class="recall-term">Boundary Issues</span>):</strong> Konflik interpersonal atau batas peran dalam keluarga yang mengganggu kelancaran perawatan pasien.</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" id="ind-lanjut">
+            <strong>Dua Indikasi Lanjutan:</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li><strong>Perawatan Jangka Panjang (<em>Long-Term Care</em>):</strong> Pasien dengan masa rawat inap berkepanjangan (<em>prolonged hospital stay</em>) yang membutuhkan perencanaan asuhan masa depan yang kompleks.</li>
+              <li><strong>Dukungan Berduka (<span class="recall-term">Bereavement Support</span>):</strong> Mempersiapkan mental dan spiritual keluarga dalam menghadapi penyakit terminal (<em>terminal illness</em>) atau memberikan pendampingan emosional setelah pasien meninggal dunia.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="ind-home">
+            <strong>Kunjungan Rumah (Home Visit) sebagai Instrumen Kontekstual:</strong>
+            <ul class="clean-list" style="margin-top: 0.5rem;">
+              <li><strong>Powerful Tool:</strong> Kunjungan rumah merupakan wadah yang sangat efektif untuk menyelenggarakan <em>Family Meeting</em> karena dokter dapat mengamati langsung dinamika interaksi keluarga di lingkungan asli mereka.</li>
+              <li><strong>Penilaian Kontekstual:</strong> Memungkinkan evaluasi yang jauh lebih akurat terhadap sumber daya nyata keluarga, kondisi fisik rumah, dukungan sosial sekitar, serta hambatan kepatuhan pengobatan yang sering tidak tampak saat konsultasi di klinik.</li>
+            </ul>
+          </div>
+
+          <!-- SUB-TOPIK 3 -->
+          <h3 class="sub-heading">3. Tujuh Tugas Fasilitasi Dokter Keluarga dalam Konferensi</h3>
+          <p>
+            Selama memimpin pertemuan keluarga, dokter keluarga menjalankan tujuh fungsi fasilitasi yang terbagi ke dalam dua fase peran:
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <div class="mini-card-title">Tugas Fase Pembukaan &amp; Alur Diskusi (1–4)</div>
+              <ol class="clean-list" style="margin-bottom: 0;">
+                <li><strong>Memulai Konferensi:</strong> Memimpin perkenalan dan menetapkan aturan main bersama (<span class="recall-term">ground rules</span>) agar diskusi tertib dan saling menghargai.</li>
+                <li><strong>Setting Tone:</strong> Mengatur ritme/kecepatan dan nada diskusi agar tetap tenang, aman, serta penuh empati.</li>
+                <li><strong>Mengarahkan Informasi:</strong> Menyusun alur penyampaian informasi medis secara sistematis agar mudah dipahami keluarga.</li>
+                <li><strong>Fasilitasi Diskusi:</strong> Mendorong partisipasi aktif dari seluruh anggota keluarga yang hadir, terutama anggota yang cenderung diam.</li>
+              </ol>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">Tugas Fase Klarifikasi &amp; Penyelesaian (5–7)</div>
+              <ol class="clean-list" start="5" style="margin-bottom: 0;">
+                <li><strong>Klarifikasi:</strong> Meluruskan isu yang masih samar, ambigu, atau berpotensi menimbulkan salah paham.</li>
+                <li><strong>Moderasi:</strong> Menengahi secara netral apabila muncul pendapat yang bertentangan atau konflik antaranggota keluarga.</li>
+                <li><strong>Simpulan:</strong> Merangkum butir-butir kesepakatan diskusi dan menyusun rencana tindak lanjut yang konkret.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- SUB-TOPIK 4 -->
+          <h3 class="sub-heading">4. Protokol &amp; Prosedur Baku (Panduan Dept. Family Medicine Univ. of Minnesota)</h3>
+          <p>
+            Secara sistematis, protokol pelaksanaan <em>Family Meeting</em> dibagi menjadi <strong>tiga tahap besar</strong>: (1) Persiapan &amp; Pengumpulan Data, (2) Penjadwalan, dan (3) Pelaksanaan Pertemuan Keluarga (6 Langkah + Rencana Pendampingan).
+          </p>
+
+          <h4 class="mini-heading">Tahap 1: Persiapan &amp; Asesmen Pendahuluan</h4>
+          <ul class="clean-list">
+            <li><strong>Pengumpulan Data Subjektif:</strong> Dihimpun dari DPJP (Dokter Penanggung Jawab Pelayanan), <em>Case Manager</em>, Pasien, serta <em>Caregiver</em> Utama.</li>
+            <li><strong>Pengumpulan Data Objektif:</strong> Mencakup resume medis terbaru, hasil pemeriksaan laboratorium/penunjang, serta status fungsional pasien saat ini.</li>
+            <li><strong>Asesmen Pendahuluan:</strong> Dokter melakukan kunjungan awal ke kamar pasien atau rumah sebelum pertemuan formal untuk menjaring harapan awal, kekhawatiran spesifik, dan daftar pertanyaan yang mungkin diajukan keluarga.</li>
+          </ul>
+
+          <h4 class="mini-heading">Tahap 2: Penjadwalan Pertemuan</h4>
+          <ul class="clean-list">
+            <li><strong>Kontak Awal:</strong> Menghubungi pasien, anggota keluarga inti, dan pihak terkait yang perlu hadir.</li>
+            <li><strong>Kesepakatan Tujuan:</strong> Menyepakati agenda dan tujuan pertemuan secara informal sebelum hari pelaksanaan.</li>
+            <li><strong>Pemilihan Tempat &amp; Waktu:</strong> Memilih ruang dan waktu yang memenuhi tiga syarat mutlak: <span class="recall-term">Aman</span> (bebas dari gangguan/interupsi), <span class="recall-term">Nyaman</span> (tempat duduk melingkar/setara), dan menjamin <span class="recall-term">Kerahasiaan (Privacy)</span>.</li>
+          </ul>
+
+          <div class="lecturer-note">
+            <span class="lecturer-tag">[Catatan Dosen]</span>
+            Tiga kriteria tempat pada Tahap Penjadwalan—<strong>Aman (bebas gangguan), Nyaman, dan Menjamin Kerahasiaan (Privacy)</strong>—sering diujikan sebagai indikator penilaian persiapan ruang konsultasi keluarga pada OSCE Kedokteran Keluarga. Jangan pernah mengadakan <em>Family Meeting</em> sensitif di koridor bangsal yang ramai.
+          </div>
+
+          <h4 class="mini-heading">Tahap 3: Eksplorasi Enam Langkah Pertemuan Keluarga &amp; Rencana Pendampingan</h4>
+          <p>Klik masing-masing tab langkah di bawah ini untuk membedah rincian tindakan klinis dokter keluarga:</p>
+
+          <div class="tab-bar" data-group="step">
+            <button class="tab-pill active" onclick="switchTab('step', 's12', this)">1. Joining &amp; 2. Identifikasi</button>
+            <button class="tab-pill" onclick="switchTab('step', 's3', this)">3. Eksplorasi &amp; Komunikasi</button>
+            <button class="tab-pill" onclick="switchTab('step', 's4', this)">4. Informasi &amp; Respon Emosi</button>
+            <button class="tab-pill" onclick="switchTab('step', 's5', this)">5. Keputusan (SDM)</button>
+            <button class="tab-pill" onclick="switchTab('step', 's6', this)">6. Penutup &amp; Pendampingan</button>
+          </div>
+
+          <div class="tab-panel active" id="step-s12">
+            <strong>Langkah 1 — Sambung Rasa (<span class="recall-term">Joining</span>):</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem;">
+              <li>Memperkenalkan diri dan seluruh tim medis yang hadir (Konsultan maupun Residen/Dokter Muda).</li>
+              <li>Mengucapkan terima kasih dan apresiasi atas kesediaan waktu serta kehadiran keluarga.</li>
+              <li>Menciptakan suasana hangat, setara, dan tidak mengintimidasi.</li>
+            </ul>
+            <strong>Langkah 2 — Identifikasi Peserta:</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+              <li>Mengenali identitas setiap peserta dan hubungan kekerabatannya dengan pasien.</li>
+              <li>Memahami latar belakang usia, gender, serta konteks bio-psiko-sosial-ekonomi-budaya.</li>
+              <li>Memetakan <strong>peran spesifik</strong> masing-masing dalam perawatan: siapa pengambil keputusan utama (<span class="recall-term">Decision maker</span>), penyokong finansial (<span class="recall-term">Financial support</span>), dan pelaku rawat fisik harian (<span class="recall-term">Caregiver fisik</span>).</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="step-s3">
+            <strong>Langkah 3 — Eksplorasi (Urutan Prioritas &amp; Teknik Komunikasi):</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+              <li><strong>Pasien Didahulukan:</strong> Apabila pasien dalam kondisi sadar dan kompeten secara medis, eksplorasi pandangan pasien terlebih dahulu (<em>"Apa pemahaman Bapak/Ibu tentang kondisi kesehatan saat ini?"</em> dan <em>"Apa yang paling Bapak/Ibu khawatirkan?"</em>).</li>
+              <li><strong>Eksplorasi Caregiver Utama:</strong> Tinjau harapan, kekhawatiran, dan pertanyaan dari anggota keluarga yang bertanggung jawab atas perawatan.</li>
+              <li><strong>Eksplorasi Caregiver Teknis:</strong> Gali informasi dari pramurukti atau perawat harian mengenai kondisi teknis keseharian pasien (pola makan, mandi, eliminasi, mobilisasi).</li>
+              <li><strong>Empat Teknik Komunikasi Kunci:</strong> Gunakan pertanyaan terbuka (<em>open-ended questions</em>), sikap saling menghormati dan empati, <em>active listening</em> (mendengarkan tuntas tanpa memotong), serta review ulang agenda di awal (<em>"Apakah ada tambahan agenda dari keluarga?"</em>).</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="step-s4">
+            <strong>Langkah 4 — Pemberian Informasi &amp; Respons Emosional:</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+              <li><strong>Isi Informasi:</strong> Sampaikan masalah kesehatan terkini (diagnosis dan prognosis), perbandingan risiko perawatan di rumah sakit vs di rumah, serta rencana perawatan jangka pendek dan jangka panjang.</li>
+              <li><strong>Kunci Penyampaian:</strong> Wajib menggunakan <span class="recall-term">Bahasa Awam</span>, hindari jargon medis yang membingungkan, dan selalu undang konfirmasi (<em>"Apakah penjelasan saya cukup jelas?"</em>).</li>
+              <li><strong>Respons Emosional:</strong> Keluarga dapat bereaksi takut, sedih, senang, merasa bersalah, cemas, atau marah. Dokter harus responsif, tidak mengabaikan emosi tersebut, serta menyediakan informasi rujukan <em>Support Group</em>, <em>Peer-support</em>, atau konseling psikologis bila beban emosional sangat berat.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="step-s5">
+            <strong>Langkah 5 — Pengambilan Keputusan (<span class="recall-term">Shared Decision Making</span>):</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+              <li>Dokter keluarga berperan sebagai fasilitator dengan alur konseling: <strong>Eksplorasi – Edukasi – Aksi</strong>, sambil menanggapi kekhawatiran (<em>concern</em>) dari semua pihak.</li>
+              <li><strong>Tiga Pilar Keputusan Bersama:</strong> Mempertimbangkan (1) <strong>Preferensi/Pilihan Pasien</strong>, (2) <strong>Nilai-nilai yang dianut (Values)</strong>, dan (3) <strong>Bukti Medis (Evidence)</strong>, dengan partisipasi aktif pasien, <em>caregiver</em>, dan tim medis.</li>
+              <li><strong>Tujuan Utama:</strong> Menghasilkan kesepakatan rencana perawatan yang terbaik, berkelanjutan, dan <span class="recall-term">Mampu Laksana (Feasible)</span> bagi kondisi nyata keluarga.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="step-s6">
+            <strong>Langkah 6 — Penutup, Rencana Aksi &amp; Rencana Pendampingan:</strong>
+            <ul class="clean-list" style="margin-top: 0.4rem; margin-bottom: 0;">
+              <li><strong>Rangkum:</strong> Ulangi secara jelas poin-poin kesepakatan utama yang telah dicapai.</li>
+              <li><strong>Delegasi Tugas:</strong> Tetapkan pembagian peran konkret: siapa melakukan apa dan bagaimana caranya (<span class="recall-term">Who does what and how?</span>).</li>
+              <li><strong>Akses Dukungan:</strong> Identifikasi dukungan yang dibutuhkan keluarga serta kontak/akses kepada siapa mereka bisa bertanya.</li>
+              <li><strong>Rencana Pendampingan:</strong> Tegaskan keberlanjutan layanan (<span class="recall-term">Continuity of Care</span>), jadwalkan pertemuan tindak lanjut (<em>follow-up meeting</em>) bila diperlukan, dan pastikan keluarga memahami tanda bahaya (<span class="recall-term">Red flags</span>) kapan harus segera membawa pasien kembali ke fasilitas kesehatan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(2)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(4)">Bagian Selanjutnya: Contoh Kasus →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 04: CONTOH KASUS DAN PENYELESAIANNYA
+         ========================================================= -->
+    <section class="section-card" id="sec-4" style="--sec-solid: var(--sec4-solid); --sec-solid-end: var(--sec4-solid-end); --sec-soft: var(--sec4-soft); --sec-border: var(--sec4-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🩺</div>
+          <div>
+            <div class="section-kicker">Bagian 04 dari 07 • Analisis Klinis Bertahap</div>
+            <h2>Contoh Kasus Aplikatif &amp; Penyelesaiannya</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <p class="prose-col" style="margin-bottom: 1.25rem;">
+          Pelajari dua skenario kasus klinis di bawah ini secara bertahap. Klik pada masing-masing langkah untuk melatih alur berpikir dokter keluarga mulai dari identifikasi indikasi hingga pelaksanaan protokol lengkap <em>Family Meeting</em>.
+        </p>
+
+        <!-- KASUS 1 -->
+        <div class="case-box" id="case-1">
+          <div class="case-header">
+            <div>
+              <span class="section-kicker" style="color: var(--sec4-solid);">Kasus 01 (Discharge Planning &amp; Konflik Peran Keluarga)</span>
+              <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;">
+                Tn. Darmo (68 Tahun) — Pasca-Stroke Iskemik dengan Hemiparesis &amp; Perbedaan Pendapat Keluarga
+              </h3>
+            </div>
+            <button class="btn-outline" onclick="toggleAllCaseSteps('case-1')">Buka / Tutup Semua Langkah</button>
+          </div>
+
+          <div class="case-step open">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 1: Skenario Kasus</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Tn. Darmo, 68 tahun, dirawat di rumah sakit selama 10 hari akibat stroke iskemik dengan sisa kelemahan separuh tubuh kanan (hemiparesis dekstra) dan gangguan menelan ringan (disfagia), namun kesadaran compos mentis dan mampu berkomunikasi perlahan. Kondisi medis pasien sudah stabil dan direncanakan pulang (<em>discharge planning</em>) dengan perawatan lanjutan di rumah. Terjadi ketegangan di antara ketiga anaknya: anak sulung (tinggal di luar kota, penyokong biaya utama) menuntut agar ayahnya tetap dirawat di rumah sakit lebih lama karena takut terjadi serangan ulang, sedangkan anak bungsu (yang tinggal serumah dan merawat sehari-hari) merasa kewalahan secara fisik dan bingung cara merawat di rumah. Dokter keluarga/Sp.KKLP menginisiasi <em>Family Meeting</em>.
+              </p>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 2: Identifikasi Data Kunci &amp; Indikasi Family Meeting</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ul class="clean-list">
+                <li><strong>Level Keterlibatan (Doherty &amp; Baird):</strong> Level 3 (dukungan emosional atas kecemasan dan kelelahan keluarga) dan Level 4 (penilaian sistematis dinamika perawatan &amp; intervensi terencana).</li>
+                <li><strong>Indikasi Klinis:</strong> <em>Discharge planning</em> pasca-rawat inap yang membutuhkan perawatan lanjutan dan pencegahan komplikasi di rumah.</li>
+                <li><strong>Indikasi Psikososial &amp; Komunikasi:</strong> Konflik/perbedaan pendapat antaranggota keluarga mengenai tempat perawatan serta ketidaksiapan peran <em>caregiver</em>.</li>
+                <li><strong>Pemetaan Peran Peserta:</strong> Pasien (sadar &amp; kompeten), Anak Sulung (<em>financial support</em> &amp; salah satu <em>decision maker</em>), Anak Bungsu (<em>caregiver</em> utama/fisik di rumah), serta tim medis (DPJP/Dokter Keluarga &amp; perawat/<em>case manager</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 3: Langkah Analisis &amp; Penyelesaian (Protokol 3 Tahap &amp; 6 Langkah)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ol class="clean-list">
+                <li><strong>Tahap 1 &amp; 2 (Persiapan &amp; Penjadwalan):</strong> Kumpulkan resume medis, hasil lab, dan status fungsional pasien dari DPJP &amp; <em>case manager</em>. Lakukan asesmen pendahuluan di kamar pasien untuk menggali harapan pasien serta kekhawatiran masing-masing anak. Jadwalkan pertemuan di ruang konsultasi keluarga yang <strong>aman (bebas gangguan), nyaman, dan menjamin kerahasiaan (privacy)</strong>, serta sepakati tujuan pertemuan secara informal.</li>
+                <li><strong>Langkah 1 &amp; 2 (Joining &amp; Identifikasi Peserta):</strong> Perkenalkan tim medis, ucapkan terima kasih atas kehadiran seluruh anak, tetapkan <em>ground rules</em> agar setiap orang berbicara bergantian tanpa saling menyalahkan, dan konfirmasi peran masing-masing peserta.</li>
+                <li><strong>Langkah 3 (Eksplorasi — Dahulukan Pasien):</strong> Karena Tn. Darmo sadar dan kompeten, tanyakan terlebih dahulu pandangan dan harapannya (pasien ternyata sangat ingin pulang ke rumah sendiri agar lebih nyaman). Selanjutnya eksplorasi kekhawatiran anak sulung (takut stroke berulang/infeksi paru) dan anak bungsu (takut salah memberi makan/obat serta lelah fisik).</li>
+                <li><strong>Langkah 4 (Pemberian Informasi Bahasa Awam &amp; Respon Emosi):</strong> Jelaskan dengan <strong>bahasa awam</strong> mengenai kondisi stabil pasien, perbandingan risiko rawat inap berkepanjangan (risiko infeksi nosokomial dan penurunan fungsi) dibandingkan perawatan terencana di rumah. Validasi rasa takut dan kelelahan kedua anak secara empatik tanpa menghakimi.</li>
+                <li><strong>Langkah 5 &amp; 6 (Shared Decision Making, Delegasi Tugas &amp; Pendampingan):</strong> Fasilitasi keputusan yang <strong>mampu laksana (feasible)</strong>: pasien pulang sesuai bukti medis dan preferensinya, anak sulung mendukung pembiayaan pramurukti/perawat teknis paruh waktu untuk meringankan beban anak bungsu (<em>who does what and how</em>), latih teknik posisi makan dan fisioterapi dasar sebelum pulang, serta jadwalkan <strong>Home Visit</strong> dalam 3–5 hari pasca-pulang (<em>continuity of care</em>) lengkap dengan edukasi <strong>red flags</strong> (penurunan kesadaran, demam tinggi, tersedak berat, atau kelemahan mendadak).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 4: Kesimpulan Praktis</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Melalui penerapan protokol <em>Family Meeting</em> yang mendahulukan suara pasien, menyamakan persepsi risiko RS vs rumah dengan bahasa awam, dan mendistribusikan peran finansial serta perawatan fisik secara adil, konflik keluarga terselesaikan menjadi rencana pulang yang aman dan mampu laksana.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-box" id="case-2">
+          <div class="case-header">
+            <div>
+              <span class="section-kicker" style="color: var(--sec4-solid);">Kasus 02 (Perubahan Goals of Care, Pesan Berbeda &amp; Dukungan Berduka)</span>
+              <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;">
+                Ny. Sari (59 Tahun) — Kanker Paru Stadium Lanjut dengan Miskomunikasi Tim Medis
+              </h3>
+            </div>
+            <button class="btn-outline" onclick="toggleAllCaseSteps('case-2')">Buka / Tutup Semua Langkah</button>
+          </div>
+
+          <div class="case-step open">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 1: Skenario Kasus</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Ny. Sari, 59 tahun, menderita kanker paru stadium lanjut dengan metastasis tulang dan mengalami penurunan status fungsional progresif (lebih banyak berbaring di tempat tidur, nyeri tulang derajat sedang-berat). Suami dan dua anaknya tampak marah dan bingung karena merasa mendapat <strong>pesan berbeda</strong> dari tim medis: satu dokter mengatakan kemoterapi lini lanjutan sudah tidak memberi manfaat dan berisiko tinggi, sementara anggota tim lain menyarankan kontrol radiologi ulang sehingga keluarga mengira penyakit masih bisa disembuhkan total. Suami pasien juga diliputi rasa bersalah karena terlambat membawa istrinya berobat sejak gejala batuk awal.
+              </p>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 2: Identifikasi Data Kunci &amp; Indikasi Family Meeting</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ul class="clean-list">
+                <li><strong>Indikasi Klinis:</strong> Perubahan status medis signifikan (progresi penyakit) dan perubahan tujuan pengobatan (<em>Goals of Care</em> dari kuratif menuju perawatan paliatif/kenyamanan).</li>
+                <li><strong>Indikasi Psikososial &amp; Komunikasi:</strong> Adanya pesan berbeda (<em>mixed messages</em>) dari tim medis, harapan yang tidak terpenuhi, serta beban emosi keluarga (marah, bingung, rasa bersalah).</li>
+                <li><strong>Indikasi Lanjutan:</strong> Persiapan menghadapi penyakit terminal (<em>terminal illness</em>) dan <em>bereavement support</em> (dukungan berduka).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 3: Langkah Analisis &amp; Penyelesaian (Protokol 3 Tahap &amp; 6 Langkah)</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <ol class="clean-list">
+                <li><strong>Tahap 1 &amp; 2 (Koordinasi Tim &amp; Penjadwalan):</strong> Dokter keluarga menyelaraskan informasi medis terlebih dahulu dengan DPJP onkologi dan tim perawat agar tidak lagi terjadi pesan berbeda. Lakukan asesmen pendahuluan untuk memahami kesiapan pasien dan suami, lalu jadwalkan pertemuan di ruang privat yang tenang dan bebas gangguan.</li>
+                <li><strong>Langkah 1–3 (Joining, Identifikasi &amp; Eksplorasi Agenda):</strong> Bangun suasana empatik (<em>setting tone</em> tenang), identifikasi peran suami sebagai <em>decision maker</em> dan anak-anak sebagai pendamping, eksplorasi pemahaman Ny. Sari dan keluarga mengenai kondisi terkini, serta luruskan kebingungan akibat pesan yang berbeda sebelumnya (tugas <strong>Klarifikasi</strong>).</li>
+                <li><strong>Langkah 4 (Informasi Prognosis Bahasa Awam &amp; Respons Emosional):</strong> Sampaikan diagnosis dan prognosis secara jujur namun lembut dengan <strong>bahasa awam</strong> bahwa fokus terbaik saat ini adalah menjaga kenyamanan, bebas nyeri, dan kualitas hidup pasien. Tangani reaksi emosional (rasa bersalah suami, kesedihan, kemarahan) secara responsif—validasi bahwa keluarga telah berupaya sebaik mungkin dan tawarkan akses konseling psikologis/spiritual serta <em>support group</em>.</li>
+                <li><strong>Langkah 5 &amp; 6 (Shared Decision Making Paliatif &amp; Rencana Pendampingan):</strong> Sepakati rencana tata laksana nyeri dan gejala sesak yang mampu laksana di rumah maupun layanan rawat rumah (<em>home care</em>), tetapkan delegasi tugas perawatan harian, berikan panduan <em>red flags</em> kegawatan paliatif, serta susun jadwal pendampingan berkelanjutan hingga dukungan berduka (<em>bereavement support</em>) bagi keluarga.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="case-step">
+            <button class="case-step-btn" onclick="toggleCaseStep(this)">
+              <span>Langkah 4: Kesimpulan Praktis</span>
+              <span>▾</span>
+            </button>
+            <div class="case-step-content">
+              <p>
+                Penyelarasan informasi antar-tim medis sebelum pertemuan dan penyampaian prognosis dengan bahasa awam yang disertai dukungan emosional mengubah kemarahan serta kebingungan keluarga menjadi kesepakatan <em>Goals of Care</em> yang bermartabat dan berfokus pada kenyamanan pasien.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(3)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(5)">Bagian Selanjutnya: Ringkasan High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 05: RINGKASAN AKHIR PPT (HIGH-YIELD REVIEW)
+         ========================================================= -->
+    <section class="section-card" id="sec-5" style="--sec-solid: var(--sec5-solid); --sec-solid-end: var(--sec5-solid-end); --sec-soft: var(--sec5-soft); --sec-border: var(--sec5-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">⚡</div>
+          <div>
+            <div class="section-kicker">Bagian 05 dari 07 • Rapid Review Persiapan Ujian &amp; OSCE</div>
+            <h2>Ringkasan Akhir (High-Yield Review)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-col">
+          <h3 class="sub-heading">Angka, Klasifikasi &amp; Urutan Protokol Wajib Hafal</h3>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th style="width: 32%;">Konsep / Kerangka</th>
+                  <th style="width: 68%;">Intisari High-Yield &amp; Kata Kunci Ujian</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Level of Involvement (Doherty &amp; Baird)</strong></td>
+                  <td>Total <strong>5 Level</strong> (Lv.1 Biomedis minimal, Lv.2 Informasi medis, <strong>Lv.3 Dukungan emosional</strong>, <strong>Lv.4 Penilaian sistematis &amp; intervensi terencana</strong>, Lv.5 Terapi keluarga). <em>Family Meeting</em> berada pada <strong>Level 3 dan 4</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>3 Tujuan Utama Family Meeting</strong></td>
+                  <td>(1) <span class="recall-term">Menyatukan persepsi</span>, (2) <span class="recall-term">Mengurangi kecemasan</span>, (3) <span class="recall-term">Meningkatkan kepatuhan</span> terhadap rencana medis.</td>
+                </tr>
+                <tr>
+                  <td><strong>3 Kelompok Indikasi (Total 10 Item)</strong></td>
+                  <td><strong>Klinis (3):</strong> Status medis, Perubahan rencana/<em>Goals of Care</em>, <em>Discharge planning</em>. <strong>Psikososial/Komunikasi (5):</strong> Harapan tak terpenuhi, miskomunikasi/konflik, pesan berbeda, kurang keterlibatan, <em>boundary issues</em>. <strong>Lanjutan (2):</strong> <em>Long-term care</em> &amp; <em>Bereavement support</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>7 Tugas Dokter Keluarga</strong></td>
+                  <td>(1) Memulai konferensi &amp; <em>ground rules</em>, (2) <em>Setting tone</em>, (3) Mengarahkan informasi, (4) Fasilitasi diskusi (terutama yang diam), (5) Klarifikasi, (6) Moderasi konflik, (7) Simpulan &amp; tindak lanjut.</td>
+                </tr>
+                <tr>
+                  <td><strong>3 Tahap Protokol Univ. of Minnesota</strong></td>
+                  <td><strong>Tahap 1:</strong> Persiapan (data subjektif-objektif &amp; asesmen pendahuluan) → <strong>Tahap 2:</strong> Penjadwalan (kontak awal, tujuan informal, tempat <strong>Aman, Nyaman, Privacy</strong>) → <strong>Tahap 3:</strong> Pertemuan &amp; Diskusi (6 Langkah).</td>
+                </tr>
+                <tr>
+                  <td><strong>6 Langkah Pelaksanaan Pertemuan</strong></td>
+                  <td><span class="recall-term">1. Sambung Rasa (Joining) → 2. Identifikasi Peserta → 3. Eksplorasi → 4. Pemberian Informasi → 5. Pengambilan Keputusan → 6. Penutup &amp; Rencana Aksi</span> (+ Rencana Pendampingan).</td>
+                </tr>
+                <tr>
+                  <td><strong>3 Komponen Shared Decision Making</strong></td>
+                  <td>Memadukan: (1) <strong>Preferensi/Pilihan Pasien</strong>, (2) <strong>Nilai-nilai yang dianut (Values)</strong>, dan (3) <strong>Bukti Medis (Evidence)</strong> menuju keputusan yang <strong>Mampu Laksana (Feasible)</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Jebakan Umum Ujian &amp; OSCE (Common Pitfalls)</h3>
+          <div class="callout">
+            <div class="callout-title">Waspadai 5 Kesalahan Klasik Berikut Saat Ujian</div>
+            <ol class="clean-list" style="margin-bottom: 0;">
+              <li><strong>Menyamakan Family Meeting dengan Level 5 Doherty &amp; Baird:</strong> Level 5 adalah <em>Family Therapy</em> (psikoterapi keluarga mendalam oleh spesialis jiwa/terapis keluarga). Dokter keluarga melakukan <em>Family Meeting</em> pada <strong>Level 3 dan Level 4</strong>.</li>
+              <li><strong>Langsung Menjelaskan Diagnosis Sebelum Eksplorasi:</strong> Pada protokol 6 langkah, pemberian informasi berada pada <strong>Langkah 4</strong>, setelah <em>Joining</em> (1), Identifikasi peserta (2), dan Eksplorasi (3).</li>
+              <li><strong>Mengabaikan Pasien yang Sadar &amp; Kompeten:</strong> Saat Langkah 3 (Eksplorasi), apabila pasien sadar dan kompeten, pandangan dan kekhawatiran <strong>pasien wajib didahulukan</strong> sebelum bertanya kepada <em>caregiver</em> utama maupun <em>caregiver</em> teknis.</li>
+              <li><strong>Menggunakan Jargon Medis Saat Langkah 4:</strong> Penyampaian diagnosis, prognosis, dan risiko RS vs rumah wajib menggunakan <strong>bahasa awam</strong> yang mudah dipahami keluarga serta diakhiri dengan mengundang pertanyaan.</li>
+              <li><strong>Menutup Pertemuan Tanpa Delegasi Tugas &amp; Red Flags:</strong> Kesepakatan bersama harus ditutup dengan pembagian peran jelas (<em>who does what and how?</em>), jadwal <em>follow-up</em> (<em>continuity of care</em>), dan tanda bahaya (<em>red flags</em>) kapan harus segera kembali ke fasilitas kesehatan.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(4)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(6)">Bagian Selanjutnya: Flashcard 3D →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 06: FLASHCARD (ACTIVE RECALL) - 15 KARTU
+         ========================================================= -->
+    <section class="section-card" id="sec-6" style="--sec-solid: var(--sec6-solid); --sec-solid-end: var(--sec6-solid-end); --sec-soft: var(--sec6-soft); --sec-border: var(--sec6-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">🧠</div>
+          <div>
+            <div class="section-kicker">Bagian 06 dari 07 • Latihan Ingatan Aktif Bolak-Balik</div>
+            <h2>Flashcard 3D Active Recall (15 Kartu)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-controls">
+          <div>
+            <strong>Kartu <span id="fc-index">1</span> dari 15</strong>
+            <span id="fc-mastered-badge" style="margin-left: 0.6rem; font-size: 0.82rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--sec6-soft); color: var(--sec6-solid); font-weight: 700;">Belum Ditandai Hafal</span>
+          </div>
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="btn-outline" onclick="shuffleFlashcards()">Acak Urutan</button>
+            <button class="btn-primary" id="btn-mark-mastered" onclick="toggleMastered()">Tandai Sudah Hafal</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" onclick="flipFlashcard()">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fc-front-label">Kartu 01 • Pertanyaan / Pemicu</div>
+              <div class="fc-text" id="fc-front-text"></div>
+              <div class="fc-hint">Klik kartu untuk membalik dan melihat jawaban</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-label">Jawaban Ringkas &amp; Kata Kunci</div>
+              <div class="fc-text" id="fc-back-text"></div>
+              <div class="fc-hint">Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="btn-outline" onclick="prevFlashcard()">← Kartu Sebelumnya</button>
+          <button class="btn-primary" onclick="flipFlashcard()">Balik Kartu</button>
+          <button class="btn-outline" onclick="nextFlashcard()">Kartu Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(5)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(7)">Bagian Selanjutnya: Kuis 20 MCQ →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)
+         ========================================================= -->
+    <section class="section-card" id="sec-7" style="--sec-solid: var(--sec7-solid); --sec-solid-end: var(--sec7-solid-end); --sec-soft: var(--sec7-soft); --sec-border: var(--sec7-border);">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-emoji" aria-hidden="true">📝</div>
+          <div>
+            <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Pemahaman, Aplikasi &amp; Kasus</div>
+            <h2>Kuis Komprehensif (20 Soal Pilihan Ganda)</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-summary-bar">
+          <div>
+            <strong>Distribusi Soal:</strong> 30% Konsep Dasar (No. 1–6) • 40% Aplikasi Konsep (No. 7–14) • 30% Analisis Kasus (No. 15–20)
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+            <span style="font-weight: 800; color: var(--sec7-solid);" id="quiz-live-score">Terjawab: 0/20 | Benar: 0</span>
+            <button class="btn-outline" onclick="resetQuiz()">Reset Jawaban</button>
+          </div>
+        </div>
+
+        <div id="mcq-container"></div>
+
+        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 2px solid var(--sec7-soft); text-align: center;">
+          <button class="btn-primary" id="btn-reveal-all-keys" onclick="revealAllExplanations()">
+            Tampilkan Kunci Jawaban &amp; Pembahasan Lengkap (Semua 20 Soal)
+          </button>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn-outline" onclick="goToSection(6)">← Bagian Sebelumnya</button>
+        <button class="btn-primary" onclick="goToSection(1)">Kembali ke Bagian 01 ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA FLASHCARD (15 KARTU ACTIVE RECALL)
+       ============================================================ */
+    const flashcardsData = [
+      {
+        q: "Apa perbedaan mendasar antara Family Oriented Primary Care (McDowel et al., 2001) dan Family-Centered Medical Care (Doherty & Baird)?",
+        a: "• Family Oriented Primary Care: Pendekatan pelayanan primer yang memandang pasien sebagai bagian dari sistem keluarga, bukan sekadar individu.\n• Family-Centered Medical Care: Filosofi perawatan yang mengakui peran vital keluarga dalam sehat-sakit pasien dan melibatkan mereka dalam pengambilan keputusan klinis."
+      },
+      {
+        q: "Sebutkan kelima Level of Involvement menurut Doherty & Baird, dan di level manakah kompetensi dokter keluarga berada saat melakukan Family Meeting?",
+        a: "Lv.1: Keterlibatan minimal (biomedis) | Lv.2: Informasi & nasihat medis | Lv.3: Perasaan & dukungan emosional | Lv.4: Penilaian sistematis & intervensi terencana | Lv.5: Terapi keluarga.\nKompetensi dokter layanan primer/keluarga berada pada Level 3 dan Level 4."
+      },
+      {
+        q: "Mengapa Family Meeting diperlukan dalam asuhan berpusat pada pasien dan keluarga? Sebutkan 3 tujuan utamanya!",
+        a: "Karena informasi sering terputus atau berbeda antaranggota keluarga. Tiga tujuan utamanya:\n1. Menyatukan persepsi (mengurangi kesalahpahaman).\n2. Mengurangi kecemasan (memberi kejelasan & dukungan).\n3. Meningkatkan kepatuhan (memastikan semua pihak sepakat dengan rencana medis)."
+      },
+      {
+        q: "Sebutkan 3 Indikasi Klinis yang menuntut dilakukannya Family Meeting!",
+        a: "1. Perubahan Status Medis: Perburukan signifikan atau diagnosis baru yang serius.\n2. Perubahan Rencana: Perubahan rencana perawatan atau tujuan pengobatan (Goals of Care).\n3. Discharge Planning: Perencanaan kepulangan pasien dari RS yang memerlukan perawatan lanjutan di rumah."
+      },
+      {
+        q: "Sebutkan 5 Indikasi Psikososial & Komunikasi untuk penyelenggaraan Family Meeting!",
+        a: "1. Harapan yang tidak terpenuhi.\n2. Miskomunikasi atau konflik informasi antaranggota keluarga.\n3. Pesan berbeda (mixed messages) dari anggota tim medis yang berbeda.\n4. Kurangnya keterlibatan (keluarga tampak tidak peduli/pasif).\n5. Masalah batasan (Boundary issues) interpersonal yang mengganggu perawatan."
+      },
+      {
+        q: "Apa dua indikasi lanjutan dalam pelaksanaan Family Meeting?",
+        a: "1. Perawatan Jangka Panjang: Pasien dengan rawat inap berkepanjangan (prolonged hospital stay) yang butuh rencana long-term care kompleks.\n2. Dukungan Berduka (Bereavement Support): Mempersiapkan keluarga menghadapi terminal illness atau mendampingi keluarga setelah pasien meninggal."
+      },
+      {
+        q: "Mengapa Kunjungan Rumah (Home Visit) disebut sebagai 'Powerful Tool' dalam konteks Family Meeting?",
+        a: "Karena dokter dapat mengamati langsung dinamika keluarga di lingkungan aslinya serta menilai secara lebih akurat sumber daya keluarga, dukungan sosial, dan hambatan kepatuhan yang sering tidak terlihat di klinik."
+      },
+      {
+        q: "Sebutkan 7 tugas fasilitasi dokter keluarga selama memimpin konferensi keluarga!",
+        a: "1. Memulai konferensi & menetapkan ground rules.\n2. Setting tone (kecepatan & nada diskusi tenang, empatik).\n3. Mengarahkan alur informasi medis agar mudah dipahami.\n4. Fasilitasi diskusi (mendorong pandangan semua pihak, terutama yang diam).\n5. Klarifikasi isu samar/salah paham.\n6. Moderasi konflik pendapat.\n7. Simpulan & menyusun rencana tindak lanjut."
+      },
+      {
+        q: "Data apa saja yang dikumpulkan dokter pada Tahap 1 (Persiapan) dan apa tujuan Asesmen Pendahuluan?",
+        a: "• Data Subjektif: Dari DPJP, Case Manager, Pasien, dan Caregiver Utama.\n• Data Objektif: Resume medis, hasil lab, dan status fungsional terkini.\n• Tujuan Asesmen Pendahuluan: Mengetahui harapan awal, kekhawatiran spesifik, dan daftar pertanyaan keluarga sebelum pertemuan formal."
+      },
+      {
+        q: "Apa tiga komponen utama Tahap 2 (Penjadwalan) Family Meeting menurut Panduan Univ. of Minnesota?",
+        a: "1. Kontak Awal: Menghubungi pasien, keluarga, dan pihak terkait.\n2. Kesepakatan Tujuan: Menyepakati tujuan pertemuan secara informal.\n3. Tempat & Waktu: Memilih tempat yang Aman (bebas gangguan), Nyaman, dan menjamin Kerahasiaan (Privacy)."
+      },
+      {
+        q: "Sebutkan secara berurutan 6 langkah pelaksanaan pertemuan keluarga (Tahap 3) ditambah rencana pendampingan!",
+        a: "1. Sambung Rasa (Joining) → 2. Identifikasi Peserta → 3. Eksplorasi → 4. Pemberian Informasi → 5. Pengambilan Keputusan → 6. Penutup & Rencana Aksi (+ Rencana Pendampingan)."
+      },
+      {
+        q: "Apa saja yang harus dipetakan dokter pada Langkah 2 (Identifikasi Peserta) dalam Family Meeting?",
+        a: "• Identitas & hubungan kekerabatan dengan pasien.\n• Latar belakang: Usia, gender, dan faktor bio-psiko-sosial-ekonomi-budaya.\n• Peran dalam perawatan: Apakah sebagai Decision maker, Financial support, atau Caregiver fisik?"
+      },
+      {
+        q: "Bagaimana urutan prioritas pada Langkah 3 (Eksplorasi) dan perbedaan fokus antara Caregiver Utama vs Caregiver Teknis?",
+        a: "• Urutan: Dahulukan eksplorasi pandangan PASIEN terlebih dahulu (bila sadar & kompeten).\n• Caregiver Utama (keluarga penanggung jawab): Review harapan, kekhawatiran, & pertanyaan mereka.\n• Caregiver Teknis (pramurukti/perawat harian): Eksplorasi kondisi teknis harian pasien (makan, mandi, mobilisasi)."
+      },
+      {
+        q: "Apa kunci penyampaian informasi pada Langkah 4 dan bagaimana dokter harus merespons reaksi emosional keluarga?",
+        a: "• Kunci Informasi: Gunakan BAHASA AWAM (hindari jargon medis), jelaskan diagnosis-prognosis, risiko perawatan di RS vs di rumah, rencana jangka pendek-panjang, dan undang pertanyaan.\n• Respon Emosional: Responsif terhadap emosi (takut, sedih, bersalah, cemas, marah), jangan diabaikan, dan sediakan info Support Group, Peer-support, atau Konseling Psikologis bila berat."
+      },
+      {
+        q: "Apa tujuan utama Langkah 5 (Pengambilan Keputusan) serta tiga elemen penutup pada Langkah 6?",
+        a: "• Langkah 5 (SDM): Memadukan preferensi pasien, nilai-nilai (values), dan bukti medis (evidence) menjadi rencana perawatan berkelanjutan dan Mampu Laksana (Feasible).\n• Langkah 6 (Penutup): (1) Rangkum kesepakatan utama, (2) Delegasi tugas (Who does what and how?), dan (3) Akses dukungan & rencana pendampingan (Continuity of care, follow-up, & red flags)."
+      }
+    ];
+
+    /* ============================================================
+       DATA 20 SOAL MCQ (30% KONSEP DASAR, 40% APLIKASI, 30% KASUS)
+       ============================================================ */
+    const mcqData = [
+      // --- 30% PEMAHAMAN KONSEP DASAR (NO 1 - 6) ---
+      {
+        level: "Konsep Dasar (1/6)",
+        q: "Pendekatan pelayanan kesehatan primer yang melihat pasien tidak hanya sebagai individu terpisah, melainkan sebagai bagian dari sistem keluarga (McDowel et al., 2001) disebut...",
+        opts: [
+          "Family-Centered Medical Care",
+          "Family Oriented Primary Care",
+          "Individual Biomedical Care",
+          "Tertiary Family Therapy",
+          "Episodic Clinical Care"
+        ],
+        ans: 1,
+        exp: "Family Oriented Primary Care (McDowel et al., 2001) memandang pasien sebagai bagian dari sistem keluarga, sedangkan Family-Centered Medical Care (Doherty & Baird) menekankan pelibatan aktif keluarga dalam pengambilan keputusan klinis."
+      },
+      {
+        level: "Konsep Dasar (2/6)",
+        q: "Dalam klasifikasi lima tingkat keterlibatan keluarga menurut Doherty & Baird, pelaksanaan Family Meeting yang merupakan kompetensi inti dokter layanan primer/keluarga berada pada...",
+        opts: [
+          "Level 1 dan Level 2",
+          "Level 2 dan Level 3",
+          "Level 3 dan Level 4",
+          "Level 4 dan Level 5",
+          "Hanya pada Level 5"
+        ],
+        ans: 2,
+        exp: "Family Meeting berada pada Level 3 (perasaan dan dukungan emosional / Medical Support) dan Level 4 (penilaian sistematis dan intervensi terencana). Level 5 merupakan terapi keluarga psikoterapeutik."
+      },
+      {
+        level: "Konsep Dasar (3/6)",
+        q: "Manakah di bawah ini yang merupakan tiga tujuan utama diperlukannya Family Meeting dalam asuhan berpusat pada pasien dan keluarga?",
+        opts: [
+          "Mempercepat pemulangan pasien, mengurangi beban administrasi, dan membatasi pertanyaan keluarga",
+          "Menyatukan persepsi, mengurangi kecemasan, dan meningkatkan kepatuhan terhadap rencana medis",
+          "Menggantikan peran DPJP, menentukan tarif perawatan, dan melakukan terapi psikiatri",
+          "Mengumpulkan data laboratorium, menegakkan diagnosis patologi, dan meresepkan obat",
+          "Menghindari kunjungan rumah, memusatkan keputusan pada dokter, dan menyingkat durasi rawat"
+        ],
+        ans: 1,
+        exp: "Tiga alasan utama diperlukannya Family Meeting adalah menyatukan persepsi (mengurangi kesalahpahaman informasi), mengurangi kecemasan (memberi kejelasan dan dukungan), serta meningkatkan kepatuhan semua pihak terhadap rencana medis."
+      },
+      {
+        level: "Konsep Dasar (4/6)",
+        q: "Manakah yang termasuk dalam kelompok Indikasi Klinis untuk menyelenggarakan Family Meeting?",
+        opts: [
+          "Konflik interpersonal dan masalah batasan (boundary issues) antaranggota keluarga",
+          "Perubahan signifikan status medis pasien, perubahan Goals of Care, dan Discharge Planning",
+          "Keluarga tampak terlalu pasif dan merasa harapan awalnya tidak terpenuhi",
+          "Anggota keluarga menerima pesan yang berbeda dari dua dokter spesialis",
+          "Pendampingan keluarga setelah pasien meninggal dunia (bereavement support)"
+        ],
+        ans: 1,
+        exp: "Tiga indikasi klinis meliputi: perubahan signifikan status medis pasien, perubahan rencana atau tujuan pengobatan (Goals of Care), serta perencanaan pemulangan (Discharge Planning)."
+      },
+      {
+        level: "Konsep Dasar (5/6)",
+        q: "Berdasarkan Panduan Family Meeting Dept. Family Medicine University of Minnesota, apa saja tiga syarat mutlak yang harus dipenuhi dalam memilih tempat dan waktu pertemuan pada Tahap Penjadwalan?",
+        opts: [
+          "Luas, mewah, dan dekat dengan instalasi gawat darurat",
+          "Aman (bebas gangguan), nyaman, dan menjamin kerahasiaan (privacy)",
+          "Terbuka, cepat, dan dihadiri seluruh staf administrasi rumah sakit",
+          "Formal, terpisah dari pasien, dan memiliki papan tulis medis",
+          "Singkat, terjadwal mendadak, dan berada di ruang tunggu poliklinik"
+        ],
+        ans: 1,
+        exp: "Pada Tahap 2 (Penjadwalan), tempat dan waktu pertemuan wajib dipilih yang Aman (bebas dari gangguan), Nyaman, dan menjamin Kerahasiaan (Privacy)."
+      },
+      {
+        level: "Konsep Dasar (6/6)",
+        q: "Urutan enam langkah pelaksanaan pertemuan keluarga (Tahap 3) yang tepat sesuai protokol adalah...",
+        opts: [
+          "Identifikasi Peserta → Sambung Rasa → Pemberian Informasi → Eksplorasi → Keputusan → Penutup",
+          "Sambung Rasa (Joining) → Identifikasi Peserta → Eksplorasi → Pemberian Informasi → Pengambilan Keputusan → Penutup & Rencana Aksi",
+          "Eksplorasi → Sambung Rasa → Identifikasi Peserta → Pengambilan Keputusan → Pemberian Informasi → Penutup",
+          "Pemberian Informasi → Eksplorasi → Sambung Rasa → Identifikasi Peserta → Penutup → Keputusan",
+          "Sambung Rasa → Eksplorasi → Pemberian Informasi → Identifikasi Peserta → Penutup → Keputusan"
+        ],
+        ans: 1,
+        exp: "Urutan baku Langkah 1–6 dalam Tahap 3 Pertemuan Keluarga adalah: (1) Sambung Rasa (Joining), (2) Identifikasi Peserta, (3) Eksplorasi, (4) Pemberian Informasi, (5) Pengambilan Keputusan, dan (6) Penutup & Rencana Aksi."
+      },
+
+      // --- 40% APLIKASI KONSEP (NO 7 - 14) ---
+      {
+        level: "Aplikasi Konsep (7/14)",
+        q: "Seorang dokter keluarga mengunjungi ruang rawat pasien sehari sebelum jadwal Family Meeting formal untuk menanyakan harapan awal keluarga serta daftar pertanyaan yang ingin dibahas. Kegiatan ini disebut...",
+        opts: [
+          "Bereavement Support",
+          "Asesmen Pendahuluan",
+          "Discharge Planning",
+          "Moderasi Konflik",
+          "Follow-up Meeting"
+        ],
+        ans: 1,
+        exp: "Asesmen Pendahuluan dilakukan dokter sebelum pertemuan formal (melalui kunjungan ke kamar pasien atau rumah) untuk mengetahui harapan awal, kekhawatiran spesifik, dan daftar pertanyaan keluarga."
+      },
+      {
+        level: "Aplikasi Konsep (8/14)",
+        q: "Dalam sebuah Family Meeting yang dihadiri istri pasien, anak tertua yang membiayai pengobatan, dan seorang pramurukti harian, dokter memetakan siapa yang bertindak sebagai 'Decision maker', 'Financial support', dan 'Caregiver fisik'. Tindakan ini dilakukan pada langkah...",
+        opts: [
+          "Langkah 1: Sambung Rasa (Joining)",
+          "Langkah 2: Identifikasi Peserta",
+          "Langkah 4: Pemberian Informasi",
+          "Langkah 5: Pengambilan Keputusan",
+          "Langkah 6: Penutup & Rencana Aksi"
+        ],
+        ans: 1,
+        exp: "Pada Langkah 2 (Identifikasi Peserta), dokter mengidentifikasi identitas, hubungan kekerabatan, latar belakang bio-psiko-sosial-ekonomi-budaya, serta peran partisipasi mereka (decision maker, financial support, caregiver fisik)."
+      },
+      {
+        level: "Aplikasi Konsep (9/14)",
+        q: "Saat memulai Langkah 3 (Eksplorasi) pada pasien lansia dengan gagal jantung kronis yang kesadarannya baik dan kompeten secara mental, siapa yang harus dieksplorasi pandangannya terlebih dahulu oleh dokter?",
+        opts: [
+          "Anak tertua sebagai penanggung jawab biaya",
+          "Pramurukti atau perawat teknis harian",
+          "Pasien itu sendiri",
+          "Case manager rumah sakit",
+          "Anggota keluarga yang paling vokal berbicara"
+        ],
+        ans: 2,
+        exp: "Apabila pasien sadar dan kompeten, pandangan pasien wajib didahulukan pada Langkah 3 Eksplorasi (misalnya menanyakan pemahaman dan kekhawatiran pasien), baru kemudian mengeksplorasi caregiver utama dan caregiver teknis."
+      },
+      {
+        level: "Aplikasi Konsep (10/14)",
+        q: "Ketika melakukan eksplorasi kepada pramurukti (caregiver teknis) yang merawat pasien tirah baring di rumah, fokus pertanyaan dokter keluarga sebaiknya diarahkan pada...",
+        opts: [
+          "Kemampuan finansial keluarga besar dalam membayar biaya rawat inap",
+          "Keadaan teknis harian pasien seperti pola makan, mandi, dan mobilisasi",
+          "Riwayat konflik warisan antar saudara kandung pasien",
+          "Penentuan prognosis kelangsungan hidup jangka panjang pasien",
+          "Persetujuan tindakan invasif di ruang perawatan intensif"
+        ],
+        ans: 1,
+        exp: "Caregiver teknis (pramurukti/perawat sehari-hari) dieksplorasi mengenai keadaan teknis keseharian pasien (makan, mandi, mobilisasi), sedangkan caregiver utama dieksplorasi harapan, kekhawatiran, dan pertanyaannya."
+      },
+      {
+        level: "Aplikasi Konsep (11/14)",
+        q: "Pada Langkah 4 (Pemberian Informasi), seorang dokter menjelaskan kondisi edema paru akut pasien menggunakan istilah medis teknis seperti 'dekompensasi kordis kiri dengan kongesti vaskular pulmonal' sehingga keluarga tampak bingung. Prinsip utama Langkah 4 yang dilanggar dokter adalah...",
+        opts: [
+          "Menetapkan aturan main (ground rules)",
+          "Menggunakan bahasa awam dan menghindari jargon medis",
+          "Melakukan delegasi tugas (who does what and how)",
+          "Menyediakan informasi support group",
+          "Mengidentifikasi latar belakang budaya peserta"
+        ],
+        ans: 1,
+        exp: "Kunci utama Langkah 4 (Pemberian Informasi) adalah menyampaikan masalah kesehatan terkini, risiko perawatan RS vs rumah, dan rencana perawatan menggunakan BAHASA AWAM serta menghindari jargon medis."
+      },
+      {
+        level: "Aplikasi Konsep (12/14)",
+        q: "Dalam model Shared Decision Making pada Family Meeting, keputusan klinis yang disepakati bersama harus mempertimbangkan tiga pilar utama, yaitu...",
+        opts: [
+          "Tarif rumah sakit, ketersediaan tempat tidur, dan jadwal dokter",
+          "Preferensi/pilihan pasien, nilai-nilai yang dianut (values), dan bukti medis (evidence)",
+          "Instruksi DPJP, pendapat anggota keluarga tertua, dan kebijakan asuransi",
+          "Diagnosis laboratorium, hasil pencitraan, dan lamanya masa rawat",
+          "Tingkat pendidikan keluarga, jarak rumah, dan jumlah pramurukti"
+        ],
+        ans: 1,
+        exp: "Shared Decision Making mempertemukan tiga komponen kunci: (1) Preferensi/Pilihan Pasien, (2) Nilai-nilai yang dianut (Values), dan (3) Bukti Medis (Evidence), sehingga tercapai rencana perawatan yang mampu laksana (feasible)."
+      },
+      {
+        level: "Aplikasi Konsep (13/14)",
+        q: "Selama berlangsungnya Family Meeting, salah satu anggota keluarga yang duduk di sudut ruangan tampak diam saja sementara kakaknya mendominasi pembicaraan. Tugas fasilitasi dokter keluarga pada situasi ini adalah...",
+        opts: [
+          "Membiarkannya diam agar pertemuan selesai lebih cepat",
+          "Meminta anggota yang vokal untuk meninggalkan ruangan",
+          "Fasilitasi diskusi dengan mendorong pandangan dari semua pihak, terutama yang diam",
+          "Langsung menutup pertemuan dan menyerahkan ringkasan tertulis",
+          "Mengalihkan topik ke pemeriksaan laboratorium objektif"
+        ],
+        ans: 2,
+        exp: "Salah satu dari tujuh tugas dokter keluarga adalah Fasilitasi Diskusi, yakni mendorong munculnya pandangan dan partisipasi dari seluruh peserta pertemuan, terutama anggota keluarga yang diam."
+      },
+      {
+        level: "Aplikasi Konsep (14/14)",
+        q: "Pada Langkah 6 (Penutup & Rencana Aksi) serta Rencana Pendampingan, hal esensial yang harus dipastikan dokter keluarga sebelum keluarga meninggalkan ruangan adalah...",
+        opts: [
+          "Memastikan tidak ada pertanyaan lanjutan melalui telepon setelah pulang",
+          "Merangkum kesepakatan, menetapkan delegasi tugas (who does what and how?), menjadwalkan follow-up, dan menjelaskan red flags",
+          "Menyerahkan seluruh keputusan terapi secara sepihak kepada pramurukti",
+          "Meminta keluarga menandatangani surat penolakan perawatan lanjutan",
+          "Mengulang kembali anamnesis riwayat penyakit dahulu dari awal"
+        ],
+        ans: 1,
+        exp: "Penutup dan rencana pendampingan mencakup: merangkum kesepakatan utama, delegasi tugas jelas (who does what and how?), informasi akses dukungan, rencana continuity of care/follow-up meeting, serta edukasi red flags."
+      },
+
+      // --- 30% ANALISIS KASUS / SKENARIO TERINTEGRASI (NO 15 - 20) ---
+      {
+        level: "Analisis Kasus (15/20)",
+        q: "Ny. Wati (72 tahun) dirawat inap selama 3 minggu akibat pneumonia berat dan ulkus dekubitus derajat III. Saat dokter mengusulkan perencanaan pulang dengan perawatan luka di rumah, dua anaknya bertengkar karena mengira perawatan di rumah akan menelantarkan ibu mereka, sementara satu anak lainnya merasa penjelasan dokter bedah dan dokter penyakit dalam berbeda. Indikasi utama yang mendasari penyelenggaraan Family Meeting pada kasus ini adalah...",
+        opts: [
+          "Hanya indikasi klinis berupa diagnosis baru yang serius",
+          "Kombinasi indikasi klinis (discharge planning & long-term care) serta indikasi psikososial/komunikasi (konflik & pesan berbeda)",
+          "Hanya indikasi terapi keluarga Level 5 Doherty & Baird",
+          "Indikasi pencegahan primer pada anggota keluarga yang sehat",
+          "Indikasi kegawatdaruratan bedah untuk tindakan debridemen segera"
+        ],
+        ans: 1,
+        exp: "Kasus ini memadukan indikasi klinis/lanjutan (discharge planning dan long-term care pasca-prolonged hospital stay) dengan indikasi psikososial & komunikasi (konflik antaranggota keluarga serta pesan berbeda dari tim medis)."
+      },
+      {
+        level: "Analisis Kasus (16/20)",
+        q: "Pada saat Family Meeting keluarga Ny. Wati di atas berlangsung, istri anak sulung tiba-tiba menangis terisak dan berkata, 'Saya merasa sangat bersalah karena sibuk bekerja sehingga luka di punggung Ibu makin parah.' Respons dokter keluarga yang paling sesuai dengan protokol Langkah 4 (Respon Emosional) adalah...",
+        opts: [
+          "Mengabaikan tangisannya dan segera melanjutkan penjelasan jadwal ganti balutan luka",
+          "Menegur menantu tersebut agar lebih memperhatikan perawatan orang tua di rumah",
+          "Merespons kebutuhan emosional tersebut secara empatik, memvalidasi perasaannya tanpa menghakimi, dan menawarkan dukungan/konseling bila diperlukan",
+          "Menghentikan pertemuan dan merujuk menantu tersebut ke instalasi gawat darurat",
+          "Mengalihkan pembicaraan dengan membacakan hasil kultur luka menggunakan istilah medis"
+        ],
+        ans: 2,
+        exp: "Keluarga dapat bereaksi dengan rasa bersalah, sedih, takut, atau marah. Dokter harus responsif terhadap kebutuhan emosional ini, tidak mengabaikannya, dan menyediakan informasi dukungan (support group, peer-support, atau konseling psikologis) bila berat."
+      },
+      {
+        level: "Analisis Kasus (17/20)",
+        q: "Tn. Haris (64 tahun) dengan PPOK berat sering mengalami eksaserbasi berulang setiap bulan setelah pulang dari rumah sakit, padahal di klinik keluarga selalu menyatakan obat hirup rutin digunakan. Dokter keluarga memutuskan melakukan Kunjungan Rumah (Home Visit) sekaligus Family Meeting. Manfaat paling strategis dari pendekatan ini adalah...",
+        opts: [
+          "Menggantikan kebutuhan pemeriksaan spirometri dan foto toraks pasien",
+          "Melihat langsung dinamika keluarga di lingkungan asli serta menilai hambatan kepatuhan nyata (seperti paparan asap rokok anggota keluarga lain di rumah)",
+          "Menghemat waktu konsultasi dokter menjadi kurang dari 5 menit",
+          "Menghindari keterlibatan caregiver utama dalam pengambilan keputusan",
+          "Menaikkan level keterlibatan dokter menjadi terapi psikiatri Level 5"
+        ],
+        ans: 1,
+        exp: "Home Visit adalah alat ampuh untuk Family Meeting karena memungkinkan dokter melihat dinamika keluarga di lingkungan aslinya dan menilai sumber daya serta hambatan kepatuhan kontekstual yang tidak terlihat di klinik."
+      },
+      {
+        level: "Analisis Kasus (18/20)",
+        q: "Dalam Family Meeting perencanaan perawatan pasien demensia berat di rumah, anak pertama bersedia menanggung biaya alat kesehatan, anak kedua bersedia mengatur jadwal kontrol dan obat, sedangkan menantu perempuan akan mendampingi makan dan kebersihan pagi hari. Dokter mencatat pembagian peran ini pada Langkah 6 dengan prinsip...",
+        opts: [
+          "Setting tone dan ground rules",
+          "Asesmen pendahuluan dan kontak awal",
+          "Delegasi tugas (Who does what and how?)",
+          "Klarifikasi pesan berbeda tim medis",
+          "Eksplorasi caregiver teknis"
+        ],
+        ans: 2,
+        exp: "Pada Langkah 6 (Penutup & Rencana Aksi), setelah merangkum kesepakatan utama, dokter menetapkan delegasi tugas yang spesifik ('Who does what and how?') serta dukungan yang dibutuhkan."
+      },
+      {
+        level: "Analisis Kasus (19/20)",
+        q: "Keluarga pasien dengan gagal ginjal stadium akhir berdiskusi dengan dokter keluarga mengenai pilihan hemodialisis rutin di RS versus terapi konservatif paliatif di rumah. Setelah mendengar penjelasan risiko dan manfaat dengan bahasa awam, keluarga dan pasien memilih terapi suportif di rumah karena jarak ke pusat dialisis 4 jam perjalanan dan kondisi fisik pasien sangat lemah. Kriteria keberhasilan Langkah 5 (Pengambilan Keputusan) yang tercapai adalah rencana perawatan yang...",
+        opts: [
+          "Sepenuhnya ditentukan oleh protokol agresif rumah sakit",
+          "Terbaik, berkelanjutan, dan Mampu Laksana (Feasible) sesuai kondisi nyata pasien dan keluarga",
+          "Menghilangkan kebutuhan tindak lanjut maupun pemantauan red flags",
+          "Mengutamakan efisiensi biaya tanpa mempertimbangkan nilai pasien",
+          "Memindahkan seluruh tanggung jawab medis tanpa pendampingan dokter"
+        ],
+        ans: 1,
+        exp: "Tujuan utama Langkah 5 (Pengambilan Keputusan) adalah memfasilitasi tercapainya rencana perawatan terbaik, berkelanjutan, dan Mampu Laksana (Feasible) bagi kondisi pasien dan keluarga."
+      },
+      {
+        level: "Analisis Kasus (20/20)",
+        q: "Seorang dokter muda diminta mempersiapkan Family Meeting untuk pasien stroke yang akan dipulangkan. Ia merencanakan pertemuan diadakan di dekat meja perawat (nurse station) bangsal terbuka saat jam besuk agar semua anggota keluarga mudah berkumpul tanpa perlu janji temu terlebih dahulu. Evaluasi yang paling tepat terhadap rencana dokter muda tersebut adalah...",
+        opts: [
+          "Sudah tepat karena memudahkan koordinasi cepat dengan perawat jaga",
+          "Kurang tepat karena melanggar syarat Tahap Penjadwalan: kurangnya kontak awal/kesepakatan tujuan serta tempat tidak aman (banyak gangguan) dan tidak menjamin kerahasiaan (privacy)",
+          "Sudah tepat asalkan dokter menggunakan bahasa awam saat menjelaskan prognosis",
+          "Kurang tepat hanya karena tidak melibatkan psikolog klinis sejak awal",
+          "Sudah tepat karena jam besuk memastikan seluruh anggota keluarga hadir lengkap"
+        ],
+        ans: 1,
+        exp: "Tahap 2 (Penjadwalan) mewajibkan kontak awal, kesepakatan tujuan pertemuan secara informal, serta pemilihan tempat dan waktu yang Aman (bebas gangguan), Nyaman, dan menjamin Kerahasiaan (Privacy). Nurse station terbuka saat jam besuk melanggar ketiga syarat tersebut."
+      }
+    ];
+
+    /* ============================================================
+       STATE & RENDERING LOGIC
+       ============================================================ */
+    let currentSection = 1;
+    let visitedSections = new Set([1]);
+    let viewAllMode = false;
+    let recallMode = false;
+    let currentFcIdx = 0;
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let masteredCards = new Set();
+    let userAnswers = {};
+
+    function updateProgressUI() {
+      const readCount = visitedSections.size;
+      const fcCount = masteredCards.size;
+      let correctCount = 0;
+      Object.entries(userAnswers).forEach(([qIdx, optIdx]) => {
+        if (mcqData[qIdx].ans === optIdx) correctCount++;
+      });
+
+      document.getElementById('progress-read-text').textContent = `${readCount} / 7 Bagian`;
+      document.getElementById('progress-fc-text').textContent = `${fcCount} / 15 Kartu`;
+      document.getElementById('progress-quiz-text').textContent = `${correctCount} / 20 Benar`;
+
+      const totalScore = ((readCount / 7) * 50) + ((fcCount / 15) * 25) + ((correctCount / 20) * 25);
+      document.getElementById('progress-fill').style.width = `${Math.min(100, Math.round(totalScore))}%`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const secNum = Number(btn.dataset.sec);
+        if (visitedSections.has(secNum)) {
+          btn.classList.add('visited');
+        }
+      });
+    }
+
+    function goToSection(secNum) {
+      currentSection = secNum;
+      visitedSections.add(secNum);
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.sec) === secNum);
+      });
+
+      document.querySelectorAll('.section-card').forEach(card => {
+        card.classList.toggle('active-section', card.id === `sec-${secNum}`);
+      });
+
+      updateProgressUI();
+      if (!viewAllMode) {
+        window.scrollTo({ top: document.querySelector('.toolbar').offsetTop - 4, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById(`sec-${secNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToSection(Number(btn.dataset.sec)));
+    });
+
+    // View Mode Toggle
+    const btnViewMode = document.getElementById('btn-view-mode');
+    btnViewMode.addEventListener('click', () => {
+      viewAllMode = !viewAllMode;
+      document.body.classList.toggle('view-all-mode', viewAllMode);
+      btnViewMode.classList.toggle('active-toggle', viewAllMode);
+      btnViewMode.textContent = viewAllMode ? 'Mode: Semua Bagian' : 'Mode: Per Bagian';
+      if (viewAllMode) {
+        for (let i = 1; i <= 7; i++) visitedSections.add(i);
+        updateProgressUI();
+      }
+    });
+
+    // Active Recall Mode Toggle
+    const btnRecall = document.getElementById('btn-recall');
+    btnRecall.addEventListener('click', () => {
+      recallMode = !recallMode;
+      document.body.classList.toggle('recall-mode', recallMode);
+      btnRecall.classList.toggle('recall-active', recallMode);
+      btnRecall.textContent = recallMode ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      if (recallMode) {
+        document.querySelectorAll('.recall-term').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (recallMode && e.target.classList.contains('recall-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // Font Size & Family Controls
+    document.querySelectorAll('[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('size-small', 'size-normal', 'size-large');
+        document.body.classList.add(btn.dataset.size);
+        document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('[data-font]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('font-serif-mode', btn.dataset.font === 'serif');
+        document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Tabs inside Section 3
+    function switchTab(group, panelId, btnEl) {
+      const bar = btnEl.parentElement;
+      bar.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      document.querySelectorAll(`[id^="${group}-"]`).forEach(p => {
+        p.classList.toggle('active', p.id === `${group}-${panelId}`);
+      });
+    }
+
+    // Mind Map Branch Toggle
+    function toggleBranch(headerEl) {
+      const leaves = headerEl.nextElementSibling;
+      leaves.classList.toggle('collapsed');
+    }
+
+    function copyMermaid() {
+      const code = document.getElementById('mermaid-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Sintaks Mermaid Mindmap berhasil disalin ke clipboard!');
+      });
+    }
+
+    // Case Study Step-by-Step
+    function toggleCaseStep(btnEl) {
+      btnEl.parentElement.classList.toggle('open');
+    }
+
+    function toggleAllCaseSteps(caseId) {
+      const box = document.getElementById(caseId);
+      const steps = box.querySelectorAll('.case-step');
+      const anyClosed = Array.from(steps).some(s => !s.classList.contains('open'));
+      steps.forEach(s => s.classList.toggle('open', anyClosed));
+    }
+
+    // Flashcards 3D
+    function renderFlashcard() {
+      const realIdx = fcOrder[currentFcIdx];
+      const item = flashcardsData[realIdx];
+      const cardEl = document.getElementById('fc-card');
+      cardEl.classList.remove('flipped');
+
+      document.getElementById('fc-index').textContent = currentFcIdx + 1;
+      document.getElementById('fc-front-label').textContent = `Kartu ${String(realIdx + 1).padStart(2, '0')} • Pertanyaan / Pemicu`;
+      document.getElementById('fc-front-text').textContent = item.q;
+      document.getElementById('fc-back-text').innerHTML = item.a.replace(/\n/g, '<br>');
+
+      const isMastered = masteredCards.has(realIdx);
+      const badge = document.getElementById('fc-mastered-badge');
+      const btnMark = document.getElementById('btn-mark-mastered');
+      if (isMastered) {
+        badge.textContent = '✓ Sudah Hafal';
+        badge.style.background = '#DCFCE7';
+        badge.style.color = '#166534';
+        btnMark.textContent = 'Batalkan Tanda Hafal';
+      } else {
+        badge.textContent = 'Belum Ditandai Hafal';
+        badge.style.background = 'var(--sec6-soft)';
+        badge.style.color = 'var(--sec6-solid)';
+        btnMark.textContent = 'Tandai Sudah Hafal';
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fc-card').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      currentFcIdx = (currentFcIdx + 1) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFcIdx = (currentFcIdx - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      currentFcIdx = 0;
+      renderFlashcard();
+    }
+
+    function toggleMastered() {
+      const realIdx = fcOrder[currentFcIdx];
+      if (masteredCards.has(realIdx)) {
+        masteredCards.delete(realIdx);
+      } else {
+        masteredCards.add(realIdx);
+      }
+      renderFlashcard();
+      updateProgressUI();
+    }
+
+    // MCQ Quiz Rendering
+    function renderQuiz() {
+      const container = document.getElementById('mcq-container');
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      container.innerHTML = mcqData.map((item, qIdx) => {
+        const optsHtml = item.opts.map((optText, oIdx) => `
+          <button class="mcq-opt" id="opt-${qIdx}-${oIdx}" onclick="selectMcq(${qIdx}, ${oIdx})">
+            <strong>${letters[oIdx]}.</strong> <span>${optText}</span>
+          </button>
+        `).join('');
+
+        return `
+          <div class="mcq-item" id="mcq-card-${qIdx}">
+            <div class="mcq-meta">Soal ${qIdx + 1} • ${item.level}</div>
+            <div class="mcq-q">${item.q}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-exp" id="exp-${qIdx}">
+              <strong>Kunci Jawaban: ${letters[item.ans]}.</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectMcq(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = oIdx;
+      const item = mcqData[qIdx];
+
+      item.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+        btn.disabled = true;
+        if (idx === item.ans) {
+          btn.classList.add(idx === oIdx ? 'selected-correct' : 'reveal-correct');
+        } else if (idx === oIdx) {
+          btn.classList.add('selected-wrong');
+        }
+      });
+
+      document.getElementById(`exp-${qIdx}`).classList.add('show');
+      updateQuizLiveScore();
+      updateProgressUI();
+    }
+
+    function updateQuizLiveScore() {
+      const answered = Object.keys(userAnswers).length;
+      let correct = 0;
+      Object.entries(userAnswers).forEach(([qIdx, oIdx]) => {
+        if (mcqData[qIdx].ans === oIdx) correct++;
+      });
+      document.getElementById('quiz-live-score').textContent = `Terjawab: ${answered}/20 | Benar: ${correct}`;
+    }
+
+    function revealAllExplanations() {
+      mcqData.forEach((item, qIdx) => {
+        item.opts.forEach((_, idx) => {
+          const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+          if (idx === item.ans && !btn.classList.contains('selected-correct')) {
+            btn.classList.add('reveal-correct');
+          }
+        });
+        document.getElementById(`exp-${qIdx}`).classList.add('show');
+      });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      renderQuiz();
+      updateQuizLiveScore();
+      updateProgressUI();
+    }
+
+    // Instant Keyword Search with Section Match Badges
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    function clearHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      for (let i = 1; i <= 7; i++) {
+        const b = document.getElementById(`badge-${i}`);
+        b.textContent = '0';
+        b.classList.remove('has-hits');
+      }
+    }
+
+    function highlightInElement(root, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentNode.nodeName;
+          if (['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(tag)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+
+      nodes.forEach(textNode => {
+        const text = textNode.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(text)) return;
+
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          count++;
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? 'block' : 'none';
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      for (let i = 1; i <= 7; i++) {
+        const secEl = document.getElementById(`sec-${i}`);
+        const hits = highlightInElement(secEl, regex);
+        const badge = document.getElementById(`badge-${i}`);
+        if (hits > 0) {
+          badge.textContent = hits;
+          badge.classList.add('has-hits');
+        }
+      }
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      clearHighlights();
+    });
+
+    // Initialize
+    renderFlashcard();
+    renderQuiz();
+    updateProgressUI();
+  </script>
+</body>
+</html>

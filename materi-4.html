@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Aplikasi Digital dalam Kesehatan Keluarga &amp; Komunitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Alabaster Canvas & Neutral Surfaces */
+      --bg-canvas: #F7F6F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F0EFEA;
+      --text-primary: #1F2933;
+      --text-secondary: #4A5568;
+      --text-muted: #64748B;
+      --border-neutral: #E2DFD7;
+
+      /* New Distinct 7-Section Editorial Botanical & Mineral Palette */
+      --hero-bg: #16262E;
+      --hero-bg-end: #1E3540;
+
+      /* Section 01: Deep Olive Moss */
+      --s1-solid: #4A6B3B;
+      --s1-solid-dark: #37512C;
+      --s1-soft: #EFF5EC;
+      --s1-border: #C3D9B9;
+
+      /* Section 02: Rich Cobalt Cerulean */
+      --s2-solid: #255C99;
+      --s2-solid-dark: #1B4575;
+      --s2-soft: #ECF3FB;
+      --s2-border: #B6D0EE;
+
+      /* Section 03: Warm Amber Ochre */
+      --s3-solid: #9E621C;
+      --s3-solid-dark: #7C4C14;
+      --s3-soft: #FCF4EA;
+      --s3-border: #E8CCA8;
+
+      /* Section 04: Deep Mulberry Fig */
+      --s4-solid: #733968;
+      --s4-solid-dark: #572A4F;
+      --s4-soft: #F7EEF5;
+      --s4-border: #DCBBD6;
+
+      /* Section 05: Rustic Clay Sienna */
+      --s5-solid: #9E4438;
+      --s5-solid-dark: #7B332A;
+      --s5-soft: #FBEFED;
+      --s5-border: #E7BFB9;
+
+      /* Section 06: Deep Sea Spruce */
+      --s6-solid: #246A64;
+      --s6-solid-dark: #1A4F4A;
+      --s6-soft: #EAF5F4;
+      --s6-border: #B2DAD6;
+
+      /* Section 07: Muted Aubergine Indigo */
+      --s7-solid: #4E4A75;
+      --s7-solid-dark: #3A3759;
+      --s7-soft: #EFEFF6;
+      --s7-border: #C4C2DC;
+
+      /* Typography controls */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 16px;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 4px 20px rgba(22, 38, 46, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif-mode {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-small {
+      --base-font-size: 14.5px;
+    }
+
+    body.size-normal {
+      --base-font-size: 16px;
+    }
+
+    body.size-large {
+      --base-font-size: 18px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-end) 100%);
+      color: #F8FAFC;
+      padding: 2.25rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.28;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      max-width: 72ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .progress-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F1F5F9;
+    }
+
+    .progress-bar-track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #84B06E, #639CD9, #E09F5A, #C982BA, #E07A6E, #5FB3AC, #9893C9);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-Color Spectrum Bar at Bottom of Hero */
+    .hero-spectrum {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .hero-spectrum span:nth-child(1) { background: var(--s1-solid); }
+    .hero-spectrum span:nth-child(2) { background: var(--s2-solid); }
+    .hero-spectrum span:nth-child(3) { background: var(--s3-solid); }
+    .hero-spectrum span:nth-child(4) { background: var(--s4-solid); }
+    .hero-spectrum span:nth-child(5) { background: var(--s5-solid); }
+    .hero-spectrum span:nth-child(6) { background: var(--s6-solid); }
+    .hero-spectrum span:nth-child(7) { background: var(--s7-solid); }
+
+    /* Sticky Control & Navigation Toolbar */
+    .toolbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 246, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-neutral);
+      padding: 0.85rem 1rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    /* Section Navigation Buttons */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--btn-color);
+      background: #FFFFFF;
+      color: var(--btn-color);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .nav-btn.completed .check-mark {
+      display: inline;
+    }
+
+    .search-badge {
+      display: none;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      margin-left: 0.15rem;
+    }
+
+    .search-badge.visible {
+      display: inline-block;
+    }
+
+    /* Utility Controls Row */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1px solid var(--border-neutral);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--s2-solid);
+      box-shadow: 0 0 0 3px rgba(37, 92, 153, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-neutral);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .ctrl-btn.is-on {
+      background: #16262E;
+      color: #FFFFFF;
+      border-color: #16262E;
+    }
+
+    .size-btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border-neutral);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .size-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.36rem 0.55rem;
+      border: none;
+      border-right: 1px solid var(--border-neutral);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .size-btn:last-child {
+      border-right: none;
+    }
+
+    .size-btn.active {
+      background: #16262E;
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Section Card */
+    .module-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .module-section.active-section,
+    body.show-all-sections .module-section {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Themes */
+    .theme-s1 { --sec-solid: var(--s1-solid); --sec-dark: var(--s1-solid-dark); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .theme-s2 { --sec-solid: var(--s2-solid); --sec-dark: var(--s2-solid-dark); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .theme-s3 { --sec-solid: var(--s3-solid); --sec-dark: var(--s3-solid-dark); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .theme-s4 { --sec-solid: var(--s4-solid); --sec-dark: var(--s4-solid-dark); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .theme-s5 { --sec-solid: var(--s5-solid); --sec-dark: var(--s5-solid-dark); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .theme-s6 { --sec-solid: var(--s6-solid); --sec-dark: var(--s6-solid-dark); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .theme-s7 { --sec-solid: var(--s7-solid); --sec-dark: var(--s7-solid-dark); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    /* Solid Section Header */
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .section-desc {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 0.35rem;
+      max-width: 72ch;
+    }
+
+    /* Section Body */
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--sec-dark);
+      margin: 1.6rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    h3.sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--sec-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .callout p:last-child, .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .source-note {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      max-width: 74ch;
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      margin: 0.5rem 0 1.1rem 1.35rem;
+      max-width: 72ch;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Active Recall Terms */
+    .recall-term {
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+      font-weight: 700;
+      padding: 0.08rem 0.38rem;
+      border-radius: 5px;
+      border-bottom: 1.5px solid var(--sec-solid);
+      transition: all 0.2s ease;
+    }
+
+    body.recall-mode .recall-term {
+      background: var(--sec-solid);
+      color: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+
+    body.recall-mode .recall-term::after {
+      content: "klik istilah";
+      color: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-left: -4.2em;
+    }
+
+    body.recall-mode .recall-term.revealed {
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+      user-select: auto;
+    }
+
+    body.recall-mode .recall-term.revealed::after {
+      content: none;
+    }
+
+    /* Search Highlight */
+    mark.search-hl {
+      background: #FDE047;
+      color: #1E293B;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.1rem 0 1.4rem;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+    }
+
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    table.styled-table thead {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+    }
+
+    table.styled-table th {
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+    }
+
+    table.styled-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-neutral);
+      vertical-align: top;
+    }
+
+    table.styled-table tbody tr:nth-child(even) {
+      background: #FAFAF8;
+    }
+
+    table.styled-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Mind Map Tree */
+    .mindmap-box {
+      background: #FAF9F5;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .mindmap-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sec-dark);
+    }
+
+    .action-btn.outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      border: 1.5px solid var(--sec-solid);
+    }
+
+    .action-btn.outline:hover {
+      background: var(--sec-soft);
+    }
+
+    .tree-root {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .tree-node {
+      margin: 0.45rem 0;
+    }
+
+    .tree-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-left: 4px solid var(--sec-solid);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 100%;
+      text-align: left;
+    }
+
+    .tree-toggle:hover {
+      background: var(--sec-soft);
+    }
+
+    .tree-children {
+      margin-left: 1.35rem;
+      padding-left: 0.9rem;
+      border-left: 2px dashed var(--sec-border);
+      margin-top: 0.35rem;
+    }
+
+    .tree-children.collapsed {
+      display: none;
+    }
+
+    .tree-leaf {
+      background: #FFFFFF;
+      border: 1px solid var(--border-neutral);
+      border-radius: 6px;
+      padding: 0.42rem 0.75rem;
+      margin: 0.3rem 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Tabs / Explorer */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .tab-pill {
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--sec-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      border-color: var(--sec-solid);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Grid Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-top: 3.5px solid var(--sec-solid);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .mini-card-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--sec-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 8 Danger Signs Interactive Cards */
+    .danger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .danger-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .danger-card:hover {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+    }
+
+    .danger-num {
+      display: inline-block;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+    }
+
+    .danger-detail {
+      display: none;
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--sec-border);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .danger-card.open .danger-detail {
+      display: block;
+    }
+
+    /* 11 Notifications Explorer */
+    .notif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .notif-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      transition: transform 0.15s ease;
+    }
+
+    .notif-card.hidden-notif {
+      display: none;
+    }
+
+    .notif-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .notif-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--sec-dark);
+    }
+
+    .notif-tag {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+      white-space: nowrap;
+    }
+
+    .notif-tag.urgent {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .notif-meta {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Case Study Step-by-Step */
+    .case-box {
+      border: 1.5px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 1.15rem 0;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      background: var(--sec-soft);
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--sec-border);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: var(--sec-dark);
+    }
+
+    .case-content {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .case-steps-hidden {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--sec-border);
+    }
+
+    .case-steps-hidden.revealed {
+      display: block;
+    }
+
+    /* 3D Flashcards (Section 06) */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .fc-counter {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-dark);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--sec-border);
+      box-shadow: 0 8px 24px rgba(26, 79, 74, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .fc-back {
+      background: var(--sec-soft);
+      color: var(--text-primary);
+      transform: rotateY(180deg);
+      border-color: var(--sec-solid);
+    }
+
+    .fc-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sec-solid);
+    }
+
+    .fc-main-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin: auto 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .fc-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    /* Quiz Section (Section 07) */
+    .quiz-dashboard {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .quiz-stat {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--sec-dark);
+    }
+
+    .quiz-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-item.hidden-quiz {
+      display: none;
+    }
+
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .quiz-q-num {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--sec-solid);
+    }
+
+    .quiz-level {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: var(--sec-soft);
+      color: var(--sec-dark);
+    }
+
+    .quiz-stem {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      max-width: 72ch;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      font-family: var(--active-font);
+      font-size: 0.93rem;
+      text-align: left;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-neutral);
+      background: #FAF9F6;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--sec-solid);
+      background: var(--sec-soft);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--sec-solid);
+      background: var(--sec-soft);
+      font-weight: 600;
+    }
+
+    .quiz-opt.correct {
+      border-color: #2E7D32;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #C62828;
+      background: #FFEBEE;
+      color: #B71C1C;
+    }
+
+    .quiz-explanation {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      font-size: 0.9rem;
+    }
+
+    .quiz-explanation.visible {
+      display: block;
+    }
+
+    /* Bottom Section Prev/Next Footer */
+    .section-footer {
+      background: #FAF9F6;
+      border-top: 1px solid var(--sec-border);
+      padding: 1rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    body.show-all-sections .section-footer {
+      display: none;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-solid);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .footer-nav-btn.primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .section-body, .section-header, .section-footer {
+        padding: 1.2rem;
+      }
+      .fc-card {
+        min-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body class="size-normal">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge-row">
+        <span class="hero-pill">Kedokteran Keluarga &amp; Komunitas</span>
+        <span class="hero-pill">Dr. dr. Yusuf Alam Romadhon, M.Kes, Sp.KKLP, FISQua, FISPH, FISCM</span>
+        <span class="hero-pill">7 Bagian Terintegrasi</span>
+      </div>
+      <h1>Pemanfaatan Aplikasi Digital dalam Pengelolaan Kesehatan Keluarga dan Komunitas</h1>
+      <p class="hero-subtitle">Sintesis terstruktur 44 slide perkuliahan yang menggabungkan overview, peta konsep, AI histopatologi (DeepBRaIN), pengelolaan ibu hamil berisiko &amp; 11 notifikasi Puskesmas, IoT Posyandu Pintar, studi kasus klinis, 15 flashcard 3D, dan 20 soal evaluasi MCQ.</p>
+      <div class="hero-progress-wrap">
+        <span class="progress-label" id="progressText">Progres Belajar: Bagian 01 dari 07 (14%)</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hero-spectrum">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- STICKY NAVIGATION & LEARNING TOOLBAR -->
+  <div class="toolbar-wrapper">
+    <div class="toolbar-inner">
+      <nav class="section-nav" id="sectionNav" aria-label="Navigasi Bagian Modul">
+        <button class="nav-btn active" data-target="sec-1" style="--btn-color: #4A6B3B; --btn-soft: #EFF5EC;">
+          <span class="check-mark">✓</span> 01. Overview &amp; Mind Map <span class="search-badge" data-badge="sec-1">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-2" style="--btn-color: #255C99; --btn-soft: #ECF3FB;">
+          <span class="check-mark">✓</span> 02. Digital &amp; AI DeepBRaIN <span class="search-badge" data-badge="sec-2">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-3" style="--btn-color: #9E621C; --btn-soft: #FCF4EA;">
+          <span class="check-mark">✓</span> 03. Ibu Hamil Berisiko &amp; KSPR <span class="search-badge" data-badge="sec-3">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-4" style="--btn-color: #733968; --btn-soft: #F7EEF5;">
+          <span class="check-mark">✓</span> 04. 11 Notifikasi &amp; IoT Posyandu <span class="search-badge" data-badge="sec-4">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-5" style="--btn-color: #9E4438; --btn-soft: #FBEFED;">
+          <span class="check-mark">✓</span> 05. Kasus Klinis &amp; High-Yield <span class="search-badge" data-badge="sec-5">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-6" style="--btn-color: #246A64; --btn-soft: #EAF5F4;">
+          <span class="check-mark">✓</span> 06. Flashcard 3D (15) <span class="search-badge" data-badge="sec-6">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-7" style="--btn-color: #4E4A75; --btn-soft: #EFEFF6;">
+          <span class="check-mark">✓</span> 07. Kuis Evaluasi (20 MCQ) <span class="search-badge" data-badge="sec-7">0</span>
+        </button>
+      </nav>
+
+      <div class="utility-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Cari kata kunci (mis. KSPR, Load Cell, 28 minggu)..." />
+          <button class="search-clear" id="searchClear" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="control-group">
+          <button class="ctrl-btn" id="toggleViewMode">Mode: Per Bagian</button>
+          <button class="ctrl-btn" id="toggleRecallMode">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="toggleFontFamily">Font: Sans</button>
+          <div class="size-btn-group" role="group" aria-label="Ukuran Huruf">
+            <button class="size-btn" data-size="size-small">Kecil</button>
+            <button class="size-btn active" data-size="size-normal">Normal</button>
+            <button class="size-btn" data-size="size-large">Besar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- =========================================================
+         BAGIAN 01: OVERVIEW AWAL & MIND MAP MATERI PPT
+         ========================================================= -->
+    <section id="sec-1" class="module-section theme-s1 active-section">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 01 dari 07 • Sintesis Kerangka Kuliah</div>
+        <h2 class="section-title">🧭 Overview Awal &amp; Peta Konsep (Mind Map)</h2>
+        <p class="section-desc">Gambaran besar ruang lingkup transformasi digital kesehatan keluarga dan komunitas serta hierarki hubungan antar-topik perkuliahan.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="source-note">
+          <strong>Catatan Sumber Materi:</strong> Sintesis paket belajar ini disusun secara komprehensif dari 44 slide presentasi PPT kuliah. Apabila transkrip atau rekaman audio kuliah tersedia di kemudian hari, penekanan lisan dosen dapat langsung disisipkan dengan penanda khusus.
+        </div>
+
+        <h3 class="sub-heading">1. Overview Awal Seluruh Materi PPT</h3>
+        <div class="prose-block">
+          <p>
+            Perkuliahan ini membahas bagaimana <span class="recall-term">aplikasi digital kesehatan</span>—yang mencakup perangkat lunak, sistem informasi, sensor cerdas, dan kecerdasan buatan—dimanfaatkan untuk mendukung deteksi dini, klasifikasi risiko, diagnosis, pemantauan terapi, edukasi, serta komunikasi dalam pengelolaan <span class="recall-term">kesehatan keluarga dan komunitas</span>. Alur materi bergerak secara sistematis dari pengenalan empat spektrum teknologi kesehatan digital (<span class="recall-term">mHealth</span>, <span class="recall-term">wearable</span>, <span class="recall-term">telehealth</span>, dan <span class="recall-term">AI-enabled systems</span>) beserta prasyarat keberhasilannya, menuju implementasi nyata pada diagnostik patologi anatomi (<span class="recall-term">DeepBRaIN</span>) dan penguatan layanan kesehatan primer di Puskesmas serta Posyandu.
+          </p>
+          <p>
+            Pada paruh kedua perkuliahan, fokus diarahkan secara tajam pada upaya penurunan angka kematian ibu (<span class="recall-term">Maternal Mortality Ratio</span>) dan pencegahan <span class="recall-term">stunting</span> pada periode emas <span class="recall-term">1000 Hari Pertama Kehidupan (1000 HPK)</span>. Hal ini diwujudkan melalui digitalisasi penapisan ibu hamil berisiko berbasis <span class="recall-term">Kartu Skor Poedji Rochjati (KSPR)</span>, sistem <span class="recall-term">11 notifikasi prioritas</span> bagi pengelola program Puskesmas, otomatisasi pencatatan antropometri menggunakan <span class="recall-term">Internet of Things (IoT)</span> di Posyandu Pintar, serta antarmuka edukasi terintegrasi (<span class="recall-term">e-KMS</span> dan <span class="recall-term">Si-Bunda</span>) bagi remaja putri, ibu hamil, dan ibu anak balita.
+          </p>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Tiga Fokus Utama yang Ditekankan dalam Perkuliahan</div>
+          <ol class="clean-list">
+            <li><strong>Integrasi Spektrum Digital &amp; AI Klinis:</strong> Memahami perbedaan alur kerja konvensional versus berbantuan kecerdasan buatan (seperti <span class="recall-term">DeepBRaIN</span> pada pembacaan <em>Whole Slide Image</em> histopatologi tumor payudara) serta empat pilar adopsi aplikasi (<span class="recall-term">user-centered design</span>, <span class="recall-term">gamification</span>, <span class="recall-term">cultural tailoring</span>, dan <span class="recall-term">kerangka kerja etis</span>).</li>
+            <li><strong>Sistem Peringatan Dini Maternal di Layanan Primer:</strong> Mampu memetakan urgensi epidemiologis pergeseran penyebab kematian ibu (dominasi <span class="recall-term">komplikasi non-obstetri 49,4%</span>) dan mengoperasionalkan 11 notifikasi prioritas Puskesmas berbasis KSPR untuk mencegah keterlambatan deteksi maupun rujukan.</li>
+            <li><strong>Ekosistem Posyandu Pintar Berbasis IoT &amp; Pemberdayaan Keluarga:</strong> Memahami mekanisme perangkat keras IoT (<span class="recall-term">sensor load cell</span>, <span class="recall-term">sensor ultrasonic</span>, dan <span class="recall-term">mikrokontroler</span>) yang terhubung ke web serta fitur edukasi mandiri keluarga (mitos kehamilan, penghitungan kalori, manajemen stres, dan penanganan GTM anak dengan <span class="recall-term">Rule of 15</span>).</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">2. Mind Map Hierarkis Materi Kuliah</h3>
+        <div class="mindmap-box">
+          <div class="mindmap-controls">
+            <button class="action-btn" id="expandAllTree">Buka Semua Cabang</button>
+            <button class="action-btn outline" id="collapseAllTree">Tutup Cabang</button>
+            <button class="action-btn outline" id="copyMermaidBtn">Salin Kode Mermaid Mindmap</button>
+          </div>
+
+          <div class="tree-root" id="mindmapTree">
+            <div class="tree-node">
+              <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ <strong>PUSAT: Pemanfaatan Aplikasi Digital dalam Kesehatan Keluarga &amp; Komunitas</strong></button>
+              <div class="tree-children">
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 1: Ruang Lingkup &amp; Fondasi Pengembangan Digital</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>4 Ruang Lingkup:</strong> mHealth (pemantauan &amp; edukasi), Wearable (detak jantung, langkah, tidur), Telehealth (konsultasi jarak jauh &amp; e-prescription), AI-enabled systems (prediksi risiko, chatbot, DSS).</div>
+                    <div class="tree-leaf"><strong>Studi Kasus AI (DeepBRaIN):</strong> Scanning WSI → Anotasi Patolog → Deep Learning → Penandaan area tumor jinak/ganas → Konfirmasi akhir dokter PA (menghemat evaluasi manual 6–8 slide @ ~10 FOV).</div>
+                    <div class="tree-leaf"><strong>4 Faktor Efektivitas:</strong> User-Centered Design, Gamification, Cultural Tailoring, dan Kerangka Kerja Etis (privasi &amp; keamanan data).</div>
+                    <div class="tree-leaf"><strong>5 Tema Pengembangan:</strong> Tipologi &amp; Fungsionalitas, Keterlibatan &amp; Gamifikasi, Adaptasi Budaya &amp; Kesetaraan, Infrastruktur &amp; Skalabilitas, Etika &amp; Regulasi.</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 2: Pengelolaan Ibu Hamil Berisiko di Layanan Primer</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Urgensi Epidemiologis:</strong> MMR Nasional masih 249 (2016–2020); penyebab kematian ibu bergeser ke Komplikasi Non-Obstetri (49,4%), Hipertensi (18,5%), dan Perdarahan Obstetri (17,9%).</div>
+                    <div class="tree-leaf"><strong>Penapisan KSPR:</strong> Menilai umur ibu, paritas, jarak kehamilan, riwayat obstetri, dan kondisi medis saat ini → Klasifikasi Risiko Rendah, Tinggi, atau Sangat Tinggi → Safe Delivery Plan.</div>
+                    <div class="tree-leaf"><strong>8 Kondisi Perhatian (Tanda Bahaya):</strong> Hiperemesis, BB tidak naik, bengkak/kejang, kelainan letak, perdarahan, gerak janin berkurang, KPD, penyakit penyerta berat.</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 3: Sistem Informasi Puskesmas &amp; 11 Notifikasi Prioritas</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>Notifikasi Klinis &amp; Risiko:</strong> #1 Risiko Tinggi (KSPR/PONEK), #4 Hasil Lab Abnormal (Hb, gula darah, protein urin, TD, BB), #10 Emergency Alert Kode Merah (TD &gt;160/110 mmHg, perdarahan, kejang).</div>
+                    <div class="tree-leaf"><strong>Notifikasi Jadwal &amp; Kepatuhan:</strong> #2 Jadwal ANC (min. 6x, muncul H-3 &amp; H-1), #3 Imunisasi TT1–TT5, #6 Keterlambatan ANC (&gt;2 minggu → kunjungan rumah).</div>
+                    <div class="tree-leaf"><strong>Notifikasi Persalinan, Nifas &amp; Program:</strong> #5 Usia Kritis (28 &amp; 36 minggu), #7 Kesiapan Persalinan &amp; Rujukan (SISRUTE), #8 Nifas (KF1–KF3 &amp; ASI), #9 Capaian Program Dinkes, #11 Kelas Ibu Hamil (≥3x, pre/post test, asupan makan).</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 4: Pengembangan Partisipatif &amp; Integrasi IoT Posyandu Pintar</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>5 Tahap Pengembangan:</strong> Perancangan bersama → Desain Web (FGD &amp; co-design kader/bidan/IT) → Pembuatan Akun Ibu → Pelatihan &amp; Simulasi → Uji Coba Lapangan &amp; Integrasi IoT.</div>
+                    <div class="tree-leaf"><strong>Arsitektur IoT Posyandu:</strong> Sensor Load Cell (berat badan) + Sensor Ultrasonic (tinggi badan) → Mikrokontroler (kirim paket ID unik + BB, TB, TD, lab) → Sistem Web otomatis.</div>
+                  </div>
+                </div>
+
+                <div class="tree-node">
+                  <button class="tree-toggle" onclick="toggleTreeNode(this)">▼ Cabang 5: Antarmuka Pemberdayaan Masyarakat (1000 HPK)</button>
+                  <div class="tree-children">
+                    <div class="tree-leaf"><strong>e-KMS &amp; Si-Bunda:</strong> Grafik pertumbuhan digital &amp; kelas tumbuh kembang balita (Nutrisi, Motorik, Konsep Asah-Asih-Asuh).</div>
+                    <div class="tree-leaf"><strong>Kelas Ibu Hamil Online:</strong> Pelurusan mitos kehamilan, perencanaan HPL, penghitungan kalori (~2500 kkal), dan manajemen stres.</div>
+                    <div class="tree-leaf"><strong>Edukasi GTM Anak Balita:</strong> Penerapan Rule of 15 (hentikan suap saat anak menolak, tunggu jeda 15 menit tanpa paksaan, tawarkan kembali).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" disabled>← Bagian Sebelumnya</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-2')">Lanjut ke Bagian 02: Digital &amp; AI DeepBRaIN →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 02: RUANG LINGKUP DIGITAL, AI DEEPBRAIN & PENGEMBANGAN
+         ========================================================= -->
+    <section id="sec-2" class="module-section theme-s2">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 02 dari 07 • Konsep Dasar &amp; Teknologi AI</div>
+        <h2 class="section-title">🔬 Ruang Lingkup Aplikasi Digital, AI DeepBRaIN &amp; Faktor Keberhasilan</h2>
+        <p class="section-desc">Klasifikasi teknologi kesehatan digital, perbandingan alur kerja histopatologi manual versus DeepBRaIN, serta lima tema fundamental pengembangan aplikasi kesehatan.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Empat Ruang Lingkup Aplikasi Digital Kesehatan</h3>
+        <div class="prose-block">
+          <p>
+            Aplikasi digital dalam pengelolaan kesehatan keluarga dan komunitas didefinisikan sebagai perangkat lunak dan platform berbasis teknologi informasi yang mendukung <span class="recall-term">diagnosis, deteksi, klasifikasi, terapi, edukasi, dan komunikasi</span>. Ruang lingkupnya terbagi menjadi empat kategori utama yang saling melengkapi:
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">1. Aplikasi mHealth (Mobile Health)</div>
+            <p>Aplikasi kesehatan berbasis telepon pintar untuk pemantauan kehamilan, pencatatan nutrisi, pelacakan aktivitas fisik, pengingat jadwal minum obat, dan media edukasi kesehatan keluarga secara mandiri.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">2. Perangkat Wearable</div>
+            <p>Perangkat sandang seperti <em>smartwatch</em> atau sensor tubuh yang memantau parameter fisiologis secara kontinu, meliputi detak jantung, jumlah langkah harian, kualitas tidur, dan intensitas aktivitas fisik.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">3. Platform Telehealth / Telemedicine</div>
+            <p>Layanan konsultasi jarak jauh yang menghubungkan pasien dan keluarga dengan tenaga kesehatan melalui fitur obrolan (<em>chat</em>), panggilan video (<em>video call</em>), serta peresepan elektronik (<span class="recall-term">e-prescription</span>).</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">4. Sistem Berbasis Kecerdasan Buatan (AI)</div>
+            <p>Sistem cerdas (<span class="recall-term">AI-enabled systems</span>) yang menjalankan prediksi risiko penyakit, asisten virtual (<em>chatbot</em> kesehatan), analisis epidemiologi data keluarga/komunitas, serta sistem pendukung keputusan klinis (<span class="recall-term">Decision Support System</span>).</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Studi Kasus AI Klinis: Alur Kerja Histopatologi Manual vs. DeepBRaIN</h3>
+        <div class="prose-block">
+          <p>
+            Salah satu penerapan nyata kecerdasan buatan (<span class="recall-term">Deep Learning</span>) yang dikembangkan melalui pendanaan <strong>LPDP RISPRO Invitasi PTMA</strong> adalah sistem <span class="recall-term">DeepBRaIN</span> untuk membantu pembacaan preparat histopatologi tumor payudara. Dalam praktik konvensional, beban pembacaan mikroskopis sangat tinggi karena setiap pasien tumor payudara rata-rata memiliki <span class="recall-term">6–8 slide histopatologi</span>, dan setiap slide memuat sekitar <span class="recall-term">10 lapang pandang (Field of View / FOV)</span> yang harus diperiksa satu per satu oleh dokter spesialis Patologi Anatomi.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Alur Kerja Pembacaan Manual</th>
+                <th>Alur Kerja Berbantuan DeepBRaIN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Media Pemeriksaan</strong></td>
+                <td>Preparat kaca langsung di bawah mikroskop cahaya konvensional.</td>
+                <td>Preparat dipindai (<em>scanning</em>) menjadi citra digital <span class="recall-term">Whole Slide Image (WSI)</span> berformat digital (misalnya <code>.svs</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Pola Pencarian Lesi</strong></td>
+                <td>Memeriksa satu FOV ke FOV berikutnya (<em>One FOV at a time</em>) pada 6–8 slide pasien dan menaikkan perbesaran lensa secara manual.</td>
+                <td>AI melakukan pra-skrining otomatis dan menandai area terfokus (<em>Targeted Areas</em>) yang memiliki pola khas tumor jinak atau ganas.</td>
+              </tr>
+              <tr>
+                <td><strong>Peran Dokter Patologi Anatomi</strong></td>
+                <td>Melakukan seluruh proses penyisiran area, identifikasi pola seluler, klasifikasi, hingga penulisan laporan dari awal.</td>
+                <td>Meninjau area yang telah ditandai AI, memverifikasi saran diagnosis (misalnya <em>Invasive Ductal Carcinoma</em>), dan menyusun konfirmasi laporan akhir.</td>
+              </tr>
+              <tr>
+                <td><strong>Manajemen Arsip &amp; Efisiensi</strong></td>
+                <td>Penyimpanan fisik slide kaca; waktu pembacaan lebih panjang dan berisiko kelelahan visual (<em>visual fatigue</em>).</td>
+                <td>Dilengkapi fitur upload WSI, saran diagnosis terukur, serta folder arsip digital terstruktur (<em>Digital Archiving Folder</em>) sehingga diagnosis lebih cepat dan konsisten.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Lima Tahap Pengembangan Sistem DeepBRaIN</div>
+          <ol class="clean-list">
+            <li><strong>Scanning Histopathology Slide:</strong> Pemindaian slide fisik menggunakan alat <em>slide scanner</em> untuk menghasilkan citra digital utuh (<em>Whole Slide Image</em>).</li>
+            <li><strong>Pathologist Annotation:</strong> Dokter Patologi Anatomi memberikan anotasi atau pelabelan pada area sel tumor jinak maupun ganas sebagai standar baku emas (<em>ground truth</em>).</li>
+            <li><strong>Data Processing, Deep Learning &amp; Logic:</strong> Pengolahan citra digital dan pelatihan algoritma <em>deep learning</em> untuk mengenali pola morfologi jaringan.</li>
+            <li><strong>DeepBRaIN Application:</strong> Integrasi model AI ke dalam antarmuka aplikasi (versi 0 memiliki tombol unggah WSI, panel saran diagnosis, dan arsip digital pasien/riset).</li>
+            <li><strong>Integrated Workflow with Pathologist:</strong> Implementasi alur kerja kolaboratif antara AI dan dokter Patologi Anatomi untuk meningkatkan kecepatan serta akurasi diagnosis.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">3. Faktor Pendukung Pemanfaatan Efektif &amp; Lima Tema Pengembangan</h3>
+        <p class="prose-block">Klik tab di bawah ini untuk mengeksplorasi empat faktor penentu keberhasilan pemanfaatan aplikasi di masyarakat serta pilar pemberdayaan komunitas:</p>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-pill active" onclick="switchTab(this, 's2-tab1')">4 Faktor Efektivitas Aplikasi</button>
+          <button class="tab-pill" onclick="switchTab(this, 's2-tab2')">5 Tema Pengembangan Digital</button>
+          <button class="tab-pill" onclick="switchTab(this, 's2-tab3')">3 Pilar Dampak Komunitas &amp; 1000 HPK</button>
+        </div>
+
+        <div id="s2-tab1" class="tab-panel active">
+          <ul class="clean-list">
+            <li><strong>User-Centered Design (Desain Berpusat pada Pengguna):</strong> Antarmuka dan alur fitur aplikasi dirancang menyesuaikan kebutuhan nyata serta tingkat literasi pasien, keluarga, kader posyandu, maupun tenaga kesehatan.</li>
+            <li><strong>Gamification (Gamifikasi):</strong> Penerapan mekanisme permainan seperti poin, lencana pencapaian, level, dan tantangan harian untuk meningkatkan motivasi intrinsik serta kepatuhan jangka panjang.</li>
+            <li><strong>Cultural Tailoring (Penyesuaian Budaya):</strong> Penyelarasan konten edukasi, ilustrasi, bahasa daerah, nilai kekeluargaan, dan norma sosial setempat agar pesan kesehatan mudah diterima tanpa resistensi budaya.</li>
+            <li><strong>Kerangka Kerja Etis:</strong> Jaminan perlindungan privasi, keamanan kerahasiaan data medis pasien, keadilan akses, serta tata kelola penggunaan kecerdasan buatan yang bertanggung jawab.</li>
+          </ul>
+        </div>
+
+        <div id="s2-tab2" class="tab-panel">
+          <div class="table-wrap" style="margin:0;">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Tema Pengembangan</th>
+                  <th>Ringkasan Implementasi di Layanan Kesehatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Tipologi &amp; Fungsionalitas Beragam</strong></td>
+                  <td>Mencakup mHealth, telehealth, wearable, dan AI untuk manajemen penyakit kronis, rehabilitasi, serta pemberdayaan komunitas.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Keterlibatan Pengguna &amp; Gamifikasi</strong></td>
+                  <td>Dukungan sosial, gamifikasi, <em>co-design</em>, dan personalisasi meningkatkan keterlibatan; efektivitasnya bergantung pada demografi dan konteks budaya.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Adaptasi Budaya &amp; Kesetaraan</strong></td>
+                  <td>Penyesuaian bahasa dan budaya krusial bagi populasi rentan; program literasi digital diperlukan untuk mencegah kesenjangan digital (<em>digital divide</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Infrastruktur &amp; Skalabilitas</strong></td>
+                  <td>Infrastruktur TIK yang andal, interoperabilitas antar-sistem, dan model berbasis komunitas memungkinkan perluasan layanan di wilayah terbatas sumber daya.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Etika &amp; Regulasi</strong></td>
+                  <td>Regulasi privasi, keamanan data, dan keadilan algoritmik sangat vital terutama pada aplikasi berbasis AI dan kesehatan mental populasi rentan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="s2-tab3" class="tab-panel">
+          <ul class="clean-list">
+            <li><strong>Pemberdayaan dan Partisipasi Komunitas:</strong> Inovasi digital modern menekankan partisipasi aktif warga, dukungan sebaya (<em>peer support</em>), dan perancangan bersama (<em>co-design</em>).</li>
+            <li><strong>Kategori Aplikasi Digital yang Terintegrasi:</strong> Beragam platform saling terhubung untuk mendukung tata laksana penyakit, promosi kesehatan, dan pendekatan berbasis data personal keluarga.</li>
+            <li><strong>Outcome Kesehatan dan Perilaku:</strong> Terbukti memperbaiki luaran klinis dan perubahan perilaku hidup sehat, meskipun besarnya dampak dipengaruhi kesesuaian desain dengan populasi sasaran.</li>
+            <li><strong>Fokus Dukungan 1000 HPK &amp; Manajemen Risiko Kehamilan:</strong> Contohnya konsep aplikasi seperti <em>PREGNA-CARE (Risk Management Hub)</em> yang memantau tren tekanan darah (<em>BP trend</em>), stratifikasi tingkat risiko, jadwal kontrol, dan pengingat obat ibu hamil secara terpadu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-1')">← Bagian 01: Overview &amp; Mind Map</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-3')">Lanjut ke Bagian 03: Ibu Hamil Berisiko &amp; KSPR →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 03: PENGELOLAAN IBU HAMIL BERISIKO & KSPR
+         ========================================================= -->
+    <section id="sec-3" class="module-section theme-s3">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 03 dari 07 • Kesehatan Maternal di Layanan Primer</div>
+        <h2 class="section-title">🩺 Pengelolaan Ibu Hamil Berisiko di Layanan Primer &amp; KSPR</h2>
+        <p class="section-desc">Landasan epidemiologi kematian ibu, pergeseran penyebab kematian maternal, delapan tanda bahaya kehamilan, serta instrumen penapisan Kartu Skor Poedji Rochjati (KSPR).</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Urgensi Epidemiologis: Tren MMR &amp; Pergeseran Penyebab Kematian Ibu</h3>
+        <div class="prose-block">
+          <p>
+            Pengelolaan kehamilan yang sehat dan terstruktur bertujuan menghasilkan dua luaran utama: <strong>bayi lahir sehat</strong> (menurunkan risiko cacat bawaan, kelahiran prematur, dan berat badan lahir rendah/BBLR) serta <strong>kesehatan ibu terjaga</strong> selama kehamilan, persalinan, dan masa nifas termasuk kemampuan memberikan ASI eksklusif yang cukup. Secara nasional, angka kematian ibu atau <span class="recall-term">Maternal Mortality Ratio (MMR)</span> di Indonesia memang menurun dari <strong>450</strong> (≤1990) menjadi <strong>287</strong> (1991–2015) dan <strong>249 per 100.000 kelahiran hidup</strong> (2016–2020), namun angka ini masih tergolong tinggi dengan disparitas tajam antarwilayah (Jawa-Bali turun ke 126 dan Sumatera 142, sementara Indonesia Timur masih 402 dan Sulawesi tercatat melonjak hingga 1811).
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Kelompok Penyebab Kematian Ibu</th>
+                <th>Periode ≤ 1990</th>
+                <th>Periode 1991–2015</th>
+                <th>Periode 2016–2022</th>
+                <th>Implikasi Klinis di Layanan Primer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Komplikasi Non-Obstetri</strong> (Penyakit penyerta ibu)</td>
+                <td>9,5%</td>
+                <td>25,1%</td>
+                <td><strong>49,4%</strong></td>
+                <td>Lonjakan tajam menjadi penyebab utama (~separuh kasus); menuntut skrining penyakit jantung, anemia berat, diabetes, dan infeksi sejak awal kehamilan.</td>
+              </tr>
+              <tr>
+                <td><strong>Gangguan Hipertensi dalam Kehamilan</strong> (Preeklamsia/Eklamsia)</td>
+                <td>8,3%</td>
+                <td>25,5%</td>
+                <td><strong>18,5%</strong></td>
+                <td>Membutuhkan pemantauan tekanan darah rutin, proteinuria, dan deteksi dini tanda bahaya preeklamsia berat.</td>
+              </tr>
+              <tr>
+                <td><strong>Perdarahan Obstetri</strong> (<em>Obstetric Haemorrhage</em>)</td>
+                <td>47,9%</td>
+                <td>24,7%</td>
+                <td><strong>17,9%</strong></td>
+                <td>Berhasil ditekan secara signifikan melalui manajemen aktif kala III dan kesiapan rujukan donor darah, namun tetap fatal bila terlambat ditangani.</td>
+              </tr>
+              <tr>
+                <td><strong>Infeksi Terkait Kehamilan</strong></td>
+                <td>15,2%</td>
+                <td>4,9%</td>
+                <td><strong>4,9%</strong></td>
+                <td>Pencegahan melalui imunisasi Tetanus Toksoid (TT), higiene persalinan, dan skrining infeksi saluran kemih/kelamin.</td>
+              </tr>
+              <tr>
+                <td><strong>Penyebab Tidak Diketahui / Lainnya</strong></td>
+                <td>17,7%</td>
+                <td>19,7%</td>
+                <td><strong>8,7%</strong></td>
+                <td>Pencatatan digital terintegrasi memperbaiki pelacakan penyebab kematian maternal (<em>audit maternal perinatal</em>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">2. Lima Aspek Pentingnya Identifikasi Ibu Hamil Berisiko</h3>
+        <div class="callout">
+          <div class="callout-title">Mengapa Penapisan Dini Risiko Ibu Hamil Sangat Krusial?</div>
+          <ol class="clean-list">
+            <li><strong>Pencegahan Dampak Buruk:</strong> Mengurangi kejadian kelahiran prematur serta mengendalikan komplikasi serius seperti preeklamsia dan diabetes gestasional sejak fase subklinis.</li>
+            <li><strong>Peningkatan Hasil Kesehatan Ibu dan Bayi:</strong> Perawatan khusus dan pemantauan kontinu secara langsung memperbaiki angka keselamatan serta kualitas hidup ibu dan neonatus.</li>
+            <li><strong>Dukungan Psikologis dan Emosional:</strong> Ibu hamil berisiko tinggi rentan mengalami kecemasan; pendampingan terstruktur memberikan ketenangan emosional.</li>
+            <li><strong>Stratifikasi dan Manajemen Risiko:</strong> Memungkinkan tenaga kesehatan menyesuaikan intensitas kunjungan, jenis pemeriksaan, dan tempat persalinan sesuai derajat risiko.</li>
+            <li><strong>Penelitian dan Praktik Berbasis Bukti:</strong> Data terstruktur menjadi landasan pengembangan protokol perawatan antenatal (ANC) yang efektif di layanan primer.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">3. Faktor Risiko &amp; Delapan Kondisi Ibu dan Janin yang Perlu Perhatian</h3>
+        <div class="prose-block">
+          <p>
+            Di layanan kesehatan primer, ibu hamil berisiko diidentifikasi melalui keberadaan faktor predisposisi berikut: <span class="recall-term">anemia</span>, usia <span class="recall-term">terlalu muda</span> atau <span class="recall-term">terlalu tua</span>, <span class="recall-term">hipertensi</span>, <span class="recall-term">diabetes melitus</span>, <span class="recall-term">hamil kembar</span>, kebiasaan <span class="recall-term">merokok</span> atau <span class="recall-term">konsumsi alkohol</span>, <span class="recall-term">penyakit infeksi</span>, <span class="recall-term">preeklamsia</span>, <span class="recall-term">plasenta previa</span>, serta riwayat obstetri buruk pada kehamilan sebelumnya (<span class="recall-term">persalinan prematur</span> atau <span class="recall-term">keguguran berulang</span>).
+          </p>
+          <p>Klik masing-masing kartu di bawah ini untuk meninjau rincian klinis <strong>8 Tanda Bahaya (Kondisi Ibu dan Janin yang Perlu Perhatian)</strong>:</p>
+        </div>
+
+        <div class="danger-grid">
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">1</span> <strong>Mual Muntah Terus-Menerus</strong></div>
+            <div class="danger-detail">Ibu tidak mau makan sama sekali dan mengalami muntah berlebihan (<em>hiperemesis gravidarum</em>) yang berisiko memicu dehidrasi, ketosis, dan gangguan elektrolit.</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">2</span> <strong>Berat Badan Tidak Naik</strong></div>
+            <div class="danger-detail">Pertambahan berat badan ibu selama kehamilan tidak sesuai kurva usia gestasi, menandakan defisit nutrisi kronis atau risiko gangguan pertumbuhan janin terhambat (IUGR).</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">3</span> <strong>Bengkak Wajah/Tangan &amp; Kejang</strong></div>
+            <div class="danger-detail">Edema non-dependen pada tangan atau wajah yang disertai peningkatan tekanan darah merupakan tanda peringatan <span class="recall-term">preeklamsia</span> yang dapat berlanjut menjadi kejang (<span class="recall-term">eklamsia</span>).</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">4</span> <strong>Kelainan Letak Janin</strong></div>
+            <div class="danger-detail">Presentasi sungsang atau letak lintang pada trimester akhir yang memerlukan pemantauan ketat serta perencanaan persalinan di fasilitas rujukan.</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">5</span> <strong>Perdarahan Pervaginam</strong></div>
+            <div class="danger-detail">Perdarahan pada kehamilan muda (ancaman abortus, kehamilan ektopik, mola) maupun kehamilan lanjut (plasenta previa, solusio plasenta) merupakan kondisi gawat darurat.</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">6</span> <strong>Gerakan Janin Berkurang / Hilang</strong></div>
+            <div class="danger-detail">Penurunan frekuensi atau hilangnya gerakan janin menandakan potensi gawat janin (<em>fetal distress</em>) atau hipoksia intrauterin yang harus segera dievaluasi.</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">7</span> <strong>Ketuban Pecah Sebelum Waktunya</strong></div>
+            <div class="danger-detail">Keluarnya cairan ketuban sebelum tanda persalinan dimulai (<span class="recall-term">KPD</span>) meningkatkan risiko infeksi intrauterin (korioamnionitis) dan prolaps tali pusat.</div>
+          </div>
+          <div class="danger-card" onclick="this.classList.toggle('open')">
+            <div><span class="danger-num">8</span> <strong>Penyakit Ibu Penyerta Berat</strong></div>
+            <p class="danger-detail">Penyakit sistemik ibu yang memperberat kehamilan seperti <span class="recall-term">penyakit jantung, anemia berat, tuberkulosis (TBC), malaria, dan infeksi saluran kelamin</span>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">4. Kartu Skor Poedji Rochjati (KSPR) untuk Perencanaan Persalinan Aman</h3>
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">Definisi &amp; Tujuan Utama KSPR</div>
+            <p><span class="recall-term">Kartu Skor Poedji Rochjati (KSPR)</span> adalah instrumen penapisan risiko kehamilan berbasis skor di layanan primer untuk mendeteksi dini faktor risiko, mengklasifikasikan ibu ke dalam kelompok risiko <strong>Rendah, Tinggi, atau Sangat Tinggi</strong>, menyusun perencanaan persalinan aman (<em>safe delivery plan</em>), serta meningkatkan kesiapsiagaan tenaga kesehatan.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Lima Komponen Penilaian KSPR</div>
+            <p>1. <strong>Umur ibu</strong> (terlalu muda atau terlalu tua)<br/>
+            2. <strong>Paritas</strong> (jumlah persalinan sebelumnya)<br/>
+            3. <strong>Jarak antar kehamilan</strong> (terlalu dekat atau terlalu jauh)<br/>
+            4. <strong>Riwayat obstetri</strong> (preeklamsia, perdarahan, persalinan lama, operasi sesar)<br/>
+            5. <strong>Kondisi medis saat ini</strong> (anemia, hipertensi, diabetes, penyakit penyerta).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-2')">← Bagian 02: Digital &amp; AI DeepBRaIN</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-4')">Lanjut ke Bagian 04: 11 Notifikasi &amp; IoT Posyandu →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 04: 11 NOTIFIKASI PRIORITAS & INTEGRASI IOT POSYANDU
+         ========================================================= -->
+    <section id="sec-4" class="module-section theme-s4">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 04 dari 07 • Sistem Informasi Puskesmas &amp; Perangkat Keras IoT</div>
+        <h2 class="section-title">📡 11 Notifikasi Prioritas Puskesmas, Timeline &amp; Integrasi IoT Posyandu</h2>
+        <p class="section-desc">Mekanisme peringatan otomatis pada antarmuka pengelola program KIA, lima tahapan pengembangan partisipatif, dan arsitektur sensor IoT Posyandu Pintar.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Eksplorasi 11 Notifikasi Prioritas Pengelolaan Ibu Hamil di Layanan Primer</h3>
+        <p class="prose-block">
+          Pada <strong>Sistem Informasi Kesehatan Ibu Puskesmas</strong> (antarmuka pengelola program KIA, dokter, dan bidan wilayah), sistem menghasilkan <span class="recall-term">11 notifikasi prioritas otomatis</span> berdasarkan input pemeriksaan klinis dan jadwal kehamilan. Gunakan filter di bawah ini untuk mengelompokkan fungsi tiap notifikasi:
+        </p>
+
+        <div class="tab-bar">
+          <button class="tab-pill active" onclick="filterNotif('all', this)">Semua (11 Notifikasi)</button>
+          <button class="tab-pill" onclick="filterNotif('klinis', this)">Deteksi Risiko &amp; Emergensi (3)</button>
+          <button class="tab-pill" onclick="filterNotif('jadwal', this)">Jadwal ANC &amp; Imunisasi (3)</button>
+          <button class="tab-pill" onclick="filterNotif('persalinan', this)">Persalinan, Nifas &amp; Program (5)</button>
+        </div>
+
+        <div class="notif-grid" id="notifGrid">
+          <div class="notif-card" data-cat="klinis">
+            <div class="notif-head">
+              <span class="notif-title">1. Notifikasi Risiko Tinggi Ibu Hamil</span>
+              <span class="notif-tag">Risiko Klinis</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Skor KSPR atau pemeriksaan klinis menunjukkan kategori risiko tinggi / sangat tinggi (preeklamsia, anemia, perdarahan, usia ekstrem, diabetes).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke bidan koordinator, dokter Puskesmas, dan pengelola KIA → pemantauan intensif atau rujukan terencana ke fasilitas <span class="recall-term">PONEK</span>.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="jadwal">
+            <div class="notif-head">
+              <span class="notif-title">2. Notifikasi Jadwal Pemeriksaan ANC</span>
+              <span class="notif-tag">Jadwal Rutin</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Otomatis muncul pada <span class="recall-term">H-3 dan H-1</span> sebelum jadwal kontrol berikutnya.<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke ibu hamil, kader, dan bidan wilayah untuk memastikan tercapainya standar <span class="recall-term">minimal 6 kali kunjungan ANC</span>.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="jadwal">
+            <div class="notif-head">
+              <span class="notif-title">3. Notifikasi Kebutuhan Imunisasi TT</span>
+              <span class="notif-tag">Imunisasi</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Status imunisasi Tetanus Toksoid (<span class="recall-term">TT1–TT5</span>) ibu hamil belum lengkap.<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke ibu hamil dan bidan wilayah untuk mencegah tetanus maternal dan neonatal, dilengkapi validasi pasca penyuntikan.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="klinis">
+            <div class="notif-head">
+              <span class="notif-title">4. Notifikasi Hasil Lab &amp; Klinis Abnormal</span>
+              <span class="notif-tag">Deteksi Dini</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Nilai di luar batas normal pada parameter <span class="recall-term">Hb, gula darah, protein urin, tekanan darah, atau berat badan</span>.<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke bidan pemeriksa dan dokter disertai interpretasi singkat guna mendeteksi dini anemia, diabetes gestasional, dan preeklamsia.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="persalinan">
+            <div class="notif-head">
+              <span class="notif-title">5. Notifikasi Usia Kehamilan Kritis</span>
+              <span class="notif-tag">Milestone Gestasi</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Otomatis aktif tepat pada usia kehamilan <span class="recall-term">28 minggu</span> (awal Trimester III) dan <span class="recall-term">36 minggu</span> (mendekati HPL).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke bidan, keluarga, dan pengelola KIA untuk mematangkan rencana persalinan aman, kebutuhan logistik, dan kesiapan pendamping.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="jadwal">
+            <div class="notif-head">
+              <span class="notif-title">6. Notifikasi Keterlambatan / Absen ANC</span>
+              <span class="notif-tag">Pelacakan</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Ibu hamil tidak hadir kontrol <span class="recall-term">&gt;2 minggu</span> dari jadwal seharusnya (sistem menandai status <em>"kunjungan tertunda"</em>).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke kader, bidan desa, dan pengelola program untuk segera melakukan <strong>kunjungan rumah</strong> agar mencegah <em>lost to follow-up</em>.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="persalinan">
+            <div class="notif-head">
+              <span class="notif-title">7. Notifikasi Kesiapan Persalinan &amp; Rujukan</span>
+              <span class="notif-tag">Rujukan Terpadu</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Aktif menjelang Hari Perkiraan Lahir (HPL).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Memastikan kesiapan ibu, transportasi, calon donor darah, dan fasilitas tujuan; terhubung langsung dengan sistem rujukan online (<span class="recall-term">SISRUTE</span>).
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="persalinan">
+            <div class="notif-head">
+              <span class="notif-title">8. Notifikasi Kondisi Pasca Persalinan (Nifas)</span>
+              <span class="notif-tag">Masa Nifas</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Aktif setelah data persalinan diinput ke dalam sistem.<br/>
+              <strong>Penerima &amp; Aksi:</strong> Mengingatkan jadwal kunjungan nifas (<span class="recall-term">KF1–KF3</span>) kepada bidan desa dan memantau tanda bahaya nifas (perdarahan, demam, infeksi luka) serta status ASI eksklusif.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="persalinan">
+            <div class="notif-head">
+              <span class="notif-title">9. Notifikasi Capaian &amp; Ketertinggalan Program</span>
+              <span class="notif-tag">Manajemen KIA</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Pemantauan indikator kinerja program KIA (cakupan ANC lengkap, persalinan nakes, rujukan risiko tinggi, status TT).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke pengelola program KIA dan Kepala Puskesmas sebagai bahan evaluasi dan pelaporan ke Dinas Kesehatan.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="klinis">
+            <div class="notif-head">
+              <span class="notif-title">10. Notifikasi Gawat Darurat (Emergency Alert)</span>
+              <span class="notif-tag urgent">KODE MERAH</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Terdeteksi tanda bahaya akut: perdarahan, kejang, <span class="recall-term">tekanan darah &gt;160/110 mmHg</span>, nyeri kepala berat, atau edema ekstrem.<br/>
+              <strong>Penerima &amp; Aksi:</strong> Peringatan prioritas tertinggi kepada bidan, dokter, pengelola KIA, dan RS rujukan disertai panduan stabilisasi awal.
+            </div>
+          </div>
+
+          <div class="notif-card" data-cat="persalinan">
+            <div class="notif-head">
+              <span class="notif-title">11. Notifikasi Pemantauan Kelas Ibu Hamil</span>
+              <span class="notif-tag">Promosi Kesehatan</span>
+            </div>
+            <div class="notif-meta">
+              <strong>Pemicu:</strong> Jadwal pelaksanaan kelas ibu hamil (tatap muka maupun LMS online dengan pre/post test dan penilaian kecukupan asupan makanan).<br/>
+              <strong>Penerima &amp; Aksi:</strong> Dikirim ke ibu hamil, suami/pendamping, kader, dan bidan untuk memantau kehadiran <span class="recall-term">minimal ≥3 kali pertemuan</span> tanpa tumpang tindih jadwal ANC.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Lima Tahap Timeline Pengembangan Aplikasi Partisipatif</h3>
+        <div class="callout">
+          <div class="callout-title">Pendekatan Co-Design dan Hands-On Practice</div>
+          <ol class="clean-list">
+            <li><strong>Perancangan Bersama:</strong> Penyelenggaraan mini lokakarya partisipatif untuk menyamakan kebutuhan lapangan.</li>
+            <li><strong>Desain Web:</strong> Pelaksanaan <em>Focus Group Discussion (FGD)</em> dan <em>co-design</em> yang melibatkan kader, bidan desa, serta tim pengembang IT.</li>
+            <li><strong>Pembuatan Akun Ibu:</strong> Registrasi akun pengguna serta pelatihan teknis dasar pengoperasian sistem.</li>
+            <li><strong>Pelatihan dan Simulasi:</strong> Peningkatan kapasitas dan literasi digital kader kesehatan serta bidan desa sebelum terjun ke lapangan.</li>
+            <li><strong>Uji Coba Lapangan dan Evaluasi:</strong> Pelaksanaan <em>pilot project</em> bersamaan dengan kegiatan rutin posyandu/puskesmas sekaligus <strong>integrasi Internet of Things (IoT)</strong> untuk otomatisasi input data antropometri.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub-heading">3. Integrasi Internet of Things (IoT): Posyandu Manual ke Posyandu Pintar</h3>
+        <div class="prose-block">
+          <p>
+            Berdasarkan publikasi pengabdian masyarakat di Desa Wisata Rotan Trangsan, Kecamatan Gatak, Kabupaten Sukoharjo (<em>JIPEMAS Vol. 8 No. 3, 2025</em>), pencatatan manual di Posyandu sering memicu keterlambatan rekapitulasi dan kesalahan tulis. Sistem cerdas berbasis <span class="recall-term">Internet of Things (IoT)</span> mengotomatiskan pengukuran antropometri melalui alur perangkat keras berikut:
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">Tahap A: Sensor Load Cell (Berat Badan)</div>
+            <p>Timbangan bayi/balita maupun ibu hamil dilengkapi <span class="recall-term">sensor load cell</span> yang mengonversi tekanan mekanik berat tubuh menjadi sinyal elektrik digital secara presisi dan bebas salah baca jarum.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Tahap B: Sensor Ultrasonic (Tinggi Badan)</div>
+            <p>Alat ukur tinggi/panjang badan memancarkan gelombang ultrasonik dari atas ke puncak kepala dan menangkap gelombang pantul melalui <span class="recall-term">receiving sensor</span> untuk menghitung tinggi badan otomatis.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Tahap C: Mikrokontroler &amp; Transmisi Web</div>
+            <p><span class="recall-term">Mikrokontroler</span> (seperti arsitektur <em>MSP430</em> atau <em>Cortex-M0+</em> berdaya rendah) menggabungkan <strong>ID unik ibu/anak</strong> bersama paket data <strong>berat badan, tinggi badan, tekanan darah, dan hasil laboratorium</strong> untuk dikirimkan langsung ke sistem web via koneksi internet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-3')">← Bagian 03: Ibu Hamil Berisiko &amp; KSPR</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-5')">Lanjut ke Bagian 05: Kasus Klinis &amp; High-Yield →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 05: ANTARMUKA PENGGUNA, STUDI KASUS & HIGH-YIELD REVIEW
+         ========================================================= -->
+    <section id="sec-5" class="module-section theme-s5">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 05 dari 07 • Aplikasi Masyarakat, Analisis Kasus &amp; Intisari Ujian</div>
+        <h2 class="section-title">💡 Antarmuka Pengguna, Studi Kasus Klinis &amp; High-Yield Review</h2>
+        <p class="section-desc">Fitur pemberdayaan keluarga (e-KMS, Si-Bunda, GTM Rule of 15), penyelesaian dua studi kasus terintegrasi, serta ringkasan angka kunci dan jebakan ujian.</p>
+      </div>
+
+      <div class="section-body">
+        <h3 class="sub-heading">1. Interface Ibu Hamil, Remaja Putri &amp; Ibu Anak Balita (e-KMS &amp; Si-Bunda)</h3>
+        <div class="prose-block">
+          <p>
+            Selain antarmuka untuk petugas kesehatan, ekosistem digital menyediakan antarmuka ramah pengguna bagi <strong>remaja putri, ibu hamil, dan ibu anak balita</strong> untuk memantau status gizi serta meningkatkan kapabilitas perawatan diri dan anak:
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <div class="mini-card-title">e-KMS &amp; Kelas Belajar Ibu-Balita</div>
+            <p>Menampilkan grafik pertumbuhan berat badan menurut umur (<span class="recall-term">e-KMS</span>) secara otomatis dari data Posyandu IoT, disertai modul edukasi nutrisi balita, perkembangan motorik, dan pola pengasuhan <strong>Asah, Asih, Asuh</strong> pada 1000 HPK.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Kelas Ibu Hamil Online &amp; Pelurusan Mitos</div>
+            <p>Menyajikan materi interaktif pelurusan mitos kehamilan berbasis bukti (misalnya membantah mitos <em>berdiri di depan pintu menyebabkan sukar bersalin</em> atau <em>menganiaya hewan menyebabkan anak cacat</em>) serta kalender perencanaan persalinan (HPL).</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Penghitungan Kalori &amp; Manajemen Stres</div>
+            <p>Panduan diet harian ibu hamil dengan pemantauan kebutuhan energi (contoh target <strong>~2500 kalori</strong> seimbang karbohidrat, protein, lemak, vitamin, dan mineral) serta modul relaksasi untuk mengelola kecemasan emosional ibu hamil.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Penanganan GTM Anak: Rule of 15</div>
+            <p>Edukasi menghadapi <strong>Gerakan Tutup Mulut (GTM)</strong> pada balita menggunakan <span class="recall-term">Rule of 15</span>: apabila anak menutup mulut atau menolak makan, hentikan proses menyuapi tanpa memaksa, beri jeda waktu <strong>15 menit</strong>, lalu tawarkan kembali makanan dalam suasana positif.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">2. Contoh Kasus Aplikatif dan Penyelesaian Bertahap</h3>
+
+        <!-- KASUS 1 -->
+        <div class="case-box">
+          <div class="case-header">Kasus 1: Integrasi KSPR dan Sistem 11 Notifikasi Puskesmas pada Kehamilan Risiko Tinggi</div>
+          <div class="case-content">
+            <p><strong>Skenario Kasus:</strong> Ny. S, usia 37 tahun, G3P2A0 dengan usia kehamilan 33 minggu, datang ke Puskesmas setelah tidak hadir kontrol ANC selama 3 minggu terakhir. Pada kehamilan sebelumnya ia memiliki riwayat preeklamsia. Hasil pemeriksaan hari ini menunjukkan tekanan darah <strong>166/114 mmHg</strong>, edema pada wajah dan kedua tangan, Hb 9,4 g/dL, serta proteinuria +2.</p>
+            <button class="action-btn" style="margin-top:0.65rem;" onclick="toggleCaseSteps('case1-steps', this)">Tampilkan Langkah Analisis &amp; Penyelesaian</button>
+
+            <div id="case1-steps" class="case-steps-hidden">
+              <p><strong>1. Identifikasi Data Kunci:</strong></p>
+              <ul class="clean-list">
+                <li>Faktor risiko kronis/obstetri: Usia ≥35 tahun (37 tahun), riwayat preeklamsia sebelumnya, anemia (Hb 9,4 g/dL).</li>
+                <li>Kepatuhan kunjungan: Absen ANC selama 3 minggu (&gt;2 minggu dari jadwal).</li>
+                <li>Tanda bahaya akut: Tekanan darah &gt;160/110 mmHg (166/114 mmHg), edema wajah/tangan, dan proteinuria +2 (preeklamsia berat).</li>
+              </ul>
+              <p><strong>2. Langkah Analisis &amp; Aktivasi Sistem Digital:</strong></p>
+              <ul class="clean-list">
+                <li><strong>Penapisan KSPR:</strong> Mengklasifikasikan Ny. S sebagai ibu hamil <strong>Risiko Sangat Tinggi</strong> yang wajib bersalin di rumah sakit rujukan, bukan di FKTP.</li>
+                <li><strong>Aktivasi Notifikasi Sistem:</strong> Sistem secara simultan memicu <strong>Notifikasi #1 (Risiko Tinggi)</strong>, <strong>Notifikasi #4 (Hasil Lab Abnormal: Hb &amp; proteinuria)</strong>, <strong>Notifikasi #6 (Keterlambatan ANC &gt;2 minggu)</strong>, dan <strong>Notifikasi #10 (Emergency Alert Kode Merah)</strong> karena TD &gt;160/110 mmHg.</li>
+                <li><strong>Tatalaksana &amp; Rujukan:</strong> Bidan dan dokter Puskesmas segera melakukan stabilisasi awal (protokol pencegahan kejang/MgSO4 sesuai kewenangan) dan mengirimkan rujukan terencana melalui integrasi <strong>SISRUTE</strong> (Notifikasi #7) ke fasilitas <strong>PONEK</strong>.</li>
+              </ul>
+              <p><strong>3. Kesimpulan Praktis:</strong> Digitalisasi KSPR yang terhubung dengan notifikasi otomatis menghilangkan jeda keterlambatan pengambilan keputusan klinis pada komplikasi hipertensi kehamilan yang merupakan penyebab kematian ibu terbesar kedua (18,5%).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KASUS 2 -->
+        <div class="case-box">
+          <div class="case-header">Kasus 2: Transformasi Posyandu Pintar Berbasis IoT dan Edukasi GTM Balita</div>
+          <div class="case-content">
+            <p><strong>Skenario Kasus:</strong> Sebuah desa memiliki prevalensi risiko <em>stunting</em> tinggi akibat keterlambatan rekapitulasi buku KMS manual dan banyaknya balita usia 14 bulan yang mengalami Gerakan Tutup Mulut (GTM). Tim Puskesmas menerapkan sistem Posyandu Pintar berbasis IoT dan aplikasi pendamping ibu balita.</p>
+            <button class="action-btn" style="margin-top:0.65rem;" onclick="toggleCaseSteps('case2-steps', this)">Tampilkan Langkah Analisis &amp; Penyelesaian</button>
+
+            <div id="case2-steps" class="case-steps-hidden">
+              <p><strong>1. Identifikasi Masalah Lapangan:</strong></p>
+              <ul class="clean-list">
+                <li>Hambatan pencatatan: Pencatatan antropometri manual rawan salah tulis dan lambat terbaca oleh tenaga gizi Puskesmas.</li>
+                <li>Hambatan perilaku pengasuhan: Ibu cenderung memaksa makan atau menyuapi terus-menerus saat balita GTM.</li>
+              </ul>
+              <p><strong>2. Langkah Analisis &amp; Implementasi Ekosistem Digital:</strong></p>
+              <ul class="clean-list">
+                <li><strong>Otomatisasi Antropometri IoT:</strong> Kader menimbang balita menggunakan timbangan ber-<span class="recall-term">sensor load cell</span> dan mengukur tinggi badan menggunakan pengukur ber-<span class="recall-term">sensor ultrasonic</span>.</li>
+                <li><strong>Transmisi Paket Data:</strong> <span class="recall-term">Mikrokontroler</span> mengemas ID unik anak beserta data berat badan dan tinggi badan ke server web sehingga kurva pertumbuhan pada <span class="recall-term">e-KMS</span> terbarui seketika.</li>
+                <li><strong>Edukasi Terarah bagi Ibu:</strong> Melalui fitur Kelas Belajar Ibu &amp; Balita pada aplikasi, ibu dilatih menerapkan <span class="recall-term">Rule of 15</span> (berhenti menyuapi saat anak menolak, menunggu jeda 15 menit tanpa paksaan, lalu menawarkan kembali secara bertahap) guna menjaga kecukupan nutrisi 1000 HPK.</li>
+              </ul>
+              <p><strong>3. Kesimpulan Praktis:</strong> Integrasi sensor IoT dan edukasi perilaku terstruktur mempercepat deteksi dini gagal tumbuh (<em>growth faltering</em>) sekaligus meningkatkan kapasitas ibu dalam merawat anak.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">3. Ringkasan Akhir PPT (High-Yield Review &amp; Common Pitfalls)</h3>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Parameter / Konsep</th>
+                <th>Angka / Ambang Batas Kunci (Wajib Hafal)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Histopatologi &amp; DeepBRaIN</strong></td>
+                <td>Rata-rata <strong>6–8 slide</strong> per pasien tumor payudara; sekitar <strong>10 lapang pandang (FOV)</strong> per slide; didanai <strong>LPDP RISPRO Invitasi PTMA</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Epidemiologi Kematian Ibu</strong></td>
+                <td>MMR Nasional 2016–2020: <strong>249 / 100.000 KH</strong>. Penyebab 2016–2022: <strong>Komplikasi Non-Obstetri 49,4%</strong>, Gangguan Hipertensi <strong>18,5%</strong>, Perdarahan Obstetri <strong>17,9%</strong>, Infeksi <strong>4,9%</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Standar Kunjungan &amp; Imunisasi</strong></td>
+                <td>ANC minimal <strong>6 kali</strong> (pengingat otomatis <strong>H-3 dan H-1</strong>); Imunisasi <strong>TT1–TT5</strong>; Kunjungan Nifas <strong>KF1–KF3</strong>; Kelas Ibu Hamil minimal <strong>≥3 kali pertemuan</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Ambang Batas Peringatan Sistem</strong></td>
+                <td>Terlambat ANC: <strong>&gt;2 minggu</strong> dari jadwal; Usia Kehamilan Kritis: <strong>28 minggu</strong> dan <strong>36 minggu</strong>; Emergency Alert Kode Merah: <strong>TD &gt;160/110 mmHg</strong>, perdarahan, kejang.</td>
+              </tr>
+              <tr>
+                <td><strong>Sensor IoT &amp; Edukasi Keluarga</strong></td>
+                <td>Berat badan = <strong>Sensor Load Cell</strong>; Tinggi badan = <strong>Sensor Ultrasonic</strong>; Target contoh kalori hamil = <strong>2500 kkal</strong>; Jeda GTM balita = <strong>Rule of 15 (15 menit)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Daftar Jebakan Umum Ujian (Common Pitfalls)</div>
+          <ul class="clean-list">
+            <li><strong>Jebakan #1 — Penyebab Kematian Ibu Terbesar Saat Ini:</strong> Banyak mahasiswa masih menjawab <em>perdarahan obstetri</em> sebagai penyebab #1. Padahal pada periode 2016–2022, perdarahan turun menjadi 17,9%, sedangkan <strong>komplikasi non-obstetri (49,4%)</strong> dan <strong>gangguan hipertensi (18,5%)</strong> menempati urutan teratas.</li>
+            <li><strong>Jebakan #2 — Tertukar Fungsi Sensor IoT:</strong> <em>Sensor Load Cell</em> digunakan untuk mengukur <strong>berat badan</strong> (gaya tekan/massa), sedangkan <em>Sensor Ultrasonic</em> digunakan untuk mengukur <strong>tinggi badan</strong> (pantulan gelombang suara). Jangan sampai terbalik!</li>
+            <li><strong>Jebakan #3 — Notifikasi #5 vs. Notifikasi #7:</strong> <em>Notifikasi Usia Kehamilan Kritis (#5)</em> dipicu secara spesifik pada usia gestasi <strong>28 minggu dan 36 minggu</strong>, sedangkan <em>Notifikasi Kesiapan Persalinan &amp; Rujukan (#7)</em> aktif menjelang <strong>HPL</strong> dan terhubung dengan <strong>SISRUTE</strong>.</li>
+            <li><strong>Jebakan #4 — Peran AI DeepBRaIN:</strong> DeepBRaIN bukan menggantikan dokter Patologi Anatomi sepenuhnya, melainkan melakukan <strong>pra-penandaan area mencurigakan (targeted areas)</strong> pada <em>Whole Slide Image</em> agar dokter dapat melakukan konfirmasi akhir dan menyusun laporan secara lebih cepat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-4')">← Bagian 04: 11 Notifikasi &amp; IoT Posyandu</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-6')">Lanjut ke Bagian 06: Flashcard 3D (15 Kartu) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 06: FLASHCARD ACTIVE RECALL (15 KARTU 3D)
+         ========================================================= -->
+    <section id="sec-6" class="module-section theme-s6">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 06 dari 07 • Latihan Ingatan Aktif</div>
+        <h2 class="section-title">🗂️ Flashcard Active Recall (15 Kartu Bolak-Balik 3D)</h2>
+        <p class="section-desc">Uji penguasaan konsep inti, perbandingan teknologi, ambang batas klinis, dan mekanisme kerja sistem. Klik kartu untuk membalik sisi pertanyaan dan jawaban.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-toolbar">
+          <span class="fc-counter" id="fcCounter">Kartu 1 dari 15 • Dikuasai: 0 / 15</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="fcShuffleBtn">Acak Urutan Kartu</button>
+            <button class="action-btn outline" id="fcResetBtn">Reset Progres</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" onclick="flipFlashcard()">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fcCategory">KATEGORI</div>
+              <div class="fc-main-text" id="fcFrontText">Memuat pertanyaan...</div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban ↻</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-label">JAWABAN &amp; KATA KUNCI</div>
+              <div class="fc-main-text" id="fcBackText">Memuat jawaban...</div>
+              <div class="fc-hint">Klik kartu untuk kembali ke pertanyaan ↺</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav-row">
+          <button class="action-btn outline" id="fcPrevBtn">← Sebelumnya</button>
+          <button class="action-btn" id="fcMasterBtn">Tandai Sudah Hafal ✓</button>
+          <button class="action-btn outline" id="fcNextBtn">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-5')">← Bagian 05: Kasus Klinis &amp; High-Yield</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-7')">Lanjut ke Bagian 07: Kuis Evaluasi (20 Soal MCQ) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 07: KUIS EVALUASI KOMPREHENSIF (20 SOAL MCQ)
+         ========================================================= -->
+    <section id="sec-7" class="module-section theme-s7">
+      <div class="section-header">
+        <div class="section-kicker">Bagian 07 dari 07 • Evaluasi Pemahaman Terpadu</div>
+        <h2 class="section-title">🎯 Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p class="section-desc">Terdiri atas 20 soal pilihan ganda (30% pemahaman konsep dasar, 40% aplikasi konsep, dan 30% analisis kasus klinis) lengkap dengan koreksi dan pembahasan.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <div class="quiz-stat" id="quizScoreText">Terjawab: 0 / 20 • Skor Benar: 0 (0%)</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">Pilih salah satu opsi A–E pada setiap soal untuk langsung melihat validasi dan pembahasannya.</div>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="filterWrongBtn">Tampilkan yang Salah Saja</button>
+            <button class="action-btn" id="resetQuizBtn">Ulangi Semua Soal</button>
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" onclick="goToSection('sec-6')">← Bagian 06: Flashcard 3D (15 Kartu)</button>
+        <button class="footer-nav-btn primary" onclick="goToSection('sec-1')">Kembali ke Bagian 01: Overview ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. DATA FLASHCARD (15 KARTU ACTIVE RECALL)
+       ===================================================================== */
+    const flashcardsData = [
+      {
+        cat: "Ruang Lingkup Digital",
+        q: "Apa perbedaan utama fokus fungsi antara aplikasi mHealth, perangkat wearable, platform telehealth, dan AI-enabled systems?",
+        a: "mHealth berfokus pada pemantauan & edukasi mandiri via ponsel; wearable memantau parameter fisiologis kontinu (detak jantung, langkah, tidur); telehealth menghubungkan konsultasi jarak jauh (chat, video, e-prescription); sedangkan AI-enabled systems menjalankan prediksi risiko, chatbot, dan decision support system."
+      },
+      {
+        cat: "AI Histopatologi (DeepBRaIN)",
+        q: "Bagaimana alur kerja DeepBRaIN mengubah proses pembacaan histopatologi tumor payudara dibandingkan metode manual?",
+        a: "Pada metode manual, dokter PA memeriksa 6–8 slide (@ ~10 FOV) satu per satu di mikroskop. Dengan DeepBRaIN, slide dipindai menjadi Whole Slide Image (WSI), AI menandai area berpola tumor jinak/ganas terlebih dahulu (targeted areas), lalu dokter PA mengonfirmasi dan menyusun laporan akhir."
+      },
+      {
+        cat: "Pengembangan Aplikasi",
+        q: "Sebutkan 4 faktor utama yang mendukung pemanfaatan aplikasi digital kesehatan secara efektif di masyarakat!",
+        a: "1) User-centered design (sesuai kebutuhan pengguna), 2) Gamification (poin/level/tantangan untuk motivasi), 3) Cultural tailoring (penyesuaian bahasa & budaya lokal), dan 4) Kerangka kerja etis (privasi & keamanan data)."
+      },
+      {
+        cat: "Aspek Pengembangan Digital",
+        q: "Mengapa aspek 'Adaptasi Budaya & Kesetaraan' serta 'Infrastruktur & Skalabilitas' penting dalam layanan kesehatan digital komunitas?",
+        a: "Adaptasi budaya dan bahasa mencegah resistensi pada kelompok rentan sekaligus mengurangi kesenjangan literasi digital, sementara infrastruktur TIK dan interoperabilitas memungkinkan perluasan layanan di wilayah terbatas sumber daya."
+      },
+      {
+        cat: "Epidemiologi Maternal",
+        q: "Bagaimana pergeseran proporsi penyebab kematian ibu hamil di Indonesia antara periode ≤1990 hingga 2016–2022?",
+        a: "Perdarahan obstetri turun dari 47,9% menjadi 17,9%, namun Komplikasi Non-Obstetri melonjak tajam dari 9,5% menjadi 49,4% (penyebab utama saat ini), diikuti gangguan hipertensi (18,5%) dan infeksi kehamilan (4,9%)."
+      },
+      {
+        cat: "Penapisan Kehamilan (KSPR)",
+        q: "Apa 5 komponen penilaian dalam Kartu Skor Poedji Rochjati (KSPR) dan 3 kategori hasil klasifikasinya?",
+        a: "Komponen: Umur ibu, paritas, jarak antar kehamilan, riwayat obstetri, dan kondisi medis saat ini. Klasifikasi hasil: Risiko Rendah, Risiko Tinggi, dan Risiko Sangat Tinggi untuk menyusun perencanaan persalinan aman."
+      },
+      {
+        cat: "Tanda Bahaya Kehamilan",
+        q: "Sebutkan 8 kondisi ibu dan janin yang perlu mendapatkan perhatian khusus pada ibu hamil di layanan primer!",
+        a: "1) Tidak mau makan & muntah terus-menerus, 2) BB tidak naik, 3) Bengkak tangan/wajah & kejang, 4) Kelainan letak janin, 5) Perdarahan, 6) Gerakan janin berkurang/hilang, 7) Ketuban pecah sebelum waktunya (KPD), 8) Penyakit ibu berat (jantung, anemia berat, TBC, malaria, IMS)."
+      },
+      {
+        cat: "Notifikasi Puskesmas (#2 & #6)",
+        q: "Kapan Notifikasi Jadwal ANC (#2) muncul dan apa pemicu serta tindakan pada Notifikasi Keterlambatan ANC (#6)?",
+        a: "Notifikasi Jadwal ANC muncul otomatis pada H-3 dan H-1 untuk memastikan minimal 6x kunjungan ANC. Jika ibu absen >2 minggu dari jadwal, muncul Notifikasi Keterlambatan ANC ('kunjungan tertunda') yang memicu kunjungan rumah oleh kader/bidan."
+      },
+      {
+        cat: "Notifikasi Puskesmas (#5 & #7)",
+        q: "Apa perbedaan waktu aktivasi dan tujuan antara Notifikasi Usia Kehamilan Kritis (#5) dan Notifikasi Kesiapan Persalinan & Rujukan (#7)?",
+        a: "Notifikasi #5 aktif pada usia gestasi 28 minggu dan 36 minggu untuk persiapan logistik & pendamping; sedangkan Notifikasi #7 aktif menjelang HPL untuk mengecek transportasi, donor darah, dan koneksi rujukan online SISRUTE."
+      },
+      {
+        cat: "Gawat Darurat Maternal (#10)",
+        q: "Apa saja kriteria pemicu Notifikasi Gawat Darurat (Emergency Alert / Kode Merah) pada sistem informasi Puskesmas?",
+        a: "Perdarahan, kejang, tekanan darah >160/110 mmHg, nyeri kepala berat, atau edema ekstrem. Sistem segera mengirim peringatan prioritas tinggi ke bidan, dokter, pengelola KIA, dan RS rujukan disertai panduan stabilisasi awal."
+      },
+      {
+        cat: "Notifikasi Nifas & Kelas Ibu (#8 & #11)",
+        q: "Berapa target standar kunjungan nifas dan pertemuan kelas ibu hamil yang dipantau oleh notifikasi Puskesmas?",
+        a: "Kunjungan nifas dipantau sebanyak 3 kali (KF1–KF3) beserta tanda bahaya nifas & ASI eksklusif, sedangkan Kelas Ibu Hamil dipantau kehadirannya minimal ≥3 kali pertemuan (dilengkapi pre/post test & penilaian asupan makan)."
+      },
+      {
+        cat: "Timeline Pengembangan Aplikasi",
+        q: "Urutkan 5 tahapan pengembangan aplikasi kesehatan ibu dan anak berbasis pendekatan partisipatif!",
+        a: "1) Perancangan bersama (mini lokakarya), 2) Desain Web (FGD & co-design kader, bidan desa, tim IT), 3) Pembuatan Akun Ibu, 4) Pelatihan & Simulasi literasi digital, 5) Uji Coba Lapangan (pilot project) & Integrasi IoT."
+      },
+      {
+        cat: "IoT Posyandu Pintar",
+        q: "Bagaimana pembagian peran Sensor Load Cell, Sensor Ultrasonic, dan Mikrokontroler dalam otomatisasi Posyandu Pintar?",
+        a: "Sensor Load Cell mengukur berat badan, Sensor Ultrasonic mengukur tinggi badan melalui gelombang pantul, dan Mikrokontroler mengemas ID unik ibu/anak beserta BB, TB, TD, dan hasil lab dalam satu paket data untuk dikirim ke sistem web via internet."
+      },
+      {
+        cat: "Edukasi Ibu Hamil Online",
+        q: "Sebutkan 4 topik utama edukasi digital pada antarmuka kelas ibu hamil online!",
+        a: "1) Pelurusan mitos selama kehamilan (mis. berdiri di muka pintu atau menganiaya hewan), 2) Perencanaan persalinan (kalender HPL), 3) Diet dan penghitungan kalori (~2500 kkal seimbang), dan 4) Manajemen stres ibu hamil."
+      },
+      {
+        cat: "Edukasi GTM Balita",
+        q: "Bagaimana mekanisme 'Rule of 15' yang diajarkan pada antarmuka ibu anak balita untuk menghadapi Gerakan Tutup Mulut (GTM)?",
+        a: "Jika anak menolak makan atau menutup mulut, hentikan pemberian makan dengan tenang tanpa memaksa, tunggu jeda selama 15 menit, lalu tawarkan kembali makanan secara positif."
+      }
+    ];
+
+    /* =====================================================================
+       2. DATA KUIS EVALUASI (20 SOAL MCQ: 6 DASAR, 8 APLIKASI, 6 KASUS)
+       ===================================================================== */
+    const quizData = [
+      // --- 6 SOAL PEMAHAMAN KONSEP DASAR (30%) ---
+      {
+        level: "Konsep Dasar",
+        stem: "1. Kategori aplikasi digital kesehatan yang memanfaatkan perangkat sandang seperti smartwatch atau sensor tubuh untuk memantau detak jantung, langkah harian, dan kualitas tidur disebut sebagai...",
+        options: [
+          "A. Platform telehealth / telemedicine",
+          "B. Perangkat wearable",
+          "C. Sistem pendukung keputusan klinis (DSS)",
+          "D. Electronic Health Record (EHR)",
+          "E. Sistem rujukan terintegrasi (SISRUTE)"
+        ],
+        answer: 1,
+        explanation: "Perangkat wearable mencakup smartwatch atau sensor tubuh yang memantau detak jantung, jumlah langkah, kualitas tidur, dan aktivitas fisik secara kontinu."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "2. Dalam pengembangan aplikasi kesehatan komunitas, pendekatan 'Cultural Tailoring' bertujuan untuk...",
+        options: [
+          "A. Menambahkan sistem poin dan papan peringkat agar kader berkompetisi",
+          "B. Menjamin enkripsi server agar data rekam medis tidak diretas",
+          "C. Menyesuaikan konten aplikasi dengan konteks budaya lokal, bahasa daerah, nilai keluarga, dan norma sosial",
+          "D. Menghubungkan perangkat keras mikrokontroler ke jaringan internet",
+          "E. Menggantikan seluruh peran dokter spesialis dengan algoritma otomatis"
+        ],
+        answer: 2,
+        explanation: "Cultural tailoring adalah penyesuaian konten, bahasa, dan pendekatan aplikasi dengan budaya lokal serta norma sosial agar mudah diterima masyarakat."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "3. Berdasarkan data epidemiologi penyebab kematian ibu hamil di Indonesia pada periode 2016–2022, kelompok penyebab yang menempati proporsi terbesar (49,4%) adalah...",
+        options: [
+          "A. Perdarahan obstetri (Obstetric Haemorrhage)",
+          "B. Infeksi terkait kehamilan",
+          "C. Gangguan hipertensi dalam kehamilan",
+          "D. Komplikasi non-obstetri (penyakit penyerta ibu)",
+          "E. Kehamilan dengan luaran abortus"
+        ],
+        answer: 3,
+        explanation: "Pada periode 2016–2022, komplikasi non-obstetri meningkat drastis menjadi 49,4% (hampir separuh penyebab kematian ibu), melampaui gangguan hipertensi (18,5%) dan perdarahan obstetri (17,9%)."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "4. Manakah di antara parameter berikut yang BUKAN merupakan salah satu dari lima komponen utama penilaian pada Kartu Skor Poedji Rochjati (KSPR)?",
+        options: [
+          "A. Umur ibu",
+          "B. Paritas (jumlah persalinan sebelumnya)",
+          "C. Jarak antar kehamilan",
+          "D. Golongan darah rhesus suami",
+          "E. Riwayat obstetri dan kondisi medis saat ini"
+        ],
+        answer: 3,
+        explanation: "Lima komponen penilaian KSPR meliputi: umur ibu, paritas, jarak antar kehamilan, riwayat obstetri (preeklamsia, perdarahan, persalinan lama), dan kondisi medis saat ini (anemia, hipertensi, diabetes, dll.)."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "5. Pada sistem otomatisasi antropometri Posyandu Pintar berbasis Internet of Things (IoT), komponen sensor yang berfungsi mengukur tinggi badan menggunakan gelombang pantul adalah...",
+        options: [
+          "A. Sensor Load Cell",
+          "B. Sensor Ultrasonic",
+          "C. Sensor Photoplethysmography",
+          "D. Sensor Piezoelektrik Tekanan",
+          "E. Sensor Termistor Inframerah"
+        ],
+        answer: 1,
+        explanation: "Sensor ultrasonic memancarkan gelombang ultrasonik dan menangkap pantulannya melalui receiving sensor untuk menghitung tinggi badan, sedangkan sensor load cell digunakan untuk berat badan."
+      },
+      {
+        level: "Konsep Dasar",
+        stem: "6. Jumlah minimal kunjungan Antenatal Care (ANC) sesuai standar yang dipantau melalui sistem notifikasi Puskesmas adalah...",
+        options: [
+          "A. Minimal 2 kali selama kehamilan",
+          "B. Minimal 4 kali selama kehamilan",
+          "C. Minimal 6 kali selama kehamilan",
+          "D. Minimal 8 kali selama kehamilan",
+          "E. Minimal 10 kali selama kehamilan"
+        ],
+        answer: 2,
+        explanation: "Notifikasi Jadwal Pemeriksaan Antenatal (ANC) bertujuan memastikan ibu hamil menjalani minimal 6 kali kunjungan ANC sesuai standar."
+      },
+
+      // --- 8 SOAL APLIKASI KONSEP (40%) ---
+      {
+        level: "Aplikasi Konsep",
+        stem: "7. Seorang dokter Patologi Anatomi menerima sampel jaringan dari pasien tumor payudara yang terdiri atas 7 slide histopatologi (@ 10 lapang pandang). Jika menggunakan alur kerja berbasis DeepBRaIN, bagaimana urutan proses yang terjadi sebelum laporan akhir diterbitkan?",
+        options: [
+          "A. Dokter membaca seluruh 70 lapang pandang secara manual lalu mengunggah hasil ketikan ke DeepBRaIN",
+          "B. Slide dipindai menjadi Whole Slide Image (WSI), DeepBRaIN menandai area pola jinak/ganas, lalu dokter PA mengonfirmasi dan menyusun laporan akhir",
+          "C. DeepBRaIN mencetak laporan diagnosis final secara otomatis tanpa perlu verifikasi dokter spesialis",
+          "D. Pasien mengunggah foto mikroskop ponsel ke chatbot untuk mendapatkan e-prescription",
+          "E. Slide langsung diarsipkan ke folder digital tanpa dilakukan pemindaian WSI"
+        ],
+        answer: 1,
+        explanation: "DeepBRaIN bekerja dengan memindai slide menjadi WSI, menandai area berpola khas tumor jinak/ganas (targeted areas), kemudian dokter Patologi Anatomi melakukan konfirmasi akhir dan menyusun laporan."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "8. Seorang ibu hamil memiliki jadwal pemeriksaan ANC pada tanggal 20 November. Apabila sistem informasi Puskesmas beroperasi sesuai aturan Notifikasi Jadwal ANC (#2), kapan pengingat otomatis akan dikirimkan kepada ibu hamil, kader, dan bidan wilayah?",
+        options: [
+          "A. Tanggal 13 November (H-7) dan 17 November (H-3)",
+          "B. Tanggal 17 November (H-3) dan 19 November (H-1)",
+          "C. Tanggal 19 November (H-1) dan 21 November (H+1)",
+          "D. Hanya pada hari pemeriksaan tanggal 20 November",
+          "E. Dua minggu setelah tanggal 20 November jika tidak datang"
+        ],
+        answer: 1,
+        explanation: "Notifikasi Jadwal Pemeriksaan Antenatal (ANC) muncul secara otomatis pada H-3 dan H-1 sebelum jadwal pemeriksaan berikutnya."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "9. Dalam sistem informasi kesehatan ibu di Puskesmas, peringatan otomatis pada usia kehamilan 28 minggu dan 36 minggu termasuk ke dalam jenis notifikasi...",
+        options: [
+          "A. Notifikasi Keterlambatan atau Ketidakhadiran ANC",
+          "B. Notifikasi Hasil Pemeriksaan Laboratorium Abnormal",
+          "C. Notifikasi Usia Kehamilan Kritis",
+          "D. Notifikasi Kondisi Pasca Persalinan (Nifas)",
+          "E. Notifikasi Capaian dan Ketertinggalan Program"
+        ],
+        answer: 2,
+        explanation: "Notifikasi Usia Kehamilan Kritis muncul otomatis tepat pada usia gestasi 28 minggu (awal Trimester III) dan 36 minggu (mendekati HPL) untuk menyiapkan rencana persalinan aman dan logistik."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "10. Apabila seorang ibu hamil tercatat tidak menghadiri jadwal kontrol ANC selama lebih dari 2 minggu dari tanggal yang dijadwalkan, sistem menandai data tersebut sebagai 'kunjungan tertunda' dan mengirimkan peringatan kepada kader serta bidan desa untuk...",
+        options: [
+          "A. Menghapus akun ibu hamil dari basis data Puskesmas",
+          "B. Melakukan kunjungan rumah guna mencegah lost to follow-up",
+          "C. Mengaktifkan kode merah darurat ke rumah sakit PONEK",
+          "D. Menunda pemberian imunisasi Tetanus Toksoid hingga masa nifas",
+          "E. Mengalihkan pemantauan sepenuhnya ke aplikasi wearable"
+        ],
+        answer: 1,
+        explanation: "Notifikasi Keterlambatan/Ketidakhadiran ANC (>2 minggu) mendorong tindak lanjut berupa kunjungan rumah oleh kader atau bidan desa untuk mencegah lost to follow-up."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "11. Pada tahap pengembangan aplikasi kesehatan ibu dan anak, metode Focus Group Discussion (FGD) dan co-design yang melibatkan kader, bidan desa, serta tim IT dilakukan pada tahap...",
+        options: [
+          "A. Perancangan bersama (mini lokakarya awal)",
+          "B. Desain Web",
+          "C. Pembuatan Akun Ibu",
+          "D. Pelatihan dan Simulasi",
+          "E. Uji Coba Lapangan dan Evaluasi"
+        ],
+        answer: 1,
+        explanation: "Dalam timeline pengembangan aplikasi, pendekatan FGD dan co-design yang melibatkan kader, bidan desa, serta tim IT dilaksanakan pada tahap Desain Web."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "12. Bagaimana alur kerja perangkat keras IoT di Posyandu Pintar setelah sensor load cell dan sensor ultrasonic selesai mengukur berat serta tinggi badan balita?",
+        options: [
+          "A. Kader mencatat angka dari layar sensor ke buku register lalu memotretnya",
+          "B. Mikrokontroler mengemas ID unik beserta data BB, TB, TD, dan hasil lab dalam satu paket data dan mengirimkannya ke sistem web via internet",
+          "C. Sensor langsung mencetak kartu KMS kertas melalui koneksi Bluetooth",
+          "D. Data disimpan secara offline di kartu memori dan baru diunduh setiap akhir tahun",
+          "E. Mikrokontroler mengirimkan SMS manual ke nomor pribadi Kepala Dinas Kesehatan"
+        ],
+        answer: 1,
+        explanation: "Mikrokontroler (seperti MSP430 / Cortex-M0+) menggabungkan ID unik ibu/anak dengan paket data antropometri (BB, TB) dan klinis (TD, hasil lab) lalu mengirimkannya langsung ke sistem web melalui internet."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "13. Seorang ibu anak balita berkonsultasi melalui fitur edukasi online karena anaknya usia 15 bulan menutup mulut dan menolak makan saat disuapi. Berdasarkan prinsip 'Rule of 15' pada materi perkuliahan, langkah yang tepat dilakukan ibu adalah...",
+        options: [
+          "A. Tetap menyuapi sedikit demi sedikit selama 15 menit sambil mengalihkan perhatian dengan gawai",
+          "B. Menghentikan pemberian makan tanpa memaksa, menunggu jeda waktu 15 menit, lalu menawarkan kembali makanan secara positif",
+          "C. Mengganti seluruh makanan padat dengan susu formula selama 15 hari berturut-turut",
+          "D. Memberikan suplemen penambah nafsu makan setiap 15 jam sekali",
+          "E. Membiarkan anak tidak makan hingga jadwal makan berikutnya 6 jam kemudian"
+        ],
+        answer: 1,
+        explanation: "Prinsip Rule of 15 mengajarkan orang tua untuk menghentikan upaya menyuapi saat anak menolak/tutup mulut, memberi jeda 15 menit tanpa paksaan, lalu menawarkannya kembali."
+      },
+      {
+        level: "Aplikasi Konsep",
+        stem: "14. Fitur Notifikasi Pemantauan Kelas Ibu Hamil (#11) di Puskesmas terintegrasi dengan jadwal ANC agar tidak tumpang tindih dan memonitor keikutsertaan ibu hamil dengan target kehadiran minimal...",
+        options: [
+          "A. Minimal ≥1 kali pertemuan",
+          "B. Minimal ≥2 kali pertemuan",
+          "C. Minimal ≥3 kali pertemuan",
+          "D. Minimal ≥5 kali pertemuan",
+          "E. Minimal ≥6 kali pertemuan"
+        ],
+        answer: 2,
+        explanation: "Notifikasi #11 memonitor kehadiran dan partisipasi kelas ibu hamil dengan target minimal ≥3 kali pertemuan serta dilengkapi LMS online (pre/post test) dan penilaian kecukupan asupan makan."
+      },
+
+      // --- 6 SOAL ANALISIS KASUS / SKENARIO TERINTEGRASI (30%) ---
+      {
+        level: "Analisis Kasus",
+        stem: "15. Ny. R, G2P1A0 usia 34 tahun, gestasi 35 minggu, datang ke Puskesmas dengan keluhan nyeri kepala hebat dan pandangan kabur sejak 4 jam lalu. Pemeriksaan menunjukkan tekanan darah 168/112 mmHg, edema ekstrem pada wajah dan tungkai, serta proteinuria +3. Dalam sistem informasi kesehatan ibu Puskesmas, notifikasi prioritas apa yang langsung aktif secara otomatis?",
+        options: [
+          "A. Notifikasi Jadwal ANC (H-3) dengan kode hijau",
+          "B. Notifikasi Gawat Darurat (Emergency Alert) dengan kode merah disertai rekomendasi tindakan awal dan rujukan terdekat",
+          "C. Notifikasi Kebutuhan Imunisasi Tetanus Toksoid (TT3)",
+          "D. Notifikasi Pemantauan Kelas Ibu Hamil online",
+          "E. Notifikasi Capaian Program KIA bulanan"
+        ],
+        answer: 1,
+        explanation: "Tekanan darah >160/110 mmHg (168/112 mmHg) disertai nyeri kepala berat dan edema ekstrem merupakan kriteria pemicu Notifikasi Gawat Darurat (Emergency Alert / Kode Merah) yang dikirim ke bidan, dokter, pengelola KIA, dan RS rujukan."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "16. Ny. D, usia 38 tahun dengan riwayat persalinan prematur sebelumnya dan saat ini menderita diabetes melitus serta anemia (Hb 9,2 g/dL), terdaftar di wilayah kerja Puskesmas. Berdasarkan hasil penapisan KSPR dan pemeriksaan laboratoriumnya, kombinasi tindak lanjut yang paling tepat diarahkan oleh sistem notifikasi Puskesmas adalah...",
+        options: [
+          "A. Pemantauan mandiri melalui e-KMS tanpa perlu kunjungan dokter Puskesmas",
+          "B. Aktivasi Notifikasi Risiko Tinggi (#1) dan Lab Abnormal (#4) untuk pemantauan intensif atau rujukan terencana ke fasilitas PONEK",
+          "C. Penjadwalan persalinan normal di rumah dibantu oleh kader kesehatan desa",
+          "D. Penundaan pemeriksaan laboratorium hingga usia kehamilan mencapai 40 minggu",
+          "E. Pemberian gamifikasi poin tanpa evaluasi medis lanjutan"
+        ],
+        answer: 1,
+        explanation: "Kombinasi usia ekstrem, riwayat prematur, diabetes, dan Hb abnormal memicu Notifikasi Risiko Tinggi (#1) dan Hasil Lab Abnormal (#4) sehingga dokter Puskesmas/bidan koordinator melakukan pemantauan intensif atau rujukan terencana ke fasilitas PONEK."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "17. Ny. M baru saja melahirkan bayi laki-laki sehat 3 hari yang lalu di Puskesmas. Setelah bidan menginput data persalinan ke dalam aplikasi, sistem secara otomatis mengaktifkan Notifikasi Kondisi Pasca Persalinan (#8). Manakah rangkaian pemantauan yang menjadi fokus utama notifikasi tersebut?",
+        options: [
+          "A. Jadwal kunjungan nifas (KF1–KF3), deteksi perdarahan/demam/infeksi luka, serta status pemberian ASI eksklusif",
+          "B. Penilaian skor KSPR awal dan skrining kelainan letak janin",
+          "C. Pengingat jadwal imunisasi TT1 dan kalender HPL",
+          "D. Penanganan Gerakan Tutup Mulut (GTM) dengan Rule of 15 pada bayi baru lahir",
+          "E. Pemindaian Whole Slide Image histopatologi plasenta"
+        ],
+        answer: 0,
+        explanation: "Notifikasi Kondisi Pasca Persalinan (Nifas) aktif setelah data persalinan masuk untuk mengingatkan jadwal KF1–KF3, memantau tanda bahaya nifas (perdarahan, demam, infeksi luka), dan memastikan status ASI eksklusif."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "18. Sebuah Puskesmas di wilayah kepulauan dengan keterbatasan dokter spesialis ingin mengimplementasikan aplikasi pemantauan ibu hamil berisiko dan posyandu pintar. Selama 3 bulan pertama, aplikasi jarang digunakan oleh kader dan ibu hamil karena bahasa antarmuka terlalu teknis medis dan sinyal internet sering terputus. Berdasarkan 5 tema pengembangan digital kesehatan, aspek apa yang paling mendesak diperbaiki tim?",
+        options: [
+          "A. Menambahkan fitur pembayaran elektronik untuk konsultasi spesialis",
+          "B. Adaptasi budaya/bahasa (literasi digital & bahasa sederhana) serta penguatan infrastruktur TIK dan interoperabilitas lokal",
+          "C. Mengganti tim IT dengan dokter spesialis Patologi Anatomi",
+          "D. Menghapus seluruh fitur notifikasi agar aplikasi menjadi lebih ringan",
+          "E. Mewajibkan seluruh ibu hamil membeli smartwatch berharga mahal"
+        ],
+        answer: 1,
+        explanation: "Kendala istilah teknis yang sulit dipahami kader/ibu memerlukan 'Adaptasi Budaya & Kesetaraan' (penyesuaian bahasa & literasi digital), sedangkan kendala konektivitas memerlukan penguatan 'Infrastruktur & Skalabilitas' yang sesuai wilayah terbatas sumber daya."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "19. Di sebuah desa binaan, seorang ibu hamil menolak mengonsumsi sumber protein hewani tertentu dan menghindari keluar rumah menjelang sore karena mitos lokal bahwa hal tersebut dapat menyebabkan persalinan macet atau kecacatan janin. Fitur edukasi spesifik dalam aplikasi antarmuka ibu hamil yang dirancang untuk mengatasi hambatan ini adalah...",
+        options: [
+          "A. Modul Kelas Ibu Hamil Online berisi pelurusan mitos selama kehamilan berbasis bukti serta edukasi diet dan penghitungan kalori",
+          "B. Modul membaca citra histopatologi tumor payudara menggunakan DeepBRaIN",
+          "C. Modul kalibrasi sensor load cell dan mikrokontroler MSP430",
+          "D. Modul pelaporan indikator capaian program KIA untuk Dinas Kesehatan",
+          "E. Modul rujukan gawat darurat SISRUTE kode merah"
+        ],
+        answer: 0,
+        explanation: "Antarmuka ibu hamil menyediakan Kelas Ibu Hamil Online yang secara khusus membahas pelurusan mitos selama kehamilan (seperti mitos berdiri di pintu atau menganiaya hewan) serta panduan diet dan penghitungan kalori harian."
+      },
+      {
+        level: "Analisis Kasus",
+        stem: "20. Dalam evaluasi program KIA tahunan, Kepala Puskesmas ingin mengetahui persentase cakupan ANC lengkap, proporsi persalinan oleh tenaga kesehatan, jumlah ibu risiko tinggi yang berhasil dirujuk, serta cakupan imunisasi TT di wilayah kerjanya untuk dilaporkan ke Dinas Kesehatan. Fitur sistem yang menyajikan data agregat ini adalah...",
+        options: [
+          "A. Notifikasi Usia Kehamilan Kritis (#5)",
+          "B. Notifikasi Capaian dan Ketertinggalan Program (#9)",
+          "C. Notifikasi Gawat Darurat Emergency Alert (#10)",
+          "D. Notifikasi Jadwal Pemeriksaan ANC H-1 (#2)",
+          "E. Sensor Ultrasonic Posyandu Pintar"
+        ],
+        answer: 1,
+        explanation: "Notifikasi Capaian dan Ketertinggalan Program (#9) dirancang khusus bagi pengelola program KIA dan Kepala Puskesmas untuk memantau indikator kinerja KIA dan pelaporan ke Dinas Kesehatan."
+      }
+    ];
+
+    /* =====================================================================
+       3. STATE & NAVIGATION LOGIC
+       ===================================================================== */
+    const sectionIds = ['sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5', 'sec-6', 'sec-7'];
+    let currentSectionId = 'sec-1';
+    const visitedSections = new Set(['sec-1']);
+
+    function updateProgressUI() {
+      const idx = sectionIds.indexOf(currentSectionId);
+      const pct = Math.round((visitedSections.size / sectionIds.length) * 100);
+      document.getElementById('progressText').textContent =
+        `Progres Belajar: Bagian 0${idx + 1} dari 07 (${pct}% dikunjungi)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-target');
+        btn.classList.toggle('active', target === currentSectionId);
+        if (visitedSections.has(target)) {
+          btn.classList.add('completed');
+        }
+      });
+    }
+
+    function goToSection(targetId) {
+      currentSectionId = targetId;
+      visitedSections.add(targetId);
+
+      document.querySelectorAll('.module-section').forEach(sec => {
+        sec.classList.toggle('active-section', sec.id === targetId);
+      });
+
+      updateProgressUI();
+
+      if (!document.body.classList.contains('show-all-sections')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        goToSection(btn.getAttribute('data-target'));
+      });
+    });
+
+    /* View Mode Toggle (Per Bagian vs Semua Bagian) */
+    const toggleViewBtn = document.getElementById('toggleViewMode');
+    toggleViewBtn.addEventListener('click', () => {
+      const isAll = document.body.classList.toggle('show-all-sections');
+      toggleViewBtn.textContent = isAll ? 'Mode: Semua Bagian' : 'Mode: Per Bagian';
+      toggleViewBtn.classList.toggle('is-on', isAll);
+    });
+
+    /* Active Recall Mode Toggle */
+    const toggleRecallBtn = document.getElementById('toggleRecallMode');
+    toggleRecallBtn.addEventListener('click', () => {
+      const isRecall = document.body.classList.toggle('recall-mode');
+      toggleRecallBtn.textContent = isRecall ? 'Uji Ingatan: On' : 'Uji Ingatan: Off';
+      toggleRecallBtn.classList.toggle('is-on', isRecall);
+      if (!isRecall) {
+        document.querySelectorAll('.recall-term.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('recall-term') && document.body.classList.contains('recall-mode')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    /* Font Family Toggle (Sans vs Serif) */
+    const toggleFontBtn = document.getElementById('toggleFontFamily');
+    toggleFontBtn.addEventListener('click', () => {
+      const isSerif = document.body.classList.toggle('font-serif-mode');
+      toggleFontBtn.textContent = isSerif ? 'Font: Serif' : 'Font: Sans';
+      toggleFontBtn.classList.toggle('is-on', isSerif);
+    });
+
+    /* Font Size Controls */
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('size-small', 'size-normal', 'size-large');
+        document.body.classList.add(btn.getAttribute('data-size'));
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    /* =====================================================================
+       4. INSTANT KEYWORD SEARCH WITH SECTION MATCH BADGES
+       ===================================================================== */
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    function removeHighlights() {
+      document.querySelectorAll('mark.search-hl').forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function highlightTextInElement(el, regex) {
+      let count = 0;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && ['SCRIPT', 'STYLE', 'INPUT', 'BUTTON'].includes(node.parentNode.tagName)) continue;
+        if (regex.test(node.nodeValue)) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach(textNode => {
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        const str = textNode.nodeValue;
+        str.replace(regex, (match, offset) => {
+          count++;
+          if (offset > lastIdx) {
+            frag.appendChild(document.createTextNode(str.slice(lastIdx, offset)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match;
+          frag.appendChild(mark);
+          lastIdx = offset + match.length;
+        });
+        if (lastIdx < str.length) {
+          frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return count;
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? 'block' : 'none';
+      removeHighlights();
+
+      if (q.length < 2) {
+        document.querySelectorAll('.search-badge').forEach(b => {
+          b.classList.remove('visible');
+          b.textContent = '0';
+        });
+        return;
+      }
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'gi');
+
+      sectionIds.forEach(secId => {
+        const secEl = document.getElementById(secId);
+        const matches = highlightTextInElement(secEl, regex);
+        const badge = document.querySelector(`.search-badge[data-badge="${secId}"]`);
+        if (badge) {
+          badge.textContent = matches;
+          badge.classList.toggle('visible', matches > 0);
+        }
+      });
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.focus();
+    });
+
+    /* =====================================================================
+       5. INTERACTIVE MIND MAP, TABS, NOTIFICATIONS & CASES
+       ===================================================================== */
+    function toggleTreeNode(btn) {
+      const children = btn.nextElementSibling;
+      if (!children) return;
+      const isCollapsed = children.classList.toggle('collapsed');
+      btn.innerHTML = btn.innerHTML.replace(isCollapsed ? '▼' : '▶', isCollapsed ? '▶' : '▼');
+    }
+
+    document.getElementById('expandAllTree').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree .tree-children').forEach(c => c.classList.remove('collapsed'));
+      document.querySelectorAll('#mindmapTree .tree-toggle').forEach(b => {
+        b.innerHTML = b.innerHTML.replace('▶', '▼');
+      });
+    });
+
+    document.getElementById('collapseAllTree').addEventListener('click', () => {
+      document.querySelectorAll('#mindmapTree .tree-children').forEach((c, idx) => {
+        if (idx > 0) c.classList.add('collapsed');
+      });
+      document.querySelectorAll('#mindmapTree .tree-toggle').forEach((b, idx) => {
+        if (idx > 0) b.innerHTML = b.innerHTML.replace('▼', '▶');
+      });
+    });
+
+    document.getElementById('copyMermaidBtn').addEventListener('click', function () {
+      const mermaidCode = `mindmap
+  root((Aplikasi Digital Kesehatan Keluarga & Komunitas))
+    Ruang Lingkup & AI
+      mHealth & Wearable
+      Telehealth & e-Prescription
+      AI DeepBRaIN (WSI Histopatologi)
+      4 Faktor (UCD, Gamification, Cultural Tailoring, Etis)
+    Ibu Hamil Berisiko
+      MMR Nasional 249 & Non-Obstetri 49.4%
+      KSPR (Umur, Paritas, Jarak, Riwayat, Medis)
+      8 Kondisi Perhatian (Tanda Bahaya)
+    11 Notifikasi Puskesmas
+      Klinis & Darurat (#1 Risiko Tinggi, #4 Lab, #10 Kode Merah >160/110)
+      Jadwal (#2 ANC min 6x H-3/H-1, #3 TT1-TT5, #6 Absen >2 mgg)
+      Persalinan & Program (#5 28 & 36 mgg, #7 SISRUTE, #8 KF1-KF3, #9 Dinkes, #11 Kelas >=3x)
+    IoT Posyandu Pintar
+      Sensor Load Cell (Berat Badan)
+      Sensor Ultrasonic (Tinggi Badan)
+      Mikrokontroler -> Web Otomatis
+    Antarmuka Pemberdayaan 1000 HPK
+      e-KMS & Si-Bunda
+      Kelas Ibu Hamil Online (Mitos, Kalori 2500 kkal, Stres)
+      GTM Balita (Rule of 15)`;
+      navigator.clipboard.writeText(mermaidCode).then(() => {
+        const orig = this.textContent;
+        this.textContent = 'Tersalin ke Clipboard ✓';
+        setTimeout(() => { this.textContent = orig; }, 2000);
+      });
+    });
+
+    function switchTab(btn, panelId) {
+      const parent = btn.closest('.section-body');
+      parent.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function filterNotif(cat, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('#notifGrid .notif-card').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden-notif');
+        } else {
+          card.classList.add('hidden-notif');
+        }
+      });
+    }
+
+    function toggleCaseSteps(stepsId, btn) {
+      const el = document.getElementById(stepsId);
+      const shown = el.classList.toggle('revealed');
+      btn.textContent = shown ? 'Sembunyikan Langkah Analisis' : 'Tampilkan Langkah Analisis & Penyelesaian';
+    }
+
+    /* =====================================================================
+       6. FLASHCARD 3D ENGINE
+       ===================================================================== */
+    let fcOrder = flashcardsData.map((_, i) => i);
+    let fcIndex = 0;
+    const masteredCards = new Set();
+
+    function renderFlashcard() {
+      const realIdx = fcOrder[fcIndex];
+      const item = flashcardsData[realIdx];
+      const cardEl = document.getElementById('fcCard');
+      cardEl.classList.remove('flipped');
+
+      document.getElementById('fcCategory').textContent = `KARTU ${fcIndex + 1} • ${item.cat.toUpperCase()}`;
+      document.getElementById('fcFrontText').textContent = item.q;
+      document.getElementById('fcBackText').textContent = item.a;
+      document.getElementById('fcCounter').textContent =
+        `Kartu ${fcIndex + 1} dari ${fcOrder.length} • Dikuasai: ${masteredCards.size} / ${fcOrder.length}`;
+
+      const masterBtn = document.getElementById('fcMasterBtn');
+      if (masteredCards.has(realIdx)) {
+        masterBtn.textContent = 'Sudah Hafal ✓ (Batalkan)';
+        masterBtn.classList.add('outline');
+      } else {
+        masterBtn.textContent = 'Tandai Sudah Hafal ✓';
+        masterBtn.classList.remove('outline');
+      }
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fcCard').classList.toggle('flipped');
+    }
+
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      fcIndex = (fcIndex + 1) % fcOrder.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcMasterBtn').addEventListener('click', () => {
+      const realIdx = fcOrder[fcIndex];
+      if (masteredCards.has(realIdx)) {
+        masteredCards.delete(realIdx);
+      } else {
+        masteredCards.add(realIdx);
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    document.getElementById('fcResetBtn').addEventListener('click', () => {
+      fcOrder = flashcardsData.map((_, i) => i);
+      fcIndex = 0;
+      masteredCards.clear();
+      renderFlashcard();
+    });
+
+    /* =====================================================================
+       7. QUIZ MCQ ENGINE (20 SOAL)
+       ===================================================================== */
+    const userQuizAnswers = new Array(quizData.length).fill(null);
+    let showOnlyWrong = false;
+
+    function updateQuizStats() {
+      let answered = 0;
+      let correct = 0;
+      userQuizAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === quizData[idx].answer) correct++;
+        }
+      });
+      const pct = answered > 0 ? Math.round((correct / quizData.length) * 100) : 0;
+      document.getElementById('quizScoreText').textContent =
+        `Terjawab: ${answered} / ${quizData.length} • Skor Benar: ${correct} (${pct}%)`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const qBox = document.createElement('div');
+        qBox.className = 'quiz-item';
+        qBox.id = `quiz-item-${qIdx}`;
+
+        const userChoice = userQuizAnswers[qIdx];
+        if (showOnlyWrong && (userChoice === null || userChoice === item.answer)) {
+          qBox.classList.add('hidden-quiz');
+        }
+
+        const header = document.createElement('div');
+        header.className = 'quiz-q-header';
+        header.innerHTML = `<span class="quiz-q-num">Soal ${qIdx + 1} dari ${quizData.length}</span><span class="quiz-level">${item.level}</span>`;
+
+        const stem = document.createElement('div');
+        stem.className = 'quiz-stem';
+        stem.textContent = item.stem;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = optText;
+
+          if (userChoice !== null) {
+            btn.disabled = true;
+            if (optIdx === item.answer) {
+              btn.classList.add('correct');
+            } else if (optIdx === userChoice) {
+              btn.classList.add('wrong');
+            }
+          }
+
+          btn.addEventListener('click', () => {
+            userQuizAnswers[qIdx] = optIdx;
+            updateQuizStats();
+            renderQuiz();
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        const exp = document.createElement('div');
+        exp.className = 'quiz-explanation' + (userChoice !== null ? ' visible' : '');
+        if (userChoice !== null) {
+          const isRight = userChoice === item.answer;
+          exp.innerHTML = `<strong>${isRight ? '✓ Jawaban Tepat!' : '✕ Kurang Tepat.'}</strong> ${item.explanation}`;
+        }
+
+        qBox.appendChild(header);
+        qBox.appendChild(stem);
+        qBox.appendChild(optsWrap);
+        qBox.appendChild(exp);
+        container.appendChild(qBox);
+      });
+
+      updateQuizStats();
+    }
+
+    document.getElementById('filterWrongBtn').addEventListener('click', function () {
+      showOnlyWrong = !showOnlyWrong;
+      this.textContent = showOnlyWrong ? 'Tampilkan Semua Soal' : 'Tampilkan yang Salah Saja';
+      this.classList.toggle('outline', !showOnlyWrong);
+      renderQuiz();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      userQuizAnswers.fill(null);
+      showOnlyWrong = false;
+      const fBtn = document.getElementById('filterWrongBtn');
+      fBtn.textContent = 'Tampilkan yang Salah Saja';
+      fBtn.classList.add('outline');
+      renderQuiz();
+    });
+
+    /* Initialize Components */
+    updateProgressUI();
+    renderFlashcard();
+    renderQuiz();
+  </script>
+</body>
+</html>

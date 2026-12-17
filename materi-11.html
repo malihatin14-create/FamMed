@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Belajar Interaktif: Layanan Kedokteran Ramah Budaya &amp; Kearifan Lokal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Ivory Sand Canvas & Pure White Card Surface */
+      --bg-canvas: #F9F7F2;
+      --bg-card: #FFFFFF;
+      --bg-toolbar: rgba(255, 255, 255, 0.96);
+      --text-main: #221E24;
+      --text-muted: #58525C;
+      --border-subtle: #E4DFD5;
+
+      /* DISTINCT 7-SECTION PALETTE: Royal Javanese Indigo, Sogan & Heritage */
+      /* Bagian 01: Royal Javanese Indigo (Biru Wedel) */
+      --s1-solid: #284B7A;
+      --s1-dark: #1D3759;
+      --s1-soft: #ECF1F8;
+      --s1-border: #B8C9E2;
+
+      /* Bagian 02: Emerald Pandan Leaf (Hijau Pandan) */
+      --s2-solid: #246A4D;
+      --s2-dark: #1A4F39;
+      --s2-soft: #EAF5F0;
+      --s2-border: #B3D9C8;
+
+      /* Bagian 03: Classic Sogan Batik Ochre (Cokelat Sogan) */
+      --s3-solid: #855324;
+      --s3-dark: #633D1A;
+      --s3-soft: #F8F1EA;
+      --s3-border: #E2C8AE;
+
+      /* Bagian 04: Royal Mangosteen Velvet (Ungu Manggis) */
+      --s4-solid: #6A396B;
+      --s4-dark: #4F2A50;
+      --s4-soft: #F5EEF6;
+      --s4-border: #D8BED9;
+
+      /* Bagian 05: Peacock Lagoon Cyan (Toska Merak) */
+      --s5-solid: #19647E;
+      --s5-dark: #11495C;
+      --s5-soft: #E9F4F8;
+      --s5-border: #B0D5E2;
+
+      /* Bagian 06: Tamarind Olive Bronze (Zaitun Asam Jawa) */
+      --s6-solid: #666229;
+      --s6-dark: #4B481D;
+      --s6-soft: #F4F3E8;
+      --s6-border: #D4D1AC;
+
+      /* Bagian 07: Terracotta Kraton Brick (Merah Bata Kraton) */
+      --s7-solid: #943B34;
+      --s7-dark: #702B26;
+      --s7-soft: #F9EEED;
+      --s7-border: #E5BBB8;
+
+      /* Typography Controls */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --active-font: var(--font-sans);
+      --base-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--active-font);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    body.font-serif {
+      --active-font: var(--font-serif);
+    }
+
+    body.size-sm { --base-size: 14.5px; }
+    body.size-md { --base-size: 16px; }
+    body.size-lg { --base-size: 18px; }
+
+    /* HERO HEADER - Deep Batik Espresso Night */
+    .hero {
+      background: linear-gradient(135deg, #241D2B 0%, #141018 100%);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2rem;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F2ECE1;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.26;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: #D8D0DF;
+      font-size: 0.96rem;
+      max-width: 72ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: #E7E0EC;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, #6BA3E8, #58B991, #D99B52);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 7-Color Spectrum Bar at Bottom of Hero */
+    .spectrum-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 6px;
+      width: 100%;
+    }
+    .sp-1 { background: var(--s1-solid); }
+    .sp-2 { background: var(--s2-solid); }
+    .sp-3 { background: var(--s3-solid); }
+    .sp-4 { background: var(--s4-solid); }
+    .sp-5 { background: var(--s5-solid); }
+    .sp-6 { background: var(--s6-solid); }
+    .sp-7 { background: var(--s7-solid); }
+
+    /* STICKY NAVIGATION & LEARNING TOOLBAR */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 18px rgba(36, 29, 43, 0.06);
+    }
+
+    .toolbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--btn-color, #284B7A);
+      background: #FFFFFF;
+      color: var(--btn-color, #284B7A);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-soft, #ECF1F8);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--btn-color, #284B7A);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-btn .check-mark {
+      display: none;
+      font-size: 0.75rem;
+    }
+
+    .nav-btn.visited .check-mark {
+      display: inline;
+    }
+
+    .match-badge {
+      display: none;
+      background: #B45309;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .match-badge.has-match {
+      display: inline-block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 230px;
+      max-width: 350px;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.42rem 2rem 0.42rem 0.8rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      background: #F9F7F2;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #284B7A;
+      background: #FFFFFF;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #EFECE4;
+    }
+
+    .ctrl-btn.is-on {
+      background: #241D2B;
+      color: #FFFFFF;
+      border-color: #241D2B;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #F9F7F2;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.36rem 0.58rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .segmented button.active {
+      background: #241D2B;
+      color: #FFFFFF;
+    }
+
+    /* MAIN CONTAINER & SECTION CARDS */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1.5px solid var(--sec-border, var(--border-subtle));
+      box-shadow: 0 8px 28px rgba(36, 29, 43, 0.05);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-card.active,
+    body.show-all .section-card {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL SOLID HEADER PER SECTION */
+    .section-header {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.92;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-desc {
+      margin-top: 0.45rem;
+      font-size: 0.92rem;
+      opacity: 0.93;
+      max-width: 72ch;
+    }
+
+    /* Section Color Themes */
+    .theme-s1 { --sec-solid: var(--s1-solid); --sec-dark: var(--s1-dark); --sec-soft: var(--s1-soft); --sec-border: var(--s1-border); }
+    .theme-s2 { --sec-solid: var(--s2-solid); --sec-dark: var(--s2-dark); --sec-soft: var(--s2-soft); --sec-border: var(--s2-border); }
+    .theme-s3 { --sec-solid: var(--s3-solid); --sec-dark: var(--s3-dark); --sec-soft: var(--s3-soft); --sec-border: var(--s3-border); }
+    .theme-s4 { --sec-solid: var(--s4-solid); --sec-dark: var(--s4-dark); --sec-soft: var(--s4-soft); --sec-border: var(--s4-border); }
+    .theme-s5 { --sec-solid: var(--s5-solid); --sec-dark: var(--s5-dark); --sec-soft: var(--s5-soft); --sec-border: var(--s5-border); }
+    .theme-s6 { --sec-solid: var(--s6-solid); --sec-dark: var(--s6-dark); --sec-soft: var(--s6-soft); --sec-border: var(--s6-border); }
+    .theme-s7 { --sec-solid: var(--s7-solid); --sec-dark: var(--s7-dark); --sec-soft: var(--s7-soft); --sec-border: var(--s7-border); }
+
+    /* CONTENT BODY & READABILITY (MAX 74CH) */
+    .section-body {
+      padding: 1.75rem;
+    }
+
+    .prose-block {
+      max-width: 74ch;
+    }
+
+    .prose-block p {
+      margin-bottom: 1.05rem;
+    }
+
+    .sub-heading {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      margin: 1.75rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--sec-soft);
+    }
+
+    .sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callout Boxes matching Section Color */
+    .callout {
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0;
+      max-width: 74ch;
+    }
+
+    .callout-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .tag-note {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      padding: 0.12rem 0.52rem;
+      border-radius: 5px;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .badge-rf-high {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .badge-rf-mod {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Lists */
+    .styled-list {
+      margin: 0.6rem 0 1.2rem 1.25rem;
+      max-width: 72ch;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.55rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Tables with Solid Section Header */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 10px;
+      border: 1px solid var(--sec-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+    }
+
+    tbody td {
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--sec-soft);
+    }
+
+    /* ACTIVE RECALL TERM MASKING */
+    .recall-term {
+      font-weight: 600;
+      color: var(--sec-solid);
+      border-bottom: 1.5px dashed var(--sec-solid);
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    body.recall-on .recall-term:not(.revealed) {
+      background-color: var(--sec-solid);
+      color: transparent;
+      border-bottom: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.05rem 0.45rem;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+    }
+
+    body.recall-on .recall-term:not(.revealed)::after {
+      content: "?";
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-left: -0.35rem;
+    }
+
+    body.recall-on .recall-term.revealed {
+      background-color: var(--sec-soft);
+      color: var(--sec-solid);
+      padding: 0.05rem 0.35rem;
+    }
+
+    /* INTERACTIVE MIND MAP TREE (SECTION 02) */
+    .mindmap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-solid);
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sec-dark);
+    }
+
+    .action-btn.outline {
+      background: #FFFFFF;
+      color: var(--sec-solid);
+    }
+
+    .action-btn.outline:hover {
+      background: var(--sec-soft);
+    }
+
+    .mindmap-root {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .mm-center {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .mm-branch {
+      margin-bottom: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mm-branch summary {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      color: var(--sec-solid);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mm-branch summary::-webkit-details-marker { display: none; }
+
+    .mm-branch[open] summary {
+      background: var(--sec-soft);
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .mm-children {
+      padding: 0.85rem 1.25rem 0.95rem 2rem;
+      font-size: 0.92rem;
+    }
+
+    .mm-children li {
+      margin-bottom: 0.42rem;
+    }
+
+    .mermaid-box {
+      display: none;
+      margin-top: 1rem;
+      background: #241D2B;
+      color: #EFE9F5;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .mermaid-box.visible { display: block; }
+
+    /* INTERACTIVE TABS EXPLORER (SECTION 03) */
+    .explorer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.85rem;
+    }
+
+    .exp-tab {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--sec-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .exp-tab.active {
+      background: var(--sec-solid);
+      border-color: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .exp-panel {
+      display: none;
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .exp-panel.active {
+      display: block;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .pillar-item {
+      background: #FFFFFF;
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pillar-item h4 {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--sec-solid);
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.88rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* STEPWISE CLINICAL CASES (SECTION 04) */
+    .case-card {
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1.4rem;
+      background: #FFFFFF;
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--sec-border);
+    }
+
+    .case-badge {
+      background: var(--sec-soft);
+      color: var(--sec-solid);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .case-step {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 9px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      display: none;
+    }
+
+    .case-step.revealed {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .case-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    /* HIGH-YIELD METRICS GRID (SECTION 05) */
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .hy-stat {
+      background: var(--sec-soft);
+      border: 1px solid var(--sec-border);
+      border-radius: 10px;
+      padding: 0.95rem;
+      text-align: center;
+    }
+
+    .hy-num {
+      font-family: var(--font-sans);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--sec-solid);
+      line-height: 1.2;
+    }
+
+    .hy-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* 3D FLIP FLASHCARDS (SECTION 06) */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .fc-stage {
+      perspective: 1100px;
+      max-width: 680px;
+      margin: 0 auto 1.1rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(36, 29, 43, 0.08);
+    }
+
+    .fc-front {
+      background: #FFFFFF;
+      border: 2px solid var(--sec-solid);
+    }
+
+    .fc-back {
+      background: linear-gradient(135deg, var(--sec-solid) 0%, var(--sec-dark) 100%);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+    }
+
+    .fc-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .fc-content {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.65;
+      padding: 0.75rem 0;
+    }
+
+    .fc-hint {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      opacity: 0.78;
+      text-align: right;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* 20-QUESTION MCQ QUIZ (SECTION 07) */
+    .quiz-dashboard {
+      background: var(--sec-soft);
+      border: 1.5px solid var(--sec-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .q-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.15rem;
+      background: #FFFFFF;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.answered-correct { border-color: #16A34A; }
+    .q-card.answered-wrong { border-color: #DC2626; }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sec-solid);
+      margin-bottom: 0.45rem;
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 74ch;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      font-family: var(--active-font);
+      font-size: 0.93rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: #F9F7F2;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      background: var(--sec-soft);
+      border-color: var(--sec-solid);
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-opt.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+      font-weight: 700;
+    }
+
+    .q-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #7F1D1D;
+    }
+
+    .opt-letter {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      min-width: 1.4rem;
+    }
+
+    .q-rationale {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--sec-soft);
+      border-left: 4px solid var(--sec-solid);
+      font-size: 0.9rem;
+    }
+
+    .q-rationale.visible {
+      display: block;
+    }
+
+    /* BOTTOM SECTION NAVIGATION */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.75rem;
+      background: #F9F7F2;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    body.show-all .section-footer {
+      display: none;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--sec-solid);
+      background: #FFFFFF;
+      color: var(--sec-solid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .footer-nav-btn.primary {
+      background: var(--sec-solid);
+      color: #FFFFFF;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    mark.search-hl {
+      background: #FDE047;
+      color: #221E24;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .section-header, .section-body, .section-footer {
+        padding: 1.2rem;
+      }
+      .fc-card {
+        min-height: 315px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="hero-badge">Blok Family Medicine Semester 7 &bull; FK UMS</span>
+        <span class="hero-badge">Kedokteran Keluarga Perspektif Budaya</span>
+        <span class="hero-badge">Sintesis Terintegrasi 7 Bagian (15 Slide)</span>
+      </div>
+      <h1>Layanan Kedokteran Ramah Budaya: Pendekatan Holistik, Komunikasi LEARN &amp; Kearifan Lokal Jawa-Islam di Layanan Primer Surakarta</h1>
+      <p class="hero-subtitle">
+        Modul belajar interaktif hasil sintesis komprehensif materi kuliah <strong>dr. Agil Priambodo, M.BioMed, Sp.KKLP</strong> — memadukan peta konsep, matriks kosakata klinis lokal, 5 pilar kearifan Jawa-Islam, studi kasus bertahap, flashcard 3D, dan 20 soal MCQ.
+      </p>
+      <div class="hero-meta-row">
+        <div>Palet Warna: Royal Javanese Indigo, Sogan &amp; Heritage (7 Bagian) &bull; Mode Baca Per Bagian</div>
+        <div class="progress-pill">
+          <span id="progress-label">Progres Baca: 1 / 7 Bagian</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="spectrum-bar" aria-hidden="true">
+    <div class="sp-1"></div>
+    <div class="sp-2"></div>
+    <div class="sp-3"></div>
+    <div class="sp-4"></div>
+    <div class="sp-5"></div>
+    <div class="sp-6"></div>
+    <div class="sp-7"></div>
+  </div>
+
+  <!-- STICKY NAVIGATION & LEARNING TOOLBAR -->
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <nav class="nav-pills" aria-label="Navigasi Bagian Modul">
+        <button class="nav-btn active visited" data-target="sec-1" style="--btn-color: var(--s1-solid); --btn-soft: var(--s1-soft);">
+          <span class="check-mark">&#10003;</span> 01. Overview <span class="match-badge" id="badge-sec-1">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-2" style="--btn-color: var(--s2-solid); --btn-soft: var(--s2-soft);">
+          <span class="check-mark">&#10003;</span> 02. Mind Map <span class="match-badge" id="badge-sec-2">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-3" style="--btn-color: var(--s3-solid); --btn-soft: var(--s3-soft);">
+          <span class="check-mark">&#10003;</span> 03. Penjelasan PPT <span class="match-badge" id="badge-sec-3">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-4" style="--btn-color: var(--s4-solid); --btn-soft: var(--s4-soft);">
+          <span class="check-mark">&#10003;</span> 04. Contoh Kasus <span class="match-badge" id="badge-sec-4">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-5" style="--btn-color: var(--s5-solid); --btn-soft: var(--s5-soft);">
+          <span class="check-mark">&#10003;</span> 05. High-Yield <span class="match-badge" id="badge-sec-5">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-6" style="--btn-color: var(--s6-solid); --btn-soft: var(--s6-soft);">
+          <span class="check-mark">&#10003;</span> 06. Flashcard (12) <span class="match-badge" id="badge-sec-6">0</span>
+        </button>
+        <button class="nav-btn" data-target="sec-7" style="--btn-color: var(--s7-solid); --btn-soft: var(--s7-soft);">
+          <span class="check-mark">&#10003;</span> 07. Kuis MCQ (20) <span class="match-badge" id="badge-sec-7">0</span>
+        </button>
+      </nav>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Cari istilah (mis. LEARN, Jimpe, Semeleh, Tepo Seliro)..." aria-label="Cari kata kunci materi" />
+          <button class="search-clear" id="search-clear" title="Hapus pencarian">&#10005;</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="ctrl-btn" id="toggle-recall" title="Sembunyikan istilah kunci untuk melatih ingatan aktif">Uji Ingatan: Off</button>
+          <button class="ctrl-btn" id="reveal-all-terms" style="display:none;">Buka Semua Istilah</button>
+          <button class="ctrl-btn" id="toggle-mode">Mode: Per Bagian</button>
+
+          <div class="segmented" aria-label="Ukuran Huruf">
+            <button type="button" data-size="size-sm">Kecil</button>
+            <button type="button" data-size="size-md" class="active">Normal</button>
+            <button type="button" data-size="size-lg">Besar</button>
+          </div>
+
+          <div class="segmented" aria-label="Jenis Huruf">
+            <button type="button" data-font="sans" class="active">Sans</button>
+            <button type="button" data-font="serif">Serif</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 01: OVERVIEW AWAL SELURUH PPT                                  -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s1 active" id="sec-1">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 01 dari 07 &bull; Royal Javanese Indigo (Biru Wedel)</span>
+        <h2><span>🧭</span> Overview Awal Seluruh Materi PPT</h2>
+        <p class="section-desc">Gambaran ruang lingkup kedokteran ramah budaya, capaian pembelajaran OBE, dan tiga fokus utama dosen pengampu.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+          <div class="callout">
+            <span class="callout-title">Catatan Sumber &amp; Filosofi Dasar Perkuliahan</span>
+            Paket belajar ini disintesis dari 15 slide materi kuliah <strong>"Layanan Kedokteran Ramah Budaya: Pendekatan Holistik, Komunikasi LEARN &amp; Kearifan Lokal Jawa-Islam di Layanan Primer Surakarta"</strong> oleh <strong>dr. Agil Priambodo, M.BioMed, Sp.KKLP</strong> (Blok Family Medicine Semester 7, FK UMS). Prinsip sentral perkuliahan dirangkum dalam satu kalimat kunci: <em>"Resep terbaik sekalipun tidak akan diminum kalau dokter gagal memahami bahasa, nilai, dan kepercayaan pasien."</em> (Apabila transkrip rekaman lisan kuliah ditambahkan kemudian, penekanan lisan dosen dapat langsung disematkan ke dalam tiap sub-bagian).
+          </div>
+
+          <h3 class="sub-heading">Ruang Lingkup dan Alur Logika Materi</h3>
+          <p>
+            Materi ini membedah secara sistematis bagaimana budaya berperan sebagai jantung praktik kedokteran keluarga di layanan primer Surakarta. Pembahasan dimulai dari anatomi model konsentris pasien—menempatkan individu utuh (<span class="recall-term">Body, Mind, Spirit</span>) di inti, dikelilingi lapisan <span class="recall-term">Family &amp; Community</span>, serta dipayungi oleh <span class="recall-term">Culture</span>—dilanjutkan dengan presisi konsep sosiokultural (budaya, bahasa, ras sebagai konstruksi sosial, etnisitas, serta kerentanan minoritas/kelas sosial) dan perbedaan alur <span class="recall-term">Health Behavior</span> versus <span class="recall-term">Illness Behavior</span>.
+          </p>
+          <p>
+            Selanjutnya, perkuliahan mengupas pergeseran paradigma dari <span class="recall-term">Cultural Competence</span> menuju <span class="recall-term">Cultural Humility</span> (Lekas et al., 2020), teknik negosiasi lintas budaya 5 langkah <span class="recall-term">LEARN</span> (<em>Listen, Explain, Acknowledge, Recommend, Negotiate</em>), serta operasionalisasi <strong>5 Pilar Kearifan Lokal Jawa-Islam</strong> (kosakata sakit Jawa &amp; <em>red flags</em>, <em>Semeleh</em> &amp; <em>Fiqh Medis/Rukhsah</em>, modal sosial <em>Guyub Rukun</em>, tameng keluarga <em>Tepo Seliro</em>, dan tangga pencegahan Ranggawarsita <em>Eling lan Waspodo</em>) yang diintegrasikan melalui 2 studi kasus PBL dan <em>Lensa Ekologi Budaya Surakarta</em>.
+          </p>
+
+          <h3 class="sub-heading">Tiga Fokus Utama yang Paling Ditekankan (Capaian OBE)</h3>
+          <ol class="styled-list">
+            <li>
+              <strong>Budaya adalah Determinan Klinis, Bukan Sekadar Pelengkap:</strong> Akurasi diagnosis patofisiologis tidak akan bermakna bila dokter mengabaikan perilaku pencarian pertolongan (<em>illness behavior</em>), bias implisit di ruang konsultasi, serta dinamika kolektivisme keluarga yang memicu <em>doctor shopping</em> dan konsumsi jamu bersamaan dengan obat medis.
+            </li>
+            <li>
+              <strong>Komunikasi Tanpa Menghakimi melalui Cultural Humility &amp; LEARN:</strong> Dokter dituntut meninggalkan sikap defensif atau menghakimi saat pasien memilih ikhtiar tradisional, lalu menjembatani persepsi medis dan budaya secara setara menggunakan langkah <em>Listen &ndash; Explain &ndash; Acknowledge &ndash; Recommend &ndash; Negotiate</em>.
+            </li>
+            <li>
+              <strong>Kearifan Lokal Jawa-Islam sebagai Instrumen Terapeutik Andalan:</strong> Nilai-nilai lokal seperti ketelitian menerjemahkan keluhan Jawa (<em>jimpe-jimpe, begah, ndrodog</em>), <em>semeleh</em> dan <em>rukhsah</em> ibadah pada pasien pascastroke, <em>guyub rukun</em> untuk kepatuhan PTM, <em>tepo seliro</em> untuk rumah bebas asap rokok, serta <em>eling lan waspodo</em> diubah menjadi strategi pencegahan primer, sekunder, dan tersier yang membumi.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" disabled>&larr; Bagian Sebelumnya</button>
+        <button class="footer-nav-btn primary" data-goto="sec-2">Bagian Selanjutnya: Mind Map &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 02: MIND MAP MATERI PPT                                        -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s2" id="sec-2">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 02 dari 07 &bull; Emerald Pandan Leaf (Hijau Pandan)</span>
+        <h2><span>🌿</span> Mind Map Materi PPT (Peta Konsep Hierarkis)</h2>
+        <p class="section-desc">Peta pohon bertingkat dari konsep sosiokultural dasar dan paradigma Cultural Humility hingga 5 pilar kearifan Jawa-Islam dan Lensa Ekologi Budaya Surakarta.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="mindmap-actions">
+          <button class="action-btn" id="mm-expand-all">Buka Semua Cabang</button>
+          <button class="action-btn outline" id="mm-collapse-all">Tutup Semua Cabang</button>
+          <button class="action-btn outline" id="mm-toggle-mermaid">Lihat Sintaks Mermaid Mindmap</button>
+        </div>
+
+        <div class="mindmap-root">
+          <div class="mm-center">Layanan Kedokteran Ramah Budaya (Surakarta)</div>
+
+          <details class="mm-branch" open>
+            <summary>1. Fondasi Sosiokultural &amp; Perilaku Sakit <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Model Konsentris Pasien:</strong> Inti (<em>Body, Mind, Spirit</em>) &rarr; Lapisan Tengah (<em>Family &amp; Community</em>) &rarr; Lapisan Terluar (<em>Culture</em>).</li>
+              <li><strong>5 Konsep Presisi:</strong> Budaya (sistem nilai abstrak), Bahasa (transmisi nilai), Ras (konstruksi sosial-budaya, bukan determinisme biologis; mis. skrining KNF Asia), Etnisitas (identitas historis konkret; mis. Jawa Surakarta), Minoritas &amp; Kelas Sosial (disabilitas, HIV/Kusta rentan stigma).</li>
+              <li><strong>Health Behavior vs. Illness Behavior:</strong>
+                <ul>
+                  <li><em>Health Behavior (Saat Sehat):</em> Olahraga teratur, diet rendah garam, skrining PROLANIS.</li>
+                  <li><em>Illness Behavior (Saat Bergejala):</em> Realitas Surakarta = gejala linu/masuk angin &rarr; kerokan, jamu gendong, pijat tradisional &rarr; Puskesmas/klinik jika tak kunjung sembuh.</li>
+                </ul>
+              </li>
+              <li><strong>3 Sistem Budaya di Ruang Konsultasi:</strong> <em>Culture of Patient</em> (ekspektasi suntikan/vitamin, ekspresi nyeri stoik vs ekspresif), <em>Culture of Physician</em> (bias implisit, empati stigma), <em>Medical Culture</em> (individualism, <em>mastery over nature</em>, pasien Jawa sering sungkan bertanya).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch" open>
+            <summary>2. Paradigma Cultural Humility &amp; Negosiasi LEARN <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Paradigm Shift (Lekas et al., 2020):</strong> Dari <em>Cultural Competence</em> (menganggap budaya bisa dikuasai) &rarr; menuju <strong>Cultural Humility</strong> (refleksi diri seumur hidup, pasien sebagai pakar pengalamannya, menyetarakan relasi kuasa).</li>
+              <li><strong>Fenomena Doctor Shopping:</strong> Akar budaya = kolektivisme keluarga besar &amp; pencarian kecocokan terapi. Respons dokter = empatik &amp; edukatif (jangan defensif), cegah polifarmasi &amp; interaksi jamu-obat.</li>
+              <li><strong>5 Langkah LEARN (Berlin &amp; Fowkes, 1983):</strong> <strong>L</strong>isten (dengarkan tanpa menyela) &rarr; <strong>E</strong>xplain (patofisiologi bebas jargon) &rarr; <strong>A</strong>cknowledge (validasi niat baik &amp; titik temu) &rarr; <strong>R</strong>ecommend (tata laksana berbasis bukti) &rarr; <strong>N</strong>egotiate (<em>Shared Decision-Making</em>, mis. jadwal obat Ramadan atau jeda jamu).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>3. Lima Pilar Kearifan Lokal Jawa-Islam di Layanan Primer <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>Pilar 1 — Kosakata Sakit Jawa &amp; Red Flags:</strong> <em>Ndrodog</em> (rigors/infeksi/hipoglikemia), <em>Cumleng/Greges</em> (cephalgia/subfebris), <em>Jimpe-jimpe</em> (RED FLAG: parestesia/neuropati DM/stroke-TIA), <em>Begah</em> (RED FLAG: bloating/singkirkan atypical angina SKA inferior), <em>Udun/Canthengen</em> (risiko ulkus DM), <em>Mbrontok</em> (ruam), <em>Kenceng-kenceng</em> (his persalinan).</li>
+              <li><strong>Pilar 2 — Semeleh, Pasrah Aktif &amp; Fiqh Medis:</strong> <em>Semeleh</em> (Mindfulness &amp; ACT menurunkan aksis HPA/kortisol); <em>Pasrah Aktif</em> (ikhtiar medis + <em>Hifdz an-Nafs</em>, bukan fatalisme pasif); <em>Rukhsah Ibadah</em> (edukasi tayamum &amp; shalat berbaring mencegah depresi pasca-stroke).</li>
+              <li><strong>Pilar 3 — Modal Sosial Guyub Rukun (Komunitas):</strong> Arisan RT &amp; Posyandu Lansia menurunkan <em>allostatic load</em>, protektif kardiovaskular, meningkatkan kepatuhan PTM.</li>
+              <li><strong>Pilar 4 — Tameng Tepo Seliro (Keluarga):</strong> Tenggang rasa moral kepala keluarga dalam kampanye bebas asap rokok di rumah (melindungi hak istri/anak dari <em>secondhand &amp; thirdhand smoke</em>).</li>
+              <li><strong>Pilar 5 — Tangga Pencegahan Ranggawarsita:</strong> <em>Eling</em> (Pencegahan Primer: diet gula-garam kuliner Solo), <em>Waspodo</em> (Pencegahan Sekunder: skrining rutin, lawan <em>durung kroso loro ora prikso</em>), <em>Eling lan Waspodo</em> (Pencegahan Tersier: patuh obat kronis walau keluhan hilang / luruskan anggapan <em>wis mari</em>).</li>
+            </ul>
+          </details>
+
+          <details class="mm-branch">
+            <summary>4. Sintesis Lensa Ekologi Budaya Surakarta &amp; Aplikasi Kasus <span>&#9662;</span></summary>
+            <ul class="mm-children">
+              <li><strong>3 Pilar Sintesis Ekologi Budaya Surakarta:</strong> Pilar Biomedis (EBM &amp; farmakoterapi presisi) + Pilar Antropologi (<em>Cultural Humility</em> &amp; LEARN) + Pilar Kearifan Lokal (Psikososial-spiritual Jawa) &rarr; Keberhasilan Terapi &amp; Keselamatan Pasien.</li>
+              <li><strong>Aplikasi Kasus 1 (Ny. S, 68 th, DM lepas kontrol):</strong> Red flag <em>begah</em> (atypical angina) &amp; <em>jimpe-jimpe</em> (neuropati DM), risiko jamu pegel linu (OAINS/steroid), negosiasi LEARN melibatkan cucu.</li>
+              <li><strong>Aplikasi Kasus 2 (Tn. W, 56 th, Pasca-stroke home care):</strong> Mengubah fatalisme pasif menjadi <em>semeleh</em> + edukasi <em>tayamum/shalat berbaring</em>; konseling <em>tepo seliro</em> + program 5A-5R bagi anak yang merokok di ruang tamu.</li>
+            </ul>
+          </details>
+        </div>
+
+        <pre class="mermaid-box" id="mermaid-code">mindmap
+  root((Kedokteran Ramah Budaya))
+    Fondasi Sosiokultural
+      Konsentris: Body-Mind-Spirit, Family, Culture
+      Konsep: Budaya, Bahasa, Ras, Etnisitas, Minoritas
+      Health vs Illness Behavior: Realitas Surakarta
+      3 Sistem Budaya di Ruang Konsultasi
+    Paradigma &amp; Komunikasi
+      Cultural Competence -> Cultural Humility
+      Respons Empatik Doctor Shopping
+      Negosiasi LEARN: Listen, Explain, Acknowledge, Recommend, Negotiate
+    5 Pilar Kearifan Jawa-Islam
+      Pilar 1: Kosakata Jawa &amp; Red Flags Diagnostik
+      Pilar 2: Semeleh, Pasrah Aktif &amp; Rukhsah Fiqh Medis
+      Pilar 3: Modal Sosial Guyub Rukun
+      Pilar 4: Tameng Keluarga Tepo Seliro
+      Pilar 5: Tangga Ranggawarsita Eling lan Waspodo
+    Sintesis Ekologi Budaya
+      Biomedis + Antropologi LEARN + Kearifan Lokal
+      Studi Kasus Geriatri DM &amp; Home Visit Stroke</pre>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-1">&larr; Bagian 01: Overview</button>
+        <button class="footer-nav-btn primary" data-goto="sec-3">Bagian Selanjutnya: Penjelasan PPT &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 03: PENJELASAN PPT KOMPREHENSIF                                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s3" id="sec-3">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 03 dari 07 &bull; Classic Sogan Batik Ochre (Cokelat Sogan)</span>
+        <h2><span>📖</span> Penjelasan Komprehensif Materi PPT</h2>
+        <p class="section-desc">Uraian sistematis seluruh 15 slide dilengkapi tabel perbandingan konsep sosiokultural, kamus klinis kosakata Jawa, dan eksplorer 5 pilar kearifan lokal.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose-block">
+
+          <!-- SUB-TOPIK 3.1 -->
+          <h3 class="sub-heading">3.1 Budaya sebagai Jantung Praktik Kedokteran &amp; Presisi Konsep Sosiokultural</h3>
+          <p>
+            Dalam pelayanan kedokteran keluarga, pasien dipahami secara konsentris dalam tiga lapisan ekologi: <strong>inti</strong> berupa individu yang utuh (<span class="recall-term">Body, Mind, Spirit</span>—bukan sekadar organ yang rusak), <strong>lapisan tengah</strong> berupa <span class="recall-term">Family &amp; Community</span> (keluarga dan lingkungan sosio-ekonomi), serta <strong>lapisan terluar</strong> berupa <span class="recall-term">Culture</span> (budaya) sebagai payung nilai yang memengaruhi seluruh dinamika sehat-sakit. Karena itu, resep paling tepat secara farmakologis tidak akan diminum jika dokter gagal memahami bahasa, nilai, dan kepercayaan pasien.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Konsep Sosiokultural</th>
+                  <th>Definisi Presisi</th>
+                  <th>Implikasi Klinis (Anti-Bias)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Budaya (Culture)</strong></td>
+                  <td>Sistem nilai abstrak dan gaya hidup warisan lintas generasi.</td>
+                  <td>Menentukan cara pasien memaknai penyebab penyakit, pantangan makanan, dan kepatuhan terapi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bahasa (Language)</strong></td>
+                  <td>Instrumen transmisi nilai dan nuansa rasa, bukan sekadar terjemahan harfiah.</td>
+                  <td>Miskomunikasi istilah lokal berisiko fatal terhadap diagnosis dan keselamatan pasien.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ras (Race)</strong></td>
+                  <td><strong>Pergeseran Paradigma:</strong> Bukan determinisme biologis/ciri fisik, melainkan <strong>konstruksi sosial-budaya</strong>.</td>
+                  <td>Relevan secara klinis hanya sebagai petunjuk epidemiologis skrining (misal: risiko karsinoma nasofaring pada populasi Asia).</td>
+                </tr>
+                <tr>
+                  <td><strong>Etnisitas (Ethnicity)</strong></td>
+                  <td>Identitas konkret berbasis sejarah, tradisi, dan norma kelompok.</td>
+                  <td>Contoh: Sub-budaya Jawa Surakarta (<em>Mataraman</em>) vs Pesisiran memiliki gaya komunikasi dan ekspresi keluhan yang khas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Minoritas &amp; Kelas Sosial</strong></td>
+                  <td>Kelompok marjinal berdasarkan kondisi fisik, stigma penyakit, atau status ekonomi.</td>
+                  <td>Pasien disabilitas, berstigma (HIV, Kusta), dan kelas ekonomi bawah rentan diskriminasi serta menanggung beban morbiditas lebih tinggi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUB-TOPIK 3.2 -->
+          <h3 class="sub-heading">3.2 Alur Persepsi Gejala (Health vs. Illness Behavior) &amp; Pertemuan Tiga Budaya</h3>
+          <p>
+            Dokter wajib membedakan dua jalur perilaku kesehatan. Pertama, <span class="recall-term">Health Behavior</span> terjadi <strong>saat individu masih sehat (asimtomatik)</strong> sebagai upaya proaktif mencegah penyakit sebelum gejala muncul, seperti olahraga teratur, diet rendah garam, dan skrining PROLANIS. Kedua, <span class="recall-term">Illness Behavior</span> terjadi <strong>saat individu mulai bergejala</strong>, yakni bagaimana seseorang memaknai, mengevaluasi, dan memilih jalur pencarian pertolongan.
+          </p>
+          <p>
+            Studi komparatif Zuckerman menunjukkan bahwa populasi <em>Caucasian</em> (model biomedis konvensional) cenderung mengartikan gejala usus sebagai kelainan biomedis dan langsung berkonsultasi ke dokter, sedangkan populasi <em>Hispanic</em> (model keseharian &amp; tradisional) memaknainya sebagai masalah keseharian lalu menggunakan ramuan tradisional terlebih dahulu. Dalam <strong>realitas lokal Surakarta (Integrasi Sosio-Kultural Jawa)</strong>, keluhan seperti <em>linu</em> atau <em>masuk angin</em> lazim direspons dengan <strong>kerokan, jamu gendong, atau pijat tradisional</strong> terlebih dahulu, dan baru dibawa ke Puskesmas atau klinik apabila tidak kunjung sembuh.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>3 Sistem Budaya di Ruang Konsultasi</th>
+                  <th>Karakteristik &amp; Bias yang Terjadi</th>
+                  <th>Dampak pada Kualitas Hubungan Terapeutik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Culture of Patient</strong></td>
+                  <td>Ekspektasi terapi (misal: merasa belum diobati bila tanpa suntikan/vitamin), ekspresi nyeri (<span class="recall-term">stoik</span> menahan sakit vs ekspresif), dan model penjelasan penyebab sakit (angin, salah urat, takdir).</td>
+                  <td>Jika tidak digali, pasien merasa kebutuhannya tidak dipahami sehingga mencari pengobatan alternatif secara diam-diam.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Culture of Physician</strong></td>
+                  <td>Dokter bukan entitas netral; membawa nilai pribadi, potensi <strong>bias implisit</strong> terhadap kelas sosial rendah, serta variasi empati terhadap penyandang penyakit berstigma.</td>
+                  <td>Bias dokter memicu komunikasi terburu-buru, nada menggurui, atau <em>under-treatment</em> keluhan nyeri.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Medical Culture</strong></td>
+                  <td>Berorientasi biomedis murni (<em>individualism</em>, <em>mastery over nature</em>) dan hierarki tim klinis; sementara pasien Jawa yang paternalistik sering <strong>sungkan bertanya</strong>.</td>
+                  <td>Pasien tampak mengangguk setuju (<em>nggih-nggih</em>) di ruang periksa, tetapi tidak memahami atau tidak menjalankan terapi di rumah.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUB-TOPIK 3.3 -->
+          <h3 class="sub-heading">3.3 Dari Cultural Competence Menuju Cultural Humility &amp; Komunikasi LEARN</h3>
+          <p>
+            Kerangka klinis modern mengalami pergeseran paradigma penting (<strong>Lekas et al., 2020</strong>): meninggalkan konsep <span class="recall-term">Cultural Competence</span>—yang keliru menganggap budaya pasien adalah daftar statis yang bisa "dikuasai" sepenuhnya—menuju <span class="recall-term">Cultural Humility</span>, yakni proses <strong>refleksi diri seumur hidup, mengakui pasien sebagai pakar atas pengalaman sakitnya sendiri, serta menyetarakan relasi kuasa</strong> di ruang konsultasi.
+          </p>
+          <p>
+            Prinsip <em>Cultural Humility</em> sangat krusial saat menghadapi fenomena <span class="recall-term">doctor shopping</span> (pasien berpindah-pindah dokter atau menggabungkan obat medis dengan jamu). Secara budaya, fenomena ini berakar pada <strong>kolektivisme keputusan keluarga besar</strong> dan pencarian <strong>kecocokan terapi</strong>. Dokter tidak boleh bersikap defensif atau tersinggung, melainkan menggali alasannya secara empatik dan edukatif guna mencegah bahaya polifarmasi dan interaksi obat.
+          </p>
+
+          <div class="callout">
+            <span class="callout-title"><span class="tag-note">Berlin &amp; Fowkes, 1983</span> Lima Langkah Negosiasi Klinis Lintas Budaya (LEARN)</span>
+            <ol class="styled-list" style="margin-bottom:0;">
+              <li><strong>L — Listen (Dengarkan dengan Empati):</strong> Pahami penyebab sakit versi pasien serta ikhtiar tradisional yang sudah dilakukan tanpa menyela atau menghakimi.</li>
+              <li><strong>E — Explain (Jelaskan Persepsi Medis):</strong> Sampaikan penjelasan patofisiologi penyakit dengan bahasa awam yang jernih dan bebas jargon medis.</li>
+              <li><strong>A — Acknowledge (Akui Perbedaan):</strong> Validasi niat baik pasien dalam menjaga kesehatannya dan temukan titik temu antara perspektif pasien dan medis.</li>
+              <li><strong>R — Recommend (Rekomendasikan Tindakan):</strong> Berikan rencana tata laksana farmakologis dan non-farmakologis yang berbasis bukti ilmiah (EBM).</li>
+              <li><strong>N — Negotiate (Negosiasikan Rencana):</strong> Sepakati penyesuaian rencana bersama pasien/keluarga (<span class="recall-term">Shared Decision-Making</span>), misalnya penyesuaian jadwal minum obat saat bulan Ramadan atau pengaturan jeda waktu konsumsi obat medis dengan jamu herbal yang aman.</li>
+            </ol>
+          </div>
+
+          <!-- SUB-TOPIK 3.4: EXPLORER 5 PILAR KEARIFAN JAWA-ISLAM -->
+          <h3 class="sub-heading">3.4 Integrasi 5 Pilar Kearifan Lokal Jawa-Islam di Layanan Primer Surakarta</h3>
+          <p>Jelajahi kelima pilar kearifan lokal Jawa-Islam beserta terjemahan klinis, kewaspadaan <em>red flags</em>, dan mekanisme terapeutiknya melalui tab interaktif di bawah ini:</p>
+
+          <div class="explorer-tabs" role="tablist">
+            <button class="exp-tab active" data-tab="pilar-1">Pilar 1: Kosakata Jawa &amp; Red Flags</button>
+            <button class="exp-tab" data-tab="pilar-2">Pilar 2: Semeleh &amp; Fiqh Medis</button>
+            <button class="exp-tab" data-tab="pilar-34">Pilar 3 &amp; 4: Guyub &amp; Tepo Seliro</button>
+            <button class="exp-tab" data-tab="pilar-5">Pilar 5: Tangga Ranggawarsita</button>
+            <button class="exp-tab" data-tab="sintesis-ekologi">Sintesis Ekologi Surakarta</button>
+          </div>
+
+          <div class="exp-panel active" id="pilar-1">
+            <p><strong>Pocket Clinical Dictionary &amp; Diagnostic Red Flags (Pilar 1):</strong> Ketepatan menerjemahkan keluhan lokal Jawa menentukan kecepatan deteksi kegawatdaruratan.</p>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kosakata Sakit Jawa</th>
+                    <th>Terjemahan Klinis</th>
+                    <th>Tingkat Kewaspadaan</th>
+                    <th>Panduan Klinis &amp; Red Flag</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ndrodog</strong></td>
+                    <td>Menggigil hebat / <em>rigors</em></td>
+                    <td><span class="badge-rf-mod">Moderate Evaluation</span></td>
+                    <td>Cari fokus infeksi akut sistemik (ISK, demam tifoid) atau singkirkan <strong>hipoglikemia</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cumleng / Greges</strong></td>
+                    <td>Nyeri kepala / demam ringan (<em>Cephalgia / Subfebris</em>)</td>
+                    <td><span class="badge-rf-mod">Moderate Evaluation</span></td>
+                    <td>Nyeri kepala berdenyut atau fase prodromal infeksi; evaluasi tanda infeksi dan tekanan darah.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Jimpe-jimpe</strong></td>
+                    <td>Parestesia / Kebas / Mati rasa</td>
+                    <td><span class="badge-rf-high">IMMEDIATE RED FLAG</span></td>
+                    <td>Waspada <strong>neuropati perifer diabetik</strong> atau lakukan skrining <em>red flags</em> <strong>stroke / TIA</strong> pada lansia.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Begah</strong></td>
+                    <td>Sensasi penuh / <em>Bloating</em> / Rasa tertekan di ulu hati/dada</td>
+                    <td><span class="badge-rf-high">IMMEDIATE RED FLAG</span></td>
+                    <td>Pada lansia dengan faktor risiko kardiovaskular (DM/hipertensi), wajib singkirkan <strong>atypical angina (SKA inferior)</strong> sebelum mendiagnosis dispepsia!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Udun / Canthengen</strong></td>
+                    <td>Furunkel / Paronikia / Abses kutaneus</td>
+                    <td><span class="badge-rf-mod">Moderate Evaluation</span></td>
+                    <td>Pada pasien Diabetes Melitus, berisiko sangat cepat progresif menjadi <strong>ulkus diabetikum</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mbrontok</strong></td>
+                    <td>Erupsi kulit / Ruam makulopapular</td>
+                    <td><span class="badge-rf-mod">Moderate Evaluation</span></td>
+                    <td>Bedakan antara alergi obat (<em>drug eruption</em>), urtikaria, atau eksantema viral.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kenceng-kenceng</strong></td>
+                    <td>Kontraksi uterus / His persalinan</td>
+                    <td><span class="badge-rf-mod">Moderate Evaluation</span></td>
+                    <td>Gali frekuensi/durasi kontraksi serta tanda <em>bloody show</em> atau ketuban pecah.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="pilar-2">
+            <p><strong>Reframing Semeleh, Pasrah Aktif, dan Fiqh Medis (Pilar 2):</strong></p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Semeleh (Sumeleh) &rarr; Mindfulness &amp; ACT</h4>
+                <p>Sikap hati meletakkan beban pikiran berlebih dan ambisi kontrol mutlak. Secara neuroendokrin sejalan dengan mekanisme <em>Mindfulness &amp; Acceptance and Commitment Therapy (ACT)</em> yang terbukti menurunkan aktivasi aksis HPA dan hormon kortisol stres.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Pasrah Aktif vs. Fatalisme Pasif</h4>
+                <p>Menegaskan bahwa pasrah dalam ajaran Islam-Jawa adalah <strong>tawakal adaptif setelah berikhtiar medis</strong> untuk menjaga jiwa (<em>Hifdz an-Nafs</em>), BUKAN fatalisme pasif (menyerah tanpa berobat karena merasa sakit adalah hukuman takdir).</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Rukhsah Ibadah &rarr; Spiritual Coping</h4>
+                <p>Edukasi keringanan ibadah (<em>rukhsah</em>) seperti tayamum di tempat tidur serta shalat sambil duduk atau berbaring terbukti ampuh mengatasi krisis depresi pada pasien pasca-stroke atau tirah baring yang merasa putus asa karena tidak bisa berwudhu dan shalat berdiri.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="pilar-34">
+            <p><strong>Membangun Ekosistem Perlindungan Sosial (Pilar 3 &amp; Pilar 4):</strong></p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>Pilar 3: Modal Sosial Guyub Rukun (Komunitas)</h4>
+                <p>Memanfaatkan kepercayaan sosial dan jejaring dukungan lokal seperti <strong>Arisan RT dan Posyandu Lansia</strong>. Keterikatan sosial ini menurunkan beban stres kronis (<span class="recall-term">allostatic load</span>), bersifat protektif terhadap morbiditas kardiovaskular, dan meningkatkan kepatuhan kontrol Penyakit Tidak Menular (PTM).</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Pilar 4: Tameng Tepo Seliro (Keluarga)</h4>
+                <p>Menggunakan nilai tenggang rasa (<em>tepo seliro</em>) dan kesadaran hak orang lain dalam kampanye rumah bebas asap rokok. Membingkai ulang tanggung jawab moral kepala keluarga—bahwa merokok di dalam rumah merampas hak istri dan anak atas udara bersih (<em>secondhand &amp; thirdhand smoke</em>)—jauh lebih efektif daripada sekadar menakut-nakuti ancaman kanker.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="pilar-5">
+            <p><strong>Tangga Pencegahan Ranggawarsita (Pilar 5):</strong> <em>"Sak beja-bejane wong kang lali, isih bejo wong kang eling lan waspodo."</em></p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>Tangga 1: Eling &rarr; Pencegahan Primer (Health Promotion)</h4>
+                <p>Menjaga amanah kesehatan tubuh sebelum jatuh sakit melalui pengaturan pola makan (membatasi asupan gula dan garam pada kuliner khas Solo) dan gaya hidup aktif.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Tangga 2: Waspodo &rarr; Pencegahan Sekunder (Early Diagnosis)</h4>
+                <p>Kewaspadaan dini melalui skrining rutin tekanan darah dan gula darah guna melawan pola pikir <em>"durung kroso loro ora prikso"</em> (belum terasa sakit, tidak periksa).</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Tangga 3: Eling lan Waspodo &rarr; Pencegahan Tersier (Rehabilitation)</h4>
+                <p>Kepatuhan meminum obat penyakit kronis secara berkelanjutan meskipun keluhan sudah hilang (meluruskan anggapan keliru <em>"wis mari"</em> / sudah sembuh total) untuk mencegah kecacatan permanen.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="sintesis-ekologi">
+            <p><strong>Lensa Ekologi Budaya Surakarta (Sintesis Akhir Praktik Klinis):</strong> Keberhasilan terapi dan keselamatan pasien tercapai bila dokter memadukan tiga pilar secara harmonis:</p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <h4>1. Pilar Biomedis (Klinis &amp; Patofisiologis)</h4>
+                <p>Diagnostik akurat, tata laksana berbasis bukti (EBM), standar operasional prosedur medis, farmakoterapi presisi, dan pemantauan klinis objektif.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>2. Pilar Antropologi / LEARN (Komunikasi &amp; Empati Budaya)</h4>
+                <p><em>Cultural Humility</em>, menjembatani persepsi medis dan budaya secara setara melalui LEARN, membangun kepercayaan klinis tanpa mengabaikan tradisi.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>3. Pilar Kearifan Lokal (Psikososial-Spiritual Jawa)</h4>
+                <p>Kosakata Jawa (presisi anamnesis), Semeleh &amp; Rukhsah (koping mental-spiritual), Guyub &amp; Tepo Seliro (dukungan keluarga &amp; komunitas), serta Eling lan Waspodo (kepatuhan pencegahan).</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-2">&larr; Bagian 02: Mind Map</button>
+        <button class="footer-nav-btn primary" data-goto="sec-4">Bagian Selanjutnya: Contoh Kasus &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 04: CONTOH KASUS DAN PENYELESAIANNYA (BERTAHAP)                -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s4" id="sec-4">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 04 dari 07 &bull; Royal Mangosteen Velvet (Ungu Manggis)</span>
+        <h2><span>🩺</span> Contoh Kasus dan Penyelesaian Bertahap</h2>
+        <p class="section-desc">Dua studi kasus PBL autentik dari perkuliahan: (1) Miskomunikasi &amp; Polifarmasi Geriatri DM dan (2) Fatalisme Pasca-Stroke &amp; Dinamika Keluarga pada Home Visit.</p>
+      </div>
+
+      <div class="section-body">
+
+        <!-- KASUS 1 -->
+        <article class="case-card" id="case-1">
+          <div class="case-header">
+            <strong>Kasus 1: Miskomunikasi, Red Flags Jawa &amp; Polifarmasi pada Geriatri DM (Ny. S, 68 Tahun)</strong>
+            <span class="case-badge">Fokus: Kosakata Jawa, Red Flags &amp; Negosiasi LEARN</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Ny. S, perempuan berusia 68 tahun dengan riwayat <strong>Diabetes Melitus Tipe 2 lepas kontrol</strong>, datang ke Puskesmas Surakarta dengan keluhan dalam bahasa Jawa: <em>"Greges, sirah cumleng, suku asring jimpe-jimpe. Weteng begah."</em> Sebelum datang ke Puskesmas, ia sudah dikerok, rutin meminum <strong>jamu pegel linu</strong> kemasan, serta sering berganti-ganti klinik (<em>doctor shopping</em>) dan menghentikan obat DM saat merasa keluhannya berkurang.
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-1">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-1">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci &amp; Red Flags Diagnostik:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Penerjemahan Keluhan Lokal:</strong> <em>Greges</em> (subfebris), <em>sirah cumleng</em> (nyeri kepala berdenyut), <em>suku asring jimpe-jimpe</em> (kaki sering kebas/parestesia), dan <em>weteng begah</em> (perut terasa penuh/tertekan).</li>
+              <li><strong>Immediate Red Flags:</strong> Keluhan <strong>begah</strong> pada lansia dengan DM tipe 2 merupakan <em>red flag</em> yang mewajibkan dokter menyingkirkan <strong>Atypical Angina (Sindrom Koroner Akut inferior)</strong> melalui pemeriksaan EKG, bukan langsung menganggapnya sakit maag biasa. Sementara <strong>jimpe-jimpe</strong> mengarah pada <strong>neuropati perifer diabetik</strong>.</li>
+              <li><strong>Risiko Polifarmasi &amp; Jamu:</strong> Jamu pegel linu sering mengandung campuran OAINS atau kortikosteroid tersembunyi yang berisiko memicu hiperglikemia berat, gastropati erosif, dan gangguan ginjal.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Penyelesaian dengan Model LEARN &amp; Kearifan Lokal:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Listen &amp; Acknowledge (Cultural Humility):</strong> Dengarkan cerita Ny. S tanpa menyalahkan kebiasaannya berganti dokter (<em>doctor shopping</em>) maupun minum jamu/kerokan. Validasi niat baiknya yang ingin cepat sembuh dari pegal dan kebas.</li>
+              <li><strong>Explain &amp; Eling lan Waspodo:</strong> Jelaskan dengan bahasa Jawa/Indonesia sederhana bahwa rasa <em>jimpe-jimpe</em> berasal dari saraf kaki yang terganggu akibat gula darah tinggi, dan luruskan anggapan <em>"wis mari"</em> (Pilar 5: <em>Eling lan Waspodo</em>—obat DM harus diminum teratur meski badan terasa enak).</li>
+              <li><strong>Recommend &amp; Negotiate (Shared Decision-Making):</strong> Lakukan pemeriksaan EKG serta gula darah, edukasi bahaya jamu pegel linu bersteroid terhadap lambung dan gula darah, lalu libatkan <strong>cucu atau anggota keluarga serumah</strong> dalam sistem kolektivisme keluarga untuk memantau jadwal minum obat harian.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Kepekaan terhadap kosakata lokal (<em>begah</em> &amp; <em>jimpe-jimpe</em>) menyelamatkan pasien geriatri DM dari keterlambatan diagnosis iskemia miokard diam-diam, sementara pendekatan LEARN tanpa menghakimi memutus siklus <em>doctor shopping</em> dan polifarmasi jamu-obat.
+          </div>
+        </article>
+
+        <!-- KASUS 2 -->
+        <article class="case-card" id="case-2" style="margin-bottom:0;">
+          <div class="case-header">
+            <strong>Kasus 2: Fatalisme Pasca-Stroke &amp; Dinamika Keluarga pada Home Visit (Tn. W, 56 Tahun)</strong>
+            <span class="case-badge">Fokus: Semeleh, Rukhsah Fiqh Medis &amp; Tepo Seliro</span>
+          </div>
+          <p>
+            <strong>Skenario Kasus:</strong> Saat kunjungan rumah (<em>home visit</em>), tim dokter keluarga mendapati <strong>Tn. W (56 tahun, pasca-stroke, perawatan di rumah)</strong> tampak murung, menarik diri, dan menolak latihan fisioterapi. Ia berkata lirih: <em>"Kula sampun pasrah mawon... menika takdir"</em> karena merasa tertekan tidak mampu berwudhu dan shalat berdiri seperti biasa. Di sisi lain, <strong>anak laki-lakinya merokok di ruang tamu</strong> dengan alasan: <em>"Stres merawat Bapak... nggih ngrokok teng ruang tamu."</em>
+          </p>
+
+          <div class="case-controls">
+            <button class="action-btn step-next-btn" data-case="case-2">Tampilkan Langkah Berikutnya (1/3)</button>
+            <button class="action-btn outline step-all-btn" data-case="case-2">Buka Semua Pembahasan</button>
+          </div>
+
+          <div class="case-step" data-step="1">
+            <strong>Langkah 1 — Identifikasi Data Kunci (Ruang Pasien &amp; Ruang Keluarga):</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Diagnosis Perilaku Pasien:</strong> Tn. W mengalami <strong>fatalisme pasif</strong> dan depresi pasca-stroke yang dipicu oleh krisis spiritual (hilangnya kemampuan beribadah dengan cara normal).</li>
+              <li><strong>Dinamika Lingkungan Keluarga:</strong> Anak laki-laki pasien mengalami stres peran <em>caregiver</em> tetapi melampiaskannya dengan merokok di ruang tamu, sehingga memaparkan pasien pasca-stroke terhadap <em>secondhand</em> dan <em>thirdhand smoke</em> yang memperburuk risiko stroke berulang.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="2">
+            <strong>Langkah 2 — Analisis &amp; Intervensi Terpadu Dua Arah:</strong>
+            <ul class="styled-list" style="margin-bottom:0;">
+              <li><strong>Intervensi Ruang Pasien (Pilar 2 — Semeleh &amp; Fiqh Medis):</strong>
+                <br>&bull; Lakukan <em>reframing</em> dari fatalisme pasif menuju <strong>semeleh / pasrah aktif</strong>: menerima ujian sakit dengan lapang dada (menurunkan kortisol stres) sambil tetap berikhtiar fisioterapi sebagai bentuk menjaga jiwa (<em>Hifdz an-Nafs</em>).
+                <br>&bull; Berikan <strong>edukasi rukhsah ibadah</strong>: praktikkan cara <strong>tayamum di atas kasur</strong> serta tata cara <strong>shalat duduk atau berbaring</strong>. Kembalinya kemampuan beribadah memulihkan harga diri dan mengatasi depresi pasca-stroke.</li>
+              <li><strong>Intervensi Ruang Keluarga (Pilar 4 — Tepo Seliro &amp; Dukungan Caregiver):</strong>
+                <br>&bull; Terapkan <strong>konseling Tepo Seliro</strong> tanpa konfrontasi: empati terhadap kelelahan anak dalam merawat ayahnya, lalu ajak merefleksikan nilai tenggang rasa moral—bahwa udara bersih di dalam rumah adalah hak ayah dan anggota keluarga lain.
+                <br>&bull; Tawarkan <strong>Program Berhenti Merokok (5A–5R)</strong> secara suportif serta berikan <strong>pendampingan psikososial caregiver</strong> (berbagi jadwal jaga dengan anggota keluarga lain) untuk meringankan beban perawatan.</li>
+            </ul>
+          </div>
+
+          <div class="case-step" data-step="3">
+            <strong>Langkah 3 — Kesimpulan Praktis:</strong>
+            Dalam layanan kedokteran keluarga berbasis budaya, hambatan rehabilitasi fisik sering kali berakar pada krisis spiritual pasien dan dinamika keluarga. Memadukan <em>fiqh medis (rukhsah)</em> untuk pasien dan <em>tepo seliro</em> untuk keluarga menghasilkan perubahan perilaku yang jauh lebih efektif daripada instruksi medis yang kaku.
+          </div>
+        </article>
+
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-3">&larr; Bagian 03: Penjelasan PPT</button>
+        <button class="footer-nav-btn primary" data-goto="sec-5">Bagian Selanjutnya: High-Yield Review &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 05: RINGKASAN AKHIR PPT (HIGH-YIELD REVIEW)                    -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s5" id="sec-5">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 05 dari 07 &bull; Peacock Lagoon Cyan (Toska Merak)</span>
+        <h2><span>⚡</span> Ringkasan Akhir PPT (High-Yield Review)</h2>
+        <p class="section-desc">Intisari super-padat, kerangka kunci, serta daftar jebakan konseptual (common pitfalls) yang wajib diwaspadai saat ujian.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="hy-grid">
+          <div class="hy-stat">
+            <div class="hy-num">3 Lapisan</div>
+            <div class="hy-label">Body-Mind-Spirit &rarr; Family-Community &rarr; Culture</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">5 Langkah</div>
+            <div class="hy-label">LEARN: Listen, Explain, Acknowledge, Recommend, Negotiate</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">5 Pilar</div>
+            <div class="hy-label">Kearifan Lokal Jawa-Islam Layanan Primer</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">2 Red Flags</div>
+            <div class="hy-label">Jimpe-jimpe (Stroke/Neuropati) &amp; Begah (Atypical Angina)</div>
+          </div>
+          <div class="hy-stat">
+            <div class="hy-num">3 Pilar</div>
+            <div class="hy-label">Ekologi Surakarta: Biomedis + LEARN + Kearifan Lokal</div>
+          </div>
+        </div>
+
+        <div class="prose-block">
+          <h3 class="sub-heading">Intisari Paling Esensial (Rapid Review)</h3>
+          <ul class="styled-list">
+            <li><strong>Pergeseran Paradigma (Lekas et al., 2020):</strong> <em>Cultural Competence</em> (menganggap budaya bisa dikuasai) &rarr; <strong>Cultural Humility</strong> (refleksi diri seumur hidup, pasien sebagai pakar pengalamannya sendiri, menyetarakan relasi kuasa).</li>
+            <li><strong>Realitas Illness Behavior Surakarta:</strong> Gejala linu/masuk angin &rarr; ikhtiar kultural dulu (<em>kerokan, jamu gendong, pijat tradisional</em>) &rarr; baru ke Puskesmas/klinik bila belum sembuh.</li>
+            <li><strong>7 Kosakata Sakit Jawa &amp; Makna Klinis:</strong> <em>Ndrodog</em> (rigors/infeksi/hipoglikemia), <em>Cumleng/Greges</em> (cephalgia/subfebris), <em>Jimpe-jimpe</em> (RED FLAG: parestesia/neuropati DM/stroke-TIA), <em>Begah</em> (RED FLAG: bloating/singkirkan atypical angina SKA inferior), <em>Udun/Canthengen</em> (furunkel/paronikia &rarr; ulkus DM), <em>Mbrontok</em> (erupsi kulit), <em>Kenceng-kenceng</em> (his persalinan).</li>
+            <li><strong>Semeleh &amp; Fiqh Medis:</strong> <em>Semeleh</em> = Mindfulness &amp; ACT (turunkan aksis HPA &amp; kortisol); <em>Pasrah Aktif</em> = ikhtiar medis (<em>Hifdz an-Nafs</em>) + tawakal; <em>Rukhsah</em> = tayamum &amp; shalat berbaring mencegah depresi pasca-stroke.</li>
+            <li><strong>Guyub Rukun vs. Tepo Seliro:</strong> <em>Guyub Rukun</em> = modal sosial komunitas (Arisan RT, Posyandu Lansia) menurunkan <em>allostatic load</em> &amp; meningkatkan kepatuhan PTM; <em>Tepo Seliro</em> = tenggang rasa keluarga untuk rumah bebas asap rokok.</li>
+            <li><strong>Tangga Ranggawarsita:</strong> <em>Eling</em> = Pencegahan Primer (diet gula-garam Solo); <em>Waspodo</em> = Pencegahan Sekunder (skrining rutin, lawan <em>durung kroso loro ora prikso</em>); <em>Eling lan Waspodo</em> = Pencegahan Tersier (patuh obat kronis walau keluhan hilang / luruskan anggapan <em>wis mari</em>).</li>
+          </ul>
+
+          <h3 class="sub-heading">Daftar Jebakan Umum Ujian (Common Pitfalls)</h3>
+          <div class="callout">
+            <span class="callout-title">Waspadai 5 Jebakan Konsep yang Sering Mengecoh di Soal!</span>
+            <ol class="styled-list" style="margin-bottom:0;">
+              <li><strong>Menganggap Ras sebagai Determinisme Biologis:</strong> Ras dalam kedokteran ramah budaya dipahami sebagai <em>konstruksi sosial-budaya</em>, bukan determinisme genetik mutlak; secara klinis hanya relevan sebagai petunjuk skrining epidemiologis (misal KNF pada populasi Asia).</li>
+              <li><strong>Menganggap Keluhan "Begah" pada Lansia DM Selalu Dispepsia Ringan:</strong> <em>Begah</em> adalah <em>Immediate Red Flag</em> pada lansia dengan faktor risiko kardiovaskular—dokter wajib menyingkirkan <strong>Atypical Angina (SKA inferior)</strong> terlebih dahulu.</li>
+              <li><strong>Menyamakan "Pasrah / Semeleh" dengan Fatalisme Pasif:</strong> <em>Semeleh</em> dan <em>pasrah aktif</em> berarti ketenangan batin setelah berikhtiar medis (<em>Hifdz an-Nafs</em>), bukan menyerah tanpa berobat karena menganggap sakit sebagai takdir mutlak.</li>
+              <li><strong>Merespons Doctor Shopping atau Konsumsi Jamu dengan Nada Menyalahkan:</strong> Sikap defensif justru memutus hubungan terapeutik. Gunakan <em>Cultural Humility</em> dan langkah <em>Listen &ndash; Acknowledge</em> untuk menggali alasan budaya di baliknya dan mencegah interaksi obat-jamu.</li>
+              <li><strong>Tertukar Urutan Tangga Pencegahan Ranggawarsita:</strong> <em>Eling</em> = Primer (sebelum sakit), <em>Waspodo</em> = Sekunder (deteksi dini/skrining), sedangkan <em>Eling lan Waspodo</em> = Tersier (kepatuhan obat kronis untuk cegah komplikasi/kecacatan).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-4">&larr; Bagian 04: Contoh Kasus</button>
+        <button class="footer-nav-btn primary" data-goto="sec-6">Bagian Selanjutnya: Flashcard 3D &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 06: FLASHCARD 3D ACTIVE RECALL (12 KARTU)                      -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s6" id="sec-6">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 06 dari 07 &bull; Tamarind Olive Bronze (Zaitun Asam Jawa)</span>
+        <h2><span>🗂️</span> Flashcard 3D (Active Recall — 12 Kartu)</h2>
+        <p class="section-desc">Klik kartu untuk membalik dan menguji penguasaan Anda terhadap konsep sosiokultural, komunikasi LEARN, kosakata Jawa, dan 5 pilar kearifan lokal.</p>
+      </div>
+
+      <div class="section-body">
+        <div class="fc-toolbar">
+          <div id="fc-counter" style="font-family: var(--font-sans); font-weight: 700; color: var(--sec-solid);">
+            Kartu 1 dari 12 &bull; Dikuasai: 0 / 12
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="fc-shuffle">Acak Urutan</button>
+            <button class="action-btn" id="fc-mark-mastered">Tandai Dikuasai &#10003;</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Klik untuk membalik flashcard">
+            <div class="fc-face fc-front">
+              <div class="fc-top-meta">
+                <span id="fc-topic">Topik: Konsep Dasar</span>
+                <span>DEPAN (PERTANYAAN)</span>
+              </div>
+              <div class="fc-content" id="fc-front-text"></div>
+              <div class="fc-hint">Klik kartu untuk melihat jawaban kunci &rarr;</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-top-meta">
+                <span id="fc-topic-back">Topik: Konsep Dasar</span>
+                <span>BELAKANG (JAWABAN KUNCI)</span>
+              </div>
+              <div class="fc-content" id="fc-back-text"></div>
+              <div class="fc-hint">&larr; Klik lagi untuk kembali ke pertanyaan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button class="action-btn outline" id="fc-prev">&larr; Kartu Sebelumnya</button>
+          <button class="action-btn outline" id="fc-flip-btn">Balik Kartu</button>
+          <button class="action-btn" id="fc-next">Kartu Selanjutnya &rarr;</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-5">&larr; Bagian 05: High-Yield Review</button>
+        <button class="footer-nav-btn primary" data-goto="sec-7">Bagian Selanjutnya: Kuis MCQ (20 Soal) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 07: CONTOH SOAL KOMPREHENSIF MCQ (20 SOAL)                     -->
+    <!-- ===================================================================== -->
+    <section class="section-card theme-s7" id="sec-7">
+      <div class="section-header">
+        <span class="section-kicker">Bagian 07 dari 07 &bull; Terracotta Kraton Brick (Merah Bata Kraton)</span>
+        <h2><span>📝</span> Kuis Evaluasi Komprehensif (20 Soal MCQ)</h2>
+        <p class="section-desc">Distribusi proporsional: 30% Pemahaman Konsep Dasar (No. 1–6), 40% Aplikasi Konsep (No. 7–14), dan 30% Analisis Kasus Terintegrasi (No. 15–20).</p>
+      </div>
+
+      <div class="section-body">
+        <div class="quiz-dashboard">
+          <div>
+            <strong style="font-family: var(--font-sans); color: var(--sec-solid); font-size: 1.05rem;" id="quiz-score-text">
+              Skor Sementara: 0 / 20 Terjawab (0 Benar)
+            </strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="quiz-breakdown-text">
+              Pilih opsi A–E pada tiap soal untuk koreksi instan dan melihat pembahasan lengkap.
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="action-btn outline" id="quiz-show-all-keys">Buka Semua Kunci &amp; Pembahasan</button>
+            <button class="action-btn" id="quiz-reset">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="footer-nav-btn" data-goto="sec-6">&larr; Bagian 06: Flashcard 3D</button>
+        <button class="footer-nav-btn primary" data-goto="sec-1">Kembali ke Bagian 01 &uarr;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA FLASHCARD (12 KARTU ACTIVE RECALL)
+       ===================================================================== */
+    const flashcardsData = [
+      {
+        topic: "Model Konsentris & Konsep Dasar",
+        front: "Sebutkan susunan 3 lapisan konsentris pasien dalam kedokteran ramah budaya dan bagaimana paradigma modern memaknai konsep 'Ras'!",
+        back: "• 3 Lapisan: Inti = Individu utuh (Body, Mind, Spirit); Tengah = Family & Community; Terluar = Culture.\n• Ras: Bukan determinisme biologis/ciri fisik, melainkan konstruksi sosial-budaya (relevan di klinis hanya sebagai petunjuk skrining, misal KNF pada populasi Asia)."
+      },
+      {
+        topic: "Health vs. Illness Behavior",
+        front: "Apa perbedaan Health Behavior dan Illness Behavior, serta bagaimana alur pencarian bantuan lokal (Realitas Surakarta) saat warga merasa linu/masuk angin?",
+        back: "• Health Behavior: Aktivitas pencegahan saat sehat/asimtomatik (olahraga, diet rendah garam, PROLANIS).\n• Illness Behavior: Respons saat bergejala.\n• Realitas Surakarta: Gejala linu/masuk angin → Kerokan, Jamu Gendong, Pijat Tradisional → ke Puskesmas/Klinik jika tak kunjung sembuh."
+      },
+      {
+        topic: "Tiga Sistem Budaya",
+        front: "Sebutkan 3 sistem budaya yang bersinggungan di ruang konsultasi beserta satu ciri khas masing-masing!",
+        back: "1. Culture of Patient: Ekspektasi terapi (suntikan/vitamin), ekspresi nyeri (stoik vs ekspresif).\n2. Culture of Physician: Bias implisit kelas sosial, variasi empati terhadap stigma.\n3. Medical Culture: Nilai biomedis (individualism, mastery over nature), pasien Jawa sering sungkan bertanya."
+      },
+      {
+        topic: "Cultural Humility vs Competence",
+        front: "Apa perbedaan mendasar antara Cultural Competence dan Cultural Humility menurut Lekas et al. (2020)?",
+        back: "• Cultural Competence: Menganggap budaya pasien adalah entitas statis yang dapat dikuasai sepenuhnya.\n• Cultural Humility: Refleksi diri seumur hidup, mengakui pasien sebagai pakar atas pengalamannya sendiri, dan menyetarakan relasi kuasa dokter-pasien."
+      },
+      {
+        topic: "Komunikasi LEARN",
+        front: "Uraikan kepanjangan dan tindakan kunci dari 5 langkah negosiasi klinis lintas budaya LEARN (Berlin & Fowkes, 1983)!",
+        back: "• L (Listen): Dengarkan penyebab sakit versi pasien & ikhtiar tradisional tanpa menyela.\n• E (Explain): Jelaskan patofisiologi dengan bahasa awam bebas jargon.\n• A (Acknowledge): Validasi niat baik pasien & temukan titik temu.\n• R (Recommend): Berikan tata laksana berbasis bukti.\n• N (Negotiate): Sepakati penyesuaian bersama (Shared Decision-Making, mis. jadwal obat Ramadan/jeda jamu)."
+      },
+      {
+        topic: "Pilar 1: Red Flags Kosakata Jawa",
+        front: "Apa arti klinis dan 'Immediate Red Flag' dari keluhan Jawa 'Jimpe-jimpe' dan 'Begah' pada pasien lansia?",
+        back: "• Jimpe-jimpe (Parestesia/Kebas): Waspada neuropati perifer diabetik atau skrining red flags stroke/TIA.\n• Begah (Sensasi penuh/tertekan): Pada lansia risiko kardiovaskular, wajib singkirkan Atypical Angina (SKA inferior)!"
+      },
+      {
+        topic: "Pilar 1: Kosakata Jawa Lainnya",
+        front: "Terjemahkan istilah klinis dari: (1) Ndrodog, (2) Cumleng / Greges, (3) Udun / Canthengen, dan (4) Mbrontok!",
+        back: "1. Ndrodog: Menggigil hebat / rigors (cari fokus infeksi akut atau hipoglikemia).\n2. Cumleng / Greges: Nyeri kepala berdenyut / subfebris (prodromal infeksi).\n3. Udun / Canthengen: Furunkel / paronikia (pada DM berisiko cepat jadi ulkus diabetikum).\n4. Mbrontok: Erupsi kulit / ruam makulopapular."
+      },
+      {
+        topic: "Pilar 2: Semeleh & Fiqh Medis",
+        front: "Bagaimana konsep 'Semeleh', 'Pasrah Aktif', dan 'Rukhsah Ibadah' diintegrasikan ke dalam kedokteran klinis modern?",
+        back: "• Semeleh: Sejalan dengan Mindfulness & ACT → menurunkan aktivasi aksis HPA & kortisol stres.\n• Pasrah Aktif: Tawakal adaptif setelah berikhtiar medis (Hifdz an-Nafs), bukan fatalisme pasif.\n• Rukhsah Ibadah: Edukasi tayamum & shalat berbaring/duduk sebagai spiritual coping untuk mengatasi depresi pasca-stroke."
+      },
+      {
+        topic: "Pilar 3: Modal Sosial Guyub Rukun",
+        front: "Bagaimana kearifan komunitas 'Guyub Rukun' (seperti Arisan RT & Posyandu Lansia) berdampak secara klinis bagi pasien Penyakit Tidak Menular (PTM)?",
+        back: "Jejaring kepercayaan sosial komunitas menurunkan beban stres kronis (allostatic load), bersifat protektif terhadap morbiditas kardiovaskular, serta meningkatkan kepatuhan kontrol rutin PTM."
+      },
+      {
+        topic: "Pilar 4: Tameng Tepo Seliro",
+        front: "Mengapa pendekatan nilai 'Tepo Seliro' lebih efektif dalam kampanye rumah bebas asap rokok dibandingkan menakut-nakuti risiko kanker?",
+        back: "Tepo seliro membingkai ulang tanggung jawab moral kepala keluarga: merokok di dalam rumah melanggar tenggang rasa karena merampas hak istri dan anak atas udara bersih (melindungi dari secondhand & thirdhand smoke)."
+      },
+      {
+        topic: "Pilar 5: Tangga Ranggawarsita",
+        front: "Hubungkan tiga tingkat dalam Tangga Pencegahan Ranggawarsita (Eling, Waspodo, Eling lan Waspodo) dengan tingkat pencegahan kedokteran!",
+        back: "• Eling → Pencegahan Primer (Health Promotion): Jaga amanah tubuh dengan diet batasi gula-garam Solo sebelum sakit.\n• Waspodo → Pencegahan Sekunder (Early Diagnosis): Skrining rutin TD/gula darah (lawan durung kroso loro ora prikso).\n• Eling lan Waspodo → Pencegahan Tersier (Rehabilitation): Patuh obat kronis walau keluhan hilang (luruskan anggapan wis mari)."
+      },
+      {
+        topic: "Lensa Ekologi Budaya Surakarta",
+        front: "Sebutkan 3 pilar utama yang dipadukan dalam 'Lensa Ekologi Budaya Surakarta' untuk mencapai keberhasilan terapi dan keselamatan pasien!",
+        back: "1. Pilar Biomedis (Klinis & Patofisiologis: diagnostik akurat, EBM, farmakoterapi presisi).\n2. Pilar Antropologi / LEARN (Komunikasi & Empati Budaya: Cultural Humility & negosiasi setara).\n3. Pilar Kearifan Lokal (Psikososial-Spiritual Jawa: Kosakata Jawa, Semeleh & Rukhsah, Guyub & Tepo Seliro, Eling lan Waspodo)."
+      }
+    ];
+
+    /* =====================================================================
+       DATA 20 SOAL MCQ (30% KONSEP DASAR, 40% APLIKASI, 30% ANALISIS KASUS)
+       ===================================================================== */
+    const quizData = [
+      // --- 30% PEMAHAMAN KONSEP DASAR (NO. 1 - 6) ---
+      {
+        num: 1,
+        level: "Konsep Dasar",
+        stem: "Dalam model lapisan konsentris ekologi pasien pada kedokteran ramah budaya, urutan lapisan dari inti terdalam hingga payung terluar adalah...",
+        options: [
+          "Organ Patologis → Rumah Sakit → Sistem Asuransi Kesehatan",
+          "Individu Utuh (Body, Mind, Spirit) → Family & Community → Culture",
+          "Culture → Bahasa Daerah → Farmakoterapi Presisi",
+          "Komunitas RT/RW → Individu Pasien → Tenaga Medis",
+          "Genetik Rasial → Lingkungan Fisik → Status Ekonomi"
+        ],
+        answer: 1,
+        rationale: "Slide 2 memetakan model konsentris pasien mulai dari Inti: Individu utuh (Body, Mind, Spirit), Lapisan Tengah: Family & Community, dan Lapisan Terluar: Culture sebagai payung nilai."
+      },
+      {
+        num: 2,
+        level: "Konsep Dasar",
+        stem: "Menurut matriks presisi konsep sosiokultural dalam perkuliahan, pergeseran paradigma modern memaknai konsep 'Ras' (Race) sebagai...",
+        options: [
+          "Determinisme biologis mutlak yang menentukan kecerdasan dan kepatuhan pasien",
+          "Konstruksi sosial-budaya yang relevan di klinis hanya sebagai petunjuk skrining epidemiologis tertentu",
+          "Identitas adat istiadat lokal seperti sub-budaya Jawa Surakarta dan Pesisiran",
+          "Instrumen transmisi nilai verbal antara dokter dan pasien di ruang periksa",
+          "Indikator tunggal untuk menentukan dosis maksimal obat antihipertensi"
+        ],
+        answer: 1,
+        rationale: "Slide 3 menegaskan pergeseran paradigma konsep Ras: bukan determinisme biologis/ciri fisik, melainkan konstruksi sosial-budaya yang relevan secara klinis hanya sebagai petunjuk skrining (misal risiko karsinoma nasofaring pada populasi Asia)."
+      },
+      {
+        num: 3,
+        level: "Konsep Dasar",
+        stem: "Pergeseran paradigma dari Cultural Competence menuju Cultural Humility (Lekas et al., 2020) menekankan bahwa dokter harus...",
+        options: [
+          "Menghafal seluruh daftar pantangan adat agar dianggap sudah menguasai budaya pasien secara tuntas",
+          "Mempertahankan otoritas hierarkis dokter sebagai satu-satunya pihak yang paling benar",
+          "Melakukan refleksi diri seumur hidup, mengakui pasien sebagai pakar atas pengalamannya sendiri, dan menyetarakan relasi kuasa",
+          "Menolak menangani pasien yang memiliki latar belakang budaya berbeda dari dokter",
+          "Mengganti seluruh protokol medis berbasis bukti dengan pengobatan tradisional setempat"
+        ],
+        answer: 2,
+        rationale: "Slide 6 menguraikan pergeseran dari Cultural Competence (menganggap budaya bisa dikuasai) menuju Cultural Humility (refleksi diri seumur hidup, pasien sebagai pakar pengalamannya, dan penyetaraan relasi kuasa)."
+      },
+      {
+        num: 4,
+        level: "Konsep Dasar",
+        stem: "Dalam lima langkah negosiasi klinis lintas budaya LEARN (Berlin & Fowkes, 1983), huruf 'A' (Acknowledge) bermakna...",
+        options: [
+          "Menganalisis interaksi farmakokinetik jamu di laboratorium",
+          "Memvalidasi niat baik pasien dan menemukan titik temu antara persepsi pasien dan medis",
+          "Mengalihkan pasien ke fasilitas kesehatan tingkat lanjut secara sepihak",
+          "Mengaudit kepatuhan minum obat melalui pemeriksaan kadar obat dalam darah",
+          "Mengajarkan istilah patofisiologi berbahasa Latin kepada keluarga pasien"
+        ],
+        answer: 1,
+        rationale: "Pada model LEARN (Slide 7): Listen (dengarkan), Explain (jelaskan), Acknowledge (akui perbedaan, validasi niat baik pasien, temukan titik temu persepsi), Recommend (rekomendasikan), Negotiate (negosiasikan)."
+      },
+      {
+        num: 5,
+        level: "Konsep Dasar",
+        stem: "Berdasarkan alur perilaku pencarian bantuan dalam realitas sosio-kultural Jawa di Surakarta, ketika seseorang merasakan gejala linu atau 'masuk angin', urutan perilaku sakit (Illness Behavior) yang lazim terjadi adalah...",
+        options: [
+          "Langsung meminta pemeriksaan MRI dan kateterisasi ke rumah sakit tersier",
+          "Melakukan kerokan, minum jamu gendong, atau pijat tradisional terlebih dahulu, lalu ke Puskesmas/klinik jika tak kunjung sembuh",
+          "Mengikuti skrining PROLANIS setiap pekan sebelum gejala muncul",
+          "Mengabaikan seluruh gejala hingga terjadi penurunan kesadaran",
+          "Meminta resep antibiotik intravena kepada kader posyandu setempat"
+        ],
+        answer: 1,
+        rationale: "Slide 4 menggambarkan realitas lokal Surakarta pada jalur Illness Behavior: gejala linu/masuk angin → kerokan, jamu gendong, pijat tradisional → Puskesmas/klinik jika tak kunjung sembuh."
+      },
+      {
+        num: 6,
+        level: "Konsep Dasar",
+        stem: "Filosofi pujangga Jawa Ranggawarsita 'Sak beja-bejane wong kang lali, isih bejo wong kang eling lan waspodo' diintegrasikan ke dalam Pilar 5 kedokteran ramah budaya sebagai kerangka...",
+        options: [
+          "Klasifikasi derajat syok hipovolemik",
+          "Tangga Pencegahan Primer (Eling), Sekunder (Waspodo), dan Tersier (Eling lan Waspodo)",
+          "Algoritma resusitasi jantung paru dewasa",
+          "Standar akreditasi laboratorium klinik pratama",
+          "Pedoman penulisan resep narkotika dan psikotropika"
+        ],
+        answer: 1,
+        rationale: "Slide 11 memetakan Pilar 5 (Tangga Pencegahan Ranggawarsita): Eling = Pencegahan Primer, Waspodo = Pencegahan Sekunder, dan Eling lan Waspodo = Pencegahan Tersier."
+      },
+
+      // --- 40% APLIKASI KONSEP (NO. 7 - 14) ---
+      {
+        num: 7,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien laki-laki usia 64 tahun dengan riwayat hipertensi dan diabetes datang ke Puskesmas mengeluhkan perut terasa 'begah' (sebah/tertekan) sejak 3 jam lalu disertai keringat dingin ringan. Berdasarkan Pocket Clinical Dictionary kosakata sakit Jawa, tindakan paling tepat yang wajib segera dilakukan dokter adalah...",
+        options: [
+          "Langsung memberikan antasida sirup dan memulangkan pasien karena begah pasti dispepsia biasa",
+          "Menyingkirkan kemungkinan Atypical Angina (Sindrom Koroner Akut inferior) melalui pemeriksaan EKG dan tanda vital",
+          "Menyarankan pasien kerokan di punggung untuk mengeluarkan angin",
+          "Memberikan suplemen penambah nafsu makan dan menjadwalkan kontrol 1 bulan lagi",
+          "Mendiagnosis pasien mengalami kontraksi uterus (his)"
+        ],
+        answer: 1,
+        rationale: "Pada Slide 8, keluhan 'Begah' berstatus IMMEDIATE RED FLAG: pada lansia dengan risiko kardiovaskular, dokter wajib menyingkirkan Atypical Angina (SKA inferior)."
+      },
+      {
+        num: 8,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien perempuan 60 tahun mengeluhkan tangan dan kakinya sering terasa 'jimpe-jimpe' sejak beberapa minggu terakhir. Terjemahan klinis dan langkah evaluasi yang paling tepat adalah...",
+        options: [
+          "Menggigil hebat (rigors) — cari fokus infeksi demam tifoid",
+          "Parestesia/kebas — waspada neuropati perifer diabetik atau lakukan skrining red flags stroke/TIA pada lansia",
+          "Erupsi makulopapular — bedakan antara urtikaria dan alergi obat",
+          "Furunkel kutaneus — lakukan insisi drainase segera",
+          "Nyeri kepala berdenyut — berikan analgetik dosis tinggi"
+        ],
+        answer: 1,
+        rationale: "Dalam matriks kosakata Jawa (Slide 8), 'Jimpe-jimpe' berarti parestesia/kebas/mati rasa dan merupakan RED FLAG untuk neuropati diabetik maupun skrining stroke/TIA pada lansia."
+      },
+      {
+        num: 9,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien diabetes melitus datang ke poli umum dengan keluhan 'canthengen' (paronikia) di ibu jari kaki kanan. Berdasarkan panduan klinis kosakata sakit Jawa, alasan pasien ini memerlukan perhatian ketat adalah...",
+        options: [
+          "Canthengen pada pasien DM berisiko sangat cepat progresif berkembang menjadi ulkus diabetikum",
+          "Canthengen merupakan tanda patognomonik dari infark miokard akut",
+          "Canthengen menandakan pasien mengalami reaksi alergi obat sulfonilurea",
+          "Canthengen hanya dapat sembuh dengan penghentian total obat antidiabetik",
+          "Canthengen merupakan gejala prodromal dari gangguan cemas menyeluruh"
+        ],
+        answer: 0,
+        rationale: "Slide 8 menjelaskan bahwa 'Udun / Canthengen' (furunkel/paronikia/abses kutaneus) pada pasien DM berisiko cepat progresif menjadi ulkus diabetikum."
+      },
+      {
+        num: 10,
+        level: "Aplikasi Konsep",
+        stem: "Saat berkonsultasi menjelang bulan Ramadan, seorang pasien hipertensi dan DM tipe 2 meminta penyesuaian jam minum obat sekaligus tetap ingin meminum seduhan kunyit asam setiap berbuka puasa. Tahap 'Negotiate' (N) dalam model LEARN yang paling tepat diterapkan dokter adalah...",
+        options: [
+          "Melarang keras pasien berpuasa dan memaksa jadwal minum obat tetap pukul 07.00 pagi",
+          "Menyepakati jadwal minum obat saat sahur dan berbuka bersama pasien serta mengatur jeda aman antara obat medis dan seduhan kunyit asam",
+          "Menghentikan seluruh obat antihipertensi selama 30 hari penuh agar pasien nyaman",
+          "Meminta pasien memilih salah satu: hanya minum jamu atau hanya berobat ke dokter",
+          "Menyalahkan kebiasaan minum jamu sebagai penyebab utama hipertensi pasien"
+        ],
+        answer: 1,
+        rationale: "Langkah Negotiate dalam LEARN (Slide 7) merupakan Shared Decision-Making untuk menyepakati penyesuaian praktis, seperti pengaturan jadwal obat saat Ramadan atau jeda konsumsi dengan herbal."
+      },
+      {
+        num: 11,
+        level: "Aplikasi Konsep",
+        stem: "Seorang pasien pasca-stroke mengalami depresi ringan karena merasa putus asa tidak bisa berwudhu dan shalat berdiri seperti sebelum sakit. Pendekatan Pilar 2 (Reframing Semeleh & Fiqh Medis) yang paling efektif diberikan dokter keluarga adalah...",
+        options: [
+          "Menyatakan bahwa pasien memang sudah tidak wajib beribadah selamanya sehingga tidak perlu dipikirkan",
+          "Mengajarkan rukhsah ibadah berupa tayamum di tempat tidur serta shalat duduk/berbaring sebagai spiritual coping",
+          "Memaksa pasien berdiri tanpa alat bantu saat shalat agar otot kakinya cepat kuat",
+          "Mengabaikan keluhan spiritual pasien karena bukan merupakan kompetensi dokter",
+          "Menyarankan pasien menerima nasib tanpa perlu menjalani fisioterapi lagi"
+        ],
+        answer: 1,
+        rationale: "Slide 9 (Pilar 2) menjelaskan bahwa edukasi rukhsah ibadah (tayamum & shalat berbaring/duduk) berfungsi sebagai spiritual coping yang terbukti ampuh mengatasi krisis depresi pasca-stroke."
+      },
+      {
+        num: 12,
+        level: "Aplikasi Konsep",
+        stem: "Dalam upaya menghentikan kebiasaan merokok seorang ayah di dalam rumah yang memiliki bayi dan lansia, dokter keluarga menggunakan pendekatan Pilar 4 ('Tameng Tepo Seliro'). Kalimat konseling yang paling mencerminkan nilai Tepo Seliro adalah...",
+        options: [
+          "'Bapak kalau terus merokok pasti akan terkena kanker paru dan meninggal cepat.'",
+          "'Sebagai kepala keluarga, menjaga udara bersih di dalam rumah adalah wujud tepo seliro agar istri dan anak tidak menanggung bahaya asap rokok yang menempel di ruangan.'",
+          "'Mulai hari ini Bapak dilarang masuk rumah sebelum menghabiskan seluruh stok rokok di luar.'",
+          "'Penyakit anak Bapak sepenuhnya salah Bapak karena tidak disiplin.'",
+          "'Merokok di ruang tamu tidak berbahaya asalkan jendela rumah dibuka sedikit.'"
+        ],
+        answer: 1,
+        rationale: "Slide 10 (Pilar 4: Tameng Tepo Seliro) membingkai ulang tanggung jawab moral kepala keluarga bahwa merokok di rumah melanggar tenggang rasa karena merampas hak istri/anak atas udara bersih (secondhand & thirdhand smoke)."
+      },
+      {
+        num: 13,
+        level: "Aplikasi Konsep",
+        stem: "Seorang warga Surakarta berusia 48 tahun berkata kepada dokter Puskesmas: 'Kula mboten nate priksa tensi utawi gula darah, Dok, lha wong dereng kroso loro.' Sikap budaya yang mendasari pernyataan tersebut dan pilar pencegahan Ranggawarsita untuk mengatasinya adalah...",
+        options: [
+          "Fatalisme pasif — diatasi dengan terapi tayamum di kasur",
+          "Pola pikir 'durung kroso loro ora prikso' — diatasi dengan Pilar Waspodo (Pencegahan Sekunder / skrining dini)",
+          "Anggapan 'wis mari' — diatasi dengan Pilar Eling (Pencegahan Primer)",
+          "Doctor shopping — diatasi dengan rujukan ke subspesialis bedah",
+          "Stoikisme nyeri — diatasi dengan pemberian analgesik opioid"
+        ],
+        answer: 1,
+        rationale: "Slide 11 mengaitkan Tangga kedua Ranggawarsita yaitu 'Waspodo' (Pencegahan Sekunder / Early Diagnosis) untuk skrining rutin tekanan darah dan gula darah guna melawan pola pikir 'durung kroso loro ora prikso'."
+      },
+      {
+        num: 14,
+        level: "Aplikasi Konsep",
+        stem: "Puskesmas bekerja sama dengan kader Posyandu Lansia dan kelompok Arisan RT untuk membangun jejaring dukungan sosial bagi pasien hipertensi dan diabetes. Berdasarkan Pilar 3 ('Modal Sosial Guyub Rukun'), mekanisme biologis dan klinis yang diharapkan dari intervensi komunitas ini adalah...",
+        options: [
+          "Meningkatkan aktivasi aksis HPA dan kadar kortisol darah",
+          "Menurunkan beban stres kronis (allostatic load), protektif terhadap morbiditas kardiovaskular, dan meningkatkan kepatuhan kontrol PTM",
+          "Menggantikan kebutuhan obat antihipertensi dengan kegiatan arisan semata",
+          "Membatasi interaksi pasien lansia agar tidak banyak bergerak di luar rumah",
+          "Meningkatkan angka rujukan pasien stabil ke rumah sakit tipe A"
+        ],
+        answer: 1,
+        rationale: "Slide 10 (Pilar 3: Modal Sosial Guyub Rukun) menjelaskan dampak klinis jejaring dukungan komunitas (Arisan RT, Posyandu Lansia): menurunkan allostatic load, protektif terhadap morbiditas kardiovaskular, dan meningkatkan kepatuhan kontrol PTM."
+      },
+
+      // --- 30% ANALISIS KASUS TERINTEGRASI (NO. 15 - 20) ---
+      {
+        num: 15,
+        level: "Analisis Kasus",
+        stem: "Ny. S, 68 tahun, pasien DM tipe 2 lepas kontrol, datang ke Puskesmas dengan keluhan 'greges, sirah cumleng, suku asring jimpe-jimpe, lan weteng begah'. Diketahui ia rutin minum jamu pegel linu kemasan dan sering berganti dokter (doctor shopping). Kombinasi analisis risiko klinis dan strategi komunikasi yang paling tepat adalah...",
+        options: [
+          "Memarahi pasien karena minum jamu ilegal, lalu meresepkan antasida tanpa pemeriksaan penunjang",
+          "Mengevaluasi EKG untuk menyingkirkan atypical angina (keluhan begah) dan neuropati DM (jimpe-jimpe), mewaspadai kandungan OAINS/steroid dalam jamu, serta menerapkan komunikasi LEARN tanpa menyalahkan",
+          "Menghentikan seluruh obat DM karena pasien sudah merasa nyaman dengan jamu pegel linu",
+          "Menyarankan pasien terus berganti dokter sampai menemukan obat yang langsung menghilangkan kebas dalam 1 hari",
+          "Menganggap keluhan jimpe-jimpe dan begah sebagai gejala masuk angin biasa yang cukup diatasi dengan kerokan"
+        ],
+        answer: 1,
+        rationale: "Sintesis Mini Case Study 1 (Slide 12): begah pada lansia DM = skrining atypical angina; jimpe-jimpe = neuropati DM; jamu pegel linu berisiko mengandung OAINS/steroid; gunakan LEARN tanpa menyalahkan dan libatkan keluarga."
+      },
+      {
+        num: 16,
+        level: "Analisis Kasus",
+        stem: "Dalam kunjungan rumah (home visit) pada Tn. W (56 tahun, pasca-stroke), pasien menolak fisioterapi sambil berkata 'kula sampun pasrah mawon... menika takdir', sementara anak laki-lakinya merokok di ruang tamu dengan alasan stres merawat ayahnya. Rencana intervensi keluarga yang paling holistik sesuai materi adalah...",
+        options: [
+          "Fokus hanya pada pemberian obat antihipertensi pasien tanpa membahas ibadah maupun kebiasaan merokok anaknya",
+          "Melakukan reframing semeleh (pasrah aktif) disertai edukasi rukhsah tayamum & shalat berbaring untuk pasien, serta konseling tepo seliro dan program berhenti merokok (5A-5R) tanpa konfrontasi untuk anaknya",
+          "Melaporkan anak pasien ke pihak berwajib dan memaksa pasien berdiri shalat tanpa bantuan",
+          "Menyetujui bahwa pasien sebaiknya pasrah tanpa fisioterapi agar tidak menambah stres keluarga",
+          "Memindahkan pasien ke panti jompo tanpa melibatkan diskusi keluarga besar"
+        ],
+        answer: 1,
+        rationale: "Sintesis Mini Case Study 2 (Slide 13): Ruang Pasien = ubah fatalisme pasif menjadi semeleh + edukasi rukhsah (tayamum & shalat berbaring); Ruang Keluarga = konseling tepo seliro + program 5A-5R tanpa konfrontasi + dukungan caregiver."
+      },
+      {
+        num: 17,
+        level: "Analisis Kasus",
+        stem: "Seorang pasien laki-laki 58 tahun dengan hipertensi terkontrol datang ke Puskesmas mengatakan bahwa ia sudah berhenti minum obat Amlodipine selama 2 bulan terakhir karena tengkuknya tidak lagi terasa kaku dan ia merasa 'wis mari' (sudah sembuh). Berdasarkan Pilar 5 (Tangga Pencegahan Ranggawarsita), intervensi edukasi yang paling tepat adalah...",
+        options: [
+          "Menyetujui penghentian obat karena gejala kaku tengkuk sudah hilang",
+          "Menerapkan prinsip 'Eling lan Waspodo' (Pencegahan Tersier) dengan menjelaskan bahwa hipertensi dikendalikan oleh obat agar tidak terjadi stroke/kecacatan permanen meski keluhan hilang",
+          "Mengganti seluruh obat medis dengan diet rendah garam saja tanpa pemantauan",
+          "Memarahi pasien karena tidak memahami patofisiologi sistem renin-angiotensin",
+          "Menyarankan pasien minum obat hanya ketika tengkuk terasa kaku kembali"
+        ],
+        answer: 1,
+        rationale: "Slide 11 menjelaskan tingkat ketiga Tangga Ranggawarsita: 'Eling lan Waspodo' (Pencegahan Tersier) berfokus pada kepatuhan minum obat kronis walau keluhan hilang (meluruskan anggapan 'wis mari') untuk mencegah kecacatan permanen."
+      },
+      {
+        num: 18,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter muda mengamati bahwa pasien-pasien lansia suku Jawa di Puskesmas sering hanya menjawab 'nggih, Dok' saat dijelaskan rencana terapi yang rumit, namun seminggu kemudian kembali dengan dosis obat yang keliru. Analisis akar masalah berdasarkan persinggungan tiga sistem budaya di ruang konsultasi adalah...",
+        options: [
+          "Pasien lansia sengaja tidak mematuhi instruksi dokter untuk menguji kesabaran tenaga medis",
+          "Medical culture yang individualistis-biomedis bertemu dengan budaya pasien Jawa yang paternalistik dan sungkan bertanya, diperparah belum diterapkannya eksplorasi pemahaman pasien",
+          "Bahasa Jawa tidak memiliki kosakata untuk menjelaskan cara minum obat pagi dan malam",
+          "Seluruh pasien lansia mengalami gangguan pendengaran berat yang tidak dapat dikoreksi",
+          "Obat generik di Puskesmas tidak memiliki efek terapeutik pada populasi Jawa"
+        ],
+        answer: 1,
+        rationale: "Slide 5 menunjukkan bahwa dalam Medical Culture yang hierarkis-biomedis, pasien paternalistik/Jawa sering sungkan bertanya sehingga mengangguk setuju di ruang periksa namun keliru saat di rumah."
+      },
+      {
+        num: 19,
+        level: "Analisis Kasus",
+        stem: "Seorang dokter keluarga merawat pasien kusta yang mengalami stigma sosial di lingkungannya sehingga enggan datang mengambil obat MDT ke Puskesmas. Dengan menerapkan Cultural Humility dan Lensa Ekologi Budaya Surakarta, langkah terbaik yang dilakukan dokter adalah...",
+        options: [
+          "Menyerahkan sepenuhnya urusan stigma kepada pasien karena tugas dokter hanya menulis resep MDT",
+          "Menyadari potensi bias implisit terhadap penyakit berstigma, mendengarkan kekhawatiran pasien secara empatik (Listen & Acknowledge), serta menegosiasikan mekanisme pengambilan obat dan dukungan keluarga yang menjaga privasi pasien",
+          "Mengumumkan diagnosis pasien di forum arisan RT agar warga menjauhi rumah pasien",
+          "Menghentikan pengobatan MDT sementara sampai pasien berani datang sendiri ke poli umum yang ramai",
+          "Menganggap keluhan psikologis pasien sebagai hal yang tidak berkaitan dengan keberhasilan terapi kusta"
+        ],
+        answer: 1,
+        rationale: "Slide 3 dan Slide 5 menyoroti bahwa penyandang penyakit berstigma (HIV, Kusta) rentan diskriminasi dan bias implisit dokter; Cultural Humility dan negosiasi LEARN dibutuhkan agar pasien tetap mendapat terapi MDT secara bermartabat."
+      },
+      {
+        num: 20,
+        level: "Analisis Kasus",
+        stem: "Sebuah klinik layanan primer di Surakarta ingin merancang standar pelayanan penyakit kronis berbasis 'Lensa Ekologi Budaya Surakarta'. Kombinasi tiga pilar utama yang harus terintegrasi dalam setiap konsultasi klinis adalah...",
+        options: [
+          "Pilar Administrasi Klaim, Pilar Pemasaran Digital, dan Pilar Farmasi Industri",
+          "Pilar Biomedis (EBM & farmakoterapi presisi), Pilar Antropologi (Cultural Humility & komunikasi LEARN), serta Pilar Kearifan Lokal (kosakata Jawa, semeleh-rukhsah, guyub-tepo seliro, eling lan waspodo)",
+          "Pilar Pengobatan Herbal Tunggal, Pilar Pijat Tradisional, dan Pilar Kerokan",
+          "Pilar Spesialisasi Tersier, Pilar Rawat Inap Intensif, dan Pilar Bedah Saraf",
+          "Pilar Individualisme Medis, Pilar Hierarki Klinis, dan Pilar Paternalisme Dokter"
+        ],
+        answer: 1,
+        rationale: "Slide 14 (Sintesis Klinis: Lensa Ekologi Budaya Surakarta) memadukan secara utuh Pilar Biomedis, Pilar Antropologi (LEARN & Cultural Humility), dan Pilar Kearifan Lokal Jawa-Islam untuk mencapai keberhasilan terapi dan keselamatan pasien."
+      }
+    ];
+
+    /* =====================================================================
+       STATE & SECTION NAVIGATION LOGIC
+       ===================================================================== */
+    const sectionOrder = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5", "sec-6", "sec-7"];
+    const visitedSections = new Set(["sec-1"]);
+    let showAllMode = false;
+
+    function updateProgress() {
+      const count = visitedSections.size;
+      const pct = (count / sectionOrder.length) * 100;
+      document.getElementById("progress-label").textContent = `Progres Baca: ${count} / ${sectionOrder.length} Bagian`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function activateSection(secId, shouldScroll = true) {
+      visitedSections.add(secId);
+      updateProgress();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const target = btn.dataset.target;
+        btn.classList.toggle("active", target === secId && !showAllMode);
+        if (visitedSections.has(target)) {
+          btn.classList.add("visited");
+        }
+      });
+
+      document.querySelectorAll(".section-card").forEach((card) => {
+        card.classList.toggle("active", card.id === secId);
+      });
+
+      if (shouldScroll) {
+        const targetEl = document.getElementById(secId);
+        if (targetEl) {
+          const yOffset = -115;
+          const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.target, true);
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateSection(btn.dataset.goto, true);
+      });
+    });
+
+    // Toggle Mode: Per Bagian vs Semua Bagian
+    const toggleModeBtn = document.getElementById("toggle-mode");
+    toggleModeBtn.addEventListener("click", () => {
+      showAllMode = !showAllMode;
+      document.body.classList.toggle("show-all", showAllMode);
+      toggleModeBtn.textContent = showAllMode ? "Mode: Semua Bagian" : "Mode: Per Bagian";
+      toggleModeBtn.classList.toggle("is-on", showAllMode);
+
+      if (showAllMode) {
+        sectionOrder.forEach((id) => visitedSections.add(id));
+        updateProgress();
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.add("visited"));
+      } else {
+        const activeBtn = document.querySelector(".nav-btn.active") || document.querySelector(".nav-btn");
+        activateSection(activeBtn.dataset.target, false);
+      }
+    });
+
+    /* =====================================================================
+       TYPOGRAPHY CONTROLS (SIZE & FONT FAMILY)
+       ===================================================================== */
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.remove("size-sm", "size-md", "size-lg");
+        document.body.classList.add(btn.dataset.size);
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-font]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.classList.toggle("font-serif", btn.dataset.font === "serif");
+        document.querySelectorAll("[data-font]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       ACTIVE RECALL MODE (UJI INGATAN)
+       ===================================================================== */
+    const toggleRecallBtn = document.getElementById("toggle-recall");
+    const revealAllTermsBtn = document.getElementById("reveal-all-terms");
+    let recallOn = false;
+
+    toggleRecallBtn.addEventListener("click", () => {
+      recallOn = !recallOn;
+      document.body.classList.toggle("recall-on", recallOn);
+      toggleRecallBtn.textContent = recallOn ? "Uji Ingatan: On" : "Uji Ingatan: Off";
+      toggleRecallBtn.classList.toggle("is-on", recallOn);
+      revealAllTermsBtn.style.display = recallOn ? "inline-block" : "none";
+
+      if (recallOn) {
+        document.querySelectorAll(".recall-term").forEach((el) => el.classList.remove("revealed"));
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (recallOn && e.target.classList.contains("recall-term")) {
+        e.target.classList.toggle("revealed");
+      }
+    });
+
+    revealAllTermsBtn.addEventListener("click", () => {
+      document.querySelectorAll(".recall-term").forEach((el) => el.classList.add("revealed"));
+    });
+
+    /* =====================================================================
+       INSTANT KEYWORD SEARCH WITH SECTION MATCH BADGES
+       ===================================================================== */
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.search-hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      document.querySelectorAll(".match-badge").forEach((b) => {
+        b.textContent = "0";
+        b.classList.remove("has-match");
+      });
+    }
+
+    function highlightTextNodes(root, regex) {
+      let matches = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !["SCRIPT", "STYLE", "MARK", "INPUT", "BUTTON"].includes(node.parentElement.tagName)) {
+          if (regex.test(node.nodeValue)) {
+            nodes.push(node);
+          }
+        }
+      }
+      nodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        textNode.nodeValue.replace(regex, (match, offset) => {
+          matches++;
+          frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx, offset)));
+          const mark = document.createElement("mark");
+          mark.className = "search-hl";
+          mark.textContent = match;
+          frag.appendChild(mark);
+          lastIdx = offset + match.length;
+        });
+        frag.appendChild(document.createTextNode(textNode.nodeValue.slice(lastIdx)));
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      return matches;
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim();
+      searchClear.style.display = q ? "block" : "none";
+      clearHighlights();
+      if (q.length < 2) return;
+
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+
+      sectionOrder.forEach((secId) => {
+        const secEl = document.getElementById(secId);
+        const count = highlightTextNodes(secEl, regex);
+        const badge = document.getElementById(`badge-${secId}`);
+        if (badge && count > 0) {
+          badge.textContent = count;
+          badge.classList.add("has-match");
+        }
+      });
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.style.display = "none";
+      clearHighlights();
+    });
+
+    /* =====================================================================
+       MIND MAP CONTROLS (SECTION 02)
+       ===================================================================== */
+    document.getElementById("mm-expand-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = true));
+    });
+    document.getElementById("mm-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll(".mm-branch").forEach((d) => (d.open = false));
+    });
+    document.getElementById("mm-toggle-mermaid").addEventListener("click", (e) => {
+      const box = document.getElementById("mermaid-code");
+      box.classList.toggle("visible");
+      e.target.textContent = box.classList.contains("visible")
+        ? "Sembunyikan Sintaks Mermaid"
+        : "Lihat Sintaks Mermaid Mindmap";
+    });
+
+    /* =====================================================================
+       5 PILAR TABS EXPLORER (SECTION 03)
+       ===================================================================== */
+    document.querySelectorAll(".exp-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.tab;
+        document.querySelectorAll(".exp-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".exp-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    /* =====================================================================
+       STEPWISE CLINICAL CASES (SECTION 04)
+       ===================================================================== */
+    document.querySelectorAll(".step-next-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        const hiddenSteps = caseEl.querySelectorAll(".case-step:not(.revealed)");
+        if (hiddenSteps.length > 0) {
+          hiddenSteps[0].classList.add("revealed");
+          const remaining = hiddenSteps.length - 1;
+          const total = caseEl.querySelectorAll(".case-step").length;
+          const shown = total - remaining;
+          btn.textContent = remaining > 0
+            ? `Tampilkan Langkah Berikutnya (${shown + 1}/${total})`
+            : "Semua Langkah Terbuka ✓";
+          if (remaining === 0) btn.disabled = true;
+        }
+      });
+    });
+
+    document.querySelectorAll(".step-all-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const caseEl = document.getElementById(btn.dataset.case);
+        caseEl.querySelectorAll(".case-step").forEach((s) => s.classList.add("revealed"));
+        const nextBtn = caseEl.querySelector(".step-next-btn");
+        if (nextBtn) {
+          nextBtn.textContent = "Semua Langkah Terbuka ✓";
+          nextBtn.disabled = true;
+        }
+      });
+    });
+
+    /* =====================================================================
+       3D FLIP FLASHCARD ENGINE (SECTION 06)
+       ===================================================================== */
+    let fcDeck = flashcardsData.map((item, idx) => ({ ...item, id: idx }));
+    let fcIndex = 0;
+    const masteredIds = new Set();
+
+    const fcCardEl = document.getElementById("fc-card");
+    const fcCounterEl = document.getElementById("fc-counter");
+    const fcTopicEl = document.getElementById("fc-topic");
+    const fcTopicBackEl = document.getElementById("fc-topic-back");
+    const fcFrontTextEl = document.getElementById("fc-front-text");
+    const fcBackTextEl = document.getElementById("fc-back-text");
+    const fcMasterBtn = document.getElementById("fc-mark-mastered");
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      fcCardEl.classList.remove("flipped");
+      fcTopicEl.textContent = `Topik: ${card.topic}`;
+      fcTopicBackEl.textContent = `Topik: ${card.topic}`;
+      fcFrontTextEl.textContent = card.front;
+      fcBackTextEl.innerHTML = card.back.replace(/\n/g, "<br>");
+      fcCounterEl.textContent = `Kartu ${fcIndex + 1} dari ${fcDeck.length} • Dikuasai: ${masteredIds.size} / ${fcDeck.length}`;
+
+      const isMastered = masteredIds.has(card.id);
+      fcMasterBtn.textContent = isMastered ? "Sudah Dikuasai ✓" : "Tandai Dikuasai ✓";
+      fcMasterBtn.classList.toggle("outline", isMastered);
+    }
+
+    fcCardEl.addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-flip-btn").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    fcMasterBtn.addEventListener("click", () => {
+      const card = fcDeck[fcIndex];
+      if (masteredIds.has(card.id)) {
+        masteredIds.delete(card.id);
+      } else {
+        masteredIds.add(card.id);
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+
+    /* =====================================================================
+       20-QUESTION INTERACTIVE MCQ QUIZ ENGINE (SECTION 07)
+       ===================================================================== */
+    const quizContainer = document.getElementById("quiz-container");
+    const letters = ["A", "B", "C", "D", "E"];
+    const userAnswers = {};
+
+    function updateQuizScore() {
+      const answeredCount = Object.keys(userAnswers).length;
+      let correctCount = 0;
+      quizData.forEach((q) => {
+        if (userAnswers[q.num] === q.answer) correctCount++;
+      });
+      const pct = answeredCount > 0 ? Math.round((correctCount / quizData.length) * 100) : 0;
+      document.getElementById("quiz-score-text").textContent =
+        `Skor: ${correctCount} / ${quizData.length} Benar (${pct}%) — ${answeredCount} dari ${quizData.length} Terjawab`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      quizData.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${q.num}`;
+
+        const optsHtml = q.options
+          .map(
+            (opt, idx) => `
+            <button type="button" class="q-opt" data-q="${q.num}" data-idx="${idx}">
+              <span class="opt-letter">${letters[idx]}.</span>
+              <span>${opt}</span>
+            </button>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>Soal ${q.num} dari 20</span>
+            <span>Kategori: ${q.level}</span>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-rationale" id="rat-${q.num}">
+            <strong>Kunci Jawaban: ${letters[q.answer]}</strong> — ${q.rationale}
+          </div>
+        `;
+        quizContainer.appendChild(card);
+      });
+
+      document.querySelectorAll(".q-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.q);
+          const chosenIdx = Number(btn.dataset.idx);
+          const qObj = quizData.find((item) => item.num === qNum);
+          userAnswers[qNum] = chosenIdx;
+
+          const cardEl = document.getElementById(`q-card-${qNum}`);
+          const allOpts = cardEl.querySelectorAll(".q-opt");
+          allOpts.forEach((o, i) => {
+            o.disabled = true;
+            if (i === qObj.answer) o.classList.add("correct");
+            if (i === chosenIdx && chosenIdx !== qObj.answer) o.classList.add("wrong");
+          });
+
+          cardEl.classList.toggle("answered-correct", chosenIdx === qObj.answer);
+          cardEl.classList.toggle("answered-wrong", chosenIdx !== qObj.answer);
+          document.getElementById(`rat-${qNum}`).classList.add("visible");
+          updateQuizScore();
+        });
+      });
+    }
+
+    document.getElementById("quiz-show-all-keys").addEventListener("click", () => {
+      quizData.forEach((q) => {
+        const cardEl = document.getElementById(`q-card-${q.num}`);
+        cardEl.querySelectorAll(".q-opt").forEach((o, i) => {
+          if (i === q.answer) o.classList.add("correct");
+        });
+        document.getElementById(`rat-${q.num}`).classList.add("visible");
+      });
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", () => {
+      for (const key in userAnswers) delete userAnswers[key];
+      renderQuiz();
+      updateQuizScore();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
